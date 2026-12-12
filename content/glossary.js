@@ -1,0 +1,27 @@
+// Welsh–English maths terms. Welsh is a first draft: check against Termiadur Addysg.
+window.GLOSSARY = [
+  ["hafaliad cwadratig", "quadratic equation"], ["gwreiddyn / gwreiddiau", "root / roots"], ["gwahanolyn", "discriminant"],
+  ["ffactorio", "factorise"], ["cwblhau'r sgwâr", "complete the square"], ["cyfernod", "coefficient"], ["cysonyn", "constant"],
+  ["amrediad", "range"], ["parth", "domain"], ["ffwythiant", "function"], ["ffwythiant gwrthdro", "inverse function"],
+  ["ffwythiant cyfansawdd", "composite function"], ["modwlws", "modulus"], ["ffracsiynau rhannol", "partial fractions"],
+  ["anhafaledd", "inequality"], ["hafaliadau cydamserol", "simultaneous equations"], ["syrd", "surd"], ["indecs / indecsau", "index / indices"],
+  ["differu", "differentiate"], ["graddiant", "gradient"], ["tangiad", "tangent"], ["normal", "normal"], ["pwynt arhosol", "stationary point"],
+  ["pwynt macsimwm / minimwm", "maximum / minimum point"], ["pwynt ffurfdro", "point of inflection"], ["rheol y gadwyn", "chain rule"],
+  ["rheol y lluoswm", "product rule"], ["rheol y cyniferydd", "quotient rule"], ["differu ymhlyg", "implicit differentiation"],
+  ["cyfesuryn", "coordinate"], ["integru", "integrate"], ["integryn pendant / amhendant", "definite / indefinite integral"],
+  ["integru fesul rhan", "integration by parts"], ["amnewid", "substitution"], ["hafaliad differol", "differential equation"],
+  ["terfannau", "limits"], ["arwynebedd", "area"], ["echelin-x", "x-axis"], ["enrhifo", "evaluate"],
+  ["dilyniant rhifyddol", "arithmetic sequence"], ["cyfres geometrig", "geometric series"], ["swm i anfeidredd", "sum to infinity"],
+  ["ehangiad binomaidd", "binomial expansion"], ["logarithm", "logarithm"], ["esbonyddol", "exponential"], ["radian", "radian"],
+  ["prawf drwy wrthddywediad", "proof by contradiction"], ["gwrthenghraifft", "counter-example"], ["fector safle", "position vector"],
+  ["maint (fector)", "magnitude"], ["dulliau rhifiadol", "numerical methods"], ["rheol trapesiwm", "trapezium rule"], ["iteriad", "iteration"],
+  ["sampl", "sample"], ["poblogaeth", "population"], ["cymedr", "mean"], ["canolrif", "median"], ["modd", "mode"], ["amrywiant", "variance"],
+  ["gwyriad safonol", "standard deviation"], ["amrediad rhyngchwartel", "interquartile range"], ["allanolyn", "outlier"],
+  ["cydberthyniad", "correlation"], ["atchwel", "regression"], ["tebygolrwydd", "probability"], ["annibynnol", "independent"],
+  ["cydanghynhwysol", "mutually exclusive"], ["tebygolrwydd amodol", "conditional probability"], ["dosraniad binomaidd", "binomial distribution"],
+  ["dosraniad Normal", "Normal distribution"], ["rhagdybiaeth nwl", "null hypothesis"], ["lefel arwyddocâd", "significance level"],
+  ["rhanbarth critigol", "critical region"], ["dadleoliad", "displacement"], ["cyflymder", "velocity"], ["buanedd", "speed"],
+  ["cyflymiad", "acceleration"], ["grym", "force"], ["pwysau", "weight"], ["tyniant", "tension"], ["grym adwaith", "reaction force"],
+  ["ffrithiant", "friction"], ["cyfernod ffrithiant", "coefficient of friction"], ["cydbwysedd", "equilibrium"], ["moment", "moment"],
+  ["taflegryn", "projectile"], ["plân ar oledd", "inclined plane"], ["gronyn", "particle"], ["pwli", "pulley"]
+];

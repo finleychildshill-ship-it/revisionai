@@ -1,23 +1,16 @@
-# WJEC AS Maths – test site
+# WJEC A level Maths revision (test version)
 
-A small test version of a Welsh-first revision site for WJEC AS Mathematics.
+Welsh-first, gamified revision for the whole WJEC A level Maths course: 4 units, 35 topics, 104 original questions with hints and worked solutions, flashcards and a Welsh–English glossary. XP, levels, daily streak and goal are saved in the browser (localStorage).
 
-- Three Unit 1 topics: quadratics, differentiation, integration
-- Notes, 15 original exam-style questions with automatic answer checking, hints and worked solutions
-- Flashcards with simple spaced repetition
-- Welsh by default, one button to switch to English
-- Progress is saved in the browser only (no accounts, no server)
+## Files
+- `index.html`, `style.css`, `app.js`: the site (no build step).
+- `content/unit1.js` … `unit4.js`: notes, questions, flashcards per topic. `content/glossary.js`: terms.
 
-The Welsh is a first draft and needs checking by a fluent speaker. Questions are original and written in WJEC style; this site is not affiliated with WJEC.
+## Adding a question
+`{ id: "q-unique", m: marks, q: [cy, en], a: [["label cy|label en", value, tolerance]], u: 1 /* any order */, h: [cy, en], s: [[cy steps], [en steps]] }`
+Use `{any: [2, 3]}` as a value to accept any of several answers. Maths goes in `$...$` (KaTeX).
 
-## Run it locally
+## Run locally
+Open `index.html` in a browser, or `python3 -m http.server`.
 
-Open `index.html` in a browser. No build step.
-
-## Edit the content
-
-All topics, questions, flashcards and glossary terms are in `content.js`.
-
-## Publish with GitHub Pages
-
-Settings → Pages → Source: "Deploy from a branch" → Branch: `main`, folder `/ (root)` → Save.
+Welsh is a first draft and needs checking by a fluent speaker. Not affiliated with WJEC.

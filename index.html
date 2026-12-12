@@ -3,34 +3,37 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Mathemateg UG CBAC – prawf</title>
 <meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#7c4dff">
+<title>Mathemateg Safon Uwch</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700&display=swap">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Manrope:wght@500;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <header class="top">
-  <div class="wrap bar">
-    <a href="#" class="brand" data-i18n="brand">Mathemateg UG</a>
-    <nav>
-      <a href="#" data-i18n="navTopics">Pynciau</a>
-      <a href="#geirfa" data-i18n="navGlossary">Geirfa</a>
-      <button id="lang" type="button" aria-label="Switch language">English</button>
-    </nav>
+  <a class="brand" href="#"><span class="logo">∫</span><span data-i18n="brand">Mathemateg</span></a>
+  <div class="stats">
+    <span class="chip streak" id="streak" title=""><span class="flame">🔥</span><b>0</b></span>
+    <span class="chip xp" id="xpchip"><span>⚡</span><b>0</b></span>
+    <a class="chip" href="#geirfa" data-i18n="glossary">Geirfa</a>
+    <button class="chip lang" id="lang" type="button">EN</button>
   </div>
 </header>
-
-<div class="banner"><div class="wrap" data-i18n="banner">Fersiwn prawf. Mae'r Gymraeg yn ddrafft ac angen ei gwirio. Cwestiynau gwreiddiol yn arddull CBAC – nid yw'r wefan hon yn gysylltiedig â CBAC.</div></div>
-
-<main id="app" class="wrap"></main>
-
-<footer class="wrap foot" data-i18n="footer">Mae eich cynnydd yn cael ei gadw yn y porwr hwn yn unig.</footer>
-
-<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
-<script src="content.js"></script>
-<script src="app.js"></script>
+<main id="app"></main>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<canvas id="confetti" aria-hidden="true"></canvas>
+<footer class="foot" data-i18n="footer">Fersiwn prawf. Cwestiynau gwreiddiol yn arddull CBAC. Nid yw'n gysylltiedig â CBAC.</footer>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<script>const R = String.raw;</script>
+<script defer src="content/unit1.js"></script>
+<script defer src="content/unit2.js"></script>
+<script defer src="content/unit3.js"></script>
+<script defer src="content/unit4.js"></script>
+<script defer src="content/glossary.js"></script>
+<script defer src="app.js"></script>
 </body>
 </html>
