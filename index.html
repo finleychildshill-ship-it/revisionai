@@ -14,18 +14,26 @@
 </head>
 <body>
 <header class="top">
-  <a class="brand" href="#"><span class="logo">∫</span><span data-i18n="brand">Mathemateg</span></a>
+  <div class="left">
+    <button class="menu" id="menuBtn" type="button" aria-label="Menu" aria-controls="side" aria-expanded="false">☰</button>
+    <a class="brand" href="#"><span class="logo">∫</span><span data-i18n="brand">Mathemateg</span></a>
+  </div>
   <div class="stats">
     <span class="chip streak" id="streak" title=""><span class="flame">🔥</span><b>0</b></span>
     <span class="chip xp" id="xpchip"><span>⚡</span><b>0</b></span>
-    <a class="chip" href="#geirfa" data-i18n="glossary">Geirfa</a>
     <button class="chip lang" id="lang" type="button">EN</button>
   </div>
 </header>
-<main id="app"></main>
+<div class="layout">
+  <aside class="side" id="side" aria-label="Topics"></aside>
+  <div class="scrim" id="scrim"></div>
+  <div class="content">
+    <main id="app"></main>
+    <footer class="foot" data-i18n="footer">Fersiwn prawf. Cwestiynau gwreiddiol yn arddull CBAC. Nid yw'n gysylltiedig â CBAC.</footer>
+  </div>
+</div>
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
 <canvas id="confetti" aria-hidden="true"></canvas>
-<footer class="foot" data-i18n="footer">Fersiwn prawf. Cwestiynau gwreiddiol yn arddull CBAC. Nid yw'n gysylltiedig â CBAC.</footer>
 <script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
 <script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
 <script>const R = String.raw;</script>
@@ -33,6 +41,8 @@
 <script defer src="content/unit2.js"></script>
 <script defer src="content/unit3.js"></script>
 <script defer src="content/unit4.js"></script>
+<script defer src="content/lessons-pure.js"></script>
+<script defer src="content/lessons-applied.js"></script>
 <script defer src="content/glossary.js"></script>
 <script defer src="app.js"></script>
 </body>
