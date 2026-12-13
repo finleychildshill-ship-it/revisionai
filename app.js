@@ -157,7 +157,7 @@
 
   // ---------- State ----------
   const KEY = "wjecmaths.v2";
-  const S = Object.assign({ lang: "cy", q: {}, cards: {}, les: {}, sum: {} }, (() => { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch { return {}; } })());
+  const S = Object.assign({ lang: "cy", q: {}, cards: {}, les: {}, sum: {}, bank: {} }, (() => { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch { return {}; } })());
   ["les", "q", "cards", "sum", "bank"].forEach((k) => { if (!S[k]) S[k] = {}; });
   if (!Array.isArray(S.courses)) S.courses = S.year && S.subject ? [{ s: S.subject, y: S.year }] : [];
   const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch {} };
@@ -182,13 +182,15 @@
   // ---------- Progress ----------
   const qDone = (q) => { const r = S.q[q.id]; return !!r && (r.clean ?? r.correct) > 0; };
   const cardsConfident = (tp) => tp.c.filter((_, k) => (S.cards[`${tkey(tp)}/${k}`] || 1) >= 2).length;
-  const topicPct = (tp) => ((S.les[tkey(tp)] ? 1 : 0) + tp.q.filter(qDone).length) / (1 + tp.q.length);
+  // Course % = learning (lessons + guided practice). Strengths/weaknesses use every answer, including the bank (see topicStats).
+  const corePct = (tp) => ((S.les[tkey(tp)] ? 1 : 0) + tp.q.filter(qDone).length) / (1 + tp.q.length);
+  const topicPct = corePct;
   const unitPct = (u) => u.topics.reduce((s, tp) => s + topicPct(tp), 0) / u.topics.length;
   const coursePctFor = (subj, year) => { const ts = unitsFor(subj, year).flatMap((u) => u.topics); return ts.length ? ts.reduce((a, tp) => a + topicPct(tp), 0) / ts.length : 0; };
   const coursePct = () => coursePctFor(S.subject, S.year);
   const stepDone = (tp, k) => k === "dysgu" ? !!S.les[tkey(tp)] : k === "ymarfer" ? tp.q.every(qDone) : k === "cardiau" ? cardsConfident(tp) === tp.c.length : !!S.sum[tkey(tp)];
   const nextStepFor = (tp) => ["dysgu", "ymarfer", "cardiau", "crynodeb"].find((k) => !stepDone(tp, k));
-  const nextTopic = () => topics().find((tp) => topicPct(tp) < 1) || topics()[0];
+  const nextTopic = () => topics().find((tp) => corePct(tp) < 1) || topics()[0];
 
   // ---------- DOM helpers ----------
   const $ = (s, r = document) => r.querySelector(s);
@@ -594,7 +596,7 @@
 
   // ---------- Course page ----------
   function groupBySec(u) { const g = []; u.topics.forEach((tp) => { const l = g[g.length - 1]; if (l && l.sec === tp.sec) l.items.push(tp); else g.push({ sec: tp.sec, items: [tp] }); }); return g; }
-  function statusOf(tp) { const p = topicPct(tp); return p >= 1 ? "ok" : p > 0 ? "wip" : ""; }
+  function statusOf(tp) { const p = corePct(tp); return p >= 1 ? "ok" : topicPct(tp) > 0 ? "wip" : ""; }
   function pathCard(nt, ns, pct) {
     const X = TX(), nBank = units().reduce((n, u) => n + u.topics.reduce((m, tp) => m + bankItems(tp.id).length, 0), 0);
     const row = (href, ic, t, sub, meta) => `<a href="${href}"><span class="ci">${ic}</span><span><b>${t}</b><small>${sub}</small>${meta ? `<span class="meta">${meta}</span>` : ""}</span><span class="go">${I.right}</span></a>`;
