@@ -4,6 +4,7 @@
   // ---------- Icons ----------
   const svg = (p) => `<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
   const I = {
+    book: svg(`<path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5M8 7h7"/>`), pen: svg(`<path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13 7l4 4"/>`), chart: svg(`<path d="M4 20V4M4 20h16"/><path d="M8 16v-4M12 16V8M16 16v-6"/>`), flask: svg(`<path d="M9 3h6M10 3v6L4.5 18.5A1.7 1.7 0 0 0 6 21h12a1.7 1.7 0 0 0 1.5-2.5L14 9V3"/><path d="M7 15h10"/>`),
     check: svg(`<path d="m5 12.5 4.5 4.5L19 7.5"/>`), cross: svg(`<path d="M6 6l12 12M18 6 6 18"/>`),
     list: svg(`<path d="M4 6h16M4 12h16M4 18h10"/>`), left: svg(`<path d="M15 5l-7 7 7 7"/>`), right: svg(`<path d="M9 5l7 7-7 7"/>`), arrow: svg(`<path d="M5 12h14M13 6l6 6-6 6"/>`),
     bulb: svg(`<path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/>`),
@@ -30,7 +31,10 @@
       back: "Yn ôl", step: (i) => `Cam ${i} o 2`, whichYear: "Ym mha flwyddyn wyt ti?", whichSubject: "Pa bwnc wyt ti eisiau ei adolygu?", changeYear: "Newid blwyddyn",
       soon: "Yn fuan", noneYet: "Does dim pynciau ar gael ar gyfer y flwyddyn hon eto. Mae Mathemateg a Ffiseg Safon Uwch ar gael ym mlynyddoedd 12 a 13.",
       sfNote: "Ffurf safonol: teipiwch 3.2e-4 neu 3.2×10^-4.",
-      courseName: "Mathemateg", wjec: "CBAC", tabs: { gwersi: "Gwersi", banc: "Banc cwestiynau", cwis: "Cwis", cardiau: "Cardiau fflach", papurau: "Papurau ymarfer" },
+      pathLearn: "Dysgu", pathLearnSub: "Deall cysyniadau, hafaliadau ac egwyddorion ffisegol.", pathPrac: "Ymarfer", pathPracSub: "Cymhwyso eich gwybodaeth drwy gwestiynau ac enghreifftiau wedi'u gweithio.", pathProg: "Fy nghynnydd", pathProgSub: "Gweld eich dealltwriaeth, perfformiad fesul pwnc a meysydd i'w gwella.", pathExp: "Ffiseg ymarferol", pathExpSub: "Senarios arbrofol: cyfarpar, data, ansicrwydd a gwerthuso.", pathNext: (t) => `Nesaf: ${t}`, pathBank: (n) => `${n} cwestiwn yn y banc`, pathDone: (p) => `${p}% o'r cwrs wedi'i gwblhau`,
+      pracTitle: "Ffiseg ymarferol", pracSub: "Senarios arbrofol yn arddull ymarferion penodol CBAC: darllenwch y dull a'r data, yna atebwch gwestiynau ar ddadansoddi, ansicrwydd a gwerthuso.", pracAim: "Nod", pracApp: "Cyfarpar", pracMethod: "Dull", pracData: "Canlyniadau", pracStart: "Dadansoddi'r canlyniadau", pracQs: (n) => `${n} cwestiwn`, pracDone: "Wedi'i gwblhau", pracBack: "Pob arbrawf", pracNote: "Dyma senarios gwreiddiol, nid papurau CBAC. Nid yw'r rhestr yn cwmpasu pob ymarferiad penodol eto.",
+      bankKind: "Math o gwestiwn", wPh: "Ysgrifennwch eich ateb mewn brawddegau llawn…", wNote: "Ateb ysgrifenedig: byddwch chi'n ei farcio eich hun yn erbyn y cynllun marcio.", msH: "Cynllun marcio", msSub: (n) => `Ticiwch bob pwynt sydd yn eich ateb chi. Mae angen ${n} i gael marciau llawn.`, msDone: "Marcio fy ateb", msScore: (n, t) => `Rydych chi wedi cynnwys ${n} o ${t} pwynt.`, model: "Ateb enghreifftiol",
+      courseName: "Mathemateg", wjec: "CBAC", tabs: { gwersi: "Gwersi", banc: "Banc cwestiynau", ymarferol: "Ffiseg ymarferol", cwis: "Cwis", cardiau: "Cardiau fflach", papurau: "Papurau ymarfer" },
       bankTitle: "Banc cwestiynau", bankSub: (n) => `${n} cwestiwn mewn arddull arholiad. Dim awgrymiadau: rho gynnig arni, yna gwirio'r cynllun marcio. Mae'r rhifau'n newid bob tro.`, bankCorrect: "yn gywir",
       bankUnit: "Uned", bankTopic: "Pwnc", bankDiff: "Lefel", bankStatus: "Statws", bankAllUnits: "Pob uned", bankAllTopics: "Pob pwnc",
       bankSt: { all: "Pob un", new: "Heb eu gwneud", wrong: "I'w hailwneud", ok: "Cywir" }, bankRandom: "10 ar hap", bankStart: "Dechrau", bankCount: (n) => `${n} cwestiwn`,
@@ -38,9 +42,10 @@
       overall: "Cynnydd cyffredinol", searchPh: "Chwilio am bwnc", expandAll: "Agor y cyfan", collapseAll: "Cau'r cyfan", contBtn: "Parhau", nextFor: "Nesaf:",
       topics: "pwnc", topicN: (n) => `Pwnc ${n}`, mastered: "Wedi'i feistroli", inprog: "Ar y gweill", notStarted: "Heb ddechrau",
       steps: { dysgu: "Dysgu", ymarfer: "Ymarfer", cardiau: "Cardiau fflach", crynodeb: "Crynodeb" },
-      stepDesc: { dysgu: (n) => `Gwers mewn ${n} cam`, ymarfer: (a, b) => `${a}/${b} wedi'u meistroli`, cardiau: (a, b) => `${a}/${b} cerdyn yn hyderus`, crynodeb: () => "Y pethau i'w cofio" },
+      stepDesc: { dysgu: (n) => n > 1 ? `${n} nodyn` : "Un nodyn", ymarfer: (a, b) => `${a}/${b} wedi'u meistroli`, cardiau: (a, b) => `${a}/${b} cerdyn yn hyderus`, crynodeb: () => "Y pethau i'w cofio" },
       inTopic: "Yn y pwnc hwn", prevT: "Blaenorol", nextT: "Nesaf",
       sec: { stats: "Ystadegaeth · Statistics", mech: "Mecaneg · Mechanics", de: "Hafaliadau differol · Differential equations", opt: "Opsiynau: dewis un · Options: choose one" },
+      note: (i, n) => `Nodyn ${i} o ${n}`, secEx: "Enghraifft wedi'i gweithio", secCheck: "Gwiriad cyflym", secConcept: "Deall y cysyniad", solution: "Datrysiad", showAll: "Dangos y cyfan", finishLesson: "Gorffen y wers", answerChecks: "Atebwch y gwiriad cyflym i barhau",
       lessonOf: (i, n) => `Cam ${i} o ${n}`, keepGoing: "Parhau", nextStep: "Dangos y cam nesaf", worked: "Enghraifft wedi'i datrys", quick: "Gwiriad cyflym",
       tryAgain: "Ddim cweit. Rho gynnig arall arni.", right: "Cywir.", lessonDone: "Gwers wedi'i chwblhau", lessonDoneSub: "Nawr rho gynnig ar y cwestiynau ymarfer tra mae'n ffres.",
       restart: "Dechrau'r wers eto", nextUp: "Y cam nesaf",
@@ -81,7 +86,10 @@
       back: "Back", step: (i) => `Step ${i} of 2`, whichYear: "What year are you in?", whichSubject: "Which subject do you want to revise?", changeYear: "Change year",
       soon: "Coming soon", noneYet: "There are no subjects for this year yet. A level Maths and Physics are available in Years 12 and 13.",
       sfNote: "Standard form: type 3.2e-4 or 3.2×10^-4.",
-      courseName: "Mathematics", wjec: "WJEC", tabs: { gwersi: "Lessons", banc: "Question bank", cwis: "Quiz", cardiau: "Flashcards", papurau: "Practice papers" },
+      pathLearn: "Learn", pathLearnSub: "Understand concepts, equations and physical principles.", pathPrac: "Practise", pathPracSub: "Apply your knowledge through questions and worked examples.", pathProg: "My progress", pathProgSub: "See your understanding, topic performance and areas to improve.", pathExp: "Practical physics", pathExpSub: "Experimental scenarios: apparatus, data, uncertainties and evaluation.", pathNext: (t) => `Next: ${t}`, pathBank: (n) => `${n} questions in the bank`, pathDone: (p) => `${p}% of the course complete`,
+      pracTitle: "Practical physics", pracSub: "Experimental scenarios in the style of WJEC specified practicals: read the method and the data, then answer questions on analysis, uncertainties and evaluation.", pracAim: "Aim", pracApp: "Apparatus", pracMethod: "Method", pracData: "Results", pracStart: "Analyse the results", pracQs: (n) => `${n} questions`, pracDone: "Completed", pracBack: "All experiments", pracNote: "These are original scenarios, not WJEC papers. The list does not yet cover every specified practical.",
+      bankKind: "Question type", wPh: "Write your answer in full sentences…", wNote: "Written answer: you will mark it yourself against the mark scheme.", msH: "Mark scheme", msSub: (n) => `Tick each point that is in your answer. You need ${n} for full marks.`, msDone: "Mark my answer", msScore: (n, t) => `You included ${n} of ${t} points.`, model: "Model answer",
+      courseName: "Mathematics", wjec: "WJEC", tabs: { gwersi: "Lessons", banc: "Question bank", ymarferol: "Practical physics", cwis: "Quiz", cardiau: "Flashcards", papurau: "Practice papers" },
       bankTitle: "Question bank", bankSub: (n) => `${n} exam-style questions. No hints: have a go, then check the mark scheme. The numbers change every time.`, bankCorrect: "correct",
       bankUnit: "Unit", bankTopic: "Topic", bankDiff: "Level", bankStatus: "Status", bankAllUnits: "All units", bankAllTopics: "All topics",
       bankSt: { all: "All", new: "Not tried", wrong: "To redo", ok: "Correct" }, bankRandom: "Random 10", bankStart: "Start", bankCount: (n) => `${n} question${n === 1 ? "" : "s"}`,
@@ -89,9 +97,10 @@
       overall: "Overall progress", searchPh: "Search topics", expandAll: "Expand all", collapseAll: "Collapse all", contBtn: "Continue", nextFor: "Next:",
       topics: "topics", topicN: (n) => `Topic ${n}`, mastered: "Mastered", inprog: "In progress", notStarted: "Not started",
       steps: { dysgu: "Learn", ymarfer: "Practise", cardiau: "Flashcards", crynodeb: "Summary" },
-      stepDesc: { dysgu: (n) => `${n}-step lesson`, ymarfer: (a, b) => `${a}/${b} mastered`, cardiau: (a, b) => `${a}/${b} cards confident`, crynodeb: () => "The things to remember" },
+      stepDesc: { dysgu: (n) => n > 1 ? `${n} notes` : "One note", ymarfer: (a, b) => `${a}/${b} mastered`, cardiau: (a, b) => `${a}/${b} cards confident`, crynodeb: () => "The things to remember" },
       inTopic: "In this topic", prevT: "Previous", nextT: "Next",
       sec: { stats: "Ystadegaeth · Statistics", mech: "Mecaneg · Mechanics", de: "Hafaliadau differol · Differential equations", opt: "Opsiynau: dewis un · Options: choose one" },
+      note: (i, n) => `Note ${i} of ${n}`, secEx: "Worked example", secCheck: "Quick check", secConcept: "Understanding the concept", solution: "Solution", showAll: "Show all", finishLesson: "Finish lesson", answerChecks: "Answer the quick check to continue",
       lessonOf: (i, n) => `Step ${i} of ${n}`, keepGoing: "Continue", nextStep: "Show the next step", worked: "Worked example", quick: "Quick check",
       tryAgain: "Not quite. Have another go.", right: "Correct.", lessonDone: "Lesson complete", lessonDoneSub: "Now try the practice questions while it's fresh.",
       restart: "Restart the lesson", nextUp: "Next step",
@@ -177,7 +186,9 @@
   const $ = (s, r = document) => r.querySelector(s);
   const app = $("#app");
   const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
-  const md = (s) => esc(s).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>").replace(/\s*\n\s*\n\s*/g, '<span class="pg"></span>').replace(/\n/g, "<br>");
+  const md = (s) => esc(s).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>")
+    .replace(/(^|\n)[ \t]*- (.+)/g, '$1<span class="li">$2</span>').replace(/(^|\n)[ \t]*(\d)\. (.+)/g, '$1<span class="li n" data-n="$2">$3</span>')
+    .replace(/\s*\n\s*\n\s*/g, '<span class="pg"></span>').replace(/\n/g, "<br>").replace(/<br>(?=<span class="li)/g, "").replace(/(<span class="li[^>]*>[^<]*(?:<(?!\/span>)[^<]*)*<\/span>)<br>/g, "$1");
   function math(el) { if (window.renderMathInElement) renderMathInElement(el, { delimiters: [{ left: "$$", right: "$$", display: true }, { left: "$", right: "$", display: false }], throwOnError: false }); }
   const shuffle = (a) => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = (Math.random() * (i + 1)) | 0; [a[i], a[j]] = [a[j], a[i]]; } return a; };
 
@@ -570,6 +581,44 @@
   // ---------- Course page ----------
   function groupBySec(u) { const g = []; u.topics.forEach((tp) => { const l = g[g.length - 1]; if (l && l.sec === tp.sec) l.items.push(tp); else g.push({ sec: tp.sec, items: [tp] }); }); return g; }
   function statusOf(tp) { const p = topicPct(tp); return p >= 1 ? "ok" : p > 0 ? "wip" : ""; }
+  function pathCard(nt, ns, pct) {
+    const X = TX(), nBank = units().reduce((n, u) => n + u.topics.reduce((m, tp) => m + bankItems(tp.id).length, 0), 0);
+    const row = (href, ic, t, sub, meta) => `<a href="${href}"><span class="ci">${ic}</span><span><b>${t}</b><small>${sub}</small>${meta ? `<span class="meta">${meta}</span>` : ""}</span><span class="go">${I.right}</span></a>`;
+    return `<div class="cpath">${row(`#${tkey(nt)}/dysgu`, I.book, X.pathLearn, X.pathLearnSub, X.pathNext(esc(L([nt.cy, nt.en]))))}${row("#cwrs/banc", I.pen, X.pathPrac, X.pathPracSub, X.pathBank(nBank))}${S.subject === "physics" && window.PRACTICALS ? row("#cwrs/ymarferol", I.flask, X.pathExp, X.pathExpSub, "") : ""}${row("#cynnydd", I.chart, X.pathProg, X.pathProgSub, X.pathDone(pct))}</div>`;
+  }
+  function practicalTab(pane, focus) {
+    const X = TX(), P = window.PRACTICALS || [];
+    const recOk = (p) => p.qs.every((q, n) => { const r = S.bank[`prac~${p.id}~${n}`]; return r && r.lastOk; });
+    const uname = (id) => { const u = units().find((x) => x.id === id); return u ? L([u.short.cy, u.short.en]) : ""; };
+    const list = () => {
+      pane.innerHTML = `<div class="bank"><div class="bhead"><div><h2>${X.pracTitle}</h2><p class="muted">${X.pracSub}</p></div></div>
+        <div class="pracs">${P.map((p, i) => `<button class="prac" data-i="${i}"><small>${esc(uname(p.unit))}</small><b>${esc(L(p.t))}</b><small>${esc(L(p.sum))}</small><span class="pskills">${p.skills.map((s) => `<span>${md(L(s))}</span>`).join("")}</span>${recOk(p) ? `<span class="pst">${I.check} ${X.pracDone}</span>` : `<small>${X.pracQs(p.qs.length)}</small>`}</button>`).join("")}</div>
+        <p class="muted" style="font-size:.85rem;margin-top:16px">${X.pracNote}</p></div>`;
+      math(pane);
+      pane.querySelectorAll(".prac").forEach((b) => b.onclick = () => open(P[+b.dataset.i]));
+    };
+    const open = (p) => {
+      const u = units().find((x) => x.id === p.unit);
+      pane.innerHTML = `<div class="pview"><button class="btn plain" id="pBack">${I.left} ${X.pracBack}</button>
+        <article class="lcard"><h2 class="ntitle">${esc(L(p.t))}</h2>
+          <section class="nsec"><h3 class="nh"><span class="nn">01</span><span class="nd">—</span>${X.pracAim}</h3><div class="lbody">${md(L(p.aim))}</div></section>
+          <section class="nsec"><h3 class="nh"><span class="nn">02</span><span class="nd">—</span>${X.pracApp}</h3><div class="apparatus">${p.app}</div></section>
+          <section class="nsec"><h3 class="nh"><span class="nn">03</span><span class="nd">—</span>${X.pracMethod}</h3><ol class="pmethod">${p.method.map((m) => `<li>${md(L(m))}</li>`).join("")}</ol></section>
+          <section class="nsec"><h3 class="nh"><span class="nn">04</span><span class="nd">—</span>${X.pracData}</h3>${dataTable(p.tbl)}</section>
+          <div class="pfoot"><button class="btn primary" id="pGo">${X.pracStart} ${I.arrow}</button></div></article><div id="prun"></div></div>`;
+      math(pane);
+      $("#pBack").onclick = list;
+      $("#pGo").onclick = () => {
+        const qs = p.qs.map((q, n) => Object.assign({}, q, { id: `prac~${p.id}~${n}`, _bank: 1, ty: q.ty || kindOf(q), _unit: u, _subj: "physics", _topic: { cy: p.t[0], en: p.t[1] },
+          q: [`${q.q[0]}`, `${q.q[1]}`], a: q.a ? q.a.map((a) => [a[0], a[1], a[2] ?? Math.abs(a[1]) * 0.006]) : q.a }));
+        $("#pGo").closest(".pfoot").remove();
+        session(qs, $("#prun"), null, { onDone: () => open(p) });
+        $("#prun").scrollIntoView({ behavior: "smooth", block: "start" });
+      };
+    };
+    const f = focus && P.find((p) => p.id === focus);
+    f ? open(f) : list();
+  }
   function course(tab, focus) {
     const X = TX(), y = yearOf(), nt = nextTopic(), pct = Math.round(coursePct() * 100), ns = nextStepFor(nt) || "ymarfer";
     app.innerHTML = `
@@ -580,11 +629,13 @@
         <div><h1>${esc(subjName(subjObj(), S.year))}</h1><div class="sub">${esc(L([y.cy[0], y.en[0]]))} · ${topics().length} ${X.topics}</div></div>
         <div class="act"><a class="btn primary" href="#${tkey(nt)}/${ns}">${X.contBtn} ${I.arrow}</a><small class="muted">${X.nextFor} ${esc(L([nt.cy, nt.en]))} · ${X.steps[ns]}</small></div>
       </div>
-      <nav class="ctabs">${Object.entries(X.tabs).map(([k, v]) => `<a href="#cwrs/${k}" class="${k === tab ? "on" : ""}">${v}</a>`).join("")}</nav>
+      ${tab === "gwersi" ? pathCard(nt, ns, pct) : ""}
+      <nav class="ctabs">${Object.entries(X.tabs).filter(([k]) => k !== "ymarferol" || S.subject === "physics").map(([k, v]) => `<a href="#cwrs/${k}" class="${k === tab ? "on" : ""}">${v}</a>`).join("")}</nav>
       <div id="cpane"></div>`;
     const pane = $("#cpane");
     if (tab === "cwis") return quizTab(pane);
     if (tab === "banc") return bankTab(pane);
+    if (tab === "ymarferol") return practicalTab(pane, focus);
     if (tab === "cardiau") return cardsTab(pane);
     if (tab === "papurau") { pane.innerHTML = `<div class="empty"><h3>${X.papersTitle}</h3><p>${X.papersSub}</p></div>`; return; }
     let n = 0, h = `<div class="tools"><div class="overall">${X.overall}<span class="bar"><i style="width:${pct}%"></i></span>${pct}%</div>
@@ -600,7 +651,7 @@
           const st = statusOf(tp), p = Math.round(topicPct(tp) * 100), key = tkey(tp);
           const subs = ["dysgu", "ymarfer", "cardiau", "crynodeb"].map((k) => {
             const ok = stepDone(tp, k);
-            const d = k === "dysgu" ? X.stepDesc.dysgu(lessonSteps(tp).length) : k === "ymarfer" ? X.stepDesc.ymarfer(tp.q.filter(qDone).length, tp.q.length) : k === "cardiau" ? X.stepDesc.cardiau(cardsConfident(tp), tp.c.length) : X.stepDesc.crynodeb();
+            const d = k === "dysgu" ? X.stepDesc.dysgu(lessonParts(tp).length) : k === "ymarfer" ? X.stepDesc.ymarfer(tp.q.filter(qDone).length, tp.q.length) : k === "cardiau" ? X.stepDesc.cardiau(cardsConfident(tp), tp.c.length) : X.stepDesc.crynodeb();
             return `<a class="sub" href="#${key}/${k}"><span class="chk ${ok ? "ok" : ""}">${ok ? I.check : ""}</span><b>${X.steps[k]}</b><span class="d">${d}</span><span class="go">${I.right}</span></a>`;
           }).join("");
           h += `<details class="trow" data-key="${key}" data-name="${esc((tp.cy + " " + tp.en).toLowerCase())}" ${focus === key ? "open" : ""}>
@@ -652,7 +703,7 @@
     const st = statusOf(tp);
     const guide = () => STEPS.map((k, n) => {
       const ok = stepDone(tp, k);
-      const d = k === "dysgu" ? X.stepDesc.dysgu(lessonSteps(tp).length) : k === "ymarfer" ? X.stepDesc.ymarfer(tp.q.filter(qDone).length, tp.q.length) : k === "cardiau" ? X.stepDesc.cardiau(cardsConfident(tp), tp.c.length) : X.stepDesc.crynodeb();
+      const d = k === "dysgu" ? X.stepDesc.dysgu(lessonParts(tp).length) : k === "ymarfer" ? X.stepDesc.ymarfer(tp.q.filter(qDone).length, tp.q.length) : k === "cardiau" ? X.stepDesc.cardiau(cardsConfident(tp), tp.c.length) : X.stepDesc.crynodeb();
       return `<a class="gstep ${k === step ? "on" : ""} ${ok ? "ok" : ""}" href="#${tkey(tp)}/${k}"><span class="num">${ok ? I.check : n + 1}</span><span><b>${X.steps[k]}</b><small>${d}</small></span></a>`;
     }).join("");
     app.innerHTML = `<div style="--uc:${u.colour}">
@@ -709,75 +760,248 @@
     let h = "";
     if (st._first && st._pt) h += `<h2 class="ptitle">${md(L(st._pt))}</h2>`;
     if (st.r) h += `<div class="lbody">${md(L(st.r))}</div>`;
-    if (st.key) h += `<div class="keybox"><div class="khead">${X.keyTerms}</div>${st.key.map((k) => `<div class="krow"><b>${md(L([k[0], k[1]]))}</b><span>${md(L([k[2], k[3]]))}</span></div>`).join("")}</div>`;
+    if (st.key) h += `<div class="keybox"><div class="khead">${X.keyTerms}</div>${st.key.map((k) => `<div class="krow"><b>${md(L([k[0], k[1]]))}${S.lang !== "en" ? ` <span class="eneq" lang="en">${md(k[1])}</span>` : ""}</b><span>${md(L([k[2], k[3]]))}</span></div>`).join("")}</div>`;
     if (st.sym) h += `<div class="symbox"><div class="khead">${X.symbols}</div><table><thead><tr>${X.symH.map((x) => `<th>${x}</th>`).join("")}</tr></thead><tbody>${st.sym.map((r) => `<tr><td>${md(r[0])}</td><td>${md(L([r[1], r[2]]))}</td><td>${md(r[3] || "")}</td></tr>`).join("")}</tbody></table></div>`;
     if (st.g) h += figure(st.g, colour);
+    if (st.ix) h += `<div class="ix" data-ix="${st.ix}"></div>`;
     return h;
   }
+  function lessonParts(tp) {
+    const Ls = LESSONS[tp.id];
+    if (Ls && Ls.parts) return Ls.parts;
+    // Older lessons: one note containing every step, with their diagrams attached.
+    const steps = (Ls || tp.n.map((n) => ({ r: n }))).map((st, k) => { const gs = (GRAPHS[tp.id] || []).filter((g) => g.step === k); return gs.length ? Object.assign({}, st, { _gs: gs }) : st; });
+    return [{ t: [tp.cy, tp.en], steps, legacy: 1 }];
+  }
   function lesson(ctx, host) {
-    const { tp } = ctx, X = TX();
-    const steps = lessonSteps(tp).concat([{ end: 1 }]);
-    const v2 = !!(LESSONS[tp.id] && LESSONS[tp.id].parts);
-    const graphsAt = (k) => v2 ? "" : (GRAPHS[tp.id] || []).filter((g) => g.step === k).map((g) => figure(g, tp.unit.colour)).join("");
-    let i = ctx.startAt || 0; ctx.startAt = 0;
-    const partStarts = []; steps.forEach((st, k) => { if (st._first) partStarts.push([k, st._pt]); });
-    const partMenu = partStarts.length ? `<details class="pmenu"><summary>${I.list || "☰"} ${X.parts}</summary><div class="pm">${partStarts.map(([k, pt], n) => `<button data-go="${k}"><span>${n + 1}</span>${md(L(pt))}</button>`).join("")}</div></details>` : "";
-    host.innerHTML = `<div class="sbar"><div class="progress"><i style="width:0"></i></div><span class="stepn"></span>${partMenu}</div><div id="lhost"></div>`;
-    const bar = $(".progress i", host), stepn = $(".stepn", host), lhost = $("#lhost", host);
-    host.querySelectorAll(".pmenu [data-go]").forEach((b) => b.onclick = () => { i = +b.dataset.go; b.closest("details").open = false; draw(); host.scrollIntoView({ block: "start", behavior: "smooth" }); });
-    const go = () => { i++; draw(); };
-    const back = () => { if (i > 0) { i--; draw(); } };
-    function draw() {
-      const st = steps[i];
-      bar.style.width = `${(i / (steps.length - 1)) * 100}%`;
-      stepn.textContent = st.end ? "" : (st._pn ? t("part", st._p + 1, st._pn) + " · " : "") + t("lessonOf", i + 1, steps.length - 1);
-      if (st.end) return finish();
-      const fig = graphsAt(i);
-      let h = `<div class="lcard">`;
-      if (!st.ex && !st.mc) h += `${stepBody(st, tp.unit.colour)}${fig}<div class="lfoot">${i > 0 ? `<button class="btn plain" id="lprev">${I.left} ${X.prev}</button>` : ""}<button class="btn primary" id="lnext">${X.keepGoing} ${I.arrow}</button></div>`;
-      else if (st.ex) {
-        const s = Array.isArray(st.s[0]) && st.s.length === 2 && Array.isArray(st.s[1]) ? L(st.s) : st.s;
-        h += `${st._first && st._pt ? `<h2 class="ptitle">${md(L(st._pt))}</h2>` : ""}<div class="ltag">${X.worked}</div><div class="lbody">${md(L(st.ex))}</div>${st.g ? figure(st.g, tp.unit.colour) : ""}${fig}<ol class="lsteps">${s.map((x) => `<li hidden>${md(L(x))}</li>`).join("")}</ol>
-          <div class="lfoot">${i > 0 ? `<button class="btn plain" id="lprev">${I.left} ${X.prev}</button>` : ""}<button class="btn primary" id="lnext">${X.nextStep}</button></div>`;
-      } else if (st.mc) {
-        const order = shuffle(st.o.map((_, k) => k));
-        h += `${st._first && st._pt ? `<h2 class="ptitle">${md(L(st._pt))}</h2>` : ""}<div class="ltag">${X.quick}</div><div class="lbody">${md(L(st.mc))}</div>${st.g ? figure(st.g, tp.unit.colour) : ""}${fig}<div class="opts">${order.map((k) => `<button class="opt" data-k="${k}">${md(L(st.o[k]))}</button>`).join("")}</div>
-          <div class="why" hidden></div><div class="lfoot">${i > 0 ? `<button class="btn plain" id="lprev">${I.left} ${X.prev}</button>` : ""}<button class="btn primary" id="lnext" disabled>${X.keepGoing} ${I.arrow}</button></div>`;
-      }
-      lhost.innerHTML = h + `</div>`;
-      math(lhost);
-      const nb = $("#lnext", lhost), pb = $("#lprev", lhost); if (pb) pb.onclick = back;
-      animate(lhost);
-      if (!st.ex && !st.mc) nb.onclick = go;
+    const { tp } = ctx, X = TX(), key = tkey(tp), parts = lessonParts(tp), colour = tp.unit.colour;
+    S.lp = S.lp || {};
+    let pi = ctx.startAt != null ? ctx.startAt : Math.min(S.les[key] ? 0 : S.lp[key] || 0, parts.length - 1); ctx.startAt = null;
+    const secTitle = (st, k, p) => st.h ? L(st.h) : st.ex ? X.secEx : st.mc ? X.secCheck : st.sym && !st.r ? X.symbols : st.key && !st.r ? X.keyTerms : k === 0 ? X.secConcept : "";
+    function section(st, k) {
+      const num = String(k + 1).padStart(2, "0"), title = secTitle(st, k);
+      let body = "";
       if (st.ex) {
-        const items = [...lhost.querySelectorAll(".lsteps li")];
-        nb.onclick = () => { const hd = items.find((x) => x.hidden); if (hd) hd.hidden = false; if (!items.some((x) => x.hidden)) { nb.innerHTML = `${X.keepGoing} ${I.arrow}`; nb.onclick = go; } };
-      }
-      if (st.mc) {
-        const why = $(".why", lhost);
-        lhost.querySelectorAll(".opt").forEach((b) => b.onclick = () => {
+        const steps = solutionSteps(st);
+        body = `<div class="lbody">${md(L(st.ex))}</div>${st.g ? figure(st.g, colour) : ""}
+          <div class="solbox"><div class="solh">${X.solution}</div><ol class="sol">${steps.map((s, j) => `<li${j ? " hidden" : ""}${j === steps.length - 1 ? ' class="final"' : ""}>${md(s)}</li>`).join("")}</ol>
+          ${steps.length > 1 ? `<div class="solbtns"><button class="btn ghost" data-more>${X.nextStep} ↓</button><button class="btn plain" data-all>${X.showAll}</button></div>` : ""}</div>`;
+      } else if (st.mc) {
+        const order = shuffle(st.o.map((o, i) => i));
+        body = `<div class="lbody">${md(L(st.mc))}</div>${st.g ? figure(st.g, colour) : ""}<div class="opts">${order.map((i) => `<button class="opt" data-k="${i}"><span class="ot">${md(L(st.o[i]))}</span></button>`).join("")}</div><div class="why" hidden></div>`;
+      } else body = stepBody(Object.assign({}, st, { _first: false }), colour);
+      if (st._gs) body += st._gs.map((g) => figure(g, colour)).join("");
+      return `<section class="nsec ${st.mc ? "check" : ""}" data-k="${k}"><h3 class="nh"><span class="nn">${num}</span>${title ? `<span class="nd">—</span>${esc(title)}` : ""}</h3>${body}</section>`;
+    }
+    function draw() {
+      const p = parts[pi], last = pi === parts.length - 1;
+      S.lp[key] = pi; save();
+      host.innerHTML = `<div class="nhead"><span class="nchip">${X.note(pi + 1, parts.length)}</span><div class="progress"><i style="width:${(pi + 1) / parts.length * 100}%"></i></div>
+          ${parts.length > 1 ? `<details class="pmenu"><summary>${I.list} ${X.parts}</summary><div class="pm">${parts.map((q, n) => `<button data-go="${n}"${n === pi ? ' class="on"' : ""}><span>${n + 1}</span>${md(L(q.t))}</button>`).join("")}</div></details>` : ""}</div>
+        <article class="lcard lnote"><h2 class="ntitle">${md(L(p.t))}</h2>${p.steps.map(section).join("")}
+          <div class="lfoot">${pi > 0 ? `<button class="btn plain" id="lprev">${I.left} ${X.prev}</button>` : ""}<button class="btn primary" id="lnext">${last ? X.finishLesson : X.keepGoing} ${I.arrow}</button></div></article>`;
+      math(host); animate(host); interactive(host);
+      host.querySelectorAll(".pmenu [data-go]").forEach((b) => b.onclick = () => { pi = +b.dataset.go; draw(); top(); });
+      const nb = $("#lnext", host), pb = $("#lprev", host);
+      const pending = () => host.querySelectorAll(".nsec.check:not(.done)").length;
+      const upd = () => { nb.disabled = pending() > 0; nb.title = nb.disabled ? X.answerChecks : ""; };
+      host.querySelectorAll(".solbox").forEach((box) => {
+        const items = [...box.querySelectorAll("li")], more = box.querySelector("[data-more]"), all = box.querySelector("[data-all]");
+        const done = () => { if (!items.some((x) => x.hidden) && more) { more.remove(); all.remove(); } };
+        if (more) more.onclick = () => { const hd = items.find((x) => x.hidden); if (hd) hd.hidden = false; done(); };
+        if (all) all.onclick = () => { items.forEach((x) => x.hidden = false); done(); };
+      });
+      host.querySelectorAll(".nsec.check").forEach((sec) => {
+        const st = p.steps[+sec.dataset.k], why = sec.querySelector(".why");
+        sec.querySelectorAll(".opt").forEach((b) => b.onclick = () => {
           const ok = +b.dataset.k === st.k;
           b.classList.add(ok ? "ok" : "no");
           why.hidden = false; why.className = `why ${ok ? "good" : "bad"}`;
           why.innerHTML = `<b>${ok ? X.right : X.tryAgain}</b> ${st.w ? md(L(st.w)) : ""}`; math(why);
-          if (ok) { lhost.querySelectorAll(".opt").forEach((x) => x.disabled = true); nb.disabled = false; nb.focus({ preventScroll: true }); nb.onclick = go; }
+          if (ok) { sec.querySelectorAll(".opt").forEach((x) => x.disabled = true); sec.classList.add("done"); upd(); }
           else { b.disabled = true; b.classList.add("shake"); }
         });
-      }
-      if (!st.mc) nb.focus({ preventScroll: true });
+      });
+      upd();
+      nb.onclick = () => { if (last) finish(); else { pi++; draw(); top(); } };
+      if (pb) pb.onclick = () => { pi--; draw(); top(); };
     }
+    const top = () => { const y = host.getBoundingClientRect().top + scrollY - 90; if (scrollY > y) window.scrollTo({ top: y, behavior: "smooth" }); };
     function finish() {
-      S.les[tkey(tp)] = 1; save(); ctx.refreshGuide();
+      S.les[key] = 1; S.lp[key] = 0; save(); ctx.refreshGuide();
       host.innerHTML = `<div class="results"><div class="badge">${I.check}</div><h2>${X.lessonDone}</h2><p>${X.lessonDoneSub}</p>
         <div class="row-c"><button class="btn" id="relearn">${I.retry} ${X.restart}</button></div>
-        ${partStarts.length ? `<div class="revisit"><h3>${X.revisit}</h3>${partStarts.map(([k, pt], n) => `<button class="btn plain" data-go="${k}"><span class="pn">${n + 1}</span>${md(L(pt))}</button>`).join("")}</div>` : ""}</div>${ctx.nextLink("dysgu")}`;
-      math(host);
-      $("#relearn", host).onclick = () => lesson(ctx, host);
+        ${parts.length > 1 ? `<div class="revisit"><h3>${X.revisit}</h3>${parts.map((q, n) => `<button class="btn plain" data-go="${n}"><span class="pn">${n + 1}</span>${md(L(q.t))}</button>`).join("")}</div>` : ""}</div>${ctx.nextLink("dysgu")}`;
+      math(host); top();
+      $("#relearn", host).onclick = () => { ctx.startAt = 0; lesson(ctx, host); };
       host.querySelectorAll(".revisit [data-go]").forEach((b) => b.onclick = () => { ctx.startAt = +b.dataset.go; lesson(ctx, host); });
     }
     draw();
   }
 
+  // ---------- Interactive graphs (lessons) ----------
+  // A lesson step with ix: "shm" | "cap" | "field" | "material" shows a widget students can drive, with tasks to answer.
+  const IXT = {
+    cy: { play: "Chwarae", pause: "Saib", check: "Gwirio", task: "Tasg", right: "Cywir!", notYet: "Ddim eto. Rho gynnig arall.", amp: "Osgled $A$", freq: "Amledd $f$", time: "Amser $t$",
+      x: "dadleoliad", v: "cyflymder", a: "cyflymiad", R: "Gwrthiant $R$", C: "Cynhwysiant $C$", charge: "Gwefru", discharge: "Dadwefru", tau: "Cysonyn amser", strain: "Straen tynnol", q1: "Gwefr A", q2: "Gwefr B",
+      probe: "Cliciwch neu llusgwch ar y diagram i fesur y maes mewn pwynt.", E: "Cryfder maes", V: "Potensial", dir: "Mae'r saeth yn dangos cyfeiriad y grym ar wefr bositif.", mat: { metal: "Metel hydwyth", glass: "Gwydr (brau)", rubber: "Rwber" } },
+    en: { play: "Play", pause: "Pause", check: "Check", task: "Task", right: "Correct!", notYet: "Not yet. Try again.", amp: "Amplitude $A$", freq: "Frequency $f$", time: "Time $t$",
+      x: "displacement", v: "velocity", a: "acceleration", R: "Resistance $R$", C: "Capacitance $C$", charge: "Charging", discharge: "Discharging", tau: "Time constant", strain: "Strain", q1: "Charge A", q2: "Charge B",
+      probe: "Click or drag on the diagram to measure the field at a point.", E: "Field strength", V: "Potential", dir: "The arrow shows the direction of the force on a positive charge.", mat: { metal: "Ductile metal", glass: "Glass (brittle)", rubber: "Rubber" } }
+  };
+  const ixT = () => IXT[S.lang === "en" ? "en" : "cy"];
+  const svgEl = (w, h, inner) => `<svg viewBox="0 0 ${w} ${h}" class="ixsvg" font-family="Inter, sans-serif">${inner}</svg>`;
+  const slider = (id, label, min, max, step, val, unit) => `<label class="ixs"><span>${md(label)}</span><input type="range" id="${id}" min="${min}" max="${max}" step="${step}" value="${val}"><output id="${id}o"></output><small>${unit || ""}</small></label>`;
+  function ixTasks(box, tasks, getState) {
+    const T = ixT(); let n = 0;
+    const host = box.querySelector(".ixtask");
+    const show = () => { const t = tasks[n]; host.innerHTML = `<div class="ixth"><span class="ixtl">${T.task} ${n + 1}/${tasks.length}</span> ${md(L(t.q))}</div><div class="ixtb"><button class="btn primary" type="button">${T.check}</button><span class="ixfb"></span></div>`; math(host);
+      host.querySelector("button").onclick = () => { const ok = t.ok(getState()), fb = host.querySelector(".ixfb"); fb.className = "ixfb " + (ok ? "good" : "bad"); fb.innerHTML = ok ? `${T.right} ${md(L(t.why))}` : T.notYet; math(fb);
+        if (ok && n < tasks.length - 1) { const nx = document.createElement("button"); nx.className = "btn plain"; nx.type = "button"; nx.innerHTML = `${I.arrow}`; nx.onclick = () => { n++; show(); }; fb.appendChild(nx); } }; };
+    show();
+  }
+
+  function ixSHM(box) {
+    const T = ixT(), W = 560, H = 400;
+    box.innerHTML = `<div class="ixgrid"><div class="ixplot"></div><div class="ixside">${slider("A", T.amp, 0.4, 1, 0.1, 0.8, "m")}${slider("f", T.freq, 0.2, 1, 0.1, 0.5, "Hz")}${slider("t", T.time, 0, 4, 0.01, 0, "s")}
+      <button class="btn" type="button" data-play>${I.retry} ${T.play}</button><div class="ixread"></div></div></div><div class="ixtask"></div>`;
+    const $$ = (s) => box.querySelector(s); let playing = false, raf = 0, last = 0;
+    const draw = () => {
+      const A = +$$("#A").value, f = +$$("#f").value, t = +$$("#t").value, w = 2 * Math.PI * f, Tp = 1 / f;
+      $$("#Ao").textContent = A.toFixed(1); $$("#fo").textContent = f.toFixed(1); $$("#to").textContent = t.toFixed(2);
+      const x = A * Math.cos(w * t), v = -A * w * Math.sin(w * t), a = -w * w * x, vmax = A * w, amax = w * w * A;
+      // spring + mass strip at the top
+      const cx = 280 + x * 200, coils = 14; let sp = `M20,60`; for (let i = 1; i <= coils * 2; i++) sp += ` L${20 + (cx - 50 - 20) * i / (coils * 2)},${60 + (i % 2 ? -12 : 12)}`; sp += ` L${cx - 50},60`;
+      let s = `<rect x="10" y="20" width="10" height="80" fill="#94a3b8"/><path d="${sp}" fill="none" stroke="#475569" stroke-width="2.5"/><rect x="${cx - 50}" y="32" width="100" height="56" rx="6" fill="var(--brand)"/><text x="${cx}" y="66" text-anchor="middle" fill="#fff" font-weight="700" font-size="14">m</text>
+        <line x1="20" y1="94" x2="540" y2="94" stroke="var(--ink)" stroke-width="2"/><line x1="280" y1="96" x2="280" y2="108" stroke="var(--muted)"/><text x="280" y="122" text-anchor="middle" font-size="12" fill="var(--muted)">x = 0</text>
+        <line x1="${280 - A * 200}" y1="96" x2="${280 - A * 200}" y2="106" stroke="var(--muted)"/><line x1="${280 + A * 200}" y1="96" x2="${280 + A * 200}" y2="106" stroke="var(--muted)"/>
+        <line x1="280" y1="16" x2="${cx}" y2="16" stroke="#0284c7" stroke-width="3" marker-end="url(#ixa1)"/><line x1="${cx}" y1="8" x2="${cx + Math.max(-90, Math.min(90, a / amax * 80))}" y2="8" stroke="#e11d48" stroke-width="3" marker-end="url(#ixa2)"/>`;
+      // three graphs
+      const gx0 = 60, gw = 470, rows = [[T.x, (u) => A * Math.cos(w * u), A, "#0284c7"], [T.v, (u) => -A * w * Math.sin(w * u), vmax, "#16a34a"], [T.a, (u) => -w * w * A * Math.cos(w * u), amax, "#e11d48"]];
+      rows.forEach(([name, fn, mx, col], k) => { const y0 = 165 + k * 80, hh = 30; let d = ""; for (let i = 0; i <= 200; i++) { const u = 4 * i / 200; d += `${i ? "L" : "M"}${gx0 + gw * u / 4},${y0 - fn(u) / mx * hh}`; }
+        s += `<line x1="${gx0}" y1="${y0}" x2="${gx0 + gw}" y2="${y0}" stroke="var(--line)"/><line x1="${gx0}" y1="${y0 - hh - 4}" x2="${gx0}" y2="${y0 + hh + 4}" stroke="var(--muted)"/><text x="${gx0 - 8}" y="${y0 + 4}" text-anchor="end" font-size="13" font-weight="700" font-style="italic" fill="${col}">${"xva"[k]}</text>
+          <path d="${d}" fill="none" stroke="${col}" stroke-width="2.4"/><circle cx="${gx0 + gw * t / 4}" cy="${y0 - fn(t) / mx * hh}" r="5" fill="${col}" stroke="var(--card)" stroke-width="2"/>`; });
+      s += `<line x1="${gx0 + gw * t / 4}" y1="130" x2="${gx0 + gw * t / 4}" y2="${165 + 160 + 36}" stroke="var(--ink)" stroke-dasharray="4 4" opacity=".5"/><text x="${gx0 + gw}" y="${H - 10}" text-anchor="end" font-size="12" fill="var(--muted)">t / s</text>`;
+      $$(".ixplot").innerHTML = svgEl(W, H, `<defs><marker id="ixa1" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8z" fill="#0284c7"/></marker><marker id="ixa2" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8z" fill="#e11d48"/></marker></defs>` + s);
+      $$(".ixread").innerHTML = `<div><span style="color:#0284c7">x</span> = ${x.toFixed(2)} m</div><div><span style="color:#16a34a">v</span> = ${v.toFixed(2)} m s⁻¹</div><div><span style="color:#e11d48">a</span> = ${a.toFixed(2)} m s⁻²</div><div class="muted">T = ${Tp.toFixed(2)} s</div>`;
+      return { A, f, t, x, v, a, vmax, amax };
+    };
+    let st = draw();
+    box.querySelectorAll("input").forEach((i) => i.oninput = () => { st = draw(); });
+    const tick = (now) => { if (!playing || !box.isConnected) return; const dt = last ? (now - last) / 1000 : 0; last = now; const ti = $$("#t"); ti.value = ((+ti.value + dt * 0.6) % 4).toFixed(3); st = draw(); raf = requestAnimationFrame(tick); };
+    $$("[data-play]").onclick = () => { playing = !playing; last = 0; $$("[data-play]").innerHTML = `${I.retry} ${playing ? ixT().pause : ixT().play}`; if (playing) raf = requestAnimationFrame(tick); };
+    ixTasks(box, [
+      { q: ["Symudwch yr amser i foment pan fo'r **buanedd ar ei fwyaf**.", "Move the time to a moment when the **speed is greatest**."], ok: (s) => Math.abs(s.x) < 0.08 * s.A, why: ["Mae buanedd ar ei fwyaf pan fo $x = 0$ (y safle ecwilibriwm).", "Speed is greatest when $x = 0$ (the equilibrium position)."] },
+      { q: ["Nawr dewch o hyd i foment pan fo'r **cyflymiad yn fwyaf positif**.", "Now find a moment when the **acceleration is most positive**."], ok: (s) => s.a > 0.92 * s.amax, why: ["Mae $a = -\\omega^2 x$, felly $a$ yw'r mwyaf positif pan fo $x = -A$.", "$a = -\\omega^2 x$, so $a$ is most positive when $x = -A$."] },
+      { q: ["Dyblwch yr amledd. Beth sy'n digwydd i'r cyflymiad mwyaf? Gosodwch $f = 1.0$ Hz a $A = 0.5$ m.", "Double the frequency. What happens to the maximum acceleration? Set $f = 1.0$ Hz and $A = 0.5$ m."], ok: (s) => Math.abs(s.f - 1) < 0.01 && Math.abs(s.A - 0.5) < 0.01, why: ["$a_{max} = \\omega^2 A$: dyblu $f$ → $a_{max}$ × 4.", "$a_{max} = \\omega^2 A$: double $f$ → $a_{max}$ × 4."] }
+    ], () => st);
+  }
+
+  function ixCap(box) {
+    const T = ixT(), W = 560, H = 330;
+    box.innerHTML = `<div class="ixgrid"><div class="ixplot"></div><div class="ixside">${slider("R", T.R, 1, 100, 1, 20, "kΩ")}${slider("C", T.C, 100, 1000, 50, 500, "μF")}
+      <div class="ixseg"><button type="button" data-m="d" class="on">${T.discharge}</button><button type="button" data-m="c">${T.charge}</button></div><div class="ixread"></div></div></div><div class="ixtask"></div>`;
+    const $$ = (s) => box.querySelector(s); let mode = "d";
+    const draw = () => {
+      const R = +$$("#R").value * 1e3, C = +$$("#C").value * 1e-6, tau = R * C, V0 = 12, tmax = 100;
+      $$("#Ro").textContent = $$("#R").value; $$("#Co").textContent = $$("#C").value;
+      const gx = 56, gy = 290, gw = 480, gh = 240, X = (t) => gx + gw * t / tmax, Y = (v) => gy - gh * v / V0;
+      const V = (t) => mode === "d" ? V0 * Math.exp(-t / tau) : V0 * (1 - Math.exp(-t / tau));
+      let d = ""; for (let i = 0; i <= 300; i++) { const t = tmax * i / 300; d += `${i ? "L" : "M"}${X(t)},${Y(V(t))}`; }
+      let s = "";
+      for (let v = 0; v <= 12; v += 3) s += `<line x1="${gx}" y1="${Y(v)}" x2="${gx + gw}" y2="${Y(v)}" stroke="var(--line)"/><text x="${gx - 8}" y="${Y(v) + 4}" text-anchor="end" font-size="12" fill="var(--muted)">${v}</text>`;
+      for (let t = 0; t <= tmax; t += 20) s += `<text x="${X(t)}" y="${gy + 18}" text-anchor="middle" font-size="12" fill="var(--muted)">${t}</text>`;
+      const vt = V(tau), frac = mode === "d" ? "37%" : "63%";
+      if (tau <= tmax) s += `<line x1="${X(tau)}" y1="${gy}" x2="${X(tau)}" y2="${Y(vt)}" stroke="var(--ink)" stroke-dasharray="5 4"/><line x1="${gx}" y1="${Y(vt)}" x2="${X(tau)}" y2="${Y(vt)}" stroke="var(--ink)" stroke-dasharray="5 4"/><circle cx="${X(tau)}" cy="${Y(vt)}" r="5" fill="var(--brand)"/><text x="${X(tau) + 8}" y="${Y(vt) - 8}" font-size="13" font-weight="700" fill="var(--brand)">t = RC · ${frac}</text>`;
+      s += `<path d="${d}" fill="none" stroke="var(--brand)" stroke-width="3"/><line x1="${gx}" y1="${gy}" x2="${gx + gw}" y2="${gy}" stroke="var(--ink)" stroke-width="1.5"/><line x1="${gx}" y1="${gy}" x2="${gx}" y2="${gy - gh - 10}" stroke="var(--ink)" stroke-width="1.5"/>
+        <text x="${gx + 6}" y="${gy - gh - 2}" font-size="12" font-weight="700" fill="var(--muted)">V / V</text><text x="${gx + gw}" y="${gy + 36}" text-anchor="end" font-size="12" fill="var(--muted)">t / s</text>`;
+      $$(".ixplot").innerHTML = svgEl(W, H, s);
+      $$(".ixread").innerHTML = `<div>${T.tau}: <b>RC = ${tau.toFixed(1)} s</b></div><div class="muted">${mode === "d" ? "V = V₀e^(−t/RC)" : "V = V₀(1 − e^(−t/RC))"}</div><div class="muted">V₀ = 12 V</div>`;
+      return { R, C, tau, mode };
+    };
+    let st = draw();
+    box.querySelectorAll("input").forEach((i) => i.oninput = () => { st = draw(); });
+    box.querySelectorAll("[data-m]").forEach((b) => b.onclick = () => { mode = b.dataset.m; box.querySelectorAll("[data-m]").forEach((x) => x.classList.toggle("on", x === b)); st = draw(); });
+    ixTasks(box, [
+      { q: ["Gosodwch y cysonyn amser i **20 s** union.", "Set the time constant to exactly **20 s**."], ok: (s) => Math.abs(s.tau - 20) < 0.01, why: ["Mae llawer o barau'n gweithio, e.g. $40$ kΩ × $500$ μF. Dim ond y lluoswm $RC$ sy'n bwysig.", "Many pairs work, e.g. $40$ kΩ × $500$ μF. Only the product $RC$ matters."] },
+      { q: ["Newidiwch i **wefru**. Ar $t = RC$, pa ganran o $V_0$ sydd ar draws y cynhwysydd? (Edrychwch ar y label, yna dewiswch wefru.)", "Switch to **charging**. At $t = RC$, what percentage of $V_0$ is across the capacitor? (Look at the label, then select charging.)"], ok: (s) => s.mode === "c", why: ["$1 - e^{-1} = 0.63$, felly 63%. Wrth ddadwefru, mae 37% ar ôl.", "$1 - e^{-1} = 0.63$, so 63%. When discharging, 37% is left."] }
+    ], () => st);
+  }
+
+  function ixField(box) {
+    const T = ixT(), W = 560, H = 360, k = 1;
+    box.innerHTML = `<div class="ixgrid"><div class="ixplot ixfield"></div><div class="ixside">
+      <label class="ixs"><span>${T.q1}</span><select id="q1"><option value="2">+2</option><option value="1" selected>+1</option><option value="-1">−1</option><option value="-2">−2</option></select></label>
+      <label class="ixs"><span>${T.q2}</span><select id="q2"><option value="2">+2</option><option value="1">+1</option><option value="-1" selected>−1</option><option value="-2">−2</option><option value="0">0</option></select></label>
+      <div class="ixread"></div><p class="muted ixnote">${T.probe}<br>${T.dir}</p></div></div><div class="ixtask"></div>`;
+    const $$ = (s) => box.querySelector(s); const P = [[190, 180], [370, 180]]; let probe = [280, 90];
+    const field = (x, y, q) => { let ex = 0, ey = 0, V = 0; P.forEach(([px, py], i) => { if (!q[i]) return; const dx = x - px, dy = y - py, r2 = dx * dx + dy * dy, r = Math.sqrt(r2); ex += q[i] * dx / (r2 * r); ey += q[i] * dy / (r2 * r); V += q[i] / r; }); return [ex, ey, V]; };
+    const draw = () => {
+      const q = [+$$("#q1").value, +$$("#q2").value]; let s = "";
+      // equipotentials: sample V on a grid and draw contour dots (marching-squares-lite)
+      const levels = [-0.03, -0.016, -0.009, 0.009, 0.016, 0.03], step = 4;
+      levels.forEach((lv) => { let d = ""; for (let x = 0; x < W; x += step) for (let y = 0; y < H; y += step) { const a = field(x, y, q)[2] - lv, b = field(x + step, y, q)[2] - lv, c = field(x, y + step, q)[2] - lv; if (a * b < 0) { const t = a / (a - b); d += `M${x + t * step},${y}h0.1`; } if (a * c < 0) { const t = a / (a - c); d += `M${x},${y + t * step}h0.1`; } }
+        s += `<path d="${d}" stroke="${lv > 0 ? "#fb7185" : "#60a5fa"}" stroke-width="2.2" opacity=".75" stroke-linecap="round" fill="none"/>`; });
+      // field lines from positive charges (or from negative ones traced backwards if none positive)
+      const src = P.map((p, i) => [p, q[i]]).filter(([, qq]) => qq > 0), dirSign = src.length ? 1 : -1, seeds = src.length ? src : P.map((p, i) => [p, q[i]]).filter(([, qq]) => qq < 0);
+      seeds.forEach(([[px, py], qq]) => { const n = 10 * Math.abs(qq); for (let j = 0; j < n; j++) { const ang = 2 * Math.PI * (j + 0.5) / n; let x = px + 14 * Math.cos(ang), y = py + 14 * Math.sin(ang), d = `M${x},${y}`; let mid = null;
+        for (let it = 0; it < 600; it++) { const [ex, ey] = field(x, y, q), m = Math.hypot(ex, ey); if (!m) break; x += dirSign * 3 * ex / m; y += dirSign * 3 * ey / m; d += `L${x.toFixed(1)},${y.toFixed(1)}`; if (it === 40) mid = [x, y, dirSign * ex / m, dirSign * ey / m]; if (x < -20 || x > W + 20 || y < -20 || y > H + 20 || P.some(([a, b], i) => q[i] && Math.hypot(x - a, y - b) < 10 && it > 3)) break; }
+        s += `<path d="${d}" fill="none" stroke="var(--ink)" stroke-opacity=".55" stroke-width="1.4"/>`;
+        if (mid) { const [mx, my, ux, uy] = mid; s += `<path d="M${mx + 6 * ux},${my + 6 * uy} L${mx - 4 * ux - 4 * uy},${my - 4 * uy + 4 * ux} L${mx - 4 * ux + 4 * uy},${my - 4 * uy - 4 * ux}z" fill="var(--ink)" fill-opacity=".6"/>`; } } });
+      P.forEach(([px, py], i) => { if (!q[i]) return; const c = q[i] > 0 ? "#e11d48" : "#2563eb"; s += `<circle cx="${px}" cy="${py}" r="${12 + 3 * Math.abs(q[i])}" fill="${c}" stroke="#fff" stroke-width="2"/><text x="${px}" y="${py + 5}" text-anchor="middle" fill="#fff" font-weight="800" font-size="15">${q[i] > 0 ? "+" : "−"}</text>`; });
+      const [ex, ey, V] = field(probe[0], probe[1], q), m = Math.hypot(ex, ey), L0 = Math.max(16, Math.min(72, 20 + 13 * Math.log10(m / 1e-5)));
+      s += `<circle cx="${probe[0]}" cy="${probe[1]}" r="5" fill="#f59e0b" stroke="#fff" stroke-width="2"/>` + (m ? `<line x1="${probe[0]}" y1="${probe[1]}" x2="${probe[0] + L0 * ex / m}" y2="${probe[1] + L0 * ey / m}" stroke="#f59e0b" stroke-width="3.5" marker-end="url(#ixf)"/>` : "");
+      $$(".ixplot").innerHTML = svgEl(W, H, `<defs><marker id="ixf" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8z" fill="#f59e0b"/></marker></defs><rect width="${W}" height="${H}" fill="var(--card)"/>` + s);
+      $$(".ixread").innerHTML = `<div>${T.E}: <b>${(m * 1e4).toFixed(2)}</b> <span class="muted">(rel.)</span></div><div>${T.V}: <b>${(V * 100).toFixed(2)}</b> <span class="muted">(rel.)</span></div>`;
+      return { q, E: m, V, probe };
+    };
+    let st = draw();
+    box.querySelectorAll("select").forEach((i) => i.onchange = () => { st = draw(); });
+    const plotEl = $$(".ixplot"); let drag = false;
+    const at = (ev) => { const svg = plotEl.querySelector("svg"), r = svg.getBoundingClientRect(), pt = ev.touches ? ev.touches[0] : ev; probe = [(pt.clientX - r.left) / r.width * W, (pt.clientY - r.top) / r.height * H]; st = draw(); };
+    plotEl.addEventListener("pointerdown", (e) => { drag = true; at(e); }); plotEl.addEventListener("pointermove", (e) => { if (drag) at(e); }); window.addEventListener("pointerup", () => { drag = false; });
+    ixTasks(box, [
+      { q: ["Gyda $+1$ a $-1$, rhowch y pwynt mesur hanner ffordd rhwng y gwefrau. I ba gyfeiriad mae'r maes yn pwyntio?", "With $+1$ and $-1$, put the probe halfway between the charges. Which way does the field point?"], ok: (s) => s.q[0] === 1 && s.q[1] === -1 && Math.abs(s.probe[0] - 280) < 25 && Math.abs(s.probe[1] - 180) < 25, why: ["O'r wefr bositif tuag at y negatif: dyna gyfeiriad y grym ar wefr bositif.", "From the positive charge towards the negative: the direction of the force on a positive charge."] },
+      { q: ["Newidiwch B i $+1$. Dewch o hyd i bwynt lle mae cryfder y maes yn sero.", "Change B to $+1$. Find a point where the field strength is zero."], ok: (s) => s.q[0] === 1 && s.q[1] === 1 && s.E < 0.4e-4, why: ["Hanner ffordd rhwng dwy wefr hafal o'r un arwydd, mae'r meysydd yn canslo ($E = 0$), ond nid yw'r potensial yn sero: mae potensialau'n adio fel sgalarau.", "Halfway between two equal like charges the fields cancel ($E = 0$), but the potential is not zero: potentials add as scalars."] }
+    ], () => st);
+  }
+
+  function ixMaterial(box) {
+    const T = ixT(), W = 560, H = 330, mats = {
+      metal: { f: (e) => e < 2 ? 3.5 * e : e < 2.5 ? 7 + 0.4 * (e - 2) : e < 8 ? 7.2 + 2.2 * Math.sqrt((e - 2.5) / 5.5) : 9.4 - 0.6 * (e - 8) ** 2, end: 9,
+        regions: [[0, 2, ["**Ardal elastig (deddf Hooke):** straen ∝ straen tynnol. Mae'r bondiau rhwng atomau'n ymestyn ychydig; tynnwch y llwyth ac mae'n dychwelyd yn llwyr. Graddiant = modwlws Young.", "**Elastic region (Hooke's law):** stress ∝ strain. Bonds between atoms stretch a little; remove the load and it returns completely. Gradient = Young modulus."]],
+          [2, 2.5, ["**Terfan elastig / pwynt ildio:** mae dadleoliadau'n dechrau symud. Ar ôl hyn, mae rhywfaint o'r estyniad yn barhaol.", "**Elastic limit / yield point:** dislocations start to move. After this, some of the extension is permanent."]],
+          [2.5, 8, ["**Anffurfiad plastig:** mae rhesi o atomau'n llithro dros ei gilydd drwy ddadleoliadau. Mae'r wifren yn ymestyn llawer am ychydig mwy o straen.", "**Plastic deformation:** rows of atoms slide over each other via dislocations. The wire stretches a lot for a little more stress."]],
+          [8, 9, ["**Straen mwyaf (UTS), yna gyddfu:** mae'r wifren yn culhau mewn un man ac yn torri.", "**Ultimate tensile stress, then necking:** the wire narrows at one point and breaks."]]] },
+      glass: { f: (e) => 3.6 * e, end: 2.2, regions: [[0, 2.2, ["**Elastig nes torri:** dim dadleoliadau i symud (amorffaidd), felly dim anffurfiad plastig. Mae crac bach ar yr arwyneb yn lledu ac mae'n torri'n sydyn.", "**Elastic until it snaps:** no dislocations to move (amorphous), so no plastic deformation. A tiny surface crack spreads and it breaks suddenly."]]] },
+      rubber: { f: (e) => 0.9 * e - 0.05 * e * e + 0.012 * e ** 3 * (e > 6 ? 1 : 0.2), end: 9, regions: [[0, 6, ["**Cadwyni'n sythu:** mae cadwyni polymer hir sydd wedi'u plygu'n sythu, felly mae'n ymestyn yn hawdd (graddiant bach).", "**Chains straighten:** long tangled polymer chains straighten out, so it stretches easily (small gradient)."]], [6, 9, ["**Cadwyni'n syth:** nawr mae'r bondiau eu hunain yn ymestyn, felly mae'n mynd yn llawer anystwythach.", "**Chains straight:** now the bonds themselves stretch, so it becomes much stiffer."]]] }
+    };
+    box.innerHTML = `<div class="ixgrid"><div class="ixplot"></div><div class="ixside"><div class="ixseg col">${Object.keys(mats).map((k, i) => `<button type="button" data-mat="${k}"${i ? "" : ' class="on"'}>${T.mat[k]}</button>`).join("")}</div>${slider("e", T.strain, 0, 9, 0.05, 1, "")}<div class="ixread ixregion"></div></div></div><div class="ixtask"></div>`;
+    const $$ = (s) => box.querySelector(s); let mk = "metal";
+    const draw = () => {
+      const M = mats[mk], eMax = M.end, e = Math.min(+$$("#e").value, eMax), gx = 50, gy = 300, gw = 490, gh = 260, X = (v) => gx + gw * v / 10, Y = (v) => gy - gh * v / 10;
+      $$("#eo").textContent = e.toFixed(2);
+      let d = ""; for (let i = 0; i <= 300; i++) { const v = eMax * i / 300; d += `${i ? "L" : "M"}${X(v)},${Y(M.f(v))}`; }
+      const reg = M.regions.find(([a, b]) => e >= a && e <= b) || M.regions[M.regions.length - 1];
+      let s = `<rect x="${X(reg[0])}" y="${gy - gh}" width="${X(reg[1]) - X(reg[0])}" height="${gh}" fill="var(--brand)" opacity=".07"/>`;
+      s += `<path d="${d}" fill="none" stroke="var(--brand)" stroke-width="3"/><line x1="${gx}" y1="${gy}" x2="${gx + gw}" y2="${gy}" stroke="var(--ink)" stroke-width="1.5"/><line x1="${gx}" y1="${gy}" x2="${gx}" y2="${gy - gh - 10}" stroke="var(--ink)" stroke-width="1.5"/>
+        <text x="${gx + 6}" y="${gy - gh}" font-size="12" font-weight="700" fill="var(--muted)">σ</text><text x="${gx + gw}" y="${gy + 20}" text-anchor="end" font-size="12" fill="var(--muted)">ε</text>
+        <circle cx="${X(e)}" cy="${Y(M.f(e))}" r="7" fill="#f59e0b" stroke="#fff" stroke-width="2.5"/>`;
+      $$(".ixplot").innerHTML = svgEl(W, H, s);
+      $$(".ixregion").innerHTML = md(L(reg[2])); math($$(".ixregion"));
+      return { mk, e, reg: M.regions.indexOf(reg) };
+    };
+    let st = draw();
+    $$("#e").oninput = () => { st = draw(); };
+    box.querySelectorAll("[data-mat]").forEach((b) => b.onclick = () => { mk = b.dataset.mat; box.querySelectorAll("[data-mat]").forEach((x) => x.classList.toggle("on", x === b)); st = draw(); });
+    ixTasks(box, [
+      { q: ["Ar gyfer y metel, symudwch i'r ardal lle mae'r **anffurfiad yn barhaol** ond cyn y straen mwyaf.", "For the metal, move into the region where **deformation is permanent** but before the maximum stress."], ok: (s) => s.mk === "metal" && s.reg === 2, why: ["Anffurfiad plastig: dadleoliadau'n symud.", "Plastic deformation: dislocations move."] },
+      { q: ["Pa ddefnydd sy'n torri **heb** anffurfiad plastig? Dewiswch ef.", "Which material breaks **without** plastic deformation? Select it."], ok: (s) => s.mk === "glass", why: ["Mae gwydr yn frau: dim dadleoliadau, felly mae craciau'n lledu.", "Glass is brittle: no dislocations, so cracks spread."] }
+    ], () => st);
+  }
+
+  window.INTERACTIVE = (root) => root.querySelectorAll(".ix[data-ix]:not(.ready)").forEach((box) => { box.classList.add("ready"); ({ shm: ixSHM, cap: ixCap, field: ixField, material: ixMaterial })[box.dataset.ix]?.(box); math(box); });
+  function interactive(root) { if (window.INTERACTIVE) window.INTERACTIVE(root); }
   // ---------- Answer checking ----------
   const SUP = { "⁰": "0", "¹": "1", "²": "2", "³": "3", "⁴": "4", "⁵": "5", "⁶": "6", "⁷": "7", "⁸": "8", "⁹": "9", "⁻": "-" };
   // Reads what a student typed as a number. Accepts a leading + sign, "x =" prefixes, a trailing unit
@@ -845,13 +1069,18 @@
   window.FMT = fmt;
   function bankItems(tid) { return (BANK[tid] || []); }
   function instance(item, seed) {
-    if (!item.gen) return Object.assign({ _bank: 1 }, item);
+    if (!item.gen) return Object.assign({ _bank: 1, ty: kindOf(item) }, item);
     const r = helpers(seed), q = item.gen(r);
     q.a = (q.a || []).map((a) => [a[0], a[1], a[2] ?? Math.max(1e-9, Math.abs(a[1].any ? a[1].any[0] : a[1]) * 0.006)]);
-    return Object.assign({ id: item.id, m: item.m, d: item.d, _bank: 1, _seed: seed }, q);
+    return Object.assign({ id: item.id, m: item.m, d: item.d, ty: kindOf(item), _bank: 1, _seed: seed }, q);
   }
   const bankRec = (id) => (S.bank[id] || (S.bank[id] = { tries: 0, correct: 0 }));
   const DIFF = [null, ["Sylfaen", "Foundation"], ["Canolig", "Standard"], ["Heriol", "Challenging"]];
+  // Question type: recall (know it), apply (use it in a calculation), eval (interpret data, evaluate, explain).
+  const KIND = { recall: ["Cofio", "Recall"], apply: ["Cymhwyso", "Application"], eval: ["Gwerthuso", "Evaluation"] };
+  const kindOf = (it) => it.ty || (it.w || it.tbl ? "eval" : it.gen ? "apply" : "recall");
+  // Data table in a question or practical: { h: [header…], r: [[cell…]…] }; cells and headers may be [cy, en].
+  const dataTable = (t) => t ? `<div class="dtable"><table><thead><tr>${t.h.map((h) => `<th>${md(L(h))}</th>`).join("")}</tr></thead><tbody>${t.r.map((row) => `<tr>${row.map((c) => `<td>${md(L(Array.isArray(c) ? c : String(c)))}</td>`).join("")}</tr>`).join("")}</tbody></table></div>` : "";
 
   // ---------- Units: pick the unit instead of typing it (Physics) ----------
   const splitUnit = (lab) => { const s = String(lab), i = s.lastIndexOf(" / "); return i < 0 ? [s, ""] : [s.slice(0, i), s.slice(i + 3).trim()]; };
@@ -905,11 +1134,11 @@
 
   // ---------- Question bank tab ----------
   function bankTab(pane) {
-    const X = TX(), F = (S.bf = S.bf || { unit: "all", topic: "all", diff: [1, 2, 3], status: "all" });
+    const X = TX(), F = (S.bf = S.bf || { unit: "all", topic: "all", diff: [1, 2, 3], status: "all" }); F.kind = F.kind || "all";
     const all = [];
     units().forEach((u) => u.topics.forEach((tp) => bankItems(tp.id).forEach((item) => all.push({ item, tp, u }))));
     const statusOfItem = (id) => { const r = S.bank[id]; return !r || !r.tries ? "new" : r.lastOk ? "ok" : "wrong"; };
-    const filtered = () => all.filter((e) => (F.unit === "all" || e.u.id === F.unit) && (F.topic === "all" || e.tp.id === F.topic) && F.diff.includes(e.item.d || 2) && (F.status === "all" || statusOfItem(e.item.id) === F.status));
+    const filtered = () => all.filter((e) => (F.unit === "all" || e.u.id === F.unit) && (F.topic === "all" || e.tp.id === F.topic) && F.diff.includes(e.item.d || 2) && (F.status === "all" || statusOfItem(e.item.id) === F.status) && (F.kind === "all" || kindOf(e.item) === F.kind));
     let shown = 30;
     const unitOpts = `<option value="all">${X.bankAllUnits}</option>` + units().map((u) => `<option value="${u.id}"${F.unit === u.id ? " selected" : ""}>${esc(L([u.cy, u.en]).replace(/:.*/, ""))}</option>`).join("");
     const topicOpts = () => `<option value="all">${X.bankAllTopics}</option>` + units().filter((u) => F.unit === "all" || u.id === F.unit).flatMap((u) => u.topics).filter((tp) => bankItems(tp.id).length).map((tp) => `<option value="${tp.id}"${F.topic === tp.id ? " selected" : ""}>${esc(L([tp.cy, tp.en]))}</option>`).join("");
@@ -920,6 +1149,7 @@
         <label><span>${X.bankUnit}</span><select id="fU">${unitOpts}</select></label>
         <label><span>${X.bankTopic}</span><select id="fT">${topicOpts()}</select></label>
         <div class="fgroup"><span>${X.bankDiff}</span><div class="chips">${[1, 2, 3].map((d) => `<button type="button" class="chip d${d}${F.diff.includes(d) ? " on" : ""}" data-d="${d}">${L(DIFF[d])}</button>`).join("")}</div></div>
+        <div class="fgroup"><span>${X.bankKind}</span><div class="chips">${["all", "recall", "apply", "eval"].map((k) => `<button type="button" class="chip${F.kind === k ? " on" : ""}" data-kind="${k}">${k === "all" ? X.bankSt.all : L(KIND[k])}</button>`).join("")}</div></div>
         <div class="fgroup"><span>${X.bankStatus}</span><div class="chips">${["all", "new", "wrong", "ok"].map((k) => `<button type="button" class="chip${F.status === k ? " on" : ""}" data-s="${k}">${X.bankSt[k]}</button>`).join("")}</div></div>
       </div>
       <div class="bbar"><span id="bcount" class="muted"></span><span class="sp"></span><button class="btn" id="bRand">${I.retry} ${X.bankRandom}</button><button class="btn primary" id="bStart">${X.bankStart} ${I.arrow}</button></div>
@@ -947,6 +1177,7 @@
     $("#fU").onchange = (e) => { F.unit = e.target.value; F.topic = "all"; $("#fT").innerHTML = topicOpts(); save(); shown = 30; draw(); };
     $("#fT").onchange = (e) => { F.topic = e.target.value; save(); shown = 30; draw(); };
     pane.querySelectorAll(".chip[data-d]").forEach((b) => b.onclick = () => { const d = +b.dataset.d; F.diff = F.diff.includes(d) ? F.diff.filter((x) => x !== d) : [...F.diff, d]; b.classList.toggle("on"); save(); shown = 30; draw(); });
+    pane.querySelectorAll(".chip[data-kind]").forEach((b) => b.onclick = () => { F.kind = b.dataset.kind; pane.querySelectorAll(".chip[data-kind]").forEach((x) => x.classList.toggle("on", x === b)); save(); shown = 30; draw(); });
     pane.querySelectorAll(".chip[data-s]").forEach((b) => b.onclick = () => { F.status = b.dataset.s; pane.querySelectorAll(".chip[data-s]").forEach((x) => x.classList.toggle("on", x === b)); save(); shown = 30; draw(); });
     $("#bStart").onclick = () => start(filtered().slice(0, 10));
     $("#bRand").onclick = () => start(helpers(Date.now() % 1e9).shuffle(filtered()).slice(0, 10));
@@ -984,23 +1215,26 @@
       const { q, mode } = queue[i], u = q._unit || (tp && tp.unit);
       let attempt = 0, usedHint = false, picked = null;
       qhost.style.setProperty("--uc", u ? u.colour : "var(--brand)");
-      const body = q.o
-        ? `<div class="opts" role="radiogroup">${shuffle(q.o.map((_, k) => k)).map((k) => `<button class="opt" role="radio" aria-checked="false" data-k="${k}">${md(L(q.o[k]))}</button>`).join("")}</div>`
+      delete q._selfOk;
+      const body = q.w ? `<div class="wans"><textarea id="wtext" rows="5" placeholder="${esc(X.wPh)}"></textarea><small class="muted">${X.wNote}</small></div>` : q.o
+        ? `<div class="opts" role="radiogroup">${shuffle(q.o.map((_, k) => k)).map((k) => `<button class="opt" role="radio" aria-checked="false" data-k="${k}"><span class="ot">${md(L(q.o[k]))}</span></button>`).join("")}</div>`
         : `<div class="fields">${q.a.map((a, k) => { const [ql, un] = splitUnit(label(a[0])), pick = un && usesUnitPicker(q);
             return `<div class="field${pick ? " hasunit" : ""}"><label for="f${k}">${md((pick ? ql : label(a[0])) || X.answer)}</label><input id="f${k}" inputmode="decimal" autocomplete="off" spellcheck="false"${pick ? ` data-unit="${esc(un)}"` : ""}>${pick ? `<div class="unitpick" role="radiogroup" aria-label="${X.unitWord}">${unitChoices(un, (q._seed || 7) + k * 13 + q.id.length).map((u) => `<button type="button" role="radio" aria-checked="false" data-u="${esc(u)}">${md(u)}</button>`).join("")}</div>` : ""}</div>`; }).join("")}</div>`;
       qno++; window.__curQ = q;
       qhost.innerHTML = `<div class="qcard">
-        <div class="qhead"><span class="qnum">${X.qWord} ${qno}</span>${q._topic ? `<span class="qtopic">${esc(L([q._topic.cy, q._topic.en]))}</span>` : ""}${mode === "clean" && !exam ? `<span class="prove">${X.noHintNow}</span>` : ""}${q.d ? `<span class="qdiff d${q.d}">${L(DIFF[q.d])}</span>` : ""}${q._bank && q.gen !== undefined ? "" : ""}<span class="qmarks">[${q.m}]</span></div>
-        <div class="qtext">${md(L(q.q))}</div>${q.g ? figure(q.g, u ? u.colour : "#4338ca") : ""}${body}${!q.o && q.a.some((a) => { const v = Math.abs(a[1].any ? a[1].any[0] : a[1]); return v !== 0 && (v < 1e-3 || v >= 1e5); }) ? `<p class="hintnote" style="margin:8px 0 0">${X.sfNote}</p>` : ""}
+        <div class="qhead"><span class="qnum">${X.qWord} ${qno}</span>${q._topic ? `<span class="qtopic">${esc(L([q._topic.cy, q._topic.en]))}</span>` : ""}${mode === "clean" && !exam ? `<span class="prove">${X.noHintNow}</span>` : ""}${q.d ? `<span class="qdiff d${q.d}">${L(DIFF[q.d])}</span>` : ""}${q.ty ? `<span class="qkind k-${q.ty}">${L(KIND[q.ty])}</span>` : ""}${q._bank && q.gen !== undefined ? "" : ""}<span class="qmarks">[${q.m}]</span></div>
+        <div class="qtext">${md(L(q.q))}</div>${q.g ? figure(q.g, u ? u.colour : "#4338ca") : ""}${dataTable(q.tbl)}${body}${!q.o && !q.w && q.a.some((a) => { const v = Math.abs(a[1].any ? a[1].any[0] : a[1]); return v !== 0 && (v < 1e-3 || v >= 1e5); }) ? `<p class="hintnote" style="margin:8px 0 0">${X.sfNote}</p>` : ""}
         <div id="hintHost"></div><div id="fb"></div>
         <div class="qfoot">${mode === "clean" || exam || !q.h ? "" : `<button class="btn ghost" id="hintBtn" type="button" title="${esc(X.hintNote)}">${I.bulb} ${X.hint}</button>`}<span class="sp"></span><button class="btn primary" id="checkBtn" disabled>${X.check}</button></div>
         ${mode === "clean" || exam || !q.h ? "" : `<p class="hintnote qnote">${X.hintNote}</p>`}</div>`;
       math(qhost);
       const checkBtn = $("#checkBtn", qhost), hintHost = $("#hintHost", qhost);
       const inputs = [...qhost.querySelectorAll("input")], opts = [...qhost.querySelectorAll(".opt")];
-      const refresh = () => { checkBtn.disabled = q.o ? picked === null : !inputs.some((x) => x.value.trim()) || inputs.some((x) => x.dataset.unit && x.value.trim() && !x.dataset.pick); };
+      const wtext = $("#wtext", qhost);
+      const refresh = () => { checkBtn.disabled = q.w ? wtext.value.trim().length < 15 || wtext.readOnly : q.o ? picked === null : !inputs.some((x) => x.value.trim()) || inputs.some((x) => x.dataset.unit && x.value.trim() && !x.dataset.pick); };
       qhost.querySelectorAll(".unitpick").forEach((g) => { const inp = g.parentElement.querySelector("input"); g.querySelectorAll("button").forEach((b) => b.onclick = () => { if (inp.readOnly) return; g.querySelectorAll("button").forEach((x) => { x.classList.remove("sel"); x.setAttribute("aria-checked", "false"); }); b.classList.add("sel"); b.setAttribute("aria-checked", "true"); inp.dataset.pick = b.dataset.u; inp.classList.remove("ok", "no"); refresh(); }); });
       inputs.forEach((inp) => inp.addEventListener("input", () => { inp.classList.remove("ok", "no"); refresh(); }));
+      if (wtext) { wtext.addEventListener("input", refresh); wtext.focus({ preventScroll: true }); }
       opts.forEach((b) => b.onclick = () => { if (b.disabled) return; opts.forEach((x) => { x.classList.remove("sel"); x.setAttribute("aria-checked", "false"); }); b.classList.add("sel"); b.setAttribute("aria-checked", "true"); picked = +b.dataset.k; refresh(); });
       if (inputs[0]) inputs[0].focus({ preventScroll: true });
       const showHint = () => { usedHint = true; const hb = $("#hintBtn", qhost); if (hb) hb.disabled = true; hintHost.innerHTML = `<div class="hintbox"><div class="fbh">${I.bulb} ${X.hintH}</div><div>${md(L(q.h))}</div></div>`; math(hintHost); };
@@ -1008,7 +1242,18 @@
 
       checkBtn.onclick = () => {
         let ok;
-        if (q.o) ok = picked === q.k;
+        if (q.w && q._selfOk === undefined) {
+          // Self-marking against the mark scheme: tick each point the answer makes.
+          wtext.readOnly = true; checkBtn.disabled = true;
+          const need = q.need || Math.min(q.m, q.ms.length);
+          hintHost.innerHTML = `<div class="msbox"><div class="fbh">${X.msH}</div><p class="muted">${X.msSub(need)}</p>${q.ms.map((m, k) => `<label class="mspt"><input type="checkbox" data-k="${k}"><span>${md(L(m))}</span></label>`).join("")}<div class="msfoot"><button class="btn primary" type="button" id="msDone">${X.msDone}</button></div></div>`;
+          math(hintHost); reveal(hintHost);
+          $("#msDone", qhost).onclick = () => { const n = hintHost.querySelectorAll(".mspt input:checked").length; hintHost.querySelectorAll(".mspt input").forEach((x) => x.disabled = true); $("#msDone", qhost).remove();
+            q._selfOk = n >= need; q._selfNote = X.msScore(n, q.ms.length); checkBtn.disabled = false; checkBtn.onclick(); };
+          return;
+        }
+        if (q.w) ok = q._selfOk;
+        else if (q.o) ok = picked === q.k;
         else { const res = mark(q, inputs), unitBad = inputs.map((inp) => !!(inp.dataset.unit && inp.dataset.pick !== inp.dataset.unit)); res.forEach((v, k) => { if (unitBad[k]) res[k] = false; }); q._unitNote = unitBad.some((x, k) => x && mark(q, inputs)[k]); ok = res.every(Boolean);
           inputs.forEach((inp, k) => { const g = inp.parentElement.querySelector(".unitpick"); if (g && res[k]) g.querySelectorAll("button").forEach((b) => b.disabled = true); }); inputs.forEach((inp, k) => { inp.classList.remove("ok", "no"); inp.classList.add(res[k] ? "ok" : "no"); if (res[k]) inp.readOnly = true; }); }
         const rec = q._bank ? bankRec(q.id) : (S.q[q.id] || (S.q[q.id] = { tries: 0, correct: 0, clean: 0 }));
@@ -1028,7 +1273,7 @@
         }
         save(); attempt++; helped.add(q);
         const tgt = qhost.querySelector(".fields, .opts"); if (tgt) { tgt.classList.remove("shake"); void tgt.offsetWidth; tgt.classList.add("shake"); }
-        if (attempt === 1 && !exam) {
+        if (attempt === 1 && !exam && !q.w) {
           if (q.o) { const b = opts.find((x) => +x.dataset.k === picked); if (b) { b.classList.add("no"); b.disabled = true; b.classList.remove("sel"); } picked = null; }
           showHint();
           return openRetry(() => { checkBtn.hidden = false; refresh(); const f = inputs.find((x) => !x.readOnly); if (f) f.focus({ preventScroll: true }); });
@@ -1052,8 +1297,8 @@
       const fb = $("#fb", qhost), steps = solutionSteps(q).map((s) => `<li>${md(s)}</li>`).join("");
       const hb = $("#hintBtn", qhost); if (hb) hb.disabled = true;
       fb.innerHTML = `<div class="fb ${ok ? "good" : "bad"}"><div class="fbh">${ok ? I.check : I.cross} ${ok ? X.correct : X.wrong}</div>
-        ${note ? `<p>${note}</p>` : ""}${!ok && q._unitNote ? `<p><b>${X.unitWrong}</b></p>` : ""}${ok ? "" : `<p>${exam ? X.examWrong : X.wrongSub}</p>`}
-        <details class="worked"${ok ? "" : " open"}><summary>${X.worked}</summary><ol>${steps}</ol></details></div>`;
+        ${q.w ? `<p><b>${q._selfNote}</b></p>` : ""}${note ? `<p>${note}</p>` : ""}${!ok && q._unitNote ? `<p><b>${X.unitWrong}</b></p>` : ""}${ok ? "" : `<p>${exam ? X.examWrong : X.wrongSub}</p>`}
+        <details class="worked"${ok && !q.w ? "" : " open"}><summary>${q.w ? X.model : X.worked}</summary><ol>${steps}</ol></details></div>`;
       math(fb);
       fbBtn(`${X.next} ${I.arrow}`, "primary", () => { i++; show(); window.scrollTo({ top: Math.min(scrollY, host.getBoundingClientRect().top + scrollY - 90), behavior: "smooth" }); });
       reveal(fb);
@@ -1131,9 +1376,9 @@
     if (h === "cynnydd" && onboarded()) { renderTop("progress"); return progressView(); }
     if (h === "geirfa") { renderTop("gloss"); return glossary(); }
     if (a === "cwrs") {
-      const tab = ["gwersi", "banc", "cwis", "cardiau", "papurau"].includes(b) ? b : "gwersi";
+      const tab = ["gwersi", "banc", "ymarferol", "cwis", "cardiau", "papurau"].includes(b) && (b !== "ymarferol" || S.subject === "physics") ? b : "gwersi";
       renderTop(tab === "cwis" ? "quiz" : tab === "cardiau" ? "cards" : "course");
-      return course(tab, c && d ? `${c}/${d}` : null);
+      return course(tab, tab === "ymarferol" ? c : c && d ? `${c}/${d}` : null);
     }
     const tp = a && b && findTopic(a, b);
     if (tp && tp.unit.subj !== S.subject) { const c0 = S.courses.find((x) => x.s === tp.unit.subj); S.subject = tp.unit.subj; if (c0) S.year = c0.y; else { S.year = S.year || 13; S.courses.push({ s: S.subject, y: S.year }); } save(); }

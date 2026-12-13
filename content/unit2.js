@@ -217,7 +217,7 @@ window.YN = [["Ydw / Ydyn / Oes", "Yes"], ["Nac ydw / Nac ydyn / Nac oes", "No"]
     {
       id: "units", sec: "mech", cy: "Meintiau ac unedau", en: "Quantities and units",
       n: [
-        [R`**Unedau sylfaenol SI:** hyd (metr, m), amser (eiliad, s), màs (cilogram, kg).`, R`**SI base units:** length (metre, m), time (second, s), mass (kilogram, kg).`],
+        [R`**Unedau sylfaenol SI a ddefnyddir mewn mecaneg:** hyd (metr, m), amser (eiliad, s), màs (cilogram, kg).`, R`**SI base units used in mechanics:** length (metre, m), time (second, s), mass (kilogram, kg).`],
         [R`**Unedau deilliedig:** cyflymder m s$^{-1}$, cyflymiad m s$^{-2}$, grym a phwysau newton N $=$ kg m s$^{-2}$.`, R`**Derived units:** velocity m s$^{-1}$, acceleration m s$^{-2}$, force and weight newton N $=$ kg m s$^{-2}$.`],
         [R`**Màs** (kg) yw faint o fater; **pwysau** (N) yw'r grym disgyrchiant: $W = mg$, $g = 9.8$ m s$^{-2}$.`, R`**Mass** (kg) is the amount of matter; **weight** (N) is the gravitational force: $W = mg$, $g = 9.8$ m s$^{-2}$.`]
       ],

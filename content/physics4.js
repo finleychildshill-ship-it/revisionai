@@ -25,7 +25,7 @@
       id: "p-fields", cy: "Meysydd electrostatig a disgyrchiant", en: "Electrostatic and gravitational fields",
       n: [
         [R`**Coulomb:** $F = \dfrac{Q_1Q_2}{4\pi\varepsilon_0 r^2}$. **Newton:** $F = \dfrac{GM_1M_2}{r^2}$. Mae'r ddau'n ddeddfau sgwâr gwrthdro.`, R`**Coulomb:** $F = \dfrac{Q_1Q_2}{4\pi\varepsilon_0 r^2}$. **Newton:** $F = \dfrac{GM_1M_2}{r^2}$. Both are inverse square laws.`],
-        [R`**Cryfder maes:** $E = \dfrac{Q}{4\pi\varepsilon_0 r^2}$, $g = \dfrac{GM}{r^2}$. **Potensial:** $V_E = \dfrac{Q}{4\pi\varepsilon_0 r}$, $V_g = -\dfrac{GM}{r}$. Egni potensial $= qV$ neu $mV_g$.`, R`**Field strength:** $E = \dfrac{Q}{4\pi\varepsilon_0 r^2}$, $g = \dfrac{GM}{r^2}$. **Potential:** $V_E = \dfrac{Q}{4\pi\varepsilon_0 r}$, $V_g = -\dfrac{GM}{r}$. Potential energy $= qV$ or $mV_g$.`],
+        [R`**Maint cryfder maes:** $E = \dfrac{Q}{4\pi\varepsilon_0 r^2}$, $g = \dfrac{GM}{r^2}$. Cyfeiriad $E$ = cyfeiriad y grym ar wefr **bositif** (allan o $+Q$, i mewn i $-Q$); mae $g$ bob amser tuag at y màs. **Potensial:** $V_E = \dfrac{Q}{4\pi\varepsilon_0 r}$, $V_g = -\dfrac{GM}{r}$. Egni potensial $= qV$ neu $mV_g$.`, R`**Field strength magnitude:** $E = \dfrac{Q}{4\pi\varepsilon_0 r^2}$, $g = \dfrac{GM}{r^2}$. Direction of $E$ = direction of the force on a **positive** charge (out of $+Q$, into $-Q$); $g$ always points towards the mass. **Potential:** $V_E = \dfrac{Q}{4\pi\varepsilon_0 r}$, $V_g = -\dfrac{GM}{r}$. Potential energy $= qV$ or $mV_g$.`],
         [R`Cryfder maes = **minws graddiant** y graff potensial–pellter. Mae llinellau maes yn berpendicwlar i **gyhydbotensialau**.`, R`Field strength = **minus the gradient** of the potential–distance graph. Field lines are perpendicular to **equipotentials**.`]
       ],
       q: [
