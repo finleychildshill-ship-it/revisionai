@@ -5,7 +5,7 @@
   const svg = (p) => `<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
   const I = {
     check: svg(`<path d="m5 12.5 4.5 4.5L19 7.5"/>`), cross: svg(`<path d="M6 6l12 12M18 6 6 18"/>`),
-    left: svg(`<path d="M15 5l-7 7 7 7"/>`), right: svg(`<path d="M9 5l7 7-7 7"/>`), arrow: svg(`<path d="M5 12h14M13 6l6 6-6 6"/>`),
+    list: svg(`<path d="M4 6h16M4 12h16M4 18h10"/>`), left: svg(`<path d="M15 5l-7 7 7 7"/>`), right: svg(`<path d="M9 5l7 7-7 7"/>`), arrow: svg(`<path d="M5 12h14M13 6l6 6-6 6"/>`),
     bulb: svg(`<path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/>`),
     search: svg(`<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>`), retry: svg(`<path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 4v4h4"/>`),
     star: svg(`<path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/>`), expand: svg(`<path d="m7 9 5 5 5-5"/>`)
@@ -18,7 +18,7 @@
       nav: { home: "Hafan", courses: "Fy nghyrsiau", course: "Fy nghwrs", quiz: "Cwis", cards: "Cardiau fflach", gloss: "Geirfa", choose: "Dewis cwrs" },
       myCourses: "Fy nghyrsiau", myCoursesSub: "Mae dy gynnydd ym mhob cwrs yn cael ei gadw.", addCourse: "Ychwanegu cwrs", open: "Agor", remove: "Tynnu",
       sure: "Tynnu'r cwrs hwn? Bydd dy gynnydd yn cael ei gadw os wyt ti'n ei ychwanegu eto.", cancel: "Canslo", active: "Cwrs presennol",
-      part: (i, n) => `Rhan ${i} o ${n}`, keyTerms: "Geiriau allweddol", symbols: "Beth mae'r symbolau'n ei olygu", symH: ["Symbol", "Ystyr", "Uned"],
+      part: (i, n) => `Rhan ${i} o ${n}`, parts: "Rhannau'r wers", prev: "Yn ôl", replay: "Chwarae eto", revisit: "Ail-wneud rhan", keyTerms: "Geiriau allweddol", symbols: "Beth mae'r symbolau'n ei olygu", symH: ["Symbol", "Ystyr", "Uned"],
       eyebrow: "Ar gyfer CBAC · Cymraeg yn gyntaf",
       landTitle: R`Adolygu <em>clyfar</em> ar gyfer dy arholiadau CBAC.`,
       landSub: "Gwersi byr sy'n esbonio'r cyfan, cwestiynau arddull arholiad gydag atebion wedi'u gweithio, a chynllun clir ar gyfer pob pwnc.",
@@ -60,7 +60,7 @@
       nav: { home: "Home", courses: "My courses", course: "My course", quiz: "Quiz", cards: "Flashcards", gloss: "Glossary", choose: "Choose a course" },
       myCourses: "My courses", myCoursesSub: "Your progress in every course is saved.", addCourse: "Add a course", open: "Open", remove: "Remove",
       sure: "Remove this course? Your progress is kept if you add it again.", cancel: "Cancel", active: "Current course",
-      part: (i, n) => `Part ${i} of ${n}`, keyTerms: "Key words", symbols: "What the symbols mean", symH: ["Symbol", "Meaning", "Unit"],
+      part: (i, n) => `Part ${i} of ${n}`, parts: "Lesson parts", prev: "Back", replay: "Replay", revisit: "Redo a part", keyTerms: "Key words", symbols: "What the symbols mean", symH: ["Symbol", "Meaning", "Unit"],
       eyebrow: "Built for WJEC · Welsh first",
       landTitle: R`<em>Smarter</em> revision for your WJEC exams.`,
       landSub: "Short lessons that explain everything, exam-style questions with worked answers, and a clear plan for every topic.",
@@ -170,6 +170,155 @@
     if (pi) { const k = Math.round(v / (Math.PI / 2)); if (k === 0) return "0"; return { 1: "π/2", 2: "π", 3: "3π/2", 4: "2π" }[k] || `${k}π/2`; }
     return String(Math.round(v * 1e6) / 1e6).replace("-", "−");
   }
+  // ---------- Scene drawings (people, cars, cliffs…) ----------
+  // Local items are drawn around their anchor (0,0) in pixels; "up" is negative y.
+  const SKIN = "#e8b48a", HAIR = "#3b2a20", TROUS = "#334155", INK = "var(--ink)";
+  function person(h, o) {
+    const shirt = o.shirt || "#2563eb", w = (k) => (k * h).toFixed(1), P = (x, y) => `${w(x)},${w(y)}`;
+    const poses = {
+      stand: { sh: [0, -0.76], hip: [0, -0.46], la: [[-0.08, -0.6], [-0.1, -0.44]], ra: [[0.08, -0.6], [0.1, -0.44]], ll: [[-0.05, -0.23], [-0.07, 0]], rl: [[0.05, -0.23], [0.07, 0]] },
+      throw: { sh: [0, -0.76], hip: [0, -0.46], la: [[-0.13, -0.66], [-0.2, -0.56]], ra: [[0.12, -0.84], [0.22, -0.94]], ll: [[-0.07, -0.23], [-0.13, 0]], rl: [[0.07, -0.23], [0.09, 0]] },
+      push: { sh: [0.13, -0.74], hip: [0, -0.46], la: [[0.25, -0.69], [0.37, -0.67]], ra: [[0.25, -0.65], [0.37, -0.62]], ll: [[-0.1, -0.24], [-0.24, 0]], rl: [[0.06, -0.24], [0.08, 0]] },
+      pull: { sh: [-0.1, -0.75], hip: [0, -0.46], la: [[0.06, -0.7], [0.2, -0.66]], ra: [[0.04, -0.64], [0.2, -0.62]], ll: [[0.1, -0.24], [0.2, 0]], rl: [[-0.02, -0.24], [-0.06, 0]] },
+      sit: { sh: [0, -0.62], hip: [0, -0.32], la: [[0.1, -0.46], [0.2, -0.4]], ra: [[0.08, -0.48], [0.18, -0.42]], ll: [[0.22, -0.32], [0.24, -0.05]], rl: [[0.2, -0.3], [0.22, -0.03]] },
+      seat: { sh: [0.02, -0.4], hip: [0, -0.07], la: [[0.1, -0.27], [0.2, -0.18]], ra: [[0.09, -0.29], [0.19, -0.2]], ll: [[0.22, -0.08], [0.3, -0.01]], rl: [[0.2, -0.07], [0.28, 0]] },
+      spread: { sh: [0, -0.76], hip: [0, -0.46], la: [[-0.17, -0.82], [-0.3, -0.9]], ra: [[0.17, -0.82], [0.3, -0.9]], ll: [[-0.12, -0.24], [-0.2, -0.04]], rl: [[0.12, -0.24], [0.2, -0.04]] }
+    };
+    const p = poses[o.pose || "stand"], [sx0, sy0] = p.sh, [hx, hy] = p.hip, dx = sx0 - hx, dy = sy0 - hy, L = Math.hypot(dx, dy);
+    const head = [sx0 + dx / L * 0.15, sy0 + dy / L * 0.15];
+    const limb = (a, pts, c, wd) => `<path d="M${P(...a)} L${pts.map((q) => P(...q)).join(" L")}" fill="none" stroke="${c}" stroke-width="${w(wd)}" stroke-linecap="round" stroke-linejoin="round"/>`;
+    const back = o.pose === "spread" ? "" : "";
+    return back + limb(p.hip, p.ll, TROUS, 0.085) + limb(p.hip, p.rl, "#1e293b", 0.085)
+      + `<ellipse cx="${w(p.ll[1][0] + 0.03)}" cy="${w(p.ll[1][1])}" rx="${w(0.05)}" ry="${w(0.022)}" fill="#111827"/><ellipse cx="${w(p.rl[1][0] + 0.03)}" cy="${w(p.rl[1][1])}" rx="${w(0.05)}" ry="${w(0.022)}" fill="#111827"/>`
+      + limb(p.sh, p.la, shirt, 0.065) + `<path d="M${P(hx, hy)} L${P(sx0, sy0)}" stroke="${shirt}" stroke-width="${w(0.17)}" stroke-linecap="round"/>`
+      + `<path d="M${P(hx - 0.075 * dy / L, hy)} L${P(hx + 0.075 * dy / L, hy)}" stroke="${TROUS}" stroke-width="${w(0.06)}" stroke-linecap="round"/>`
+      + limb(p.sh, p.ra, shirt, 0.065)
+      + `<circle cx="${w(p.la[1][0])}" cy="${w(p.la[1][1])}" r="${w(0.032)}" fill="${SKIN}"/><circle cx="${w(p.ra[1][0])}" cy="${w(p.ra[1][1])}" r="${w(0.032)}" fill="${SKIN}"/>`
+      + `<circle cx="${w(head[0])}" cy="${w(head[1])}" r="${w(0.085)}" fill="${SKIN}"/>`
+      + `<path d="M${P(head[0] - 0.088, head[1] - 0.005)} a${w(0.088)} ${w(0.088)} 0 0 1 ${w(0.176)} 0 q${w(-0.06)} ${w(-0.035)} ${w(-0.15)} ${w(-0.005)}z" fill="${o.hair || HAIR}"/>`
+      + `<circle cx="${w(head[0] + 0.035)}" cy="${w(head[1] - 0.005)}" r="${w(0.011)}" fill="#1f2937"/>`;
+  }
+  function car(wd, o) {
+    const k = (v) => (v * wd).toFixed(1), c = o.c || "#dc2626";
+    return `<path d="M${k(-0.5)},${k(-0.1)} Q${k(-0.5)},${k(-0.26)} ${k(-0.42)},${k(-0.27)} L${k(-0.26)},${k(-0.29)} L${k(-0.14)},${k(-0.44)} Q${k(-0.1)},${k(-0.47)} ${k(-0.04)},${k(-0.47)} L${k(0.16)},${k(-0.47)} Q${k(0.22)},${k(-0.47)} ${k(0.26)},${k(-0.42)} L${k(0.34)},${k(-0.3)} L${k(0.46)},${k(-0.26)} Q${k(0.52)},${k(-0.24)} ${k(0.52)},${k(-0.14)} L${k(0.52)},${k(-0.1)} Z" fill="${c}" stroke="rgba(0,0,0,.25)" stroke-width="1.5"/>`
+      + `<path d="M${k(-0.22)},${k(-0.3)} L${k(-0.12)},${k(-0.42)} L${k(0.03)},${k(-0.42)} L${k(0.03)},${k(-0.3)} Z M${k(0.07)},${k(-0.3)} L${k(0.07)},${k(-0.42)} L${k(0.17)},${k(-0.42)} Q${k(0.2)},${k(-0.42)} ${k(0.22)},${k(-0.39)} L${k(0.28)},${k(-0.3)} Z" fill="#cfe8ff" stroke="rgba(0,0,0,.2)"/>`
+      + `<rect x="${k(0.46)}" y="${k(-0.22)}" width="${k(0.05)}" height="${k(0.035)}" rx="2" fill="#fde68a"/><rect x="${k(-0.5)}" y="${k(-0.21)}" width="${k(0.035)}" height="${k(0.035)}" rx="2" fill="#fca5a5"/>`
+      + `<path d="M${k(-0.48)},${k(-0.17)} L${k(0.5)},${k(-0.17)}" stroke="rgba(255,255,255,.35)" stroke-width="2"/>`
+      + [-0.3, 0.3].map((x) => `<g class="wheel" transform="translate(${k(x)},${k(-0.1)})"><circle r="${k(0.1)}" fill="#1f2937"/><circle r="${k(0.05)}" fill="#cbd5e1"/><path d="M0,${k(-0.05)}V${k(0.05)}M${k(-0.05)},0H${k(0.05)}" stroke="#64748b" stroke-width="2"/></g>`).join("");
+  }
+  function ball(r, o, id) {
+    return `<circle r="${r}" fill="url(#${id}ball${o.c ?? 1})" stroke="rgba(0,0,0,.25)" stroke-width="1"/>` + (o.t ? "" : `<path d="M${-r * 0.45},${-r * 0.55} a${r * 0.6} ${r * 0.6} 0 0 1 ${r * 0.7} ${-r * 0.15}" stroke="#fff" stroke-opacity=".7" stroke-width="${Math.max(1.5, r * 0.18)}" fill="none" stroke-linecap="round"/>`) + (o.t ? `<text y="${Math.min(r * 0.35, 6)}" text-anchor="middle" font-weight="800" font-size="${Math.max(11, Math.min(18, r * 0.75))}" fill="#fff">${esc(o.t)}</text>` : "");
+  }
+  function crate(wd, ht, o) {
+    const c = o.c || "#c98b4b", x = -wd / 2, y = -ht;
+    return `<rect x="${x}" y="${y}" width="${wd}" height="${ht}" rx="3" fill="${c}" stroke="#7c4a1e" stroke-width="2"/>`
+      + `<rect x="${x + 5}" y="${y + 5}" width="${wd - 10}" height="${ht - 10}" fill="none" stroke="#7c4a1e" stroke-opacity=".6" stroke-width="2"/>`
+      + `<path d="M${x + 6},${y + 6} L${x + wd - 6},${y + ht - 6} M${x + 6},${y + ht / 3} H${x + wd - 6} M${x + 6},${y + 2 * ht / 3} H${x + wd - 6}" stroke="#7c4a1e" stroke-opacity=".45" stroke-width="1.5"/>`
+      + (o.m ? `<text y="${-ht / 2 + 5}" text-anchor="middle" class="lb" fill="#fff" style="stroke:none">${esc(o.m)}</text>` : "");
+  }
+  function trolley(wd, ht, o) {
+    const c = o.c || "#0ea5e9", r = ht * 0.22;
+    return `<rect x="${-wd / 2}" y="${-ht}" width="${wd}" height="${ht - r}" rx="6" fill="${c}" stroke="rgba(0,0,0,.25)" stroke-width="1.5"/><rect x="${-wd / 2 + 6}" y="${-ht + 5}" width="${wd - 12}" height="${(ht - r) * 0.3}" rx="3" fill="#fff" fill-opacity=".25"/>`
+      + [-wd / 3, wd / 3].map((x) => `<circle cx="${x}" cy="${-r}" r="${r}" fill="#1f2937"/><circle cx="${x}" cy="${-r}" r="${r * 0.4}" fill="#cbd5e1"/>`).join("")
+      + (o.m ? `<text y="${-ht / 2 - 2}" text-anchor="middle" class="lb" fill="#fff" style="stroke:none">${esc(o.m)}</text>` : "");
+  }
+  function chute(h) {
+    const k = (v) => (v * h).toFixed(1);
+    return `<path d="M${k(-0.75)},${k(-1.55)} Q0,${k(-2.35)} ${k(0.75)},${k(-1.55)} Q${k(0.375)},${k(-1.68)} 0,${k(-1.58)} Q${k(-0.375)},${k(-1.68)} ${k(-0.75)},${k(-1.55)}Z" fill="#f97316" stroke="#c2410c" stroke-width="1.5"/>`
+      + `<path d="M${k(-0.25)},${k(-1.62)} Q${k(-0.12)},${k(-2.1)} 0,${k(-2.15)} Q${k(0.12)},${k(-2.1)} ${k(0.25)},${k(-1.62)}" fill="#fff" fill-opacity=".85"/>`
+      + `<path d="M${k(-0.74)},${k(-1.55)} L${k(-0.1)},${k(-0.8)} M${k(-0.25)},${k(-1.62)} L${k(-0.05)},${k(-0.8)} M${k(0.25)},${k(-1.62)} L${k(0.05)},${k(-0.8)} M${k(0.74)},${k(-1.55)} L${k(0.1)},${k(-0.8)}" stroke="#64748b" stroke-width="1"/>`;
+  }
+  function starBlob(r, o, id) { return `<circle r="${r * 1.9}" fill="url(#${id}glow${o.k || 0})"/><circle r="${r}" fill="url(#${id}star${o.k || 0})"/>`; }
+
+  function sceneSVG(sp, sx, sy, sc, id, colour) {
+    let defs = "", out = "";
+    [[0, colour], [1, "#e11d48"], [2, "#0284c7"], [3, "#64748b"], [4, "#f59e0b"], [5, "#16a34a"]].forEach(([n, c]) => {
+      defs += `<radialGradient id="${id}ball${n}" cx=".35" cy=".3" r=".75"><stop offset="0" stop-color="#fff" stop-opacity=".9"/><stop offset=".25" stop-color="${c}"/><stop offset="1" stop-color="${c}" stop-opacity=".85"/></radialGradient>`;
+    });
+    [["#fff7d6", "#fbbf24", "#f97316"], ["#e0f2fe", "#60a5fa", "#2563eb"], ["#fee2e2", "#f87171", "#b91c1c"]].forEach(([a, b, c], n) => {
+      defs += `<radialGradient id="${id}star${n}"><stop offset="0" stop-color="${a}"/><stop offset=".55" stop-color="${b}"/><stop offset="1" stop-color="${c}"/></radialGradient><radialGradient id="${id}glow${n}"><stop offset=".45" stop-color="${b}" stop-opacity=".45"/><stop offset="1" stop-color="${b}" stop-opacity="0"/></radialGradient>`;
+    });
+    defs += `<linearGradient id="${id}soil" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a47148"/><stop offset="1" stop-color="#6b4527"/></linearGradient><linearGradient id="${id}rock" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9ca3af"/><stop offset="1" stop-color="#57534e"/></linearGradient><linearGradient id="${id}sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7dd3fc"/><stop offset="1" stop-color="#0369a1"/></linearGradient><linearGradient id="${id}wood" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d6a36a"/><stop offset="1" stop-color="#a86f3b"/></linearGradient><pattern id="${id}brick" width="28" height="14" patternUnits="userSpaceOnUse"><rect width="28" height="14" fill="#b45f45"/><path d="M0 .5H28M0 7.5H28M.5 0V7M14.5 7V14" stroke="#e7d3c4" stroke-width="1.5"/></pattern>`;
+    (sp.scene || []).forEach((it, n) => {
+      const [type, x, y, o = {}] = it, X = sx(x), Y = sy(y), face = o.face === -1 ? " scale(-1,1)" : "", rot = o.rot ? ` rotate(${o.rot})` : "";
+      let g = "", local = true;
+      if (type === "person") g = person((o.h || 1.7) * sc, o);
+      else if (type === "car") g = car((o.w || 4) * sc, o);
+      else if (type === "ball") g = ball(Math.max(5, (o.r || 0.11) * sc), o, id);
+      else if (type === "crate") g = crate((o.w || 1) * sc, (o.hh || o.w || 1) * sc, o);
+      else if (type === "trolley") g = trolley((o.w || 1) * sc, (o.hh || 0.5) * sc, o);
+      else if (type === "skydiver") g = (o.chute ? chute((o.h || 1.7) * sc) : "") + `<g transform="translate(0,${((o.h || 1.7) * sc * 0.45).toFixed(1)})">${person((o.h || 1.7) * sc, { pose: "spread", shirt: o.shirt || "#7c3aed" })}</g>`;
+      else if (type === "star") g = starBlob((o.r || 1) * sc, o, id);
+      else {
+        local = false;
+        if (type === "terrain") {
+          const pts = o.pts, bot = sy(o.base ?? sp.y[0]);
+          g = `<path d="M${sx(pts[0][0])},${bot} ${pts.map(([a, b]) => `L${sx(a)},${sy(b)}`).join(" ")} L${sx(pts[pts.length - 1][0])},${bot}Z" fill="url(#${id}${o.rock ? "rock" : "soil"})"/>`
+            + (o.rock ? pts.slice(0, -1).map((q, j) => j % 2 ? "" : `<path d="M${sx(q[0]) + 6},${sy(q[1]) + 22} l${(sx(pts[j + 1][0]) - sx(q[0])) * 0.5},10" stroke="#44403c" stroke-opacity=".35" stroke-width="2"/>`).join("") : "")
+            + pts.slice(0, -1).map((q, j) => { const r2 = pts[j + 1], steep = Math.abs(sy(r2[1]) - sy(q[1])) > 0.6 * Math.abs(sx(r2[0]) - sx(q[0])); return `<path d="M${sx(q[0])},${sy(q[1]) + (steep ? 0 : 2.5)} L${sx(r2[0])},${sy(r2[1]) + (steep ? 0 : 2.5)}" stroke="${steep ? (o.rock ? "#44403c" : "#5b3a1f") : "#4d9a3a"}" stroke-width="${steep ? 2.5 : 6}" stroke-linecap="round"/>`; }).join("");
+        } else if (type === "sea") g = `<rect x="${sx(x)}" y="${sy(y)}" width="${sx(o.x2) - sx(x)}" height="${sy(sp.y[0]) - sy(y)}" fill="url(#${id}sea)"/><path d="M${sx(x)},${sy(y) + 1} q8,-5 16,0 t16,0 t16,0 t16,0 t16,0 t16,0 t16,0 t16,0 t16,0 t16,0" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="2"/>`;
+        else if (type === "road") g = `<rect x="${sx(x)}" y="${sy(y)}" width="${sx(o.x2) - sx(x)}" height="${(o.d || 0.6) * sc}" fill="#475569"/><path d="M${sx(x)},${sy(y) + (o.d || 0.6) * sc / 2} H${sx(o.x2)}" stroke="#facc15" stroke-width="3" stroke-dasharray="18 14"/>`;
+        else if (type === "table") { const w0 = sx(x), w1 = sx(x + o.w), t = sy(y), f = sy(o.floor ?? 0); g = `<rect x="${w0}" y="${t}" width="${w1 - w0}" height="10" rx="3" fill="url(#${id}wood)" stroke="#7c4a1e"/><rect x="${w0 + 6}" y="${t + 10}" width="9" height="${f - t - 10}" fill="#a86f3b"/><rect x="${w1 - 15}" y="${t + 10}" width="9" height="${f - t - 10}" fill="#a86f3b"/>`; }
+        else if (type === "wall") g = `<rect x="${sx(x)}" y="${sy(y + o.hh)}" width="${sx(x + o.w) - sx(x)}" height="${sy(y) - sy(y + o.hh)}" fill="url(#${id}brick)" stroke="#7f3b2a" stroke-width="2"/>`;
+        else if (type === "floor") g = `<rect x="${sx(x)}" y="${sy(y)}" width="${sx(o.x2) - sx(x)}" height="10" fill="#cbd5e1"/><path d="M${sx(x)},${sy(y)} H${sx(o.x2)}" stroke="var(--ink)" stroke-width="2.4"/>` + Array.from({ length: Math.floor((sx(o.x2) - sx(x)) / 14) }, (_, j) => `<path d="M${sx(x) + 14 * j + 4},${sy(y) + 10} l8,-9" stroke="#94a3b8" stroke-width="1.5"/>`).join("");
+        else if (type === "spring") { const [a, b] = [[sx(x), sy(y)], [sx(o.x2), sy(o.y2)]], nC = o.n || 10, L = Math.hypot(b[0] - a[0], b[1] - a[1]), ux = (b[0] - a[0]) / L, uy = (b[1] - a[1]) / L, amp = o.amp || 9; let d = `M${a[0]},${a[1]} L${a[0] + ux * 8},${a[1] + uy * 8}`; for (let j = 0; j <= nC * 2; j++) { const t = 8 + (L - 16) * j / (nC * 2), sgn = j === 0 || j === nC * 2 ? 0 : (j % 2 ? 1 : -1); d += ` L${a[0] + ux * t - uy * amp * sgn},${a[1] + uy * t + ux * amp * sgn}`; } d += ` L${b[0]},${b[1]}`; g = `<path d="${d}" fill="none" stroke="#475569" stroke-width="2.6" stroke-linejoin="round"/>`; }
+        else if (type === "ceiling") g = `<rect x="${sx(x)}" y="${sy(y) - 10}" width="${sx(o.x2) - sx(x)}" height="10" fill="#cbd5e1"/><path d="M${sx(x)},${sy(y)} H${sx(o.x2)}" stroke="var(--ink)" stroke-width="2.4"/>`;
+        else if (type === "seesaw") { const L = o.L * sc / 2, a = (o.ang || 0); g = `<path d="M${X},${Y} l-16,30 h32z" fill="#64748b"/><g transform="translate(${X},${Y}) rotate(${-a})"><rect x="${-L}" y="-9" width="${2 * L}" height="9" rx="3" fill="url(#${id}wood)" stroke="#7c4a1e"/></g>`; }
+        else if (type === "sky") g = `<rect x="${sx(sp.x[0])}" y="${sy(sp.y[1])}" width="${sx(sp.x[1]) - sx(sp.x[0])}" height="${sy(o.to ?? sp.y[0]) - sy(sp.y[1])}" rx="${o.to == null || o.to === sp.y[0] ? 10 : 0}" fill="${o.c || "#eaf4ff"}"/>`;
+      }
+      out += local ? `<g data-si="${n}" transform="translate(${X.toFixed(1)},${Y.toFixed(1)})${rot}${face}">${g}</g>` : `<g data-si="${n}">${g}</g>`;
+    });
+    return [defs, out];
+  }
+
+  // ---------- Lesson animations (lessons only, never in practice questions) ----------
+  const ANIM = new Map();
+  const ease = { lin: (u) => u, io: (u) => u < 0.5 ? 2 * u * u : 1 - (-2 * u + 2) ** 2 / 2, out: (u) => 1 - (1 - u) ** 2 };
+  function animate(root) {
+    root.querySelectorAll("svg[data-pid]").forEach((svg) => {
+      const A = ANIM.get(svg.dataset.pid); if (!A) return;
+      const fig = svg.closest("figure");
+      if (fig && !fig.querySelector(".replay")) {
+        const b = document.createElement("button"); b.className = "replay"; b.type = "button"; b.innerHTML = `${I.retry} ${TX().replay}`;
+        b.onclick = () => run(svg, A); const cap = fig.querySelector("figcaption"); if (cap) { cap.classList.add("withreplay"); cap.appendChild(b); } else fig.appendChild(b);
+      }
+      run(svg, A);
+    });
+  }
+  function run(svg, A) {
+    const { sp, sx, sy } = A, items = sp.anim, reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const total = Math.max(...items.map((a) => (a.at || 0) + (a.dur || 0)));
+    const q = (sel) => svg.querySelector(sel);
+    // prepare
+    items.forEach((a, k) => {
+      if (a.k === "show") (a.els || []).forEach((e) => { const el = q(`[data-${e}]`); if (el) el.style.opacity = 0; });
+      if (a.k === "draw") svg.querySelectorAll(`[data-fi="${a.fn}"] path`).forEach((p) => { const L = p.getTotalLength(); p.style.strokeDasharray = `${L} ${L}`; p.style.strokeDashoffset = L; });
+      if (a.k === "grow") { const el = q(`[data-li="${a.line}"]`); if (el) { el.dataset.ox = el.dataset.ox || el.getAttribute("x2"); el.dataset.oy = el.dataset.oy || el.getAttribute("y2"); el.style.opacity = 0; } }
+    });
+    const tok = (svg._tok = (svg._tok || 0) + 1), t0 = performance.now();
+    function frame(now) {
+      if (!svg.isConnected || svg._tok !== tok) return;
+      const T = reduce ? total : now - t0;
+      items.forEach((a, k) => {
+        const u0 = Math.min(1, Math.max(0, (T - (a.at || 0)) / (a.dur || 1))), u = (ease[a.ease || "lin"])(u0);
+        if (a.k === "move") {
+          const [x, y] = a.p(u), g = q(`[data-si="${a.i}"]`); if (!g || !g.getAttribute("transform")) return;
+          const tf = g.getAttribute("transform").replace(/translate\([^)]*\)/, `translate(${sx(x).toFixed(1)},${sy(y).toFixed(1)})`);
+          g.setAttribute("transform", tf);
+          if (a.spin) g.querySelectorAll(".wheel").forEach((w) => w.setAttribute("transform", w.getAttribute("transform").replace(/ rotate\([^)]*\)|$/, ` rotate(${(a.spin * u).toFixed(1)})`)));
+          const tr = q(`[data-tr="${k}"]`);
+          if (tr) { let d = ""; const n = Math.max(1, Math.round(60 * u)); for (let j = 0; j <= n; j++) { const [px, py] = a.p(u * j / n); d += `${j ? "L" : "M"}${sx(px).toFixed(1)},${sy(py).toFixed(1)}`; } tr.setAttribute("d", d); }
+        } else if (a.k === "show") (a.els || []).forEach((e) => { const el = q(`[data-${e}]`); if (el) el.style.opacity = u0; });
+        else if (a.k === "hide") (a.els || []).forEach((e) => { const el = q(`[data-${e}]`); if (el) el.style.opacity = 1 - u0; });
+        else if (a.k === "draw") svg.querySelectorAll(`[data-fi="${a.fn}"] path`).forEach((p) => { p.style.strokeDashoffset = p.getTotalLength() * (1 - u); });
+        else if (a.k === "grow") { const el = q(`[data-li="${a.line}"]`); if (el) { const x1 = +el.getAttribute("x1"), y1 = +el.getAttribute("y1"); el.style.opacity = u0 > 0 ? 1 : 0; el.setAttribute("x2", x1 + (el.dataset.ox - x1) * u); el.setAttribute("y2", y1 + (el.dataset.oy - y1) * u); } }
+        else if (a.k === "read") { const el = q(`[data-rd="${k}"]`); if (el) el.textContent = a.f(u, S.lang === "en"); }
+        else if (a.k === "tilt") { const g = q(`[data-si="${a.i}"] g`); if (g) g.setAttribute("transform", g.getAttribute("transform").replace(/rotate\([^)]*\)/, `rotate(${-(a.from + (a.to - a.from) * u)})`)); }
+      });
+      if (T < total) requestAnimationFrame(frame);
+    }
+    requestAnimationFrame(frame);
+  }
   // SVG plotter for graphs, force diagrams, ray diagrams and circuits.
   function plot(sp, colour) {
     const [x0, x1] = sp.x, [y0, y1] = sp.y, axes = sp.axes !== 0, pad = axes ? 42 : 18, W = 560;
@@ -184,7 +333,10 @@
       defs += `<marker id="${id}m${c}" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1 1.5 11 6 1 10.5 3.5 6z" fill="${cols[c]}"/></marker>`;
     });
     defs += `<marker id="${id}ax" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path d="M1 1.5 11 6 1 10.5z" fill="var(--muted)"/></marker>`;
-    let s = `<svg class="plot" viewBox="0 0 ${W} ${H}" role="img" font-family="Inter, sans-serif"><defs>${defs}</defs>`;
+    const sc = (W - 2 * pad) / (x1 - x0);
+    const [sdefs, sbody] = sp.scene ? sceneSVG(sp, sx, sy, sc, id, colour) : ["", ""];
+    if (sp.anim) ANIM.set(id, { sp, sx, sy });
+    let s = `<svg class="plot${sp.scene ? " scene" : ""}${sp.dark ? " dark" : ""}" viewBox="0 0 ${W} ${H}" role="img" font-family="Inter, sans-serif"${sp.anim ? ` data-pid="${id}"` : ""}><defs>${defs}${sdefs}</defs>`;
     if (axes) {
       const xt = sp.xt || niceStep(x1 - x0), yt = sp.yt || niceStep(y1 - y0);
       const ax = y0 <= 0 && y1 >= 0 ? sy(0) : sy(y0), ay = x0 <= 0 && x1 >= 0 ? sx(0) : sx(x0);
@@ -200,6 +352,7 @@
       s += `<line x1="${pad - 4}" y1="${ax}" x2="${W - pad + 14}" y2="${ax}" class="axis" marker-end="url(#${id}ax)"/><line x1="${ay}" y1="${H - pad + 4}" x2="${ay}" y2="${pad - 14}" class="axis" marker-end="url(#${id}ax)"/>`;
     }
     s += `<g clip-path="url(#${axes ? id + "c" : ""})">`.replace('url(#)', "none");
+    s += sbody;
     (sp.polys || []).forEach(([pts, c, op]) => { s += `<polygon points="${pts.map(([x, y]) => `${sx(x)},${sy(y)}`).join(" ")}" fill="${op >= 0.5 ? col(c) : `url(#${id}g${ci(c)})`}" fill-opacity="${op >= 0.5 ? op : 1}" stroke="${col(c)}" stroke-width="2.2" stroke-linejoin="round"/>`; });
     if (sp.spectrum) { const [a, b, ya, yb] = sp.spectrum, gid = id + "spec", stops = [[380, 270], [440, 240], [490, 190], [530, 120], [580, 58], [620, 25], [700, 0], [750, 0]];
       s += `<defs><linearGradient id="${gid}" x1="0" x2="1">${stops.map(([l, h]) => `<stop offset="${((l - a) / (b - a)).toFixed(3)}" stop-color="hsl(${h} 90% ${l > 690 || l < 400 ? 30 : 52}%)"/>`).join("")}</linearGradient></defs><rect x="${sx(a)}" y="${sy(yb)}" width="${sx(b) - sx(a)}" height="${sy(ya) - sy(yb)}" rx="6" fill="url(#${gid})"/>`; }
@@ -215,7 +368,8 @@
       pts.forEach(([x, y]) => { const ok = Number.isFinite(y) && y > y0 - (y1 - y0) * 2 && y < y1 + (y1 - y0) * 2; if (ok) { d += `${pen ? "L" : "M"}${sx(x).toFixed(1)},${sy(y).toFixed(1)}`; pen = true; } else pen = false; });
       return `<path d="${d}" fill="none" class="halo" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><path d="${d}" fill="none" stroke="${col(c)}" stroke-width="3" ${dash ? 'stroke-dasharray="8 7"' : ""} stroke-linecap="round" stroke-linejoin="round"/>`;
     };
-    (sp.fns || []).forEach((fn) => { const a = Math.max(fn.from ?? x0, x0), b = Math.min(fn.to ?? x1, x1), pts = []; for (let i = 0; i <= 360; i++) { const x = a + (b - a) * i / 360; pts.push([x, fn.f(x)]); } s += curve(pts, fn.c, fn.dash); });
+    (sp.fns || []).forEach((fn, n) => { const a = Math.max(fn.from ?? x0, x0), b = Math.min(fn.to ?? x1, x1), pts = []; for (let i = 0; i <= 360; i++) { const x = a + (b - a) * i / 360; pts.push([x, fn.f(x)]); } s += `<g data-fi="${n}">${curve(pts, fn.c, fn.dash)}</g>`; });
+    (sp.anim || []).forEach((a, k) => { if (a.k === "move" && a.trail != null) s += `<path data-tr="${k}" fill="none" stroke="${col(a.trail)}" stroke-width="2.5" stroke-dasharray="2 7" stroke-linecap="round"/>`; });
     (sp.par || []).forEach((pp) => { const pts = []; for (let i = 0; i <= 300; i++) pts.push(pp.p(pp.t[0] + (pp.t[1] - pp.t[0]) * i / 300)); s += curve(pts, pp.c, pp.dash); });
     s += `</g>`;
     // circuit components
@@ -234,16 +388,17 @@
       s += `<g transform="translate(${cx},${cy}) rotate(${ang})">${g}</g>`;
       if (lab) { const nx = -Math.sin(ang * Math.PI / 180), ny = Math.cos(ang * Math.PI / 180), off = type === "A" || type === "V" || type === "lamp" ? 30 : 25; s += `<text x="${cx - nx * off}" y="${cy - ny * off + 5}" class="lb" text-anchor="middle" fill="${col(lc ?? 9)}">${esc(lab)}</text>`; }
     });
-    (sp.lines || []).forEach(([a, b, c, d, cc, kind]) => {
+    (sp.lines || []).forEach(([a, b, c, d, cc, kind], n) => {
       const X1 = sx(a), Y1 = sy(b), X2 = sx(c), Y2 = sy(d);
-      if (kind === "thick") s += `<line x1="${X1}" y1="${Y1}" x2="${X2}" y2="${Y2}" stroke="${col(cc)}" stroke-width="9" stroke-linecap="round"/><line x1="${X1}" y1="${Y1 - 2}" x2="${X2}" y2="${Y2 - 2}" stroke="#fff" stroke-opacity=".25" stroke-width="2" stroke-linecap="round"/>`;
-      else s += `<line x1="${X1}" y1="${Y1}" x2="${X2}" y2="${Y2}" stroke="${col(cc)}" stroke-width="${kind === "arrow" ? 3 : 2.4}" stroke-linecap="round" ${kind === "dash" ? 'stroke-dasharray="7 6"' : ""} ${kind === "arrow" ? `marker-end="url(#${id}m${ci(cc)})"` : ""}/>`;
+      if (kind === "thick") s += `<line data-li="${n}" x1="${X1}" y1="${Y1}" x2="${X2}" y2="${Y2}" stroke="${col(cc)}" stroke-width="9" stroke-linecap="round"/><line x1="${X1}" y1="${Y1 - 2}" x2="${X2}" y2="${Y2 - 2}" stroke="#fff" stroke-opacity=".25" stroke-width="2" stroke-linecap="round"/>`;
+      else s += `<line data-li="${n}" x1="${X1}" y1="${Y1}" x2="${X2}" y2="${Y2}" stroke="${col(cc)}" stroke-width="${kind === "arrow" ? 3 : 2.4}" stroke-linecap="round" ${kind === "dash" ? 'stroke-dasharray="7 6"' : ""} ${kind === "arrow" ? `marker-end="url(#${id}m${ci(cc)})"` : ""}/>`;
     });
-    (sp.pts || []).forEach(([x, y, lab, c]) => { s += `<circle cx="${sx(x)}" cy="${sy(y)}" r="5.5" fill="${col(c)}" stroke="var(--card)" stroke-width="2.5"/>`; if (lab) s += `<text x="${sx(x) + 9}" y="${sy(y) - 10}" class="lb" fill="${col(c)}">${esc(lab)}</text>`; });
-    (sp.txt || []).forEach(([x, y, tx, c, anc]) => { s += `<text x="${sx(x)}" y="${sy(y)}" class="lb" text-anchor="${anc || "middle"}" fill="${col(c)}">${esc(tx)}</text>`; });
+    (sp.pts || []).forEach(([x, y, lab, c], n) => { s += `<g data-pi="${n}"><circle cx="${sx(x)}" cy="${sy(y)}" r="5.5" fill="${col(c)}" stroke="var(--card)" stroke-width="2.5"/>`; if (lab) s += `<text x="${sx(x) + 9}" y="${sy(y) - 10}" class="lb" fill="${col(c)}">${esc(lab)}</text>`; s += `</g>`; });
+    (sp.txt || []).forEach(([x, y, tx, c, anc], n) => { s += `<text data-ti="${n}" x="${sx(x)}" y="${sy(y)}" class="lb" text-anchor="${anc || "middle"}" fill="${col(c)}">${esc(Array.isArray(tx) ? L(tx) : tx)}</text>`; });
+    (sp.anim || []).forEach((a, k) => { if (a.k === "read") s += `<text data-rd="${k}" x="${sx(a.x)}" y="${sy(a.y)}" class="lb readout" text-anchor="${a.anc || "start"}" fill="${col(a.c ?? 9)}">${esc(a.f(0, S.lang === "en"))}</text>`; });
     return s + `</svg>`;
   }
-  const figure = (g, colour) => `<figure class="graph">${plot(g, colour)}${g.cap ? `<figcaption>${md(L(g.cap))}</figcaption>` : ""}</figure>`;
+  const figure = (g, colour) => `<figure class="graph">${plot(g, colour)}${g.cap ? `<figcaption><span>${md(L(g.cap))}</span></figcaption>` : ""}</figure>`;
 
   // ---------- Top bar ----------
   function renderTop(active) {
@@ -500,10 +655,14 @@
     const steps = lessonSteps(tp).concat([{ end: 1 }]);
     const v2 = !!(LESSONS[tp.id] && LESSONS[tp.id].parts);
     const graphsAt = (k) => v2 ? "" : (GRAPHS[tp.id] || []).filter((g) => g.step === k).map((g) => figure(g, tp.unit.colour)).join("");
-    let i = 0;
-    host.innerHTML = `<div class="sbar"><div class="progress"><i style="width:0"></i></div><span class="stepn"></span></div><div id="lhost"></div>`;
+    let i = ctx.startAt || 0; ctx.startAt = 0;
+    const partStarts = []; steps.forEach((st, k) => { if (st._first) partStarts.push([k, st._pt]); });
+    const partMenu = partStarts.length ? `<details class="pmenu"><summary>${I.list || "☰"} ${X.parts}</summary><div class="pm">${partStarts.map(([k, pt], n) => `<button data-go="${k}"><span>${n + 1}</span>${md(L(pt))}</button>`).join("")}</div></details>` : "";
+    host.innerHTML = `<div class="sbar"><div class="progress"><i style="width:0"></i></div><span class="stepn"></span>${partMenu}</div><div id="lhost"></div>`;
     const bar = $(".progress i", host), stepn = $(".stepn", host), lhost = $("#lhost", host);
+    host.querySelectorAll(".pmenu [data-go]").forEach((b) => b.onclick = () => { i = +b.dataset.go; b.closest("details").open = false; draw(); host.scrollIntoView({ block: "start", behavior: "smooth" }); });
     const go = () => { i++; draw(); };
+    const back = () => { if (i > 0) { i--; draw(); } };
     function draw() {
       const st = steps[i];
       bar.style.width = `${(i / (steps.length - 1)) * 100}%`;
@@ -511,19 +670,20 @@
       if (st.end) return finish();
       const fig = graphsAt(i);
       let h = `<div class="lcard">`;
-      if (!st.ex && !st.mc) h += `${stepBody(st, tp.unit.colour)}${fig}<div class="lfoot"><button class="btn primary" id="lnext">${X.keepGoing} ${I.arrow}</button></div>`;
+      if (!st.ex && !st.mc) h += `${stepBody(st, tp.unit.colour)}${fig}<div class="lfoot">${i > 0 ? `<button class="btn plain" id="lprev">${I.left} ${X.prev}</button>` : ""}<button class="btn primary" id="lnext">${X.keepGoing} ${I.arrow}</button></div>`;
       else if (st.ex) {
         const s = Array.isArray(st.s[0]) && st.s.length === 2 && Array.isArray(st.s[1]) ? L(st.s) : st.s;
         h += `${st._first && st._pt ? `<h2 class="ptitle">${md(L(st._pt))}</h2>` : ""}<div class="ltag">${X.worked}</div><div class="lbody">${md(L(st.ex))}</div>${st.g ? figure(st.g, tp.unit.colour) : ""}${fig}<ol class="lsteps">${s.map((x) => `<li hidden>${md(L(x))}</li>`).join("")}</ol>
-          <div class="lfoot"><button class="btn primary" id="lnext">${X.nextStep}</button></div>`;
+          <div class="lfoot">${i > 0 ? `<button class="btn plain" id="lprev">${I.left} ${X.prev}</button>` : ""}<button class="btn primary" id="lnext">${X.nextStep}</button></div>`;
       } else if (st.mc) {
         const order = shuffle(st.o.map((_, k) => k));
         h += `${st._first && st._pt ? `<h2 class="ptitle">${md(L(st._pt))}</h2>` : ""}<div class="ltag">${X.quick}</div><div class="lbody">${md(L(st.mc))}</div>${st.g ? figure(st.g, tp.unit.colour) : ""}${fig}<div class="opts">${order.map((k) => `<button class="opt" data-k="${k}">${md(L(st.o[k]))}</button>`).join("")}</div>
-          <div class="why" hidden></div><div class="lfoot"><button class="btn primary" id="lnext" disabled>${X.keepGoing} ${I.arrow}</button></div>`;
+          <div class="why" hidden></div><div class="lfoot">${i > 0 ? `<button class="btn plain" id="lprev">${I.left} ${X.prev}</button>` : ""}<button class="btn primary" id="lnext" disabled>${X.keepGoing} ${I.arrow}</button></div>`;
       }
       lhost.innerHTML = h + `</div>`;
       math(lhost);
-      const nb = $("#lnext", lhost);
+      const nb = $("#lnext", lhost), pb = $("#lprev", lhost); if (pb) pb.onclick = back;
+      animate(lhost);
       if (!st.ex && !st.mc) nb.onclick = go;
       if (st.ex) {
         const items = [...lhost.querySelectorAll(".lsteps li")];
@@ -545,8 +705,11 @@
     function finish() {
       S.les[tkey(tp)] = 1; save(); ctx.refreshGuide();
       host.innerHTML = `<div class="results"><div class="badge">${I.check}</div><h2>${X.lessonDone}</h2><p>${X.lessonDoneSub}</p>
-        <div class="row-c"><button class="btn" id="relearn">${I.retry} ${X.restart}</button></div></div>${ctx.nextLink("dysgu")}`;
+        <div class="row-c"><button class="btn" id="relearn">${I.retry} ${X.restart}</button></div>
+        ${partStarts.length ? `<div class="revisit"><h3>${X.revisit}</h3>${partStarts.map(([k, pt], n) => `<button class="btn plain" data-go="${k}"><span class="pn">${n + 1}</span>${md(L(pt))}</button>`).join("")}</div>` : ""}</div>${ctx.nextLink("dysgu")}`;
+      math(host);
       $("#relearn", host).onclick = () => lesson(ctx, host);
+      host.querySelectorAll(".revisit [data-go]").forEach((b) => b.onclick = () => { ctx.startAt = +b.dataset.go; lesson(ctx, host); });
     }
     draw();
   }
@@ -727,6 +890,7 @@
   }
 
   // ---------- Router ----------
+  document.addEventListener("click", (e) => { const a = e.target.closest && e.target.closest("a[href^='#']"); if (a && a.getAttribute("href") === location.hash && !e.defaultPrevented) { e.preventDefault(); route(); } });
   function route() {
     const h = decodeURIComponent(location.hash.slice(1));
     document.body.classList.remove("nav-open"); $("#burger").setAttribute("aria-expanded", "false");
