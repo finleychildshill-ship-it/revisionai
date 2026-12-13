@@ -404,3 +404,82 @@ main { max-width: 1120px; margin: 0 auto; padding: 28px clamp(16px, 4vw, 32px) 8
 .plot.dark .lb { stroke: none; }
 .graph figcaption.withreplay { display: flex; align-items: flex-start; gap: 14px; }
 .graph figcaption.withreplay > .replay { position: static; flex: none; margin-left: auto; }
+
+/* ===== Professional pass: learning + practice ===== */
+.btn { border-radius: 10px; padding: 10px 16px; font-weight: 600; box-shadow: none; transition: background .15s, border-color .15s, color .15s, box-shadow .15s; }
+.btn:active { transform: none; }
+.btn.primary { box-shadow: 0 1px 2px rgba(15, 23, 42, .12); }
+.btn.primary:hover { filter: none; background: var(--brand-dark); border-color: var(--brand-dark); }
+.btn.good, .btn.bad { box-shadow: none; }
+.btn.ghost { background: transparent; border-color: var(--line); color: var(--ink); }
+.btn.ghost:hover { background: var(--bg2); }
+.btn .ic { width: 18px; height: 18px; }
+
+.sbar { margin-bottom: 14px; }
+.progress { height: 6px; }
+.stepn { font-size: .82rem; color: var(--muted); font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+.lcard, .qcard { border-radius: 14px; box-shadow: 0 1px 2px rgba(15, 23, 42, .04), 0 8px 24px rgba(15, 23, 42, .05); padding: 0; overflow: hidden; }
+.lcard > *, .qcard > * { margin-left: clamp(20px, 4vw, 36px); margin-right: clamp(20px, 4vw, 36px); }
+.lcard > :first-child { margin-top: clamp(22px, 3.5vw, 32px); }
+
+/* Question card: laid out like an exam paper */
+.qhead { display: flex; align-items: center; gap: 12px; margin: 0 !important; padding: 14px clamp(20px, 4vw, 36px); border-bottom: 1px solid var(--line); background: var(--bg); }
+.qnum { font-weight: 700; font-size: .9rem; color: var(--ink); }
+.qtopic { font-size: .84rem; color: var(--muted); padding-left: 12px; border-left: 1px solid var(--line); }
+.qmarks { margin-left: auto; font-weight: 700; font-size: .92rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+.qcard .prove { margin: 0; }
+.qtext { font-size: 1.1rem; font-weight: 400; line-height: 1.7; margin-top: 24px; margin-bottom: 18px; }
+.qcard .graph { margin-top: 0; }
+.qfoot { display: flex; align-items: center; gap: 10px; margin: 24px 0 0 !important; padding: 14px clamp(20px, 4vw, 36px); border-top: 1px solid var(--line); background: var(--bg); }
+.qfoot .sp { flex: 1; }
+.qnote { margin-top: 0 !important; margin-bottom: 0 !important; padding: 0 0 14px; background: var(--bg); margin-left: 0 !important; margin-right: 0 !important; padding-left: clamp(20px, 4vw, 36px); padding-right: clamp(20px, 4vw, 36px); font-size: .8rem; color: var(--muted); }
+.qcard .qfoot + .qnote { border-top: 0; }
+
+/* Options with A/B/C letter keys, like a multiple-choice paper */
+.opts { counter-reset: opt; gap: 8px; }
+.opt { display: flex; align-items: center; gap: 14px; padding: 12px 14px; border-radius: 10px; }
+.opt::before { counter-increment: opt; content: counter(opt, upper-alpha); flex: none; display: grid; place-items: center; width: 28px; height: 28px; border-radius: 7px; border: 1px solid var(--line); background: var(--bg); font-weight: 700; font-size: .82rem; color: var(--muted); }
+.opt.sel { box-shadow: none; }
+.opt.sel::before { background: var(--brand); border-color: var(--brand); color: #fff; }
+.opt.ok { box-shadow: none; }
+.opt.ok::before { background: var(--good); border-color: var(--good); color: #fff; }
+.opt.no::before { background: var(--bad); border-color: var(--bad); color: #fff; }
+
+/* Answer fields */
+.fields { gap: 10px; }
+.field label { min-width: 0; width: 150px; font-size: .95rem; }
+.field input { border-radius: 10px; padding: 11px 14px; font-variant-numeric: tabular-nums; }
+
+/* Hint and feedback panels (inline, no pop-up sheet) */
+.hintbox, .fb { margin-top: 16px; padding: 14px 16px; border-radius: 10px; border: 1px solid var(--line); border-left: 4px solid var(--warn); background: var(--card); animation: enter .25s var(--ease); }
+.fb.good { border-left-color: var(--good); }
+.fb.bad { border-left-color: var(--bad); }
+.fbh { display: flex; align-items: center; gap: 8px; font-weight: 700; margin-bottom: 4px; }
+.fbh .ic { width: 18px; height: 18px; stroke-width: 2.4; }
+.hintbox .fbh, .fb.warn .fbh { color: var(--warn); }
+.fb.good .fbh { color: var(--good); }
+.fb.bad .fbh { color: var(--bad); }
+.fb p { margin: 0 0 6px; color: var(--muted); }
+.worked { margin-top: 8px; }
+.worked summary { cursor: pointer; font-weight: 600; font-size: .9rem; color: var(--brand); list-style: none; }
+.worked summary::-webkit-details-marker { display: none; }
+.worked summary::before { content: "▸ "; }
+.worked[open] summary::before { content: "▾ "; }
+.worked ol { margin: 10px 0 2px; padding: 0; list-style: none; counter-reset: w; display: grid; gap: 6px; }
+.worked li { counter-increment: w; display: flex; gap: 10px; align-items: baseline; overflow-x: auto; line-height: 1.65; }
+.worked li::before { content: counter(w); flex: none; display: grid; place-items: center; width: 22px; height: 22px; border-radius: 6px; background: var(--bg2); color: var(--muted); font-size: .75rem; font-weight: 700; }
+.sheet { display: none !important; }
+
+/* Lesson card */
+.lcard .ptitle { font-size: 1.35rem; padding-bottom: 14px; }
+.lbody { font-size: 1.05rem; line-height: 1.72; max-width: 70ch; }
+.ltag { border-radius: 6px; font-size: .72rem; }
+.lsteps li { border-radius: 10px; background: var(--card); }
+.lsteps li::before { border-radius: 6px; }
+.lcard .lfoot { margin: 24px 0 0 !important; padding: 14px clamp(20px, 4vw, 36px); border-top: 1px solid var(--line); background: var(--bg); justify-content: flex-end; }
+.lcard .lfoot #lprev { margin-right: auto; }
+.why { border-radius: 10px; border-left: 4px solid; }
+.why.good { border-color: var(--good); } .why.bad { border-color: var(--bad); }
+.keybox, .symbox { border-radius: 10px; }
+@media (max-width: 600px) { .field { flex-direction: column; align-items: stretch; gap: 6px; } .field label { width: auto; } .qtopic { display: none; } }
