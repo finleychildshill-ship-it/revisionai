@@ -535,3 +535,37 @@ main { max-width: 1120px; margin: 0 auto; padding: 28px clamp(16px, 4vw, 32px) 8
 .bankrun > .btn { margin: 0 0 10px -10px; }
 @media (max-width: 600px) { .brow { grid-template-columns: 22px 1fr 40px; } .brow .qdiff { display: none; } .bank .bhead { flex-direction: column; align-items: flex-start; } .bstat { text-align: left; } }
 .bfilters select { width: 100%; min-width: 0; } .bfilters > * { min-width: 0; }
+
+/* ===== Progress page ===== */
+.prcards { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin-bottom: 18px; }
+.prcard { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 16px; display: grid; gap: 6px; }
+.prcard small { font-size: .75rem; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: var(--muted); }
+.prcard b { font: 600 2rem var(--serif); }
+.prsplit { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 12px; margin-bottom: 26px; }
+.prsplit section { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 16px; }
+.prsplit h3 { font: 700 .8rem Inter, sans-serif; letter-spacing: .05em; text-transform: uppercase; color: var(--muted); margin: 0 0 10px; }
+.prchip { display: flex; justify-content: space-between; gap: 12px; padding: 10px 12px; border-radius: 8px; text-decoration: none; color: var(--ink); border: 1px solid var(--line); margin-top: 6px; }
+.prchip:hover { border-color: var(--brand); }
+.prchip span { font-weight: 700; font-variant-numeric: tabular-nums; }
+.prchip.strong span { color: var(--good); } .prchip.weak span { color: var(--bad); } .prchip.ok span { color: var(--warn); }
+.prunit { margin-bottom: 22px; }
+.prunit h2 { font-size: 1.2rem; margin: 0 0 8px; padding-left: 10px; border-left: 4px solid var(--uc); }
+.prtable { background: var(--card); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+.prrow { display: grid; grid-template-columns: minmax(160px, 2fr) 60px minmax(90px, 1fr) 150px 120px; gap: 12px; align-items: center; padding: 9px 14px; border-top: 1px solid var(--line); font-size: .92rem; }
+.prrow:first-child { border-top: 0; }
+.prrow.head { font-size: .72rem; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: var(--muted); background: var(--bg); }
+.prrow > a:first-child { color: var(--ink); text-decoration: none; font-weight: 500; }
+.prrow .ic { width: 16px; height: 16px; color: var(--good); stroke-width: 3; }
+.prrow .bar { height: 6px; }
+.prrow .bar i { background: var(--uc, var(--brand)); }
+.lvl { font-weight: 600; font-size: .85rem; }
+.lvl.strong { color: var(--good); } .lvl.ok { color: var(--warn); } .lvl.weak { color: var(--bad); } .lvl.none { color: var(--muted); font-weight: 500; }
+.prrow .btn { justify-self: end; padding: 6px 10px; }
+@media (max-width: 700px) { .prrow { grid-template-columns: 1fr 90px; } .prrow > :nth-child(2), .prrow > :nth-child(3), .prrow > :nth-child(5) { display: none; } }
+
+/* Topic → bank link */
+.gbank { display: flex; gap: 12px; align-items: center; margin: 12px 0 0; padding: 12px; border-radius: 10px; border: 1px solid var(--line); text-decoration: none; color: var(--ink); background: var(--bg); }
+.gbank:hover { border-color: var(--brand); }
+.gbank > svg { width: 20px; height: 20px; color: var(--brand); flex: none; }
+.gbank b { display: block; font-size: .92rem; } .gbank small { color: var(--muted); font-size: .8rem; }
+.prrow .bar, .prcard .bar { display: block; width: 100%; height: 6px; background: var(--bg2); border-radius: 99px; overflow: hidden; } .prrow .bar i, .prcard .bar i { display: block; height: 100%; border-radius: 99px; }

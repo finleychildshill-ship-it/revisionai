@@ -15,7 +15,7 @@
   const T = {
     cy: {
       footer: "Fersiwn prawf. Cwestiynau gwreiddiol yn arddull CBAC. Nid yw'n gysylltiedig â CBAC.",
-      nav: { home: "Hafan", courses: "Fy nghyrsiau", course: "Fy nghwrs", quiz: "Cwis", cards: "Cardiau fflach", gloss: "Geirfa", choose: "Dewis cwrs" },
+      nav: { home: "Hafan", courses: "Fy nghyrsiau", course: "Fy nghwrs", progress: "Cynnydd", quiz: "Cwis", cards: "Cardiau fflach", gloss: "Geirfa", choose: "Dewis cwrs" },
       myCourses: "Fy nghyrsiau", myCoursesSub: "Mae dy gynnydd ym mhob cwrs yn cael ei gadw.", addCourse: "Ychwanegu cwrs", open: "Agor", remove: "Tynnu",
       sure: "Tynnu'r cwrs hwn? Bydd dy gynnydd yn cael ei gadw os wyt ti'n ei ychwanegu eto.", cancel: "Canslo", active: "Cwrs presennol",
       part: (i, n) => `Rhan ${i} o ${n}`, parts: "Rhannau'r wers", prev: "Yn ôl", replay: "Chwarae eto", revisit: "Ail-wneud rhan", keyTerms: "Geiriau allweddol", symbols: "Beth mae'r symbolau'n ei olygu", symH: ["Symbol", "Ystyr", "Uned"],
@@ -45,6 +45,9 @@
       tryAgain: "Ddim cweit. Rho gynnig arall arni.", right: "Cywir.", lessonDone: "Gwers wedi'i chwblhau", lessonDoneSub: "Nawr rho gynnig ar y cwestiynau ymarfer tra mae'n ffres.",
       restart: "Dechrau'r wers eto", nextUp: "Y cam nesaf",
       learnFirst: "Heb wneud y wers eto? Mae'n werth ei gwneud gyntaf.", qCount: (n) => `${n} cwestiwn, o'r hawsaf i'r anoddaf`,
+      prTitle: "Fy nghynnydd", prSub: "Dy gryfderau a beth i weithio arno, o bob cwestiwn rwyt ti wedi'i ateb.", prOverall: "Cwrs wedi'i gwblhau", prAcc: "Cywirdeb", prAnswered: "Cwestiynau wedi'u hateb",
+      prStrong: "Cryfderau", prWeak: "Angen gwaith", prNone: "Atebwch ychydig o gwestiynau i weld hyn.", prTopic: "Pwnc", prLearn: "Dysgu", prPractice: "Ymarfer", prBank: "Banc", prGo: "Ymarfer",
+      prLevel: { strong: "Cryf", ok: "Iawn", weak: "Angen gwaith", none: "Heb ddechrau" }, bankLink: "Cwestiynau yn y banc", bankLinkSub: (n, a) => `${n} math o gwestiwn${a != null ? ` · ${a}% yn gywir` : ""}`,
       unitWord: "Uned", unitWrong: "Mae'r rhif yn gywir, ond mae'r uned yn anghywir.", examWrong: "Dyma'r cynllun marcio.",
       qWord: "Cwestiwn", ofDone: (d, n) => `${d} o ${n} wedi'u cwblhau`, worked: "Datrysiad wedi'i weithio", hintH: "Awgrym", tryAgain: "Rho gynnig arall",
       check: "Gwirio", next: "Ymlaen", gotIt: "Deall", hint: "Awgrym", hintNote: "Os wyt ti'n defnyddio awgrym, bydd y cwestiwn yn dod yn ôl heb un.",
@@ -63,7 +66,7 @@
     },
     en: {
       footer: "Test version. Original questions in WJEC style. Not affiliated with WJEC.",
-      nav: { home: "Home", courses: "My courses", course: "My course", quiz: "Quiz", cards: "Flashcards", gloss: "Glossary", choose: "Choose a course" },
+      nav: { home: "Home", courses: "My courses", course: "My course", progress: "Progress", quiz: "Quiz", cards: "Flashcards", gloss: "Glossary", choose: "Choose a course" },
       myCourses: "My courses", myCoursesSub: "Your progress in every course is saved.", addCourse: "Add a course", open: "Open", remove: "Remove",
       sure: "Remove this course? Your progress is kept if you add it again.", cancel: "Cancel", active: "Current course",
       part: (i, n) => `Part ${i} of ${n}`, parts: "Lesson parts", prev: "Back", replay: "Replay", revisit: "Redo a part", keyTerms: "Key words", symbols: "What the symbols mean", symH: ["Symbol", "Meaning", "Unit"],
@@ -93,6 +96,9 @@
       tryAgain: "Not quite. Have another go.", right: "Correct.", lessonDone: "Lesson complete", lessonDoneSub: "Now try the practice questions while it's fresh.",
       restart: "Restart the lesson", nextUp: "Next step",
       learnFirst: "Haven't done the lesson yet? It's worth doing first.", qCount: (n) => `${n} questions, easiest first`,
+      prTitle: "My progress", prSub: "Your strengths and what to work on, from every question you've answered.", prOverall: "Course complete", prAcc: "Accuracy", prAnswered: "Questions answered",
+      prStrong: "Strengths", prWeak: "Needs work", prNone: "Answer a few questions to see this.", prTopic: "Topic", prLearn: "Learn", prPractice: "Practise", prBank: "Bank", prGo: "Practise",
+      prLevel: { strong: "Strong", ok: "OK", weak: "Needs work", none: "Not started" }, bankLink: "Questions in the bank", bankLinkSub: (n, a) => `${n} question types${a != null ? ` · ${a}% correct` : ""}`,
       unitWord: "Unit", unitWrong: "The number is right, but the unit is wrong.", examWrong: "Here's the mark scheme.",
       qWord: "Question", ofDone: (d, n) => `${d} of ${n} complete`, worked: "Worked solution", hintH: "Hint", tryAgain: "Try again",
       check: "Check", next: "Continue", gotIt: "Got it", hint: "Hint", hintNote: "If you use a hint, the question comes back without one.",
@@ -459,7 +465,7 @@
   function renderTop(active) {
     const N = TX().nav;
     const items = onboarded()
-      ? [["home", "#croeso"], ["courses", "#cyrsiau"], ["course", "#cwrs"], ["quiz", "#cwrs/cwis"], ["cards", "#cwrs/cardiau"], ["gloss", "#geirfa"]]
+      ? [["home", "#croeso"], ["courses", "#cyrsiau"], ["course", "#cwrs"], ["progress", "#cynnydd"], ["quiz", "#cwrs/cwis"], ["cards", "#cwrs/cardiau"], ["gloss", "#geirfa"]]
       : [["home", "#croeso"], ["choose", "#blwyddyn"]];
     $("#tbnav").innerHTML = items.map(([k, h]) => `<a href="${h}" class="${k === active ? "on" : ""}">${k === "course" && onboarded() ? esc(subjName(subjObj(), S.year)) : N[k]}</a>`).join("");
     $("#coursepill").setAttribute("href", "#cyrsiau");
@@ -660,8 +666,10 @@
           <div class="panel" id="pane"></div>
         </div>
         <aside class="guide"><h3>${X.inTopic}</h3><div id="gsteps">${guide()}</div>
+          ${bankItems(tp.id).length ? `<a class="gbank" href="#cwrs/banc" id="gbank">${I.list} <span><b>${X.bankLink}</b><small>${X.bankLinkSub(bankItems(tp.id).length, (() => { let t = 0, c = 0; bankItems(tp.id).forEach((it) => { const r = S.bank[it.id]; if (r) { t += r.tries; c += r.correct; } }); return t ? Math.round(c / t * 100) : null; })())}</small></span></a>` : ""}
           <div class="gnav">${prev ? `<a class="btn" href="#${tkey(prev)}">${I.left} ${X.prevT}</a>` : ""}${next ? `<a class="btn" href="#${tkey(next)}">${X.nextT} ${I.right}</a>` : ""}</div></aside>
       </div></div>`;
+    const gb = $("#gbank"); if (gb) gb.onclick = () => { S.bf = Object.assign(S.bf || { diff: [1, 2, 3], status: "all" }, { unit: tp.unit.id, topic: tp.id }); save(); };
     const refreshGuide = () => {
       const g = $("#gsteps"); if (g) g.innerHTML = guide();
       const m = $(".mstate"), s2 = statusOf(tp);
@@ -865,6 +873,36 @@
   }
   const usesUnitPicker = (q) => (q._subj || (S.subject === "physics" ? "physics" : "")) === "physics";
 
+  // ---------- Progress ----------
+  function topicStats(tp) {
+    let tries = 0, correct = 0;
+    tp.q.forEach((q) => { const r = S.q[q.id]; if (r) { tries += r.tries; correct += r.correct; } });
+    bankItems(tp.id).forEach((it) => { const r = S.bank[it.id]; if (r) { tries += r.tries; correct += r.correct; } });
+    const acc = tries ? correct / tries : null;
+    const level = !tries ? "none" : acc >= 0.8 && tries >= 4 ? "strong" : acc >= 0.55 ? "ok" : "weak";
+    return { tries, correct, acc, level };
+  }
+  function progressView() {
+    const X = TX(), ts = topics(), stats = ts.map((tp) => ({ tp, ...topicStats(tp) })), tried = stats.filter((x) => x.tries);
+    const tot = tried.reduce((a, x) => a + x.tries, 0), cor = tried.reduce((a, x) => a + x.correct, 0);
+    const strong = tried.filter((x) => x.level === "strong").sort((a, b) => b.acc - a.acc).slice(0, 4);
+    const weak = tried.filter((x) => x.level !== "strong").sort((a, b) => a.acc - b.acc).slice(0, 4);
+    const chip = (x) => `<a class="prchip ${x.level}" href="#${tkey(x.tp)}/ymarfer"><b>${esc(L([x.tp.cy, x.tp.en]))}</b><span>${Math.round(x.acc * 100)}%</span></a>`;
+    const bar = (v) => `<span class="bar"><i style="width:${Math.round(v * 100)}%"></i></span>`;
+    app.innerHTML = `<div class="crumbs"><a href="#cwrs">${esc(subjName(subjObj(), S.year))}</a><span class="sep">/</span><b>${X.prTitle}</b></div>
+      <h1 style="font-size:clamp(1.9rem,4vw,2.5rem);margin:6px 0 4px">${X.prTitle}</h1><p class="muted" style="margin:0 0 20px">${X.prSub}</p>
+      <div class="prcards"><div class="prcard"><small>${X.prOverall}</small><b>${Math.round(coursePct() * 100)}%</b>${bar(coursePct())}</div>
+        <div class="prcard"><small>${X.prAcc}</small><b>${tot ? Math.round(cor / tot * 100) + "%" : "–"}</b>${bar(tot ? cor / tot : 0)}</div>
+        <div class="prcard"><small>${X.prAnswered}</small><b>${tot}</b><span class="muted">${tried.length} / ${ts.length} ${X.topics}</span></div></div>
+      <div class="prsplit"><section><h3>${X.prStrong}</h3>${strong.length ? strong.map(chip).join("") : `<p class="muted">${X.prNone}</p>`}</section>
+        <section><h3>${X.prWeak}</h3>${weak.length ? weak.map(chip).join("") : `<p class="muted">${X.prNone}</p>`}</section></div>
+      ${units().map((u) => `<div class="prunit" style="--uc:${u.colour}"><h2>${esc(L([u.cy, u.en]))}</h2><div class="prtable">
+        <div class="prrow head"><span>${X.prTopic}</span><span>${X.prLearn}</span><span>${X.prPractice}</span><span>${X.prAcc}</span><span></span></div>
+        ${u.topics.map((tp) => { const x = topicStats(tp), pr = tp.q.filter(qDone).length / tp.q.length;
+          return `<div class="prrow"><a href="#${tkey(tp)}">${esc(L([tp.cy, tp.en]))}</a><span>${S.les[tkey(tp)] ? I.check : "–"}</span><span>${bar(pr)}</span><span class="lvl ${x.level}">${x.tries ? Math.round(x.acc * 100) + "%" : ""} ${X.prLevel[x.level]}</span><a class="btn plain" href="#${tkey(tp)}/ymarfer">${X.prGo} ${I.arrow}</a></div>`; }).join("")}
+      </div></div>`).join("")}`;
+  }
+
   // ---------- Question bank tab ----------
   function bankTab(pane) {
     const X = TX(), F = (S.bf = S.bf || { unit: "all", topic: "all", diff: [1, 2, 3], status: "all" });
@@ -950,7 +988,7 @@
         ? `<div class="opts" role="radiogroup">${shuffle(q.o.map((_, k) => k)).map((k) => `<button class="opt" role="radio" aria-checked="false" data-k="${k}">${md(L(q.o[k]))}</button>`).join("")}</div>`
         : `<div class="fields">${q.a.map((a, k) => { const [ql, un] = splitUnit(label(a[0])), pick = un && usesUnitPicker(q);
             return `<div class="field${pick ? " hasunit" : ""}"><label for="f${k}">${md((pick ? ql : label(a[0])) || X.answer)}</label><input id="f${k}" inputmode="decimal" autocomplete="off" spellcheck="false"${pick ? ` data-unit="${esc(un)}"` : ""}>${pick ? `<div class="unitpick" role="radiogroup" aria-label="${X.unitWord}">${unitChoices(un, (q._seed || 7) + k * 13 + q.id.length).map((u) => `<button type="button" role="radio" aria-checked="false" data-u="${esc(u)}">${md(u)}</button>`).join("")}</div>` : ""}</div>`; }).join("")}</div>`;
-      qno++;
+      qno++; window.__curQ = q;
       qhost.innerHTML = `<div class="qcard">
         <div class="qhead"><span class="qnum">${X.qWord} ${qno}</span>${q._topic ? `<span class="qtopic">${esc(L([q._topic.cy, q._topic.en]))}</span>` : ""}${mode === "clean" && !exam ? `<span class="prove">${X.noHintNow}</span>` : ""}${q.d ? `<span class="qdiff d${q.d}">${L(DIFF[q.d])}</span>` : ""}${q._bank && q.gen !== undefined ? "" : ""}<span class="qmarks">[${q.m}]</span></div>
         <div class="qtext">${md(L(q.q))}</div>${q.g ? figure(q.g, u ? u.colour : "#4338ca") : ""}${body}${!q.o && q.a.some((a) => { const v = Math.abs(a[1].any ? a[1].any[0] : a[1]); return v !== 0 && (v < 1e-3 || v >= 1e5); }) ? `<p class="hintnote" style="margin:8px 0 0">${X.sfNote}</p>` : ""}
@@ -1090,6 +1128,7 @@
     if (h === "cyrsiau" && S.courses.length) { renderTop("courses"); return coursesView(); }
     if (!onboarded()) { history.replaceState(null, "", "#croeso"); renderTop("home"); return landing(); }
     if (h === "cyrsiau") { renderTop("courses"); return coursesView(); }
+    if (h === "cynnydd" && onboarded()) { renderTop("progress"); return progressView(); }
     if (h === "geirfa") { renderTop("gloss"); return glossary(); }
     if (a === "cwrs") {
       const tab = ["gwersi", "banc", "cwis", "cardiau", "papurau"].includes(b) ? b : "gwersi";
