@@ -42,3 +42,10 @@ Welsh is a first draft and needs checking by a fluent speaker. Not affiliated wi
 - **Practical physics** (physics only, tab `#cwrs/ymarferol`): `content/practical-physics.js` holds five experiments (Young modulus, resistivity, Planck constant, mass–spring SHM, capacitor discharge) with apparatus, method, results and questions.
 
 Still to do: a native Welsh speaker should check the new Welsh text; the specification has not been mapped line by line, so coverage is not complete.
+
+## Navigation and theme (Dec 2026)
+
+- Top bar: Home · subject · My courses · Glossary.
+- `#cwrs` is the subject hub: only Learn, Practise, Practical physics (physics) and My progress.
+- `#cwrs/gwersi` = Learn (all topics, each row opens the topic), `#cwrs/banc` = Practise (question bank), `#cwrs/ymarferol` = Practical physics. Each sub-page has one back link to the hub.
+- `theme.css` holds the monochrome + green theme. Delete its `<link>` in `index.html` to go back to the old indigo look.
