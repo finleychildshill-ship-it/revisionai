@@ -53,11 +53,11 @@
   const ff = (t) => 22.1 - 4.905 * t * t;
   SC("p-kin", 3, 0, {
     x: [0, 30], y: [0, 24.4], equal: 1, axes: 0,
-    scene: [["sky", 0, 0, { to: 2.5 }], ["terrain", 0, 0, { pts: [[0, 20], [9, 20], [9.15, 12], [9.1, 2.5], [30, 2.5]], rock: 1, base: 0 }], ["person", 8.25, 20, { pose: "push", h: 3.2 }], ["ball", 10.3, 22.1, { r: 0.45 }]],
-    pts: [0.5, 1, 1.5, 2].map((t) => [10.3, ff(t), `${t} s`, 3]),
+    scene: [["sky", 0, 0, { to: 2.5 }], ["terrain", 0, 0, { pts: [[0, 20], [9, 20], [9.15, 12], [9.1, 2.5], [30, 2.5]], rock: 1, base: 0 }], ["person", 8.25, 20, { pose: "stand", h: 3.2 }], ["ball", 9.8, 22.1, { r: 0.45 }]],
+    pts: [0.5, 1, 1.5, 2].map((t) => [9.8, ff(t), `${t} s`, 3]),
     lines: [[22.5, 22.1, 22.5, 2.5, 3, "dash"]],
     txt: [[23, 11.5, "19.6 m", 3, "start"]],
-    anim: [{ k: "move", i: 3, at: 300, dur: 2000, p: (u) => [10.3, ff(2 * u)] }, ...[0, 1, 2, 3].map((j) => show([pi(j)], 300 + 500 * (j + 1) - 60, 120)), { k: "read", at: 300, dur: 2000, x: 13, y: 23.2, f: (u) => `t = ${(2 * u).toFixed(2)} s · v = ${(19.62 * u).toFixed(1)} m/s` }],
+    anim: [{ k: "pose", i: 2, from: "stand", to: "push", at: 0, dur: 350, ease: "io" }, { k: "move", i: 3, at: 300, dur: 2000, p: (u) => [9.8, ff(2 * u)] }, ...[0, 1, 2, 3].map((j) => show([pi(j)], 300 + 500 * (j + 1) - 60, 120)), { k: "read", at: 300, dur: 2000, x: 13, y: 23.2, f: (u) => `t = ${(2 * u).toFixed(2)} s · v = ${(19.62 * u).toFixed(1)} m/s` }],
     cap: [R`Mae'r bylchau rhwng y lluniau'n mynd yn fwy: mae'r bêl yn cyflymu.`, R`The gaps between the snapshots get bigger: the ball is speeding up.`]
   });
   // Terminal velocity: graph draws, skydiver alongside.
@@ -67,10 +67,10 @@
   const PX = (t) => 7.4 + 8 * t, PY = (t) => 20 - 4.905 * t * t, TT = Math.sqrt(40 / 9.81);
   const proj = {
     x: [0, 30], y: [-1.6, 25], equal: 1, axes: 0,
-    scene: [["sky", 0, 0, { to: 0 }], ["sea", 8, 0, { x2: 30 }], ["terrain", 0, 0, { pts: [[0, 17.8], [8, 17.8], [8.4, 13], [8.9, 6], [9.4, 0]], rock: 1, base: -1.6 }], ["person", 6.8, 17.8, { pose: "throw", h: 2.4, shirt: "#db2777" }], ["ball", 7.4, 20, { r: 0.42, c: 4 }]],
+    scene: [["sky", 0, 0, { to: 0 }], ["sea", 8, 0, { x2: 30 }], ["terrain", 0, 0, { pts: [[0, 17.8], [8, 17.8], [8.4, 13], [8.9, 6], [9.4, 0]], rock: 1, base: -1.6 }], ["person", 6.8, 17.8, { pose: "stand", h: 2.4, shirt: "#db2777" }], ["ball", 7.4, 20, { r: 0.42, c: 4 }]],
     lines: [A(7.4, 20, 11.2, 20, 1), [26.5, 0, 26.5, 20, 3, "dash"], [7.4, 20, 26.5, 20, 3, "dash"]],
-    txt: [[9.3, 20.7, "8.0 m/s", 1], [27, 10, "20.0 m", 3, "start"], [PX(TT) - 0.3, 1.3, "x = ?", 2, "end"]],
-    anim: [{ k: "move", i: 4, at: 400, dur: 2400, p: (u) => [PX(TT * u), PY(TT * u)], trail: 2 }, show([ti(2)], 2800), { k: "read", at: 400, dur: 2400, x: 12, y: 23.4, f: (u) => `t = ${(TT * u).toFixed(2)} s` }],
+    txt: [[9.3, 20.7, "8.0 m/s", 1], [27, 10, "20.0 m", 3, "start"], [PX(TT) + 0.7, 2.4, "x = ?", 2, "start"]],
+    anim: [{ k: "pose", i: 3, from: "stand", to: "throw", at: 0, dur: 450, ease: "io" }, { k: "move", i: 4, at: 400, dur: 2600, p: (u) => [PX(TT * u), PY(TT * u)], trail: 2 }, show([ti(2)], 2800), { k: "read", at: 400, dur: 2400, x: 12, y: 23.4, f: (u) => `t = ${(TT * u).toFixed(2)} s` }],
     cap: [R`Ar draws: buanedd cyson ($8.0$ m s$^{-1}$). I lawr: cwympo'n rhydd. Mae'r ddau'n digwydd ar yr un pryd.`, R`Across: steady speed ($8.0$ m s$^{-1}$). Down: free fall. Both happen at the same time.`]
   };
   SC("p-kin", 4, 0, proj);
@@ -98,10 +98,12 @@
   });
   // Collision: trolleys stick together.
   SC("p-dyn", 3, 0, {
-    x: [0, 12], y: [-0.4, 2.9], equal: 1, axes: 0,
+    x: [0, 12], y: [-0.4, 3.0], equal: 1, axes: 0,
     scene: [["floor", 0, 0, { x2: 12 }], ["trolley", 2, 0, { w: 1.8, hh: 1.0, m: "3.0 kg" }], ["trolley", 7, 0, { w: 1.2, hh: 0.8, c: "#f59e0b", m: "1.0 kg" }]],
-    anim: [{ k: "move", i: 1, at: 300, dur: 1000, p: (u) => [2 + 3.5 * u, 0] }, { k: "move", i: 1, at: 1300, dur: 1000, p: (u) => [5.5 + 2.625 * u, 0] }, { k: "move", i: 2, at: 1300, dur: 1000, p: (u) => [7 + 2.625 * u, 0] },
-      { k: "read", at: 300, dur: 2000, x: 0.4, y: 2.4, f: (u, en) => u < 0.5 ? (en ? "Before: 4.0 m/s" : "Cyn: 4.0 m/s") : (en ? "After: 3.0 m/s (together)" : "Ar ôl: 3.0 m/s (gyda'i gilydd)") }],
+    lines: [A(1.3, 1.45, 3.4, 1.45, 1), A(7.4, 1.45, 9.6, 1.45, 2)],
+    txt: [[2.35, 1.85, "4.0 m/s", 1], [7, 1.2, ["llonydd", "at rest"], 3], [8.5, 1.85, "3.0 m/s", 2]],
+    anim: [{ k: "hide", els: [li(0), ti(0), ti(1)], at: 1150, dur: 250 }, show([li(1), ti(2)], 2300, 300), { k: "move", i: 1, at: 300, dur: 1000, p: (u) => [2 + 3.5 * u, 0] }, { k: "move", i: 1, at: 1300, dur: 1000, p: (u) => [5.5 + 2.625 * u, 0] }, { k: "move", i: 2, at: 1300, dur: 1000, p: (u) => [7 + 2.625 * u, 0] },
+      { k: "read", at: 300, dur: 2000, x: 0.4, y: 2.65, f: (u, en) => u < 0.5 ? (en ? "Before: 4.0 m/s" : "Cyn: 4.0 m/s") : (en ? "After: 3.0 m/s (together)" : "Ar ôl: 3.0 m/s (gyda'i gilydd)") }],
     cap: [R`Cyn: troli $3.0$ kg ar $4.0$ m s$^{-1}$, troli $1.0$ kg yn llonydd. Ar ôl: maen nhw'n glynu ac yn symud gyda'i gilydd.`, R`Before: a $3.0$ kg trolley at $4.0$ m s$^{-1}$, a $1.0$ kg trolley at rest. After: they stick and move together.`]
   });
 
@@ -110,7 +112,7 @@
     x: [-0.2, 7.4], y: [-0.4, 3.3], equal: 1, axes: 0,
     scene: [["floor", -0.2, 0, { x2: 7.4 }], ["crate", 1, 0, { w: 1.6, hh: 1.2 }], ["person", px0, 0, { pose: "throw", h: 2.6, face: -1, shirt: "#16a34a" }]],
     lines: [[ax0, ay0, hx, hy, 4], A(ax0, ay0, fx, fy, 1), A(ax0, ay0, fx, ay0, 2)],
-    txt: [[2.8, 1.55, "30 N", 1], [fx + 0.15, 0.45, ["dim ond hwn sy'n gwneud gwaith", "only this does work"], 2, "start"], [2.55, 0.73, "30°", 9]],
+    txt: [[2.8, 1.55, "30 N", 1], [ax0 + 0.15, 0.22, ["dim ond hwn sy'n gwneud gwaith", "only this does work"], 2, "start"], [2.55, 0.73, "30°", 9]],
     anim: [{ k: "grow", line: 1, at: 200, dur: 700 }, show([ti(0), ti(2)], 800), { k: "grow", line: 2, at: 1400, dur: 800 }, show([ti(1)], 2100)],
     cap: [R`Mae'r bocs yn symud ar draws, felly dim ond y darn ar draws o'r grym ($F\cos\theta$) sy'n gwneud gwaith.`, R`The box moves across, so only the across part of the force ($F\cos\theta$) does work.`]
   });
@@ -120,10 +122,10 @@
   // Conservation: a stone dropped from a wall.
   SC("p-energy", 2, 0, {
     x: [0, 12], y: [-0.5, 5.4], equal: 1, axes: 0,
-    scene: [["sky", 0, 0, { to: 0 }], ["terrain", 0, 0, { pts: [[0, 1.9], [4, 1.9], [4.05, 0], [12, 0]], base: -0.5 }], ["person", 3.2, 1.9, { pose: "push", h: 1.7, shirt: "#9333ea" }], ["ball", 4.35, 3.04, { r: 0.2, c: 3 }]],
+    scene: [["sky", 0, 0, { to: 0 }], ["terrain", 0, 0, { pts: [[0, 1.9], [4, 1.9], [4.05, 0], [12, 0]], base: -0.5 }], ["person", 3.2, 1.9, { pose: "stand", h: 1.7, shirt: "#9333ea" }], ["ball", 4.35, 3.04, { r: 0.2, c: 3 }]],
     lines: [[5.4, 3.04, 5.4, 0, 3, "dash"]],
     txt: [[5.6, 1.5, "3.0 m", 3, "start"]],
-    anim: [{ k: "move", i: 3, at: 400, dur: 1600, p: (u) => [4.35, 3.04 - 2.88 * u * u] }, { k: "read", at: 400, dur: 1600, x: 6.8, y: 4.6, f: (u) => `Eₚ ${Math.round(100 * (1 - u * u))}% · Eₖ ${Math.round(100 * u * u)}%` }, { k: "read", at: 400, dur: 1600, x: 6.8, y: 3.9, f: (u) => `v = ${(7.67 * u).toFixed(2)} m/s` }],
+    anim: [{ k: "pose", i: 2, from: "stand", to: "push", at: 0, dur: 350, ease: "io" }, { k: "move", i: 3, at: 400, dur: 1600, p: (u) => [4.35, 3.04 - 2.88 * u * u] }, { k: "read", at: 400, dur: 1600, x: 6.8, y: 4.6, f: (u) => `Eₚ ${Math.round(100 * (1 - u * u))}% · Eₖ ${Math.round(100 * u * u)}%` }, { k: "read", at: 400, dur: 1600, x: 6.8, y: 3.9, f: (u) => `v = ${(7.67 * u).toFixed(2)} m/s` }],
     cap: [R`Wrth i'r garreg gwympo, mae egni potensial ($E_p$) yn troi'n egni cinetig ($E_k$). Mae'r cyfanswm yn aros yr un fath.`, R`As the stone falls, potential energy ($E_p$) turns into kinetic energy ($E_k$). The total stays the same.`]
   });
 
