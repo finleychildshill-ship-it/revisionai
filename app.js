@@ -22,17 +22,18 @@
       start: "Dechrau arni", cont: (c) => `Parhau â ${c}`, change: "Newid cwrs",
       howTitle: "Sut mae'n gweithio", howSub: "Mae pob pwnc yn dilyn yr un tri cham, felly rwyt ti bob amser yn gwybod beth i'w wneud nesaf.",
       how: [["Dysgu", "Gwers fer gam wrth gam, gydag enghreifftiau wedi'u datrys a graffiau."], ["Ymarfer", "Cwestiynau arddull arholiad, o'r hawsaf i'r anoddaf, wedi'u marcio'n syth."], ["Adolygu", "Cardiau fflach a chrynodeb i gadw'r cyfan yn dy ben tan yr arholiad."]],
-      subjTitle: "Pynciau", subjSub: "Mathemateg Safon Uwch sydd ar gael nawr. Mwy yn dod yn fuan.",
+      subjTitle: "Pynciau", subjSub: "Mathemateg a Ffiseg Safon Uwch sydd ar gael nawr. Mwy yn dod yn fuan.",
       mockTag: "Gwers · Hafaliadau cwadratig", mockQ: "Mae gan x² − 5x + 6 = 0 ddau wreiddyn. Beth ydyn nhw?", mockOpts: ["x = 2 a x = 3", "x = −2 a x = −3", "x = 1 a x = 6"], mockQTag: "Ymarfer · 2 farc",
       back: "Yn ôl", step: (i) => `Cam ${i} o 2`, whichYear: "Ym mha flwyddyn wyt ti?", whichSubject: "Pa bwnc wyt ti eisiau ei adolygu?", changeYear: "Newid blwyddyn",
-      soon: "Yn fuan", noneYet: "Does dim pynciau ar gael ar gyfer y flwyddyn hon eto. Mae Mathemateg Safon Uwch ar gael ym mlynyddoedd 12 a 13.",
+      soon: "Yn fuan", noneYet: "Does dim pynciau ar gael ar gyfer y flwyddyn hon eto. Mae Mathemateg a Ffiseg Safon Uwch ar gael ym mlynyddoedd 12 a 13.",
+      sfNote: "Ffurf safonol: teipiwch 3.2e-4 neu 3.2×10^-4.",
       courseName: "Mathemateg", wjec: "CBAC", tabs: { gwersi: "Gwersi", cwis: "Cwis", cardiau: "Cardiau fflach", papurau: "Papurau ymarfer" },
       overall: "Cynnydd cyffredinol", searchPh: "Chwilio am bwnc", expandAll: "Agor y cyfan", collapseAll: "Cau'r cyfan", contBtn: "Parhau", nextFor: "Nesaf:",
       topics: "pwnc", topicN: (n) => `Pwnc ${n}`, mastered: "Wedi'i feistroli", inprog: "Ar y gweill", notStarted: "Heb ddechrau",
       steps: { dysgu: "Dysgu", ymarfer: "Ymarfer", cardiau: "Cardiau fflach", crynodeb: "Crynodeb" },
       stepDesc: { dysgu: (n) => `Gwers mewn ${n} cam`, ymarfer: (a, b) => `${a}/${b} wedi'u meistroli`, cardiau: (a, b) => `${a}/${b} cerdyn yn hyderus`, crynodeb: () => "Y pethau i'w cofio" },
       inTopic: "Yn y pwnc hwn", prevT: "Blaenorol", nextT: "Nesaf",
-      sec: { stats: "Ystadegaeth · Statistics", mech: "Mecaneg · Mechanics", de: "Hafaliadau differol · Differential equations" },
+      sec: { stats: "Ystadegaeth · Statistics", mech: "Mecaneg · Mechanics", de: "Hafaliadau differol · Differential equations", opt: "Opsiynau: dewis un · Options: choose one" },
       lessonOf: (i, n) => `Cam ${i} o ${n}`, keepGoing: "Parhau", nextStep: "Dangos y cam nesaf", worked: "Enghraifft wedi'i datrys", quick: "Gwiriad cyflym",
       tryAgain: "Ddim cweit. Rho gynnig arall arni.", right: "Cywir.", lessonDone: "Gwers wedi'i chwblhau", lessonDoneSub: "Nawr rho gynnig ar y cwestiynau ymarfer tra mae'n ffres.",
       restart: "Dechrau'r wers eto", nextUp: "Y cam nesaf",
@@ -49,7 +50,7 @@
       quizTitle: "Cwis cymysg", quizSub: "Cwestiynau ar hap o'r cwrs, gan ddechrau gyda'r rhai nad wyt ti wedi'u meistroli.", quizAll: "Y cwrs cyfan", quizN: (n) => `${n} cwestiwn`,
       cardsSub: "Dewisa bwnc i adolygu ei gardiau.", papersTitle: "Papurau ymarfer: yn dod yn fuan",
       papersSub: "Papurau llawn yn arddull CBAC, wedi'u gosod fel papur arholiad go iawn, gydag amser a chynllun marcio.",
-      gloss: "Geirfa", glossSub: "Termau mathemategol Cymraeg a Saesneg.", searchWord: "Chwilio am air…"
+      gloss: "Geirfa", glossSub: "Termau Cymraeg a Saesneg.", searchWord: "Chwilio am air…"
     },
     en: {
       footer: "Test version. Original questions in WJEC style. Not affiliated with WJEC.",
@@ -60,17 +61,18 @@
       start: "Get started", cont: (c) => `Continue ${c}`, change: "Change course",
       howTitle: "How it works", howSub: "Every topic follows the same three steps, so you always know what to do next.",
       how: [["Learn", "A short step-by-step lesson, with worked examples and graphs."], ["Practise", "Exam-style questions, easiest first, marked instantly."], ["Review", "Flashcards and a summary to keep it in your head until the exam."]],
-      subjTitle: "Subjects", subjSub: "A level Maths is available now. More coming soon.",
+      subjTitle: "Subjects", subjSub: "A level Maths and Physics are available now. More coming soon.",
       mockTag: "Lesson · Quadratic equations", mockQ: "x² − 5x + 6 = 0 has two roots. What are they?", mockOpts: ["x = 2 and x = 3", "x = −2 and x = −3", "x = 1 and x = 6"], mockQTag: "Practise · 2 marks",
       back: "Back", step: (i) => `Step ${i} of 2`, whichYear: "What year are you in?", whichSubject: "Which subject do you want to revise?", changeYear: "Change year",
-      soon: "Coming soon", noneYet: "There are no subjects for this year yet. A level Maths is available in Years 12 and 13.",
+      soon: "Coming soon", noneYet: "There are no subjects for this year yet. A level Maths and Physics are available in Years 12 and 13.",
+      sfNote: "Standard form: type 3.2e-4 or 3.2×10^-4.",
       courseName: "Mathematics", wjec: "WJEC", tabs: { gwersi: "Lessons", cwis: "Quiz", cardiau: "Flashcards", papurau: "Practice papers" },
       overall: "Overall progress", searchPh: "Search topics", expandAll: "Expand all", collapseAll: "Collapse all", contBtn: "Continue", nextFor: "Next:",
       topics: "topics", topicN: (n) => `Topic ${n}`, mastered: "Mastered", inprog: "In progress", notStarted: "Not started",
       steps: { dysgu: "Learn", ymarfer: "Practise", cardiau: "Flashcards", crynodeb: "Summary" },
       stepDesc: { dysgu: (n) => `${n}-step lesson`, ymarfer: (a, b) => `${a}/${b} mastered`, cardiau: (a, b) => `${a}/${b} cards confident`, crynodeb: () => "The things to remember" },
       inTopic: "In this topic", prevT: "Previous", nextT: "Next",
-      sec: { stats: "Ystadegaeth · Statistics", mech: "Mecaneg · Mechanics", de: "Hafaliadau differol · Differential equations" },
+      sec: { stats: "Ystadegaeth · Statistics", mech: "Mecaneg · Mechanics", de: "Hafaliadau differol · Differential equations", opt: "Opsiynau: dewis un · Options: choose one" },
       lessonOf: (i, n) => `Step ${i} of ${n}`, keepGoing: "Continue", nextStep: "Show the next step", worked: "Worked example", quick: "Quick check",
       tryAgain: "Not quite. Have another go.", right: "Correct.", lessonDone: "Lesson complete", lessonDoneSub: "Now try the practice questions while it's fresh.",
       restart: "Restart the lesson", nextUp: "Next step",
@@ -87,7 +89,7 @@
       quizTitle: "Mixed quiz", quizSub: "Random questions from the course, starting with the ones you haven't mastered.", quizAll: "Whole course", quizN: (n) => `${n} questions`,
       cardsSub: "Choose a topic to review its cards.", papersTitle: "Practice papers: coming soon",
       papersSub: "Full WJEC-style papers, laid out like a real exam paper, with timing and a mark scheme.",
-      gloss: "Glossary", glossSub: "Welsh and English maths terms.", searchWord: "Search for a word…"
+      gloss: "Glossary", glossSub: "Welsh and English terms.", searchWord: "Search for a word…"
     }
   };
 
@@ -100,7 +102,7 @@
   const SUBJECTS = [
     { id: "maths", cy: ["Mathemateg", "Mathemateg"], en: ["Mathematics", "Mathematics"], m: "∑", c: "#4338ca", live: [12, 13] },
     { id: "fmaths", cy: ["Mathemateg Bellach", "Mathemateg – Rhifedd"], en: ["Further Mathematics", "Mathematics – Numeracy"], m: "∫", c: "#6d28d9" },
-    { id: "physics", cy: ["Ffiseg", "Gwyddoniaeth: Ffiseg"], en: ["Physics", "Science: Physics"], m: "Ff", c: "#0369a1" },
+    { id: "physics", cy: ["Ffiseg", "Gwyddoniaeth: Ffiseg"], en: ["Physics", "Science: Physics"], m: "Ff", c: "#0369a1", live: [12, 13] },
     { id: "chem", cy: ["Cemeg", "Gwyddoniaeth: Cemeg"], en: ["Chemistry", "Science: Chemistry"], m: "Ce", c: "#0f766e" },
     { id: "bio", cy: ["Bioleg", "Gwyddoniaeth: Bioleg"], en: ["Biology", "Science: Biology"], m: "Bi", c: "#15803d" },
     { id: "dt", cy: ["Dylunio a Thechnoleg", "Dylunio a Thechnoleg"], en: ["Design and Technology", "Design and Technology"], m: "DT", c: "#c2410c" },
@@ -123,12 +125,13 @@
   const label = (s) => { const p = String(s).split("|"); return p.length > 1 ? L(p) : s; };
   const subjName = (s, y) => (S.lang === "cy" ? s.cy : s.en)[y >= 12 ? 0 : 1];
   const yearOf = () => YEARS.find((y) => y.id === S.year);
-  const onboarded = () => S.year >= 12 && S.subject === "maths";
+  const subjObj = () => SUBJECTS.find((x) => x.id === S.subject) || SUBJECTS[0];
+  const onboarded = () => S.year >= 12 && SUBJECTS.some((x) => x.id === S.subject && x.live && x.live.includes(S.year));
 
   const ALL_UNITS = window.UNITS || [], LESSONS = window.LESSONS || {}, GRAPHS = window.GRAPHS || {};
   const ALL_TOPICS = [];
-  ALL_UNITS.forEach((u) => u.topics.forEach((tp) => ALL_TOPICS.push(Object.assign(tp, { unit: u }))));
-  const units = () => S.year === 12 ? ALL_UNITS.filter((u) => u.id === "u1" || u.id === "u2") : ALL_UNITS;
+  ALL_UNITS.forEach((u) => { if (!u.subj) { u.subj = "maths"; if (u.id === "u1" || u.id === "u2") u.as = true; } u.topics.forEach((tp) => ALL_TOPICS.push(Object.assign(tp, { unit: u }))); });
+  const units = () => ALL_UNITS.filter((u) => u.subj === S.subject && (S.year === 13 || u.as));
   const topics = () => ALL_TOPICS.filter((tp) => units().includes(tp.unit));
   const findTopic = (uid, tid) => ALL_TOPICS.find((x) => x.unit.id === uid && x.id === tid);
   const tkey = (tp) => `${tp.unit.id}/${tp.id}`;
@@ -189,6 +192,21 @@
     (sp.fns || []).forEach((fn) => { const a = Math.max(fn.from ?? x0, x0), b = Math.min(fn.to ?? x1, x1), pts = []; for (let i = 0; i <= 300; i++) { const x = a + (b - a) * i / 300; pts.push([x, fn.f(x)]); } s += curve(pts, fn.c, fn.dash); });
     (sp.par || []).forEach((pp) => { const pts = []; for (let i = 0; i <= 240; i++) pts.push(pp.p(pp.t[0] + (pp.t[1] - pp.t[0]) * i / 240)); s += curve(pts, pp.c, pp.dash); });
     s += `</g>`;
+    (sp.comps || []).forEach(([type, a, b, c, d, lab, lc]) => {
+      const X1 = sx(a), Y1 = sy(b), X2 = sx(c), Y2 = sy(d), cx = (X1 + X2) / 2, cy = (Y1 + Y2) / 2, ang = Math.atan2(Y2 - Y1, X2 - X1) * 180 / Math.PI;
+      const ink = "var(--ink)", bg = "var(--bg)";
+      s += `<line x1="${X1}" y1="${Y1}" x2="${X2}" y2="${Y2}" stroke="${ink}" stroke-width="2"/>`;
+      let g = "";
+      if (type === "R") g = `<rect x="-20" y="-8" width="40" height="16" fill="${bg}" stroke="${ink}" stroke-width="2"/>`;
+      else if (type === "cell") g = `<rect x="-7" y="-16" width="14" height="32" fill="${bg}"/><line x1="-5" y1="-15" x2="-5" y2="15" stroke="${ink}" stroke-width="2"/><line x1="5" y1="-8" x2="5" y2="8" stroke="${ink}" stroke-width="4"/>`;
+      else if (type === "C") g = `<rect x="-6" y="-16" width="12" height="32" fill="${bg}"/><line x1="-5" y1="-14" x2="-5" y2="14" stroke="${ink}" stroke-width="2.5"/><line x1="5" y1="-14" x2="5" y2="14" stroke="${ink}" stroke-width="2.5"/>`;
+      else if (type === "lamp") g = `<circle r="13" fill="${bg}" stroke="${ink}" stroke-width="2"/><path d="M-9-9 9 9M9-9-9 9" stroke="${ink}" stroke-width="2"/>`;
+      else if (type === "A" || type === "V") g = `<circle r="14" fill="${bg}" stroke="${ink}" stroke-width="2"/><text y="5" text-anchor="middle" class="lb" fill="${ink}" transform="rotate(${-ang})">${type}</text>`;
+      else if (type === "sw") g = `<rect x="-16" y="-14" width="32" height="18" fill="${bg}"/><circle cx="-14" r="3" fill="${ink}"/><circle cx="14" r="3" fill="${ink}"/><line x1="-14" y1="0" x2="12" y2="-12" stroke="${ink}" stroke-width="2"/>`;
+      else if (type === "diode") g = `<rect x="-12" y="-12" width="24" height="24" fill="${bg}"/><path d="M-9-10 9 0-9 10z" fill="${bg}" stroke="${ink}" stroke-width="2"/><line x1="10" y1="-11" x2="10" y2="11" stroke="${ink}" stroke-width="2.5"/>`;
+      s += `<g transform="translate(${cx},${cy}) rotate(${ang})">${g}</g>`;
+      if (lab) { const nx = -Math.sin(ang * Math.PI / 180), ny = Math.cos(ang * Math.PI / 180), off = type === "A" || type === "V" || type === "lamp" ? 26 : 22; s += `<text x="${cx - nx * off}" y="${cy - ny * off + 4}" class="lb" text-anchor="middle" fill="${col(lc ?? 9)}">${esc(lab)}</text>`; }
+    });
     (sp.lines || []).forEach(([a, b, c, d, cc, kind]) => {
       const X1 = sx(a), Y1 = sy(b), X2 = sx(c), Y2 = sy(d);
       s += `<line x1="${X1}" y1="${Y1}" x2="${X2}" y2="${Y2}" stroke="${col(cc)}" stroke-width="${kind === "thick" ? 7 : 2.4}" stroke-linecap="round" ${kind === "dash" ? 'stroke-dasharray="6 5"' : ""}/>`;
@@ -208,7 +226,7 @@
       : [["home", "#croeso"], ["choose", "#blwyddyn"]];
     $("#tbnav").innerHTML = items.map(([k, h]) => `<a href="${h}" class="${k === active ? "on" : ""}">${N[k]}</a>`).join("");
     const pill = $("#coursepill");
-    if (onboarded()) { pill.hidden = false; pill.innerHTML = `<span class="dot"></span>${esc(L(yearOf().cy && [yearOf().cy[0], yearOf().en[0]]))} · ${esc(subjName(SUBJECTS[0], S.year))}`; }
+    if (onboarded()) { pill.hidden = false; pill.innerHTML = `<span class="dot"></span>${esc(L(yearOf().cy && [yearOf().cy[0], yearOf().en[0]]))} · ${esc(subjName(subjObj(), S.year))}`; }
     else pill.hidden = true;
     $("#lang").textContent = S.lang === "cy" ? "EN" : "CY";
     document.querySelectorAll("[data-i18n]").forEach((e) => e.textContent = t(e.dataset.i18n));
@@ -227,7 +245,7 @@
           <p class="lead">${X.landSub}</p>
           <div class="cta-row">
             ${onboarded()
-              ? `<a class="btn primary lg" href="#cwrs">${esc(t("cont", `${subjName(SUBJECTS[0], S.year)} · ${L([y.cy[0], y.en[0]])}`))} ${I.arrow}</a><a class="btn lg" href="#blwyddyn">${X.change}</a>`
+              ? `<a class="btn primary lg" href="#cwrs">${esc(t("cont", `${subjName(subjObj(), S.year)} · ${L([y.cy[0], y.en[0]])}`))} ${I.arrow}</a><a class="btn lg" href="#blwyddyn">${X.change}</a>`
               : `<a class="btn primary lg" href="#blwyddyn">${X.start} ${I.arrow}</a>`}
           </div>
         </div>
@@ -279,11 +297,11 @@
   function course(tab, focus) {
     const X = TX(), y = yearOf(), nt = nextTopic(), pct = Math.round(coursePct() * 100), ns = nextStepFor(nt) || "ymarfer";
     app.innerHTML = `
-      <div class="crumbs"><a href="#croeso">${X.nav.home}</a><span class="sep">/</span><b>${esc(subjName(SUBJECTS[0], S.year))}</b></div>
+      <div class="crumbs"><a href="#croeso">${X.nav.home}</a><span class="sep">/</span><b>${esc(subjName(subjObj(), S.year))}</b></div>
       <div class="chead">
         <span class="badge">${esc(L([y.cy[1], y.en[1]]))} · ${X.wjec}</span>
-        <span class="icon">∑</span>
-        <div><h1>${esc(subjName(SUBJECTS[0], S.year))}</h1><div class="sub">${esc(L([y.cy[0], y.en[0]]))} · ${topics().length} ${X.topics}</div></div>
+        <span class="icon">${esc(subjObj().m)}</span>
+        <div><h1>${esc(subjName(subjObj(), S.year))}</h1><div class="sub">${esc(L([y.cy[0], y.en[0]]))} · ${topics().length} ${X.topics}</div></div>
         <div class="act"><a class="btn primary" href="#${tkey(nt)}/${ns}">${X.contBtn} ${I.arrow}</a><small class="muted">${X.nextFor} ${esc(L([nt.cy, nt.en]))} · ${X.steps[ns]}</small></div>
       </div>
       <nav class="ctabs">${Object.entries(X.tabs).map(([k, v]) => `<a href="#cwrs/${k}" class="${k === tab ? "on" : ""}">${v}</a>`).join("")}</nav>
@@ -361,7 +379,7 @@
       return `<a class="gstep ${k === step ? "on" : ""} ${ok ? "ok" : ""}" href="#${tkey(tp)}/${k}"><span class="num">${ok ? I.check : n + 1}</span><span><b>${X.steps[k]}</b><small>${d}</small></span></a>`;
     }).join("");
     app.innerHTML = `<div style="--uc:${u.colour}">
-      <div class="crumbs"><a href="#cwrs">${esc(subjName(SUBJECTS[0], S.year))}</a><span class="sep">/</span><a href="#cwrs/gwersi/${tkey(tp)}">${esc(L([u.short.cy, u.short.en]))}</a><span class="sep">/</span><b>${esc(L([tp.cy, tp.en]))}</b></div>
+      <div class="crumbs"><a href="#cwrs">${esc(subjName(subjObj(), S.year))}</a><span class="sep">/</span><a href="#cwrs/gwersi/${tkey(tp)}">${esc(L([u.short.cy, u.short.en]))}</a><span class="sep">/</span><b>${esc(L([tp.cy, tp.en]))}</b></div>
       <div class="tlayout">
         <div>
           <a class="btn plain" href="#cwrs/gwersi/${tkey(tp)}" style="margin-left:-12px">${I.left} ${X.back}</a>
@@ -457,8 +475,11 @@
   }
 
   // ---------- Answer checking ----------
+  const SUP = { "⁰": "0", "¹": "1", "²": "2", "³": "3", "⁴": "4", "⁵": "5", "⁶": "6", "⁷": "7", "⁸": "8", "⁹": "9", "⁻": "-" };
   function num(s) {
-    s = String(s).trim().replace(/[−–]/g, "-").replace(/\s+/g, "").replace(/°$/, "");
+    s = String(s).trim().replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹⁻]/g, (c) => SUP[c]).replace(/[−–]/g, "-").replace(/\s+/g, "").replace(/°$/, "");
+    const sf = s.replace(",", ".").match(/^(-?\d*\.?\d+)(?:[eE]|[x×*·]10\^?)([+-]?\d+)$/);
+    if (sf) return parseFloat(sf[1]) * 10 ** parseInt(sf[2], 10);
     if (/^-?\d+,\d+$/.test(s)) s = s.replace(",", ".");
     const f = s.match(/^(-?\d+(?:\.\d+)?)\/(\d+(?:\.\d+)?)$/);
     if (f) return parseFloat(f[1]) / parseFloat(f[2]);
@@ -504,7 +525,7 @@
         : `<div class="fields">${q.a.map((a, k) => `<div class="field"><label for="f${k}">${md(label(a[0]) || X.answer)}</label><input id="f${k}" inputmode="decimal" autocomplete="off" spellcheck="false"></div>`).join("")}</div>`;
       qhost.innerHTML = `<div class="qcard">
         <span class="marks">${q._topic ? esc(L([q._topic.cy, q._topic.en])) + " · " : ""}${t("marks", q.m)}</span>${mode === "clean" ? `<span class="prove">${X.noHintNow}</span>` : ""}
-        <div class="qtext">${md(L(q.q))}</div>${body}
+        <div class="qtext">${md(L(q.q))}</div>${q.g ? figure(q.g, u ? u.colour : "#4338ca") : ""}${body}${!q.o && q.a.some((a) => { const v = Math.abs(a[1].any ? a[1].any[0] : a[1]); return v !== 0 && (v < 1e-3 || v >= 1e5); }) ? `<p class="hintnote" style="margin:8px 0 0">${X.sfNote}</p>` : ""}
         <div class="qtools">${mode === "clean" ? "" : `<button class="btn" id="hintBtn" type="button">${I.bulb} ${X.hint}</button><span class="hintnote">${X.hintNote}</span>`}</div>
         <div id="hintHost"></div>
         <div class="checkbar"><button class="btn primary wide" id="checkBtn" disabled>${X.check}</button></div></div>`;
@@ -621,8 +642,8 @@
 
   // ---------- Glossary ----------
   function glossary() {
-    const X = TX(), G = window.GLOSSARY || [];
-    app.innerHTML = `<div class="crumbs"><a href="#cwrs">${esc(subjName(SUBJECTS[0], S.year || 13))}</a><span class="sep">/</span><b>${X.gloss}</b></div><h1 style="font-size:2.2rem">${X.gloss}</h1><p class="muted">${X.glossSub}</p>
+    const X = TX(), G = (S.subject === "physics" ? window.GLOSSARY_P : window.GLOSSARY) || [];
+    app.innerHTML = `<div class="crumbs"><a href="#cwrs">${esc(subjName(subjObj(), S.year || 13))}</a><span class="sep">/</span><b>${X.gloss}</b></div><h1 style="font-size:2.2rem">${X.gloss}</h1><p class="muted">${X.glossSub}</p>
       <input class="search" id="q" placeholder="${X.searchWord}" autocomplete="off"><div class="gloss" id="g"></div>`;
     const draw = (f = "") => { f = f.toLowerCase(); $("#g").innerHTML = G.filter((r) => !f || r[0].toLowerCase().includes(f) || r[1].toLowerCase().includes(f)).map((r) => `<div class="term"><b>${esc(S.lang === "cy" ? r[0] : r[1])}</b><span>${esc(S.lang === "cy" ? r[1] : r[0])}</span></div>`).join(""); };
     $("#q").oninput = (e) => draw(e.target.value); draw();
