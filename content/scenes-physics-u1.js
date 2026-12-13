@@ -158,4 +158,21 @@
       show([ti(0)], 2000), show([ti(1)], 400)],
     cap: [R`Dadfeiliad $\beta^-$: mae cwarc $d$ yn troi'n $u$, felly mae'r niwtron yn troi'n broton, gan saethu electron a gwrthniwtrino allan.`, R`$\beta^-$ decay: a $d$ quark turns into a $u$, so the neutron becomes a proton, firing out an electron and an antineutrino.`]
   });
+  // ---------- Static scene diagrams for a few practice questions (no animation) ----------
+  const Q = (id, g) => { for (const u of window.UNITS) for (const t of u.topics) for (const q of t.q) if (q.id === id) q.g = g; };
+  Q("pq-kin-3", {
+    x: [-0.9, 2.2], y: [-0.12, 1.75], equal: 1, axes: 0,
+    scene: [["floor", -0.9, 0, { x2: 2.2 }], ["table", -0.6, 1.2, { w: 0.6, floor: 0 }], ["ball", 0, 1.255, { r: 0.05, c: 4 }]],
+    fns: [{ f: (x) => 1.255 - 9.81 * x * x / 18, from: 0, to: 1.5, dash: 1, c: 2 }],
+    lines: [A(0.02, 1.38, 0.45, 1.38, 1), A(-0.75, 0.6, -0.75, 1.2, 3), A(-0.75, 0.6, -0.75, 0, 3)],
+    txt: [[0.25, 1.48, "3.0 m/s", 1], [-0.3, 0.6, "1.20 m", 9]],
+    cap: [R`Pêl yn rholio oddi ar fwrdd $1.20$ m o uchder.`, R`A ball rolls off a $1.20$ m high table.`]
+  });
+  Q("pq-dyn-2", {
+    x: [0, 10], y: [-0.3, 2.3], equal: 1, axes: 0,
+    scene: [["floor", 0, 0, { x2: 10 }], ["trolley", 2, 0, { w: 1.7, hh: 1.0, m: "2.0 kg" }], ["trolley", 6.6, 0, { w: 1.3, hh: 0.8, c: "#f59e0b", m: "1.0 kg" }]],
+    lines: [A(3.1, 0.55, 4.6, 0.55, 1)],
+    txt: [[3.85, 0.85, "3.0 m/s", 1], [6.6, 1.15, ["llonydd", "at rest"], 3]],
+    cap: [R`Cyn y gwrthdrawiad.`, R`Before the collision.`]
+  });
 })();
