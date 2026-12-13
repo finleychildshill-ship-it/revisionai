@@ -338,3 +338,47 @@ main { max-width: 1120px; margin: 0 auto; padding: 28px clamp(16px, 4vw, 32px) 8
 [hidden] { display: none !important; }
 .gstep .num { position: relative; z-index: 1; }
 .gstep:not(:last-of-type)::after { top: 42px; height: 12px; }
+
+/* Diagrams v2 */
+.graph { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 16px 16px 12px; box-shadow: 0 1px 2px #00000008; }
+.plot .plotbg { fill: light-dark(#fbfbfe, #15172b); }
+.plot .grid { stroke: light-dark(#ececf4, #262944); stroke-width: 1; }
+.plot .tick { stroke: var(--muted); stroke-width: 1.4; }
+.plot .axis { stroke: var(--muted); stroke-width: 1.8; }
+.plot .tk { font: 500 11.5px Inter, sans-serif; fill: var(--muted); }
+.plot .lb { font: 700 13.5px Inter, sans-serif; paint-order: stroke; stroke: var(--card); stroke-width: 5px; stroke-linejoin: round; }
+.plot .halo { stroke: var(--card); }
+.graph figcaption { border-top: 1px solid var(--line); margin-top: 12px; padding-top: 10px; font-size: .9rem; color: var(--muted); text-align: left; }
+
+/* My courses */
+.cgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px; }
+.ccard { position: relative; display: flex; flex-direction: column; gap: 16px; padding: 20px; background: var(--card); border: 1px solid var(--line); border-radius: 18px; box-shadow: var(--shadow); text-decoration: none; }
+.ccard.act { border-color: var(--sc); box-shadow: 0 0 0 3px color-mix(in srgb, var(--sc) 18%, transparent), var(--shadow); }
+.ctag { position: absolute; top: -11px; left: 18px; font-size: .72rem; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; background: var(--sc); color: #fff; padding: 3px 9px; border-radius: 7px; }
+.ctop { display: flex; align-items: center; gap: 14px; }
+.ctop b { display: block; font: 600 1.25rem var(--serif); }
+.ctop small { color: var(--muted); }
+.cicon { display: grid; place-items: center; width: 52px; height: 52px; border-radius: 14px; background: var(--sc); color: #fff; font: 700 1.3rem var(--serif); flex: none; }
+.cprog { display: flex; align-items: center; gap: 10px; }
+.cprog .bar i { background: var(--sc); }
+.cact { display: flex; gap: 8px; margin-top: auto; }
+.cact .btn.primary { flex: 1; }
+.cconfirm p { margin: 0 0 10px; color: var(--muted); font-size: .92rem; }
+.ccard.add { align-items: center; justify-content: center; border-style: dashed; box-shadow: none; color: var(--muted); min-height: 200px; }
+.ccard.add:hover { border-color: var(--brand); color: var(--brand); }
+.ccard.add .plus { font: 400 2.6rem var(--serif); line-height: 1; }
+
+/* Lessons v2 */
+.ptitle { font-size: 1.45rem; margin: 0 0 14px; padding-bottom: 12px; border-bottom: 1px solid var(--line); color: var(--ink); }
+.lbody p { margin: 0 0 10px; }
+.keybox, .symbox { margin-top: 16px; border-radius: 14px; border: 1px solid color-mix(in srgb, var(--brand) 25%, var(--line)); background: var(--brand-soft); overflow: hidden; }
+.khead { font-size: .76rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--brand); padding: 10px 16px 6px; }
+.krow { display: grid; grid-template-columns: minmax(120px, 34%) 1fr; gap: 14px; padding: 10px 16px; border-top: 1px solid color-mix(in srgb, var(--brand) 14%, transparent); }
+.krow b { font-weight: 700; }
+.symbox table { width: 100%; border-collapse: collapse; background: var(--card); }
+.symbox th { text-align: left; font-size: .78rem; color: var(--muted); font-weight: 600; padding: 8px 16px; background: var(--brand-soft); }
+.symbox td { padding: 10px 16px; border-top: 1px solid var(--line); vertical-align: top; }
+.symbox td:first-child { width: 110px; font-size: 1.1rem; white-space: nowrap; }
+.symbox td:last-child { width: 110px; color: var(--muted); }
+@media (max-width: 600px) { .krow { grid-template-columns: 1fr; gap: 2px; } }
+.pg { display: block; height: 12px; } .lbody .katex-display { margin: 10px 0; }

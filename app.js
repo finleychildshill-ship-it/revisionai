@@ -15,7 +15,10 @@
   const T = {
     cy: {
       footer: "Fersiwn prawf. Cwestiynau gwreiddiol yn arddull CBAC. Nid yw'n gysylltiedig â CBAC.",
-      nav: { home: "Hafan", course: "Fy nghwrs", quiz: "Cwis", cards: "Cardiau fflach", gloss: "Geirfa", choose: "Dewis cwrs" },
+      nav: { home: "Hafan", courses: "Fy nghyrsiau", course: "Fy nghwrs", quiz: "Cwis", cards: "Cardiau fflach", gloss: "Geirfa", choose: "Dewis cwrs" },
+      myCourses: "Fy nghyrsiau", myCoursesSub: "Mae dy gynnydd ym mhob cwrs yn cael ei gadw.", addCourse: "Ychwanegu cwrs", open: "Agor", remove: "Tynnu",
+      sure: "Tynnu'r cwrs hwn? Bydd dy gynnydd yn cael ei gadw os wyt ti'n ei ychwanegu eto.", cancel: "Canslo", active: "Cwrs presennol",
+      part: (i, n) => `Rhan ${i} o ${n}`, keyTerms: "Geiriau allweddol", symbols: "Beth mae'r symbolau'n ei olygu", symH: ["Symbol", "Ystyr", "Uned"],
       eyebrow: "Ar gyfer CBAC · Cymraeg yn gyntaf",
       landTitle: R`Adolygu <em>clyfar</em> ar gyfer dy arholiadau CBAC.`,
       landSub: "Gwersi byr sy'n esbonio'r cyfan, cwestiynau arddull arholiad gydag atebion wedi'u gweithio, a chynllun clir ar gyfer pob pwnc.",
@@ -54,7 +57,10 @@
     },
     en: {
       footer: "Test version. Original questions in WJEC style. Not affiliated with WJEC.",
-      nav: { home: "Home", course: "My course", quiz: "Quiz", cards: "Flashcards", gloss: "Glossary", choose: "Choose a course" },
+      nav: { home: "Home", courses: "My courses", course: "My course", quiz: "Quiz", cards: "Flashcards", gloss: "Glossary", choose: "Choose a course" },
+      myCourses: "My courses", myCoursesSub: "Your progress in every course is saved.", addCourse: "Add a course", open: "Open", remove: "Remove",
+      sure: "Remove this course? Your progress is kept if you add it again.", cancel: "Cancel", active: "Current course",
+      part: (i, n) => `Part ${i} of ${n}`, keyTerms: "Key words", symbols: "What the symbols mean", symH: ["Symbol", "Meaning", "Unit"],
       eyebrow: "Built for WJEC · Welsh first",
       landTitle: R`<em>Smarter</em> revision for your WJEC exams.`,
       landSub: "Short lessons that explain everything, exam-style questions with worked answers, and a clear plan for every topic.",
@@ -118,6 +124,7 @@
   const KEY = "wjecmaths.v2";
   const S = Object.assign({ lang: "cy", q: {}, cards: {}, les: {}, sum: {} }, (() => { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch { return {}; } })());
   ["les", "q", "cards", "sum"].forEach((k) => { if (!S[k]) S[k] = {}; });
+  if (!Array.isArray(S.courses)) S.courses = S.year && S.subject ? [{ s: S.subject, y: S.year }] : [];
   const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch {} };
   const TX = () => T[S.lang];
   const t = (k, ...a) => { const v = TX()[k]; return typeof v === "function" ? v(...a) : v; };
@@ -131,7 +138,8 @@
   const ALL_UNITS = window.UNITS || [], LESSONS = window.LESSONS || {}, GRAPHS = window.GRAPHS || {};
   const ALL_TOPICS = [];
   ALL_UNITS.forEach((u) => { if (!u.subj) { u.subj = "maths"; if (u.id === "u1" || u.id === "u2") u.as = true; } u.topics.forEach((tp) => ALL_TOPICS.push(Object.assign(tp, { unit: u }))); });
-  const units = () => ALL_UNITS.filter((u) => u.subj === S.subject && (S.year === 13 || u.as));
+  const unitsFor = (subj, year) => ALL_UNITS.filter((u) => u.subj === subj && (year === 13 || u.as));
+  const units = () => unitsFor(S.subject, S.year);
   const topics = () => ALL_TOPICS.filter((tp) => units().includes(tp.unit));
   const findTopic = (uid, tid) => ALL_TOPICS.find((x) => x.unit.id === uid && x.id === tid);
   const tkey = (tp) => `${tp.unit.id}/${tp.id}`;
@@ -141,7 +149,8 @@
   const cardsConfident = (tp) => tp.c.filter((_, k) => (S.cards[`${tkey(tp)}/${k}`] || 1) >= 2).length;
   const topicPct = (tp) => ((S.les[tkey(tp)] ? 1 : 0) + tp.q.filter(qDone).length) / (1 + tp.q.length);
   const unitPct = (u) => u.topics.reduce((s, tp) => s + topicPct(tp), 0) / u.topics.length;
-  const coursePct = () => { const ts = topics(); return ts.reduce((s, tp) => s + topicPct(tp), 0) / ts.length; };
+  const coursePctFor = (subj, year) => { const ts = unitsFor(subj, year).flatMap((u) => u.topics); return ts.length ? ts.reduce((a, tp) => a + topicPct(tp), 0) / ts.length : 0; };
+  const coursePct = () => coursePctFor(S.subject, S.year);
   const stepDone = (tp, k) => k === "dysgu" ? !!S.les[tkey(tp)] : k === "ymarfer" ? tp.q.every(qDone) : k === "cardiau" ? cardsConfident(tp) === tp.c.length : !!S.sum[tkey(tp)];
   const nextStepFor = (tp) => ["dysgu", "ymarfer", "cardiau", "crynodeb"].find((k) => !stepDone(tp, k));
   const nextTopic = () => topics().find((tp) => topicPct(tp) < 1) || topics()[0];
@@ -150,7 +159,7 @@
   const $ = (s, r = document) => r.querySelector(s);
   const app = $("#app");
   const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
-  const md = (s) => esc(s).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>");
+  const md = (s) => esc(s).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>").replace(/\s*\n\s*\n\s*/g, '<span class="pg"></span>').replace(/\n/g, "<br>");
   function math(el) { if (window.renderMathInElement) renderMathInElement(el, { delimiters: [{ left: "$$", right: "$$", display: true }, { left: "$", right: "$", display: false }], throwOnError: false }); }
   const shuffle = (a) => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = (Math.random() * (i + 1)) | 0; [a[i], a[j]] = [a[j], a[i]]; } return a; };
 
@@ -161,58 +170,76 @@
     if (pi) { const k = Math.round(v / (Math.PI / 2)); if (k === 0) return "0"; return { 1: "π/2", 2: "π", 3: "3π/2", 4: "2π" }[k] || `${k}π/2`; }
     return String(Math.round(v * 1e6) / 1e6).replace("-", "−");
   }
+  // SVG plotter for graphs, force diagrams, ray diagrams and circuits.
   function plot(sp, colour) {
-    const [x0, x1] = sp.x, [y0, y1] = sp.y, pad = 34, W = 520;
-    const H = sp.equal ? Math.round((W - 2 * pad) * (y1 - y0) / (x1 - x0) + 2 * pad) : 300;
+    const [x0, x1] = sp.x, [y0, y1] = sp.y, axes = sp.axes !== 0, pad = axes ? 42 : 18, W = 560;
+    const H = sp.equal ? Math.round((W - 2 * pad) * (y1 - y0) / (x1 - x0) + 2 * pad) : 330;
     const sx = (x) => pad + (x - x0) / (x1 - x0) * (W - 2 * pad), sy = (y) => H - pad - (y - y0) / (y1 - y0) * (H - 2 * pad);
-    const cols = [colour, "#e0334f", "#0284c7", "var(--muted)", "#d99a00"]; cols[9] = "var(--ink)";
-    const col = (c) => cols[c ?? 0] || colour, id = "clip" + (++clipN);
-    let s = `<svg class="plot" viewBox="0 0 ${W} ${H}" role="img"><defs><clipPath id="${id}"><rect x="${pad}" y="${pad - 6}" width="${W - 2 * pad}" height="${H - 2 * pad + 12}"/></clipPath></defs>`;
-    if (sp.axes !== 0) {
+    const id = "p" + (++clipN);
+    const cols = [colour, "#e11d48", "#0284c7", "#64748b", "#d97706"]; cols[9] = "var(--ink)";
+    const ci = (c) => (c ?? 0), col = (c) => cols[ci(c)] || colour;
+    let defs = `<clipPath id="${id}c"><rect x="${pad}" y="${pad - 8}" width="${W - 2 * pad}" height="${H - 2 * pad + 16}"/></clipPath>`;
+    [0, 1, 2, 3, 4, 9].forEach((c) => {
+      defs += `<linearGradient id="${id}g${c}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${cols[c]}" stop-opacity=".42"/><stop offset="1" stop-color="${cols[c]}" stop-opacity=".08"/></linearGradient>`;
+      defs += `<marker id="${id}m${c}" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1 1.5 11 6 1 10.5 3.5 6z" fill="${cols[c]}"/></marker>`;
+    });
+    defs += `<marker id="${id}ax" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path d="M1 1.5 11 6 1 10.5z" fill="var(--muted)"/></marker>`;
+    let s = `<svg class="plot" viewBox="0 0 ${W} ${H}" role="img" font-family="Inter, sans-serif"><defs>${defs}</defs>`;
+    if (axes) {
       const xt = sp.xt || niceStep(x1 - x0), yt = sp.yt || niceStep(y1 - y0);
       const ax = y0 <= 0 && y1 >= 0 ? sy(0) : sy(y0), ay = x0 <= 0 && x1 >= 0 ? sx(0) : sx(x0);
-      for (let v = Math.ceil(x0 / xt) * xt; v <= x1 + 1e-9; v += xt) { s += `<line x1="${sx(v)}" y1="${pad}" x2="${sx(v)}" y2="${H - pad}" class="grid"/>`; if (Math.abs(v) > 1e-9 || ay !== sx(0)) s += `<text x="${sx(v)}" y="${ax + 15}" class="tk" text-anchor="middle">${fmtNum(v, sp.xfmt === "pi")}</text>`; }
-      for (let v = Math.ceil(y0 / yt) * yt; v <= y1 + 1e-9; v += yt) { s += `<line x1="${pad}" y1="${sy(v)}" x2="${W - pad}" y2="${sy(v)}" class="grid"/>`; if (Math.abs(v) > 1e-9) s += `<text x="${ay - 5}" y="${sy(v) + 4}" class="tk" text-anchor="end">${fmtNum(v)}</text>`; }
-      s += `<line x1="${pad}" y1="${ax}" x2="${W - pad}" y2="${ax}" class="axis"/><line x1="${ay}" y1="${pad}" x2="${ay}" y2="${H - pad}" class="axis"/>`;
+      s += `<rect x="${pad}" y="${pad}" width="${W - 2 * pad}" height="${H - 2 * pad}" rx="6" class="plotbg"/>`;
+      for (let v = Math.ceil(x0 / xt) * xt; v <= x1 + 1e-9; v += xt) {
+        s += `<line x1="${sx(v)}" y1="${pad}" x2="${sx(v)}" y2="${H - pad}" class="grid"/>`;
+        if (Math.abs(v) > 1e-9 || ay !== sx(0)) s += `<line x1="${sx(v)}" y1="${ax - 4}" x2="${sx(v)}" y2="${ax + 4}" class="tick"/><text x="${sx(v)}" y="${ax + 18}" class="tk" text-anchor="middle">${fmtNum(v, sp.xfmt === "pi")}</text>`;
+      }
+      for (let v = Math.ceil(y0 / yt) * yt; v <= y1 + 1e-9; v += yt) {
+        s += `<line x1="${pad}" y1="${sy(v)}" x2="${W - pad}" y2="${sy(v)}" class="grid"/>`;
+        if (Math.abs(v) > 1e-9) s += `<line x1="${ay - 4}" y1="${sy(v)}" x2="${ay + 4}" y2="${sy(v)}" class="tick"/><text x="${ay - 8}" y="${sy(v) + 4}" class="tk" text-anchor="end">${fmtNum(v)}</text>`;
+      }
+      s += `<line x1="${pad - 4}" y1="${ax}" x2="${W - pad + 14}" y2="${ax}" class="axis" marker-end="url(#${id}ax)"/><line x1="${ay}" y1="${H - pad + 4}" x2="${ay}" y2="${pad - 14}" class="axis" marker-end="url(#${id}ax)"/>`;
     }
-    s += `<g clip-path="url(#${id})">`;
-    (sp.polys || []).forEach(([pts, c, op]) => { s += `<polygon points="${pts.map(([x, y]) => `${sx(x)},${sy(y)}`).join(" ")}" fill="${col(c)}" fill-opacity="${op ?? 0.2}" stroke="${col(c)}" stroke-width="2"/>`; });
-    (sp.bars || []).forEach(([a, b, h, c]) => { const base = Math.max(0, y0); s += `<rect x="${sx(a)}" y="${sy(h)}" width="${sx(b) - sx(a)}" height="${sy(base) - sy(h)}" rx="3" fill="${col(c)}" fill-opacity=".8"/>`; });
+    s += `<g clip-path="url(#${axes ? id + "c" : ""})">`.replace('url(#)', "none");
+    (sp.polys || []).forEach(([pts, c, op]) => { s += `<polygon points="${pts.map(([x, y]) => `${sx(x)},${sy(y)}`).join(" ")}" fill="${op >= 0.5 ? col(c) : `url(#${id}g${ci(c)})`}" fill-opacity="${op >= 0.5 ? op : 1}" stroke="${col(c)}" stroke-width="2.2" stroke-linejoin="round"/>`; });
+    if (sp.spectrum) { const [a, b, ya, yb] = sp.spectrum, gid = id + "spec", stops = [[380, 270], [440, 240], [490, 190], [530, 120], [580, 58], [620, 25], [700, 0], [750, 0]];
+      s += `<defs><linearGradient id="${gid}" x1="0" x2="1">${stops.map(([l, h]) => `<stop offset="${((l - a) / (b - a)).toFixed(3)}" stop-color="hsl(${h} 90% ${l > 690 || l < 400 ? 30 : 52}%)"/>`).join("")}</linearGradient></defs><rect x="${sx(a)}" y="${sy(yb)}" width="${sx(b) - sx(a)}" height="${sy(ya) - sy(yb)}" rx="6" fill="url(#${gid})"/>`; }
+    (sp.bars || []).forEach(([a, b, h, c]) => { const base = Math.max(0, y0); s += `<rect x="${sx(a) + 1}" y="${sy(h)}" width="${Math.max(1, sx(b) - sx(a) - 2)}" height="${sy(base) - sy(h)}" rx="4" fill="${col(c)}" fill-opacity=".85"/>`; });
     (sp.shade || []).forEach((sh) => {
-      const n = 120, a = sh.from, b = sh.to; let d = "";
+      const n = 140, a = sh.from, b = sh.to; let d = "";
       for (let i = 0; i <= n; i++) { const x = a + (b - a) * i / n; d += `${i ? "L" : "M"}${sx(x)},${sy(sh.f(x))}`; }
       for (let i = n; i >= 0; i--) { const x = a + (b - a) * i / n; d += `L${sx(x)},${sy(sh.g ? sh.g(x) : Math.max(0, y0))}`; }
-      s += `<path d="${d}Z" fill="${col(sh.c)}" fill-opacity=".25"/>`;
+      s += `<path d="${d}Z" fill="url(#${id}g${ci(sh.c)})"/>`;
     });
     const curve = (pts, c, dash) => {
       let d = "", pen = false;
       pts.forEach(([x, y]) => { const ok = Number.isFinite(y) && y > y0 - (y1 - y0) * 2 && y < y1 + (y1 - y0) * 2; if (ok) { d += `${pen ? "L" : "M"}${sx(x).toFixed(1)},${sy(y).toFixed(1)}`; pen = true; } else pen = false; });
-      return `<path d="${d}" fill="none" stroke="${col(c)}" stroke-width="2.6" ${dash ? 'stroke-dasharray="7 6"' : ""} stroke-linecap="round"/>`;
+      return `<path d="${d}" fill="none" class="halo" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><path d="${d}" fill="none" stroke="${col(c)}" stroke-width="3" ${dash ? 'stroke-dasharray="8 7"' : ""} stroke-linecap="round" stroke-linejoin="round"/>`;
     };
-    (sp.fns || []).forEach((fn) => { const a = Math.max(fn.from ?? x0, x0), b = Math.min(fn.to ?? x1, x1), pts = []; for (let i = 0; i <= 300; i++) { const x = a + (b - a) * i / 300; pts.push([x, fn.f(x)]); } s += curve(pts, fn.c, fn.dash); });
-    (sp.par || []).forEach((pp) => { const pts = []; for (let i = 0; i <= 240; i++) pts.push(pp.p(pp.t[0] + (pp.t[1] - pp.t[0]) * i / 240)); s += curve(pts, pp.c, pp.dash); });
+    (sp.fns || []).forEach((fn) => { const a = Math.max(fn.from ?? x0, x0), b = Math.min(fn.to ?? x1, x1), pts = []; for (let i = 0; i <= 360; i++) { const x = a + (b - a) * i / 360; pts.push([x, fn.f(x)]); } s += curve(pts, fn.c, fn.dash); });
+    (sp.par || []).forEach((pp) => { const pts = []; for (let i = 0; i <= 300; i++) pts.push(pp.p(pp.t[0] + (pp.t[1] - pp.t[0]) * i / 300)); s += curve(pts, pp.c, pp.dash); });
     s += `</g>`;
+    // circuit components
     (sp.comps || []).forEach(([type, a, b, c, d, lab, lc]) => {
       const X1 = sx(a), Y1 = sy(b), X2 = sx(c), Y2 = sy(d), cx = (X1 + X2) / 2, cy = (Y1 + Y2) / 2, ang = Math.atan2(Y2 - Y1, X2 - X1) * 180 / Math.PI;
-      const ink = "var(--ink)", bg = "var(--bg)";
-      s += `<line x1="${X1}" y1="${Y1}" x2="${X2}" y2="${Y2}" stroke="${ink}" stroke-width="2"/>`;
+      const ink = "var(--ink)", bg = "var(--card)";
+      s += `<line x1="${X1}" y1="${Y1}" x2="${X2}" y2="${Y2}" stroke="${ink}" stroke-width="2.4" stroke-linecap="round"/>`;
       let g = "";
-      if (type === "R") g = `<rect x="-20" y="-8" width="40" height="16" fill="${bg}" stroke="${ink}" stroke-width="2"/>`;
-      else if (type === "cell") g = `<rect x="-7" y="-16" width="14" height="32" fill="${bg}"/><line x1="-5" y1="-15" x2="-5" y2="15" stroke="${ink}" stroke-width="2"/><line x1="5" y1="-8" x2="5" y2="8" stroke="${ink}" stroke-width="4"/>`;
-      else if (type === "C") g = `<rect x="-6" y="-16" width="12" height="32" fill="${bg}"/><line x1="-5" y1="-14" x2="-5" y2="14" stroke="${ink}" stroke-width="2.5"/><line x1="5" y1="-14" x2="5" y2="14" stroke="${ink}" stroke-width="2.5"/>`;
-      else if (type === "lamp") g = `<circle r="13" fill="${bg}" stroke="${ink}" stroke-width="2"/><path d="M-9-9 9 9M9-9-9 9" stroke="${ink}" stroke-width="2"/>`;
-      else if (type === "A" || type === "V") g = `<circle r="14" fill="${bg}" stroke="${ink}" stroke-width="2"/><text y="5" text-anchor="middle" class="lb" fill="${ink}" transform="rotate(${-ang})">${type}</text>`;
-      else if (type === "sw") g = `<rect x="-16" y="-14" width="32" height="18" fill="${bg}"/><circle cx="-14" r="3" fill="${ink}"/><circle cx="14" r="3" fill="${ink}"/><line x1="-14" y1="0" x2="12" y2="-12" stroke="${ink}" stroke-width="2"/>`;
-      else if (type === "diode") g = `<rect x="-12" y="-12" width="24" height="24" fill="${bg}"/><path d="M-9-10 9 0-9 10z" fill="${bg}" stroke="${ink}" stroke-width="2"/><line x1="10" y1="-11" x2="10" y2="11" stroke="${ink}" stroke-width="2.5"/>`;
+      if (type === "R") g = `<rect x="-24" y="-9" width="48" height="18" rx="3" fill="${bg}" stroke="${ink}" stroke-width="2.4"/>`;
+      else if (type === "cell") g = `<rect x="-8" y="-20" width="16" height="40" fill="${bg}"/><line x1="-6" y1="-18" x2="-6" y2="18" stroke="${ink}" stroke-width="2.4" stroke-linecap="round"/><line x1="6" y1="-9" x2="6" y2="9" stroke="${ink}" stroke-width="5" stroke-linecap="round"/><text x="-13" y="-12" class="tk" text-anchor="middle" transform="rotate(${-ang} -13 -12)">+</text><text x="13" y="-12" class="tk" text-anchor="middle" transform="rotate(${-ang} 13 -12)">−</text>`;
+      else if (type === "C") g = `<rect x="-7" y="-20" width="14" height="40" fill="${bg}"/><line x1="-6" y1="-17" x2="-6" y2="17" stroke="${ink}" stroke-width="3.5" stroke-linecap="round"/><line x1="6" y1="-17" x2="6" y2="17" stroke="${ink}" stroke-width="3.5" stroke-linecap="round"/>`;
+      else if (type === "lamp") g = `<circle r="15" fill="${bg}" stroke="${ink}" stroke-width="2.4"/><path d="M-10.6-10.6 10.6 10.6M10.6-10.6-10.6 10.6" stroke="${ink}" stroke-width="2.2"/>`;
+      else if (type === "A" || type === "V") g = `<circle r="16" fill="var(--brand-soft)" stroke="${ink}" stroke-width="2.4"/><text y="5.5" text-anchor="middle" font-weight="800" font-size="15" fill="${ink}" transform="rotate(${-ang})">${type}</text>`;
+      else if (type === "sw") g = `<rect x="-18" y="-16" width="36" height="20" fill="${bg}"/><circle cx="-15" r="3.5" fill="${ink}"/><circle cx="15" r="3.5" fill="${ink}"/><line x1="-15" y1="0" x2="13" y2="-13" stroke="${ink}" stroke-width="2.4" stroke-linecap="round"/>`;
+      else if (type === "diode") g = `<rect x="-13" y="-13" width="26" height="26" fill="${bg}"/><path d="M-10-11 10 0-10 11z" fill="var(--brand-soft)" stroke="${ink}" stroke-width="2.2" stroke-linejoin="round"/><line x1="11" y1="-12" x2="11" y2="12" stroke="${ink}" stroke-width="2.8"/>`;
       s += `<g transform="translate(${cx},${cy}) rotate(${ang})">${g}</g>`;
-      if (lab) { const nx = -Math.sin(ang * Math.PI / 180), ny = Math.cos(ang * Math.PI / 180), off = type === "A" || type === "V" || type === "lamp" ? 26 : 22; s += `<text x="${cx - nx * off}" y="${cy - ny * off + 4}" class="lb" text-anchor="middle" fill="${col(lc ?? 9)}">${esc(lab)}</text>`; }
+      if (lab) { const nx = -Math.sin(ang * Math.PI / 180), ny = Math.cos(ang * Math.PI / 180), off = type === "A" || type === "V" || type === "lamp" ? 30 : 25; s += `<text x="${cx - nx * off}" y="${cy - ny * off + 5}" class="lb" text-anchor="middle" fill="${col(lc ?? 9)}">${esc(lab)}</text>`; }
     });
     (sp.lines || []).forEach(([a, b, c, d, cc, kind]) => {
       const X1 = sx(a), Y1 = sy(b), X2 = sx(c), Y2 = sy(d);
-      s += `<line x1="${X1}" y1="${Y1}" x2="${X2}" y2="${Y2}" stroke="${col(cc)}" stroke-width="${kind === "thick" ? 7 : 2.4}" stroke-linecap="round" ${kind === "dash" ? 'stroke-dasharray="6 5"' : ""}/>`;
-      if (kind === "arrow") { const ang = Math.atan2(Y2 - Y1, X2 - X1), L2 = 11; s += `<polygon points="${X2},${Y2} ${X2 - L2 * Math.cos(ang - 0.45)},${Y2 - L2 * Math.sin(ang - 0.45)} ${X2 - L2 * Math.cos(ang + 0.45)},${Y2 - L2 * Math.sin(ang + 0.45)}" fill="${col(cc)}"/>`; }
+      if (kind === "thick") s += `<line x1="${X1}" y1="${Y1}" x2="${X2}" y2="${Y2}" stroke="${col(cc)}" stroke-width="9" stroke-linecap="round"/><line x1="${X1}" y1="${Y1 - 2}" x2="${X2}" y2="${Y2 - 2}" stroke="#fff" stroke-opacity=".25" stroke-width="2" stroke-linecap="round"/>`;
+      else s += `<line x1="${X1}" y1="${Y1}" x2="${X2}" y2="${Y2}" stroke="${col(cc)}" stroke-width="${kind === "arrow" ? 3 : 2.4}" stroke-linecap="round" ${kind === "dash" ? 'stroke-dasharray="7 6"' : ""} ${kind === "arrow" ? `marker-end="url(#${id}m${ci(cc)})"` : ""}/>`;
     });
-    (sp.pts || []).forEach(([x, y, lab, c]) => { s += `<circle cx="${sx(x)}" cy="${sy(y)}" r="5" fill="${col(c)}" stroke="var(--card)" stroke-width="2"/>`; if (lab) s += `<text x="${sx(x) + 8}" y="${sy(y) - 9}" class="lb" fill="${col(c)}">${esc(lab)}</text>`; });
+    (sp.pts || []).forEach(([x, y, lab, c]) => { s += `<circle cx="${sx(x)}" cy="${sy(y)}" r="5.5" fill="${col(c)}" stroke="var(--card)" stroke-width="2.5"/>`; if (lab) s += `<text x="${sx(x) + 9}" y="${sy(y) - 10}" class="lb" fill="${col(c)}">${esc(lab)}</text>`; });
     (sp.txt || []).forEach(([x, y, tx, c, anc]) => { s += `<text x="${sx(x)}" y="${sy(y)}" class="lb" text-anchor="${anc || "middle"}" fill="${col(c)}">${esc(tx)}</text>`; });
     return s + `</svg>`;
   }
@@ -222,9 +249,10 @@
   function renderTop(active) {
     const N = TX().nav;
     const items = onboarded()
-      ? [["home", "#croeso"], ["course", "#cwrs"], ["quiz", "#cwrs/cwis"], ["cards", "#cwrs/cardiau"], ["gloss", "#geirfa"]]
+      ? [["home", "#croeso"], ["courses", "#cyrsiau"], ["course", "#cwrs"], ["quiz", "#cwrs/cwis"], ["cards", "#cwrs/cardiau"], ["gloss", "#geirfa"]]
       : [["home", "#croeso"], ["choose", "#blwyddyn"]];
-    $("#tbnav").innerHTML = items.map(([k, h]) => `<a href="${h}" class="${k === active ? "on" : ""}">${N[k]}</a>`).join("");
+    $("#tbnav").innerHTML = items.map(([k, h]) => `<a href="${h}" class="${k === active ? "on" : ""}">${k === "course" && onboarded() ? esc(subjName(subjObj(), S.year)) : N[k]}</a>`).join("");
+    $("#coursepill").setAttribute("href", "#cyrsiau");
     const pill = $("#coursepill");
     if (onboarded()) { pill.hidden = false; pill.innerHTML = `<span class="dot"></span>${esc(L(yearOf().cy && [yearOf().cy[0], yearOf().en[0]]))} · ${esc(subjName(subjObj(), S.year))}`; }
     else pill.hidden = true;
@@ -245,7 +273,7 @@
           <p class="lead">${X.landSub}</p>
           <div class="cta-row">
             ${onboarded()
-              ? `<a class="btn primary lg" href="#cwrs">${esc(t("cont", `${subjName(subjObj(), S.year)} · ${L([y.cy[0], y.en[0]])}`))} ${I.arrow}</a><a class="btn lg" href="#blwyddyn">${X.change}</a>`
+              ? `<a class="btn primary lg" href="#cwrs">${esc(t("cont", `${subjName(subjObj(), S.year)} · ${L([y.cy[0], y.en[0]])}`))} ${I.arrow}</a><a class="btn lg" href="#cyrsiau">${TX().myCourses}</a>`
               : `<a class="btn primary lg" href="#blwyddyn">${X.start} ${I.arrow}</a>`}
           </div>
         </div>
@@ -273,22 +301,54 @@
       <h1>${X.whichYear}</h1>
       <div class="choice-grid">${YEARS.map((y) => { const a = L([y.cy, y.en]); return `<a class="choice ${S.year === y.id ? "sel" : ""}" href="#pwnc" data-y="${y.id}"><span class="big">${y.id}</span><span><b>${esc(a[0])}</b><em>${esc(a[1])}</em><small>${esc(a[2])}</small></span><span class="arrow">${I.right}</span></a>`; }).join("")}</div>
     </section>`;
-    app.querySelectorAll(".choice").forEach((c) => c.addEventListener("click", () => { S.year = +c.dataset.y; save(); }));
+    app.querySelectorAll(".choice").forEach((c) => c.addEventListener("click", () => { S.pickY = +c.dataset.y; save(); }));
   }
   function subjectView() {
-    if (!S.year) { location.hash = "blwyddyn"; return; }
-    const X = TX(), y = yearOf(), any = SUBJECTS.some((s) => s.live && s.live.includes(S.year));
+    if (!S.year && !S.pickY) { location.hash = "blwyddyn"; return; }
+    const PY = S.pickY || S.year, X = TX(), y = YEARS.find((v) => v.id === PY), any = SUBJECTS.some((s) => s.live && s.live.includes(PY));
     app.innerHTML = `<section class="onb">
       <div class="onb-top"><a class="btn plain" href="#blwyddyn">${I.left} ${X.changeYear}</a><span class="dots"><i class="on"></i><i class="on"></i></span><span class="stepl">${t("step", 2)}</span></div>
       <span class="ypill">${esc(L([y.cy[0], y.en[0]]))} · ${esc(L([y.cy[1], y.en[1]]))}</span>
       <h1>${X.whichSubject}</h1>
       ${any ? "" : `<p class="onb-note">${X.noneYet}</p>`}
       <div class="subj-grid">${SUBJECTS.map((s) => {
-        const live = s.live && s.live.includes(S.year);
-        return live ? `<a class="choice" href="#cwrs" data-s="${s.id}"><span class="big" style="background:${s.c};color:#fff">${esc(s.m)}</span><span><b>${esc(subjName(s, S.year))}</b><em>${X.wjec}</em></span><span class="arrow">${I.right}</span></a>`
-          : `<div class="choice off" aria-disabled="true"><span class="big">${esc(s.m)}</span><span><b>${esc(subjName(s, S.year))}</b></span><span class="soon">${X.soon}</span></div>`;
+        const live = s.live && s.live.includes(PY);
+        return live ? `<a class="choice" href="#cwrs" data-s="${s.id}"><span class="big" style="background:${s.c};color:#fff">${esc(s.m)}</span><span><b>${esc(subjName(s, PY))}</b><em>${X.wjec}</em></span><span class="arrow">${I.right}</span></a>`
+          : `<div class="choice off" aria-disabled="true"><span class="big">${esc(s.m)}</span><span><b>${esc(subjName(s, PY))}</b></span><span class="soon">${X.soon}</span></div>`;
       }).join("")}</div></section>`;
-    app.querySelectorAll("a.choice[data-s]").forEach((c) => c.addEventListener("click", () => { S.subject = c.dataset.s; save(); }));
+    app.querySelectorAll("a.choice[data-s]").forEach((c) => c.addEventListener("click", () => {
+      S.subject = c.dataset.s; S.year = PY; delete S.pickY;
+      const ex = S.courses.find((x) => x.s === S.subject);
+      if (ex) ex.y = S.year; else S.courses.push({ s: S.subject, y: S.year });
+      save();
+    }));
+  }
+
+  // ---------- My courses ----------
+  function coursesView() {
+    const X = TX();
+    const yl = (y) => { const o = YEARS.find((v) => v.id === y); return L([o.cy[0], o.en[0]]) + " · " + L([o.cy[1], o.en[1]]); };
+    const cards = S.courses.map((c, i) => {
+      const so = SUBJECTS.find((x) => x.id === c.s), pct = Math.round(coursePctFor(c.s, c.y) * 100), act = c.s === S.subject && c.y === S.year;
+      return `<div class="ccard ${act ? "act" : ""}" style="--sc:${so.c}">
+        ${act ? `<span class="ctag">${X.active}</span>` : ""}
+        <div class="ctop"><span class="cicon">${esc(so.m)}</span><div><b>${esc(subjName(so, c.y))}</b><small>${esc(yl(c.y))}</small></div></div>
+        <div class="cprog"><span class="bar"><i style="width:${pct}%"></i></span><b>${pct}%</b></div>
+        <div class="cact"><a class="btn primary" href="#cwrs" data-open="${i}">${X.open} ${I.arrow}</a><button class="btn plain" data-del="${i}">${X.remove}</button></div>
+        <div class="cconfirm" hidden><p>${X.sure}</p><div class="row-c"><button class="btn bad" data-yes="${i}">${X.remove}</button><button class="btn" data-no="${i}">${X.cancel}</button></div></div>
+      </div>`;
+    }).join("");
+    app.innerHTML = `<div class="crumbs"><a href="#croeso">${X.nav.home}</a><span class="sep">/</span><b>${X.myCourses}</b></div>
+      <h1 style="font-size:clamp(1.9rem,4vw,2.5rem);margin:6px 0 4px">${X.myCourses}</h1><p class="muted" style="margin:0 0 22px">${X.myCoursesSub}</p>
+      <div class="cgrid">${cards}<a class="ccard add" href="#blwyddyn"><span class="plus">+</span><b>${X.addCourse}</b></a></div>`;
+    app.querySelectorAll("[data-open]").forEach((a) => a.addEventListener("click", () => { const c = S.courses[+a.dataset.open]; S.subject = c.s; S.year = c.y; save(); }));
+    app.querySelectorAll("[data-del]").forEach((b) => b.onclick = () => { const card = b.closest(".ccard"); card.querySelector(".cconfirm").hidden = false; card.querySelector(".cact").hidden = true; });
+    app.querySelectorAll("[data-no]").forEach((b) => b.onclick = () => { const card = b.closest(".ccard"); card.querySelector(".cconfirm").hidden = true; card.querySelector(".cact").hidden = false; });
+    app.querySelectorAll("[data-yes]").forEach((b) => b.onclick = () => {
+      const c = S.courses.splice(+b.dataset.yes, 1)[0];
+      if (c && c.s === S.subject && c.y === S.year) { const n = S.courses[0]; S.subject = n ? n.s : null; S.year = n ? n.y : null; }
+      save(); renderTop("courses"); coursesView();
+    });
   }
 
   // ---------- Course page ----------
@@ -323,7 +383,7 @@
           const st = statusOf(tp), p = Math.round(topicPct(tp) * 100), key = tkey(tp);
           const subs = ["dysgu", "ymarfer", "cardiau", "crynodeb"].map((k) => {
             const ok = stepDone(tp, k);
-            const d = k === "dysgu" ? X.stepDesc.dysgu((LESSONS[tp.id] || []).length) : k === "ymarfer" ? X.stepDesc.ymarfer(tp.q.filter(qDone).length, tp.q.length) : k === "cardiau" ? X.stepDesc.cardiau(cardsConfident(tp), tp.c.length) : X.stepDesc.crynodeb();
+            const d = k === "dysgu" ? X.stepDesc.dysgu(lessonSteps(tp).length) : k === "ymarfer" ? X.stepDesc.ymarfer(tp.q.filter(qDone).length, tp.q.length) : k === "cardiau" ? X.stepDesc.cardiau(cardsConfident(tp), tp.c.length) : X.stepDesc.crynodeb();
             return `<a class="sub" href="#${key}/${k}"><span class="chk ${ok ? "ok" : ""}">${ok ? I.check : ""}</span><b>${X.steps[k]}</b><span class="d">${d}</span><span class="go">${I.right}</span></a>`;
           }).join("");
           h += `<details class="trow" data-key="${key}" data-name="${esc((tp.cy + " " + tp.en).toLowerCase())}" ${focus === key ? "open" : ""}>
@@ -375,7 +435,7 @@
     const st = statusOf(tp);
     const guide = () => STEPS.map((k, n) => {
       const ok = stepDone(tp, k);
-      const d = k === "dysgu" ? X.stepDesc.dysgu((LESSONS[tp.id] || []).length) : k === "ymarfer" ? X.stepDesc.ymarfer(tp.q.filter(qDone).length, tp.q.length) : k === "cardiau" ? X.stepDesc.cardiau(cardsConfident(tp), tp.c.length) : X.stepDesc.crynodeb();
+      const d = k === "dysgu" ? X.stepDesc.dysgu(lessonSteps(tp).length) : k === "ymarfer" ? X.stepDesc.ymarfer(tp.q.filter(qDone).length, tp.q.length) : k === "cardiau" ? X.stepDesc.cardiau(cardsConfident(tp), tp.c.length) : X.stepDesc.crynodeb();
       return `<a class="gstep ${k === step ? "on" : ""} ${ok ? "ok" : ""}" href="#${tkey(tp)}/${k}"><span class="num">${ok ? I.check : n + 1}</span><span><b>${X.steps[k]}</b><small>${d}</small></span></a>`;
     }).join("");
     app.innerHTML = `<div style="--uc:${u.colour}">
@@ -419,10 +479,27 @@
   }
 
   // ---------- Lesson ----------
+  function lessonSteps(tp) {
+    const Ls = LESSONS[tp.id];
+    if (!Ls) return tp.n.map((n) => ({ r: n }));
+    if (Ls.parts) return Ls.parts.flatMap((p, pi) => p.steps.map((st, si) => ({ ...st, _p: pi, _pn: Ls.parts.length, _pt: p.t, _first: si === 0 })));
+    return Ls;
+  }
+  function stepBody(st, colour) {
+    const X = TX();
+    let h = "";
+    if (st._first && st._pt) h += `<h2 class="ptitle">${md(L(st._pt))}</h2>`;
+    if (st.r) h += `<div class="lbody">${md(L(st.r))}</div>`;
+    if (st.key) h += `<div class="keybox"><div class="khead">${X.keyTerms}</div>${st.key.map((k) => `<div class="krow"><b>${md(L([k[0], k[1]]))}</b><span>${md(L([k[2], k[3]]))}</span></div>`).join("")}</div>`;
+    if (st.sym) h += `<div class="symbox"><div class="khead">${X.symbols}</div><table><thead><tr>${X.symH.map((x) => `<th>${x}</th>`).join("")}</tr></thead><tbody>${st.sym.map((r) => `<tr><td>${md(r[0])}</td><td>${md(L([r[1], r[2]]))}</td><td>${md(r[3] || "")}</td></tr>`).join("")}</tbody></table></div>`;
+    if (st.g) h += figure(st.g, colour);
+    return h;
+  }
   function lesson(ctx, host) {
     const { tp } = ctx, X = TX();
-    const steps = (LESSONS[tp.id] || tp.n.map((n) => ({ r: n }))).concat([{ end: 1 }]);
-    const graphsAt = (k) => (GRAPHS[tp.id] || []).filter((g) => g.step === k).map((g) => figure(g, tp.unit.colour)).join("");
+    const steps = lessonSteps(tp).concat([{ end: 1 }]);
+    const v2 = !!(LESSONS[tp.id] && LESSONS[tp.id].parts);
+    const graphsAt = (k) => v2 ? "" : (GRAPHS[tp.id] || []).filter((g) => g.step === k).map((g) => figure(g, tp.unit.colour)).join("");
     let i = 0;
     host.innerHTML = `<div class="sbar"><div class="progress"><i style="width:0"></i></div><span class="stepn"></span></div><div id="lhost"></div>`;
     const bar = $(".progress i", host), stepn = $(".stepn", host), lhost = $("#lhost", host);
@@ -430,24 +507,24 @@
     function draw() {
       const st = steps[i];
       bar.style.width = `${(i / (steps.length - 1)) * 100}%`;
-      stepn.textContent = st.end ? "" : t("lessonOf", i + 1, steps.length - 1);
+      stepn.textContent = st.end ? "" : (st._pn ? t("part", st._p + 1, st._pn) + " · " : "") + t("lessonOf", i + 1, steps.length - 1);
       if (st.end) return finish();
       const fig = graphsAt(i);
       let h = `<div class="lcard">`;
-      if (st.r) h += `<div class="lbody">${md(L(st.r))}</div>${fig}<div class="lfoot"><button class="btn primary" id="lnext">${X.keepGoing} ${I.arrow}</button></div>`;
+      if (!st.ex && !st.mc) h += `${stepBody(st, tp.unit.colour)}${fig}<div class="lfoot"><button class="btn primary" id="lnext">${X.keepGoing} ${I.arrow}</button></div>`;
       else if (st.ex) {
         const s = Array.isArray(st.s[0]) && st.s.length === 2 && Array.isArray(st.s[1]) ? L(st.s) : st.s;
-        h += `<div class="ltag">${X.worked}</div><div class="lbody">${md(L(st.ex))}</div>${fig}<ol class="lsteps">${s.map((x) => `<li hidden>${md(L(x))}</li>`).join("")}</ol>
+        h += `${st._first && st._pt ? `<h2 class="ptitle">${md(L(st._pt))}</h2>` : ""}<div class="ltag">${X.worked}</div><div class="lbody">${md(L(st.ex))}</div>${st.g ? figure(st.g, tp.unit.colour) : ""}${fig}<ol class="lsteps">${s.map((x) => `<li hidden>${md(L(x))}</li>`).join("")}</ol>
           <div class="lfoot"><button class="btn primary" id="lnext">${X.nextStep}</button></div>`;
       } else if (st.mc) {
         const order = shuffle(st.o.map((_, k) => k));
-        h += `<div class="ltag">${X.quick}</div><div class="lbody">${md(L(st.mc))}</div>${fig}<div class="opts">${order.map((k) => `<button class="opt" data-k="${k}">${md(L(st.o[k]))}</button>`).join("")}</div>
+        h += `${st._first && st._pt ? `<h2 class="ptitle">${md(L(st._pt))}</h2>` : ""}<div class="ltag">${X.quick}</div><div class="lbody">${md(L(st.mc))}</div>${st.g ? figure(st.g, tp.unit.colour) : ""}${fig}<div class="opts">${order.map((k) => `<button class="opt" data-k="${k}">${md(L(st.o[k]))}</button>`).join("")}</div>
           <div class="why" hidden></div><div class="lfoot"><button class="btn primary" id="lnext" disabled>${X.keepGoing} ${I.arrow}</button></div>`;
       }
       lhost.innerHTML = h + `</div>`;
       math(lhost);
       const nb = $("#lnext", lhost);
-      if (st.r) nb.onclick = go;
+      if (!st.ex && !st.mc) nb.onclick = go;
       if (st.ex) {
         const items = [...lhost.querySelectorAll(".lsteps li")];
         nb.onclick = () => { const hd = items.find((x) => x.hidden); if (hd) hd.hidden = false; if (!items.some((x) => x.hidden)) { nb.innerHTML = `${X.keepGoing} ${I.arrow}`; nb.onclick = go; } };
@@ -657,8 +734,10 @@
     const [a, b, c, d] = h.split("/");
     if (h === "" || h === "croeso") { renderTop("home"); return landing(); }
     if (h === "blwyddyn") { renderTop("choose"); return yearView(); }
-    if (h === "pwnc") { renderTop("choose"); return subjectView(); }
+    if (h === "pwnc") { if (!S.pickY && !S.year) { location.hash = "#blwyddyn"; return; } renderTop("choose"); return subjectView(); }
+    if (h === "cyrsiau" && S.courses.length) { renderTop("courses"); return coursesView(); }
     if (!onboarded()) { history.replaceState(null, "", "#croeso"); renderTop("home"); return landing(); }
+    if (h === "cyrsiau") { renderTop("courses"); return coursesView(); }
     if (h === "geirfa") { renderTop("gloss"); return glossary(); }
     if (a === "cwrs") {
       const tab = ["gwersi", "cwis", "cardiau", "papurau"].includes(b) ? b : "gwersi";
@@ -666,6 +745,7 @@
       return course(tab, c && d ? `${c}/${d}` : null);
     }
     const tp = a && b && findTopic(a, b);
+    if (tp && tp.unit.subj !== S.subject) { const c0 = S.courses.find((x) => x.s === tp.unit.subj); S.subject = tp.unit.subj; if (c0) S.year = c0.y; else { S.year = S.year || 13; S.courses.push({ s: S.subject, y: S.year }); } save(); }
     if (tp) { renderTop("course"); return topicView(tp, STEPS.includes(c) ? c : (nextStepFor(tp) || "ymarfer")); }
     renderTop("course"); course("gwersi");
   }
