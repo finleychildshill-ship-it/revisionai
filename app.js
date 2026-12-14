@@ -443,7 +443,7 @@
     let s = `<svg class="plot${sp.scene ? " scene" : ""}${sp.dark ? " dark" : ""}" viewBox="0 0 ${W} ${H}" role="img" font-family="Inter, sans-serif"${sp.anim ? ` data-pid="${id}"` : ""}><defs>${defs}${sdefs}</defs>`;
     if (axes) {
       const xt = sp.xt || niceStep(x1 - x0), yt = sp.yt || niceStep(y1 - y0);
-      const ax = y0 <= 0 && y1 >= 0 ? sy(0) : sy(y0), ay = x0 <= 0 && x1 >= 0 ? sx(0) : sx(x0);
+      const ax = y0 <= 0 && y1 >= 0 ? sy(0) : sy(y0), ay = !sp.yleft && x0 <= 0 && x1 >= 0 ? sx(0) : sx(x0);
       s += `<rect x="${pad}" y="${pad}" width="${W - 2 * pad}" height="${H - 2 * pad}" rx="6" class="plotbg"/>`;
       for (let v = Math.ceil(x0 / xt) * xt; v <= x1 + 1e-9; v += xt) {
         s += `<line x1="${sx(v)}" y1="${pad}" x2="${sx(v)}" y2="${H - pad}" class="grid"/>`;
