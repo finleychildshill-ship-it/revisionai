@@ -212,3 +212,50 @@ h1 { letter-spacing: -.04em; }
 .mdtab { border-collapse: collapse; font-size: .92rem; min-width: 100%; }
 .mdtab th, .mdtab td { border: 1px solid var(--line); padding: 7px 10px; text-align: left; vertical-align: top; }
 .mdtab th { background: var(--bg2, #f4f4f1); font-weight: 600; }
+
+/* ---------- Ymarfer intro and the end-of-practice squares ---------- */
+.pintro { border: 1px solid var(--line); border-left: 4px solid var(--accent); border-radius: 12px; padding: 14px 16px; margin: 0 0 18px; background: var(--card); }
+.pintro b { display: block; margin-bottom: 4px; } .pintro p { margin: 0; color: var(--muted); font-size: .94rem; }
+.moreafter { margin-top: 22px; padding: 20px; border: 1px solid var(--line); border-radius: 16px; background: var(--card); text-align: left; }
+.moreafter h3 { margin: 0 0 2px; } .moreafter > p { margin: 0 0 14px; font-size: .92rem; }
+.moregrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; }
+.moresq { display: flex; flex-direction: column; gap: 6px; padding: 18px; min-height: 120px; border: 1px solid var(--line); border-radius: 14px; text-decoration: none; color: var(--ink); background: var(--bg); transition: border-color .15s, transform .15s; }
+.moresq:hover { border-color: var(--accent); transform: translateY(-2px); }
+.moresq svg { width: 26px; height: 26px; color: var(--accent-ink); }
+.moresq b { font-size: 1.05rem; margin-top: auto; } .moresq small { color: var(--muted); font-size: .85rem; }
+.morenext { display: inline-flex; align-items: center; gap: 8px; margin-top: 14px; font-weight: 600; color: var(--ink); text-decoration: none; font-size: .92rem; }
+.morenext svg { width: 16px; height: 16px; } .morenext:hover { color: var(--accent-ink); }
+
+/* ---------- Flashcards area ---------- */
+.fcstats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 16px; }
+.fcstats > div { border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; background: var(--card); }
+.fcstats b { display: block; font-size: 1.5rem; } .fcstats small { color: var(--muted); font-size: .82rem; }
+.fctopics { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 8px; margin-top: 14px; }
+.fctopic { display: flex; align-items: center; gap: 10px; padding: 11px 13px; border: 1px solid var(--line); border-radius: 10px; background: var(--card); color: var(--ink); font: inherit; text-align: left; cursor: pointer; }
+.fctopic:hover { border-color: var(--uc); }
+.fctopic .u-dot, .fctag .u-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--uc); flex: none; }
+.fctopic .tn { flex: 1; font-size: .9rem; font-weight: 500; }
+.fctopic .mini { width: 60px; height: 6px; border-radius: 99px; background: var(--bg2); overflow: hidden; flex: none; }
+.fctopic .mini i { display: block; height: 100%; }
+.fctopic small { color: var(--muted); font-size: .8rem; min-width: 34px; text-align: right; }
+.fcarea .chip.fc-no.on { background: #fde8ea; border-color: #f3b4bc; color: #8e1b2a; }
+.fcarea .chip.fc-close.on { background: #fff3dc; border-color: #f2cf8c; color: #7a4a06; }
+.deck .deckhead { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+.fctag { display: inline-flex; align-items: center; gap: 6px; font-weight: 500; color: var(--ink); font-size: .85rem; }
+.deckbar { height: 5px; border-radius: 99px; background: var(--bg2); overflow: hidden; margin-top: 10px; }
+.deckbar i { display: block; height: 100%; background: var(--accent); transition: width .3s; }
+.bankrun .flip .inner { min-height: 260px; }
+.bankrun .face { overflow: auto; }
+.bankrun .face.back { font-size: 1.05rem; font-weight: 500; line-height: 1.5; }
+.bankrun .face small.fchint { top: auto; bottom: 14px; left: 0; right: 0; text-align: center; }
+.fcrate { display: grid; gap: 10px; }
+.fcrate > span { font-weight: 600; }
+.btn.mid { background: #f59e0b; border-color: #f59e0b; color: #fff; }
+@media (max-width: 600px) { .fcstats b { font-size: 1.25rem; } .moresq { min-height: 100px; } .fcrate .row { gap: 8px; } .fcrate .btn { padding-left: 8px; padding-right: 8px; font-size: .88rem; } }
+
+/* ---------- Practical scenario inside a bank question ---------- */
+.qpre { border: 1px solid var(--line); border-radius: 12px; background: var(--bg); padding: 12px 14px; margin: 0 0 12px; font-size: .92rem; }
+.qpre summary { cursor: pointer; font-weight: 600; }
+.qpre ol { margin: 8px 0 0; padding-left: 20px; } .qpre p { margin: 8px 0 0; }
+.qsvg { margin: 10px 0; overflow-x: auto; } .qsvg svg { width: 100%; max-width: 600px; height: auto; display: block; }
+.fcarea .chip { white-space: nowrap; }

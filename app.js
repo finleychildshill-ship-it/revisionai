@@ -6,7 +6,7 @@
   const I = {
     book: svg(`<path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5M8 7h7"/>`), pen: svg(`<path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13 7l4 4"/>`), chart: svg(`<path d="M4 20V4M4 20h16"/><path d="M8 16v-4M12 16V8M16 16v-6"/>`), flask: svg(`<path d="M9 3h6M10 3v6L4.5 18.5A1.7 1.7 0 0 0 6 21h12a1.7 1.7 0 0 0 1.5-2.5L14 9V3"/><path d="M7 15h10"/>`),
     check: svg(`<path d="m5 12.5 4.5 4.5L19 7.5"/>`), cross: svg(`<path d="M6 6l12 12M18 6 6 18"/>`),
-    list: svg(`<path d="M4 6h16M4 12h16M4 18h10"/>`), left: svg(`<path d="M15 5l-7 7 7 7"/>`), right: svg(`<path d="M9 5l7 7-7 7"/>`), arrow: svg(`<path d="M5 12h14M13 6l6 6-6 6"/>`),
+    list: svg(`<path d="M4 6h16M4 12h16M4 18h10"/>`), cards: svg(`<rect x="3" y="7" width="13" height="13" rx="2"/><path d="M8 4h11a2 2 0 0 1 2 2v11"/>`), left: svg(`<path d="M15 5l-7 7 7 7"/>`), right: svg(`<path d="M9 5l7 7-7 7"/>`), arrow: svg(`<path d="M5 12h14M13 6l6 6-6 6"/>`),
     bulb: svg(`<path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/>`),
     search: svg(`<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>`), retry: svg(`<path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 4v4h4"/>`),
     star: svg(`<path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/>`), expand: svg(`<path d="m7 9 5 5 5-5"/>`)
@@ -25,7 +25,7 @@
       landSub: "Gwersi byr sy'n esbonio'r cyfan, cwestiynau arddull arholiad gydag atebion wedi'u gweithio, a chynllun clir ar gyfer pob pwnc.",
       start: "Dechrau arni", cont: (c) => `Parhau â ${c}`, change: "Newid cwrs",
       howTitle: "Sut mae'n gweithio", howSub: "Mae pob pwnc yn dilyn yr un tri cham, felly rwyt ti bob amser yn gwybod beth i'w wneud nesaf.",
-      how: [["Dysgu", "Gwers fer gam wrth gam, gydag enghreifftiau wedi'u datrys a graffiau."], ["Ymarfer", "Cwestiynau arddull arholiad, o'r hawsaf i'r anoddaf, wedi'u marcio'n syth."], ["Gweld dy gynnydd", "Dy gryfderau a beth i weithio arno, o bob cwestiwn rwyt ti wedi'i ateb. Cardiau fflach a chrynodeb i gadw'r cyfan yn dy ben tan yr arholiad."]],
+      how: [["Dysgu", "Gwers fer gam wrth gam, gydag enghreifftiau wedi'u datrys a graffiau."], ["Ymarfer", "Cwestiynau arddull arholiad, o'r hawsaf i'r anoddaf, wedi'u marcio'n syth."], ["Gweld dy gynnydd", "Dy gryfderau a beth i weithio arno, o bob cwestiwn rwyt ti wedi'i ateb. Cardiau fflach i gadw'r diffiniadau a'r hafaliadau yn dy ben tan yr arholiad."]],
       subjTitle: "Pynciau", subjSub: "Mathemateg a Ffiseg Safon Uwch sydd ar gael nawr. Mwy yn dod yn fuan.",
       landTitle2: "Adolygu CBAC, yn Gymraeg yn gyntaf.", landSub2: "Gwersi clir, cwestiynau arddull arholiad a gwaith ymarferol ar gyfer Ffiseg a Mathemateg Safon Uwch, gydag adborth sy'n dangos beth i'w wella.",
       mk: { phys: "Ffiseg · Gwers", physT: "Graffiau mudiant", maths: "Mathemateg · Ymarfer", fb: "Cywir. Graddiant y graff $v$–$t$ yw'r cyflymiad.", prog: "Cryf", progT: "Cinemateg", weak: "I weithio arno", weakT: "Moment" },
@@ -35,7 +35,7 @@
       soon: "Yn fuan", noneYet: "Does dim pynciau ar gael ar gyfer y flwyddyn hon eto. Mae Mathemateg a Ffiseg Safon Uwch ar gael ym mlynyddoedd 12 a 13.",
       sfNote: "Ffurf safonol: teipiwch 3.2e-4 neu 3.2×10^-4.",
       banner: "Fersiwn prawf: Ffiseg a Mathemateg Safon Uwch CBAC, yn Gymraeg yn gyntaf.",
-      learnSub: "Pob pwnc yn y cwrs, uned wrth uned. Dewiswch bwnc i ddysgu ac yna ymarfer.", pathLearn: "Dysgu", pathLearnSub: "Deall cysyniadau, hafaliadau ac egwyddorion ffisegol.", pathPrac: "Ymarfer", pathPracSub: "Cymhwyso eich gwybodaeth drwy gwestiynau ac enghreifftiau wedi'u gweithio.", pathProg: "Fy nghynnydd", pathProgSub: "Gweld eich dealltwriaeth, perfformiad fesul pwnc a meysydd i'w gwella.", pathExp: "Ffiseg ymarferol", pathExpSub: "Senarios arbrofol: cyfarpar, data, ansicrwydd a gwerthuso.", pathNext: (t) => `Nesaf: ${t}`, pathBank: (n) => `${n} cwestiwn yn y banc`, pathDone: (p) => `${p}% o'r cwrs wedi'i gwblhau`,
+      learnSub: "Pob pwnc yn y cwrs, uned wrth uned. Dewiswch bwnc i ddysgu ac yna ymarfer.", pathLearn: "Dysgu", pathLearnSub: "Deall cysyniadau, hafaliadau ac egwyddorion ffisegol.", pathPrac: "Banc cwestiynau", pathPracSub: "Cwestiynau arddull arholiad ar bob pwnc, gan gynnwys data a diagramau.", pathProg: "Fy nghynnydd", pathProgSub: "Gweld eich dealltwriaeth, perfformiad fesul pwnc a meysydd i'w gwella.", pathExp: "Ffiseg ymarferol", pathExpSub: "Senarios arbrofol: cyfarpar, data, ansicrwydd a gwerthuso.", pathNext: (t) => `Nesaf: ${t}`, pathBank: (n) => `${n} cwestiwn yn y banc`, pathDone: (p) => `${p}% o'r cwrs wedi'i gwblhau`,
       pracTitle: "Ffiseg ymarferol", pracSub: "Senarios arbrofol yn arddull ymarferion penodol CBAC: darllenwch y dull a'r data, yna atebwch gwestiynau ar ddadansoddi, ansicrwydd a gwerthuso.", pracAim: "Nod", pracApp: "Cyfarpar", pracMethod: "Dull", pracData: "Canlyniadau", pracStart: "Dadansoddi'r canlyniadau", pracQs: (n) => `${n} cwestiwn`, pracDone: "Wedi'i gwblhau", pracBack: "Pob arbrawf", pracNote: "Dyma senarios gwreiddiol, nid papurau CBAC. Nid yw'r rhestr yn cwmpasu pob ymarferiad penodol eto.",
       bankKind: "Math o gwestiwn", wPh: "Ysgrifennwch eich ateb mewn brawddegau llawn…", wNote: "Ateb ysgrifenedig: byddwch chi'n ei farcio eich hun yn erbyn y cynllun marcio.", msH: "Cynllun marcio", msSub: (n) => `Ticiwch bob pwynt sydd yn eich ateb chi. Mae angen ${n} i gael marciau llawn.`, msDone: "Marcio fy ateb", msScore: (n, t) => `Rydych chi wedi cynnwys ${n} o ${t} pwynt.`, model: "Ateb enghreifftiol",
       courseName: "Mathemateg", wjec: "CBAC", tabs: { gwersi: "Gwersi", banc: "Banc cwestiynau", ymarferol: "Ffiseg ymarferol", cwis: "Cwis", cardiau: "Cardiau fflach", papurau: "Papurau ymarfer" },
@@ -46,6 +46,13 @@
       overall: "Cynnydd cyffredinol", searchPh: "Chwilio am bwnc", expandAll: "Agor y cyfan", collapseAll: "Cau'r cyfan", contBtn: "Parhau", nextFor: "Nesaf:",
       topics: "pwnc", topicN: (n) => `Pwnc ${n}`, mastered: "Wedi'i feistroli", inprog: "Ar y gweill", notStarted: "Heb ddechrau",
       steps: { dysgu: "Dysgu", ymarfer: "Ymarfer", cardiau: "Cardiau fflach", crynodeb: "Crynodeb" },
+      pIntroT: "Ymarfer dan arweiniad", pIntro: "Chwe chwestiwn i roi'r hyn rydych newydd ei ddysgu ar waith, o'r hawsaf i'r anoddaf. Mae awgrym ar gael os ydych yn sownd, a datrysiad wedi'i weithio ar ôl pob ateb.",
+      moreTitle: "Eisiau mwy?", moreSub: "Mae'r ddau wedi'u hidlo i'r pwnc hwn yn barod.", moreBank: (n) => `${n} cwestiwn arddull arholiad`, moreCards: (n) => `${n} cerdyn i'w cofio`,
+      fcSub: "Diffiniadau, deddfau, hafaliadau ac unedau. Mae'r cardiau rydych yn eu gwybod yn dod yn ôl yn llai aml.", fcPathSub: "Diffiniadau, deddfau a hafaliadau i'w cofio, gydag ailadrodd bylchog.", fcPathMeta: (n, d) => d ? `${n} cerdyn · ${d} i'w hadolygu heddiw` : `${n} cerdyn`, fcLinkSub: (a, b) => `${a}/${b} yn gwybod`,
+      fcSt: { new: "Newydd", no: "Ddim yn gwybod", close: "Bron", know: "Gwybod" }, fcStatus: "Statws", fcTotal: "cerdyn", fcDueN: "i'w hadolygu heddiw", fcKnownN: "yn gwybod",
+      fcCount: (n) => `${n} cerdyn yn cyfateb`, fcStart: (n) => `Dechrau (${n})`, fcAllBtn: "Pob un", fcNone: "Dim cardiau'n cyfateb i'r hidlwyr hyn.", fcHint: "Mae pob statws ymlaen: cliciwch un i'w dynnu allan.",
+      fcFlip: "Tapiwch i droi'r cerdyn", fcQ: "Sut aeth hi?", fcNo: "Ddim yn gwybod", fcClose: "Bron", fcKnow: "Gwybod", fcOf: (i, n) => `Cerdyn ${i} o ${n}`, fcDone: "Sesiwn wedi'i gorffen", fcBack: "Yn ôl i'r cardiau", fcAgain: "Sesiwn arall",
+      fcRes: (a, b, c) => `${a} yn gwybod · ${b} bron · ${c} ddim eto`, fcNoNote: "Bydd y cardiau na wyddoch yn dod yn ôl ar ddiwedd y sesiwn.",
       stepDesc: { dysgu: (n) => n > 1 ? `${n} nodyn` : "Un nodyn", ymarfer: (a, b) => `${a}/${b} wedi'u meistroli`, cardiau: (a, b) => `${a}/${b} cerdyn yn hyderus`, crynodeb: () => "Y pethau i'w cofio" },
       inTopic: "Yn y pwnc hwn", prevT: "Blaenorol", nextT: "Nesaf",
       sec: { stats: "Ystadegaeth · Statistics", mech: "Mecaneg · Mechanics", de: "Hafaliadau differol · Differential equations", opt: "Opsiynau: dewis un · Options: choose one" },
@@ -84,7 +91,7 @@
       landSub: "Short lessons that explain everything, exam-style questions with worked answers, and a clear plan for every topic.",
       start: "Get started", cont: (c) => `Continue ${c}`, change: "Change course",
       howTitle: "How it works", howSub: "Every topic follows the same three steps, so you always know what to do next.",
-      how: [["Learn", "A short step-by-step lesson, with worked examples and graphs."], ["Practise", "Exam-style questions, easiest first, marked instantly."], ["Track progress", "See your strengths and what to work on, with flashcards and summaries to keep it all in your head."]],
+      how: [["Learn", "A short step-by-step lesson, with worked examples and graphs."], ["Practise", "Exam-style questions, easiest first, marked instantly."], ["Track progress", "See your strengths and what to work on, with flashcards to keep the definitions and equations in your head."]],
       subjTitle: "Subjects", subjSub: "A level Maths and Physics are available now. More coming soon.",
       landTitle2: "WJEC revision, Welsh first.", landSub2: "Clear lessons, exam-style questions and practical work for A level Physics and Maths, with feedback that shows you what to improve.",
       mk: { phys: "Physics · Lesson", physT: "Motion graphs", maths: "Maths · Practise", fb: "Correct. The gradient of the $v$–$t$ graph is the acceleration.", prog: "Strong", progT: "Kinematics", weak: "Work on", weakT: "Moments" },
@@ -94,7 +101,7 @@
       soon: "Coming soon", noneYet: "There are no subjects for this year yet. A level Maths and Physics are available in Years 12 and 13.",
       sfNote: "Standard form: type 3.2e-4 or 3.2×10^-4.",
       banner: "Test version: WJEC A level Physics and Maths, Welsh first.",
-      learnSub: "Every topic in the course, unit by unit. Pick a topic to learn it, then practise it.", pathLearn: "Learn", pathLearnSub: "Understand concepts, equations and physical principles.", pathPrac: "Practise", pathPracSub: "Apply your knowledge through questions and worked examples.", pathProg: "My progress", pathProgSub: "See your understanding, topic performance and areas to improve.", pathExp: "Practical physics", pathExpSub: "Experimental scenarios: apparatus, data, uncertainties and evaluation.", pathNext: (t) => `Next: ${t}`, pathBank: (n) => `${n} questions in the bank`, pathDone: (p) => `${p}% of the course complete`,
+      learnSub: "Every topic in the course, unit by unit. Pick a topic to learn it, then practise it.", pathLearn: "Learn", pathLearnSub: "Understand concepts, equations and physical principles.", pathPrac: "Question bank", pathPracSub: "Exam-style questions on every topic, including data and diagrams.", pathProg: "My progress", pathProgSub: "See your understanding, topic performance and areas to improve.", pathExp: "Practical physics", pathExpSub: "Experimental scenarios: apparatus, data, uncertainties and evaluation.", pathNext: (t) => `Next: ${t}`, pathBank: (n) => `${n} questions in the bank`, pathDone: (p) => `${p}% of the course complete`,
       pracTitle: "Practical physics", pracSub: "Experimental scenarios in the style of WJEC specified practicals: read the method and the data, then answer questions on analysis, uncertainties and evaluation.", pracAim: "Aim", pracApp: "Apparatus", pracMethod: "Method", pracData: "Results", pracStart: "Analyse the results", pracQs: (n) => `${n} questions`, pracDone: "Completed", pracBack: "All experiments", pracNote: "These are original scenarios, not WJEC papers. The list does not yet cover every specified practical.",
       bankKind: "Question type", wPh: "Write your answer in full sentences…", wNote: "Written answer: you will mark it yourself against the mark scheme.", msH: "Mark scheme", msSub: (n) => `Tick each point that is in your answer. You need ${n} for full marks.`, msDone: "Mark my answer", msScore: (n, t) => `You included ${n} of ${t} points.`, model: "Model answer",
       courseName: "Mathematics", wjec: "WJEC", tabs: { gwersi: "Lessons", banc: "Question bank", ymarferol: "Practical physics", cwis: "Quiz", cardiau: "Flashcards", papurau: "Practice papers" },
@@ -105,6 +112,13 @@
       overall: "Overall progress", searchPh: "Search topics", expandAll: "Expand all", collapseAll: "Collapse all", contBtn: "Continue", nextFor: "Next:",
       topics: "topics", topicN: (n) => `Topic ${n}`, mastered: "Mastered", inprog: "In progress", notStarted: "Not started",
       steps: { dysgu: "Learn", ymarfer: "Practise", cardiau: "Flashcards", crynodeb: "Summary" },
+      pIntroT: "Guided practice", pIntro: "Six questions to put what you've just learned to work, easiest first. A hint is there if you get stuck, and a worked solution after every answer.",
+      moreTitle: "Want more?", moreSub: "Both are already filtered to this topic.", moreBank: (n) => `${n} exam-style questions`, moreCards: (n) => `${n} cards to learn`,
+      fcSub: "Definitions, laws, equations and units. Cards you know come back less often.", fcPathSub: "Definitions, laws and equations to memorise, with spaced repetition.", fcPathMeta: (n, d) => d ? `${n} cards · ${d} due today` : `${n} cards`, fcLinkSub: (a, b) => `${a}/${b} known`,
+      fcSt: { new: "New", no: "Don't know", close: "Nearly", know: "Know" }, fcStatus: "Status", fcTotal: "cards", fcDueN: "due today", fcKnownN: "known",
+      fcCount: (n) => `${n} matching cards`, fcStart: (n) => `Start (${n})`, fcAllBtn: "All of them", fcNone: "No cards match these filters.", fcHint: "Every status is on: click one to take it out.",
+      fcFlip: "Tap to flip the card", fcQ: "How did it go?", fcNo: "Don't know", fcClose: "Nearly", fcKnow: "Know", fcOf: (i, n) => `Card ${i} of ${n}`, fcDone: "Session finished", fcBack: "Back to the cards", fcAgain: "Another session",
+      fcRes: (a, b, c) => `${a} known · ${b} nearly · ${c} not yet`, fcNoNote: "Cards you don't know come back at the end of the session.",
       stepDesc: { dysgu: (n) => n > 1 ? `${n} notes` : "One note", ymarfer: (a, b) => `${a}/${b} mastered`, cardiau: (a, b) => `${a}/${b} cards confident`, crynodeb: () => "The things to remember" },
       inTopic: "In this topic", prevT: "Previous", nextT: "Next",
       sec: { stats: "Ystadegaeth · Statistics", mech: "Mecaneg · Mechanics", de: "Hafaliadau differol · Differential equations", opt: "Opsiynau: dewis un · Options: choose one" },
@@ -181,15 +195,22 @@
 
   // ---------- Progress ----------
   const qDone = (q) => { const r = S.q[q.id]; return !!r && (r.clean ?? r.correct) > 0; };
-  const cardsConfident = (tp) => tp.c.filter((_, k) => (S.cards[`${tkey(tp)}/${k}`] || 1) >= 2).length;
+  // Flashcards: S.fc[key] = { b: box 0–5, due: day number, r: last rating (0 don't know, 1 nearly, 2 know) }.
+  const today = () => Math.floor(Date.now() / 864e5);
+  const fcKey = (tp, k) => `${tkey(tp)}/${k}`;
+  const fcRec = (key) => (S.fc || {})[key];
+  const fcDue = (key) => { const r = fcRec(key); return !!r && r.due <= today(); };
+  const fcStatus = (key) => { const r = fcRec(key); return !r ? "new" : ["no", "close", "know"][r.r]; };
+  const fcKnown = (tp) => tp.c.filter((_, k) => fcStatus(fcKey(tp, k)) === "know").length;
+  const allCards = () => units().flatMap((u) => u.topics.flatMap((tp) => tp.c.map((c, k) => ({ c, k, tp, u, key: fcKey(tp, k) }))));
   // Course % = learning (lessons + guided practice). Strengths/weaknesses use every answer, including the bank (see topicStats).
   const corePct = (tp) => ((S.les[tkey(tp)] ? 1 : 0) + tp.q.filter(qDone).length) / (1 + tp.q.length);
   const topicPct = corePct;
   const unitPct = (u) => u.topics.reduce((s, tp) => s + topicPct(tp), 0) / u.topics.length;
   const coursePctFor = (subj, year) => { const ts = unitsFor(subj, year).flatMap((u) => u.topics); return ts.length ? ts.reduce((a, tp) => a + topicPct(tp), 0) / ts.length : 0; };
   const coursePct = () => coursePctFor(S.subject, S.year);
-  const stepDone = (tp, k) => k === "dysgu" ? !!S.les[tkey(tp)] : k === "ymarfer" ? tp.q.every(qDone) : k === "cardiau" ? cardsConfident(tp) === tp.c.length : !!S.sum[tkey(tp)];
-  const nextStepFor = (tp) => ["dysgu", "ymarfer", "cardiau", "crynodeb"].find((k) => !stepDone(tp, k));
+  const stepDone = (tp, k) => k === "dysgu" ? !!S.les[tkey(tp)] : tp.q.every(qDone);
+  const nextStepFor = (tp) => ["dysgu", "ymarfer"].find((k) => !stepDone(tp, k));
   const nextTopic = () => topics().find((tp) => corePct(tp) < 1) || topics()[0];
 
   // ---------- DOM helpers ----------
@@ -233,7 +254,7 @@
     if (S.lang !== "cy" || !root || !root.querySelectorAll) return;
     const { map, re } = termList(), seen = new Set();
     root.querySelectorAll(".gt").forEach((x) => seen.add(x.dataset.k));
-    const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, { acceptNode: (n) => n.nodeValue.trim().length > 3 && !n.parentElement.closest(".katex, button, a, label, input, select, textarea, option, .gt, .gpop, svg, code, h1, .show") ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT });
+    const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, { acceptNode: (n) => n.nodeValue.trim().length > 3 && !n.parentElement.closest(".katex, button, a, label, summary, input, select, textarea, option, .gt, .gpop, svg, code, h1, .show") ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT });
     const nodes = []; while (walker.nextNode()) nodes.push(walker.currentNode);
     nodes.forEach((n) => {
       const t = n.nodeValue; re.lastIndex = 0; let m, last = 0, frag = null;
@@ -675,44 +696,10 @@
   function statusOf(tp) { const p = corePct(tp); return p >= 1 ? "ok" : topicPct(tp) > 0 ? "wip" : ""; }
   function pathCard(nt, ns, pct) {
     const X = TX(), nBank = units().reduce((n, u) => n + u.topics.reduce((m, tp) => m + bankItems(tp.id).length, 0), 0);
+    const fcAll = allCards(), nCards = fcAll.length, nDue = fcAll.filter((e) => fcDue(e.key)).length;
     const row = (href, ic, t, sub, meta) => `<a href="${href}"><span class="ci">${ic}</span><span><b>${t}</b><small>${sub}</small>${meta ? `<span class="meta">${meta}</span>` : ""}</span><span class="go">${I.right}</span></a>`;
-    return `<div class="cpath">${row("#cwrs/gwersi", I.book, X.pathLearn, X.pathLearnSub, X.pathNext(esc(L([nt.cy, nt.en]))))}${row("#cwrs/banc", I.pen, X.pathPrac, X.pathPracSub, X.pathBank(nBank))}${pracs().length ? row("#cwrs/ymarferol", I.flask, X.pathExp, X.pathExpSub, "") : ""}${row("#cynnydd", I.chart, X.pathProg, X.pathProgSub, X.pathDone(pct))}</div>`;
+    return `<div class="cpath">${row("#cwrs/gwersi", I.book, X.pathLearn, X.pathLearnSub, X.pathNext(esc(L([nt.cy, nt.en]))))}${row("#cwrs/banc", I.pen, X.pathPrac, X.pathPracSub, X.pathBank(nBank))}${nCards ? row("#cwrs/cardiau", I.cards, X.tabs.cardiau, X.fcPathSub, X.fcPathMeta(nCards, nDue)) : ""}${row("#cynnydd", I.chart, X.pathProg, X.pathProgSub, X.pathDone(pct))}</div>`;
   }
-  const pracs = () => S.subject === "physics" ? (window.PRACTICALS || []).filter((p) => units().some((u) => u.id === p.unit)) : [];
-  function practicalTab(pane, focus) {
-    const X = TX(), P = pracs();
-    const recOk = (p) => p.qs.every((q, n) => { const r = S.bank[`prac~${p.id}~${n}`]; return r && r.lastOk; });
-    const uname = (id) => { const u = units().find((x) => x.id === id); return u ? L([u.short.cy, u.short.en]) : ""; };
-    const list = () => {
-      pane.innerHTML = `<div class="bank"><div class="bhead"><div><h2>${X.pracTitle}</h2><p class="muted">${X.pracSub}</p></div></div>
-        <div class="pracs">${P.map((p, i) => `<button class="prac" data-i="${i}"><small>${esc(uname(p.unit))}</small><b>${esc(L(p.t))}</b><small>${esc(L(p.sum))}</small><span class="pskills">${p.skills.map((s) => `<span>${md(L(s))}</span>`).join("")}</span>${recOk(p) ? `<span class="pst">${I.check} ${X.pracDone}</span>` : `<small>${X.pracQs(p.qs.length)}</small>`}</button>`).join("")}</div>
-        <p class="muted" style="font-size:.85rem;margin-top:16px">${X.pracNote}</p></div>`;
-      math(pane);
-      pane.querySelectorAll(".prac").forEach((b) => b.onclick = () => open(P[+b.dataset.i]));
-    };
-    const open = (p) => {
-      const u = units().find((x) => x.id === p.unit);
-      pane.innerHTML = `<div class="pview"><button class="btn plain" id="pBack">${I.left} ${X.pracBack}</button>
-        <article class="lcard"><h2 class="ntitle">${esc(L(p.t))}</h2>
-          <section class="nsec"><h3 class="nh"><span class="nn">01</span><span class="nd">—</span>${X.pracAim}</h3><div class="lbody">${md(L(p.aim))}</div></section>
-          <section class="nsec"><h3 class="nh"><span class="nn">02</span><span class="nd">—</span>${X.pracApp}</h3><div class="apparatus">${p.app}</div></section>
-          <section class="nsec"><h3 class="nh"><span class="nn">03</span><span class="nd">—</span>${X.pracMethod}</h3><ol class="pmethod">${p.method.map((m) => `<li>${md(L(m))}</li>`).join("")}</ol></section>
-          <section class="nsec"><h3 class="nh"><span class="nn">04</span><span class="nd">—</span>${X.pracData}</h3>${dataTable(p.tbl)}</section>
-          <div class="pfoot"><button class="btn primary" id="pGo">${X.pracStart} ${I.arrow}</button></div></article><div id="prun"></div></div>`;
-      math(pane);
-      $("#pBack").onclick = list;
-      $("#pGo").onclick = () => {
-        const qs = p.qs.map((q, n) => Object.assign({}, q, { id: `prac~${p.id}~${n}`, _bank: 1, ty: q.ty || kindOf(q), _unit: u, _subj: "physics", _topic: { cy: p.t[0], en: p.t[1] },
-          q: [`${q.q[0]}`, `${q.q[1]}`], a: q.a ? q.a.map((a) => [a[0], a[1], a[2] ?? Math.abs(a[1]) * 0.006]) : q.a }));
-        $("#pGo").closest(".pfoot").remove();
-        session(qs, $("#prun"), null, { onDone: () => open(p) });
-        $("#prun").scrollIntoView({ behavior: "smooth", block: "start" });
-      };
-    };
-    const f = focus && P.find((p) => p.id === focus);
-    f ? open(f) : list();
-  }
-  // Sub-page header: one way back (to the subject hub) and a clear title.
   function subHead(title, sub, back = "#cwrs", backLabel) {
     return `<div class="shead"><a class="back" href="${back}">${I.left} ${esc(backLabel || subjName(subjObj(), S.year))}</a><h1>${title}</h1>${sub ? `<p>${sub}</p>` : ""}</div>`;
   }
@@ -726,11 +713,11 @@
         ${pathCard(nt, ns, pct)}</div>`;
       return;
     }
-    const heads = { gwersi: [X.pathLearn, X.learnSub], banc: [X.pathPrac, X.pathPracSub], ymarferol: [X.pathExp, X.pracSub] };
+    const heads = { gwersi: [X.pathLearn, X.learnSub], banc: [X.pathPrac, X.pathPracSub], cardiau: [X.tabs.cardiau, X.fcSub] };
     app.innerHTML = `${subHead(...heads[tab])}<div id="cpane"></div>`;
     const pane = $("#cpane");
     if (tab === "banc") return bankTab(pane);
-    if (tab === "ymarferol") return practicalTab(pane, focus);
+    if (tab === "cardiau") return cardsArea(pane);
     let n = 0, h = `<a class="controw" href="#${tkey(nt)}/${ns}"><span><small>${X.contBtn}</small><b>${esc(L([nt.cy, nt.en]))}</b></span><span class="sp"></span><span class="go">${X.steps[ns]} ${I.arrow}</span></a>
       <div class="tools"><label class="search-wrap">${I.search}<input id="tsearch" placeholder="${X.searchPh}" autocomplete="off"></label></div>`;
     units().forEach((u) => {
@@ -758,37 +745,15 @@
     if (focus) { const el = pane.querySelector(`.trow2[data-key="${focus}"]`); if (el) { requestAnimationFrame(() => el.scrollIntoView({ block: "center" })); el.classList.add("flash"); } }
   }
 
-  function quizTab(pane) {
-    const X = TX();
-    pane.innerHTML = `<div class="nextup" style="margin:0 0 16px"><div><b>${X.quizTitle}</b><br><span class="muted">${X.quizSub}</span></div>
-      <div class="row-c">${[5, 10, 20].map((n) => `<button class="btn ${n === 10 ? "primary" : ""}" data-n="${n}">${X.quizN(n)}</button>`).join("")}</div></div><div id="qz"></div>`;
-    pane.querySelectorAll("[data-n]").forEach((b) => b.onclick = () => {
-      const all = topics().flatMap((tp) => tp.q.map((q) => ({ ...q, _unit: tp.unit, _topic: tp })));
-      const score = (q) => (qDone(q) ? 1 : 0) + Math.random() * 0.9;
-      pane.querySelector(".nextup").remove();
-      session(all.sort((a, b) => score(a) - score(b)).slice(0, +b.dataset.n), $("#qz", pane), null);
-    });
-  }
-  function cardsTab(pane) {
-    const X = TX();
-    let h = `<p class="muted" style="margin-top:0">${X.cardsSub}</p>`;
-    units().forEach((u) => {
-      h += `<div class="unit-title" style="--uc:${u.colour};margin-top:18px"><span class="u-dot"></span><h2>${esc(L([u.cy, u.en]))}</h2></div><div class="cardlist">`;
-      u.topics.forEach((tp) => { h += `<a class="cardlink" style="--uc:${u.colour}" href="#${tkey(tp)}/cardiau"><span class="u-dot"></span>${esc(L([tp.cy, tp.en]))}<small>${cardsConfident(tp)}/${tp.c.length}</small></a>`; });
-      h += `</div>`;
-    });
-    pane.innerHTML = h;
-  }
-
   // ---------- Topic page ----------
-  const STEPS = ["dysgu", "ymarfer", "cardiau", "crynodeb"];
+  const STEPS = ["dysgu", "ymarfer"];
   function topicView(tp, step) {
     const X = TX(), u = tp.unit, list = topics(), i = list.indexOf(tp), prev = list[i - 1], next = list[i + 1];
     S.lastTopic = tkey(tp); save();
     const st = statusOf(tp);
     const guide = () => STEPS.map((k, n) => {
       const ok = stepDone(tp, k);
-      const d = k === "dysgu" ? X.stepDesc.dysgu(lessonParts(tp).length) : k === "ymarfer" ? X.stepDesc.ymarfer(tp.q.filter(qDone).length, tp.q.length) : k === "cardiau" ? X.stepDesc.cardiau(cardsConfident(tp), tp.c.length) : X.stepDesc.crynodeb();
+      const d = k === "dysgu" ? X.stepDesc.dysgu(lessonParts(tp).length) : X.stepDesc.ymarfer(tp.q.filter(qDone).length, tp.q.length);
       return `<a class="gstep ${k === step ? "on" : ""} ${ok ? "ok" : ""}" href="#${tkey(tp)}/${k}"><span class="num">${ok ? I.check : n + 1}</span><span><b>${X.steps[k]}</b><small>${d}</small></span></a>`;
     }).join("");
     app.innerHTML = `<div style="--uc:${u.colour}">
@@ -801,10 +766,12 @@
           <div class="panel" id="pane"></div>
         </div>
         <aside class="guide"><h3>${X.inTopic}</h3><div id="gsteps">${guide()}</div>
+          ${tp.c.length ? `<a class="gbank" href="#cwrs/cardiau" id="gcards">${I.cards} <span><b>${X.tabs.cardiau}</b><small>${X.fcLinkSub(fcKnown(tp), tp.c.length)}</small></span></a>` : ""}
           ${bankItems(tp.id).length ? `<a class="gbank" href="#cwrs/banc" id="gbank">${I.list} <span><b>${X.bankLink}</b><small>${X.bankLinkSub(bankItems(tp.id).length, (() => { let t = 0, c = 0; bankItems(tp.id).forEach((it) => { const r = S.bank[it.id]; if (r) { t += r.tries; c += r.correct; } }); return t ? Math.round(c / t * 100) : null; })())}</small></span></a>` : ""}
           <div class="gnav">${prev ? `<a class="btn" href="#${tkey(prev)}">${I.left} ${X.prevT}</a>` : ""}${next ? `<a class="btn" href="#${tkey(next)}">${X.nextT} ${I.right}</a>` : ""}</div></aside>
       </div></div>`;
-    const gb = $("#gbank"); if (gb) gb.onclick = () => { S.bf = Object.assign(S.bf || {}, { unit: tp.unit.id, topic: tp.id }); bankSeen = false; save(); };
+    const gb = $("#gbank"); if (gb) gb.onclick = () => toBank(tp);
+    const gc = $("#gcards"); if (gc) gc.onclick = () => toCards(tp);
     const refreshGuide = () => {
       const g = $("#gsteps"); if (g) g.innerHTML = guide();
       const m = $(".mstate"), s2 = statusOf(tp);
@@ -814,22 +781,23 @@
     const ctx = { tp, refreshGuide, nextLink: (cur) => nextLink(tp, cur) };
     if (step === "dysgu") lesson(ctx, pane);
     else if (step === "ymarfer") practise(ctx, pane);
-    else if (step === "cardiau") deck(ctx, pane);
-    else summary(ctx, pane);
+    else practise(ctx, pane);
   }
+  // Pre-filtered jumps from a topic into the subject-wide bank and flashcards.
+  const toBank = (tp) => { S.bf = Object.assign(S.bf || {}, { unit: tp.unit.id, topic: tp.id }); bankSeen = false; save(); };
+  const toCards = (tp) => { S.ff = { unit: tp.unit.id, topic: tp.id }; fcSeen = false; save(); };
   function nextLink(tp, cur) {
     const X = TX(), idx = STEPS.indexOf(cur), list = topics(), nt = list[list.indexOf(tp) + 1];
+    if (cur === "ymarfer") {
+      const nb = bankItems(tp.id).length, nc = tp.c.length;
+      return `<div class="moreafter"><h3>${X.moreTitle}</h3><p class="muted">${X.moreSub}</p><div class="moregrid">
+        ${nb ? `<a class="moresq" href="#cwrs/banc" data-jump="bank">${I.list}<b>${X.tabs.banc}</b><small>${X.moreBank(nb)}</small></a>` : ""}
+        ${nc ? `<a class="moresq" href="#cwrs/cardiau" data-jump="cards">${I.cards}<b>${X.tabs.cardiau}</b><small>${X.moreCards(nc)}</small></a>` : ""}</div>
+        ${nt ? `<a class="morenext" href="#${tkey(nt)}">${X.nextT}: ${esc(L([nt.cy, nt.en]))} ${I.arrow}</a>` : ""}</div>`;
+    }
     if (idx < STEPS.length - 1) { const k = STEPS[idx + 1]; return `<div class="nextup"><div><small>${X.nextUp}</small><b>${X.steps[k]}</b></div><a class="btn primary" href="#${tkey(tp)}/${k}">${X.steps[k]} ${I.arrow}</a></div>`; }
     if (nt) return `<div class="nextup"><div><small>${X.nextUp}</small><b>${esc(L([nt.cy, nt.en]))}</b></div><a class="btn primary" href="#${tkey(nt)}">${X.nextT} ${I.arrow}</a></div>`;
     return "";
-  }
-
-  function summary(ctx, pane) {
-    const { tp } = ctx, X = TX();
-    S.sum[tkey(tp)] = 1; save(); ctx.refreshGuide();
-    const gs = (GRAPHS[tp.id] || []).map((g) => figure(g, tp.unit.colour)).join("");
-    pane.innerHTML = `${gs ? `<div class="graphs-row">${gs}</div>` : ""}<div class="notes">${tp.n.map((n, i) => `<div class="note"><span class="num">${i + 1}</span><div>${md(L(n))}</div></div>`).join("")}</div>${ctx.nextLink("crynodeb")}`;
-    math(pane);
   }
 
   // ---------- Lesson ----------
@@ -1161,8 +1129,8 @@
   const bankRec = (id) => (S.bank[id] || (S.bank[id] = { tries: 0, correct: 0 }));
   const DIFF = [null, ["Sylfaen", "Foundation"], ["Canolig", "Standard"], ["Heriol", "Challenging"]];
   // Question type: recall (know it), apply (use it in a calculation), eval (interpret data, evaluate, explain).
-  const KIND = { recall: ["Cofio", "Recall"], apply: ["Cymhwyso", "Application"], eval: ["Gwerthuso", "Evaluation"] };
-  const kindOf = (it) => it.ty || (it.w || it.tbl ? "eval" : it.gen ? "apply" : "recall");
+  const KIND = { recall: ["Cofio", "Recall"], apply: ["Cymhwyso", "Application"], data: ["Data a diagramau", "Data and diagrams"], eval: ["Gwerthuso", "Evaluation"] };
+  const kindOf = (it) => it.ty || (it.tbl || it.g || it.pre ? "data" : it.w ? "eval" : it.gen ? "apply" : "recall");
   // Data table in a question or practical: { h: [header…], r: [[cell…]…] }; cells and headers may be [cy, en].
   const dataTable = (t) => t ? `<div class="dtable"><table><thead><tr>${t.h.map((h) => `<th>${md(L(h))}</th>`).join("")}</tr></thead><tbody>${t.r.map((row) => `<tr>${row.map((c) => `<td>${md(L(Array.isArray(c) ? c : String(c)))}</td>`).join("")}</tr>`).join("")}</tbody></table></div>` : "";
 
@@ -1221,7 +1189,7 @@
   function bankTab(pane) {
     const X = TX(), F = (S.bf = S.bf || { unit: "all", topic: "all" });
     // Level, type and status are toggles that all start switched on: everything shows, and a click takes that group out.
-    const ALLF = { diff: [1, 2, 3], kinds: ["recall", "apply", "eval"], st: ["new", "wrong", "ok"] };
+    const ALLF = { diff: [1, 2, 3], kinds: ["recall", "apply", "data", "eval"], st: ["new", "wrong", "ok"] };
     const resetToggles = () => Object.keys(ALLF).forEach((k) => F[k] = ALLF[k].slice());
     if (!bankSeen) { resetToggles(); bankSeen = true; }
     Object.keys(ALLF).forEach((k) => { if (!Array.isArray(F[k]) || !F[k].length) F[k] = ALLF[k].slice(); });
@@ -1286,12 +1254,13 @@
   // hint-free correct answers count towards mastering the topic. A first wrong answer gives the hint and one retry.
   function practise(ctx, pane) {
     const { tp } = ctx, X = TX();
-    pane.innerHTML = (S.les[tkey(tp)] ? "" : `<div class="nextup" style="margin:0 0 16px;background:var(--warn-bg)"><span>${X.learnFirst}</span><a class="btn" href="#${tkey(tp)}/dysgu">${X.steps.dysgu} ${I.arrow}</a></div>`) + `<div id="sess"></div>`;
+    pane.innerHTML = (S.les[tkey(tp)] ? "" : `<div class="nextup" style="margin:0 0 16px;background:var(--warn-bg)"><span>${X.learnFirst}</span><a class="btn" href="#${tkey(tp)}/dysgu">${X.steps.dysgu} ${I.arrow}</a></div>`)
+      + `<div class="pintro"><b>${X.pIntroT}</b><p>${X.pIntro}</p></div><div id="sess"></div>`;
     const ordered = tp.q.map((q, i) => [q, i]).sort((a, b) => a[0].m - b[0].m || a[1] - b[1]).map((x) => x[0]);
     // Guided practice: the topic's core questions, then extra questions from the bank (easier first) with fresh numbers each time.
     const seed = (S.bankRuns = (S.bankRuns || 0) + 1) * 7919; save();
     const extra = bankItems(tp.id).filter((it) => (it.d || 2) <= 2).sort((a, b) => (a.d || 2) - (b.d || 2));
-    const picks = helpers(seed).shuffle(extra).slice(0, 6).sort((a, b) => (a.d || 2) - (b.d || 2)).map((it, k) => Object.assign(instance(it, seed + k * 17), { _subj: tp.unit.subj }));
+    const picks = helpers(seed).shuffle(extra).slice(0, Math.max(0, 6 - tp.q.length)).sort((a, b) => (a.d || 2) - (b.d || 2)).map((it, k) => Object.assign(instance(it, seed + k * 17), { _subj: tp.unit.subj }));
     session(ordered.map((q) => Object.assign(q, { _subj: tp.unit.subj })).concat(picks), $("#sess", pane), ctx);
   }
 
@@ -1320,7 +1289,7 @@
       qno++; window.__curQ = q;
       qhost.innerHTML = `<div class="qcard">
         <div class="qhead"><span class="qnum">${X.qWord} ${qno}</span>${q._topic ? `<span class="qtopic">${esc(L([q._topic.cy, q._topic.en]))}</span>` : ""}${mode === "clean" && !exam ? `<span class="prove">${X.noHintNow}</span>` : ""}${q.d ? `<span class="qdiff d${q.d}">${L(DIFF[q.d])}</span>` : ""}${q.ty ? `<span class="qkind k-${q.ty}">${L(KIND[q.ty])}</span>` : ""}${q._bank && q.gen !== undefined ? "" : ""}<span class="qmarks">[${q.m}]</span></div>
-        <div class="qtext">${md(L(q.q))}</div>${q.g ? figure(q.g, u ? u.colour : "#4338ca") : ""}${dataTable(q.tbl)}${body}${!q.o && !q.w && q.a.some((a) => { const v = Math.abs(a[1].any ? a[1].any[0] : a[1]); return v !== 0 && (v < 1e-3 || v >= 1e5); }) ? `<p class="hintnote" style="margin:8px 0 0">${X.sfNote}</p>` : ""}
+        ${q.pre ? `<details class="qpre" open><summary>${L(q.pre.t)}</summary>${q.pre.aim ? `<p>${md(L(q.pre.aim))}</p>` : ""}${q.pre.svg ? `<div class="qsvg">${q.pre.svg}</div>` : ""}${q.pre.m ? `<ol>${q.pre.m.map((x) => `<li>${md(L(x))}</li>`).join("")}</ol>` : ""}</details>` : ""}<div class="qtext">${md(L(q.q))}</div>${q.g ? figure(q.g, u ? u.colour : "#4338ca") : ""}${dataTable(q.tbl)}${body}${!q.o && !q.w && q.a.some((a) => { const v = Math.abs(a[1].any ? a[1].any[0] : a[1]); return v !== 0 && (v < 1e-3 || v >= 1e5); }) ? `<p class="hintnote" style="margin:8px 0 0">${X.sfNote}</p>` : ""}
         <div id="hintHost"></div><div id="fb"></div>
         <div class="qfoot">${mode === "clean" || exam || !q.h ? "" : `<button class="btn ghost" id="hintBtn" type="button" title="${esc(X.hintNote)}">${I.bulb} ${X.hint}</button>`}<span class="sp"></span><button class="btn primary" id="checkBtn" disabled>${X.check}</button></div>
         ${mode === "clean" || exam || !q.h ? "" : `<p class="hintnote qnote">${X.hintNote}</p>`}</div>`;
@@ -1418,33 +1387,87 @@
     show();
   }
 
-  // ---------- Flashcards ----------
-  function deck(ctx, host) {
-    const { tp } = ctx, X = TX(), key = (k) => `${tkey(tp)}/${k}`;
-    const order = tp.c.map((c, k) => k).sort((a, b) => (S.cards[key(a)] || 1) - (S.cards[key(b)] || 1));
+  // ---------- Flashcards (subject-wide, with spaced repetition) ----------
+  let fcSeen = false;
+  const FC_GAP = [0, 1, 3, 7, 14, 30];
+  function cardsArea(pane) {
+    const X = TX(), F = (S.ff = S.ff || { unit: "all", topic: "all" }), ALLST = ["new", "no", "close", "know"];
+    if (!fcSeen || !Array.isArray(F.st) || !F.st.length) { F.st = ALLST.slice(); fcSeen = true; }
+    const all = allCards();
+    const filtered = () => all.filter((e) => (F.unit === "all" || e.u.id === F.unit) && (F.topic === "all" || e.tp.id === F.topic) && F.st.includes(fcStatus(e.key)));
+    // Due cards first (lowest box first), then new cards in course order, then the rest.
+    const ordered = (list) => { const t = today(), rank = (e) => { const r = fcRec(e.key); return !r ? 1 : r.due <= t ? 0 : 2; };
+      return list.map((e, i) => [e, i]).sort((a, b) => rank(a[0]) - rank(b[0]) || ((fcRec(a[0].key) || {}).b || 0) - ((fcRec(b[0].key) || {}).b || 0) || a[1] - b[1]).map((x) => x[0]); };
+    const unitOpts = `<option value="all">${X.bankAllUnits}</option>` + units().map((u) => `<option value="${u.id}"${F.unit === u.id ? " selected" : ""}>${esc(L([u.cy, u.en]).replace(/:.*/, ""))}</option>`).join("");
+    const topicOpts = () => `<option value="all">${X.bankAllTopics}</option>` + units().filter((u) => F.unit === "all" || u.id === F.unit).flatMap((u) => u.topics).filter((tp) => tp.c.length).map((tp) => `<option value="${tp.id}"${F.topic === tp.id ? " selected" : ""}>${esc(L([tp.cy, tp.en]))}</option>`).join("");
+    const nDue = all.filter((e) => fcDue(e.key)).length, nKnow = all.filter((e) => fcStatus(e.key) === "know").length;
+    pane.innerHTML = `<div class="bank fcarea">
+      <div class="fcstats"><div><b>${all.length}</b><small>${X.fcTotal}</small></div><div><b>${nDue}</b><small>${X.fcDueN}</small></div><div><b>${nKnow}</b><small>${X.fcKnownN}</small></div></div>
+      <div class="bfilters">
+        <label><span>${X.bankUnit}</span><select id="cU">${unitOpts}</select></label>
+        <label><span>${X.bankTopic}</span><select id="cT">${topicOpts()}</select></label>
+        <div class="fgroup"><span>${X.fcStatus}</span><div class="chips">${ALLST.map((v) => `<button type="button" class="chip tog fc-${v}${F.st.includes(v) ? " on" : ""}" data-v="${v}" aria-pressed="${F.st.includes(v)}">${I.check}<span>${X.fcSt[v]}</span></button>`).join("")}</div></div>
+        <p class="fhint">${X.fcHint} <button type="button" class="linkbtn" id="cReset">${X.bankReset}</button></p>
+      </div>
+      <div class="bbar"><span id="ccount" class="muted"></span><span class="sp"></span><button class="btn" id="cAll">${X.fcAllBtn}</button><button class="btn primary" id="cStart"></button></div>
+      <div id="ctopics" class="fctopics"></div></div>`;
+    const draw = () => {
+      const list = filtered(), n = Math.min(20, list.length);
+      $("#ccount").textContent = X.fcCount(list.length);
+      $("#cStart").innerHTML = `${X.fcStart(n)} ${I.arrow}`; $("#cStart").disabled = $("#cAll").disabled = !list.length;
+      const by = new Map(); list.forEach((e) => { if (!by.has(e.tp)) by.set(e.tp, []); by.get(e.tp).push(e); });
+      $("#ctopics").innerHTML = list.length ? [...by].map(([tp, es]) => { const k = es.filter((e) => fcStatus(e.key) === "know").length;
+        return `<button class="fctopic" style="--uc:${tp.unit.colour}" data-t="${tp.id}" data-u="${tp.unit.id}"><span class="u-dot"></span><span class="tn">${esc(L([tp.cy, tp.en]))}</span><span class="mini"><i style="width:${Math.round(k / es.length * 100)}%"></i></span><small>${k}/${es.length}</small></button>`; }).join("")
+        : `<div class="empty"><h3>${X.fcNone}</h3></div>`;
+      pane.querySelectorAll(".fctopic").forEach((b) => b.onclick = () => { F.unit = b.dataset.u; F.topic = b.dataset.t; save(); cardsArea(pane); });
+    };
+    $("#cU").onchange = (e) => { F.unit = e.target.value; F.topic = "all"; $("#cT").innerHTML = topicOpts(); save(); draw(); };
+    $("#cT").onchange = (e) => { F.topic = e.target.value; save(); draw(); };
+    pane.querySelectorAll(".chip[data-v]").forEach((b) => b.onclick = () => {
+      const v = b.dataset.v, on = F.st.includes(v);
+      if (on && F.st.length === 1) { F.st = ALLST.slice(); pane.querySelectorAll(".chip[data-v]").forEach((x) => { x.classList.add("on"); x.setAttribute("aria-pressed", "true"); }); }
+      else { F.st = on ? F.st.filter((x) => x !== v) : [...F.st, v]; b.classList.toggle("on", !on); b.setAttribute("aria-pressed", String(!on)); }
+      save(); draw();
+    });
+    $("#cReset").onclick = () => { F.unit = "all"; F.topic = "all"; F.st = ALLST.slice(); save(); cardsArea(pane); };
+    $("#cStart").onclick = () => runCards(pane, ordered(filtered()).slice(0, 20));
+    $("#cAll").onclick = () => runCards(pane, ordered(filtered()));
+    draw();
+  }
+  function runCards(pane, queue) {
+    const X = TX(), tally = [0, 0, 0], again = new Set(), rated = new Set();
     let pos = 0;
-    const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
-    function draw() {
-      if (pos >= order.length) {
-        host.innerHTML = `<div class="results"><div class="badge">${I.check}</div><h2>${X.deckDone}</h2><div class="row-c"><button class="btn" id="deckAgain">${I.retry} ${X.again}</button></div></div>${ctx.nextLink("cardiau")}`;
-        $("#deckAgain", host).onclick = () => { pos = 0; draw(); }; ctx.refreshGuide(); return;
+    window.scrollTo({ top: 0, behavior: "smooth" });
+    const draw = () => {
+      if (pos >= queue.length) {
+        pane.innerHTML = `<div class="results"><div class="badge">${I.check}</div><h2>${X.fcDone}</h2><p class="muted">${X.fcRes(tally[2], tally[1], tally[0])}</p>
+          <div class="row-c"><button class="btn" id="fcBack">${I.left} ${X.fcBack}</button></div></div>`;
+        $("#fcBack").onclick = () => cardsArea(pane); return;
       }
-      const k = order[pos], c = tp.c[k], b = S.cards[key(k)] || 1;
-      host.innerHTML = `<div class="deck"><div class="deckhead">${t("cardOf", pos + 1, order.length)} · ${t("box", b)}</div>
-        <div class="flip" id="flip" tabindex="0"><div class="inner">
-          <div class="face"><small id="thinkTxt">${X.think}</small><div>${md(L([c[0], c[1]]))}</div><span class="thinkbar"><i></i></span></div>
+      const e = queue[pos], c = e.c;
+      pane.innerHTML = `<div class="bankrun"><button class="btn plain" id="fcExit">${I.left} ${X.fcBack}</button>
+        <div class="deck"><div class="deckhead"><span>${X.fcOf(pos + 1, queue.length)}</span><span class="fctag" style="--uc:${e.u.colour}"><span class="u-dot"></span>${esc(L([e.tp.cy, e.tp.en]))}</span></div>
+        <div class="deckbar"><i style="width:${Math.round(pos / queue.length * 100)}%"></i></div>
+        <div class="flip ready" id="flip" tabindex="0" role="button" aria-label="${X.fcFlip}"><div class="inner">
+          <div class="face"><div>${md(L([c[0], c[1]]))}</div><small class="fchint">${X.fcFlip}</small></div>
           <div class="face back"><div>${md(L([c[2], c[3]]))}</div></div></div></div>
-        <div class="row grade" hidden><button class="btn bad" id="no">${X.notYet}</button><button class="btn good" id="yes">${X.know}</button></div>
-        <div class="boxes">${[1, 2, 3].map((n) => `<span>${t("box", n)}: ${tp.c.filter((_, j) => (S.cards[key(j)] || 1) === n).length}</span>`).join(" · ")}</div></div>`;
-      math(host);
-      const fl = $("#flip", host), grade = $(".grade", host);
-      let ready = false;
-      setTimeout(() => { ready = true; fl.classList.add("ready"); const tt = $("#thinkTxt", host); if (tt) tt.textContent = X.flipNow; }, reduced ? 0 : 2000);
-      const flip = () => { if (!ready) { fl.classList.remove("nudge2"); void fl.offsetWidth; fl.classList.add("nudge2"); return; } fl.classList.toggle("on"); grade.hidden = false; };
-      fl.onclick = flip; fl.onkeydown = (e) => { if (e.key === " " || e.key === "Enter") { e.preventDefault(); flip(); } };
-      $("#no", host).onclick = () => { S.cards[key(k)] = 1; save(); pos++; draw(); };
-      $("#yes", host).onclick = () => { S.cards[key(k)] = Math.min(3, (S.cards[key(k)] || 1) + 1); save(); pos++; draw(); };
-    }
+        <div class="fcrate" hidden><span>${X.fcQ}</span><div class="row"><button class="btn bad" data-r="0">${X.fcNo}</button><button class="btn mid" data-r="1">${X.fcClose}</button><button class="btn good" data-r="2">${X.fcKnow}</button></div>
+          ${again.size ? "" : `<small class="muted">${X.fcNoNote}</small>`}</div></div></div>`;
+      math(pane);
+      $("#fcExit").onclick = () => cardsArea(pane);
+      const fl = $("#flip"), rate = $(".fcrate");
+      const flip = () => { fl.classList.toggle("on"); rate.hidden = false; };
+      fl.onclick = flip; fl.onkeydown = (ev) => { if (ev.key === " " || ev.key === "Enter") { ev.preventDefault(); flip(); } };
+      rate.querySelectorAll("[data-r]").forEach((b) => b.onclick = () => {
+        const r = +b.dataset.r, S0 = (S.fc = S.fc || {}), old = S0[e.key] || { b: 0 };
+        const nb = r === 2 ? Math.min(5, old.b + 1) : r === 1 ? Math.max(1, Math.min(old.b, 2)) : 0;
+        S0[e.key] = { b: nb, due: today() + (r === 2 ? FC_GAP[nb] : r === 1 ? 1 : 0), r };
+        save();
+        if (!rated.has(e.key)) { rated.add(e.key); tally[r]++; }
+        if (r === 0 && !again.has(e.key)) { again.add(e.key); queue.push(e); }
+        pos++; draw();
+      });
+    };
     draw();
   }
 
@@ -1458,6 +1481,10 @@
   }
 
   // ---------- Router ----------
+  document.addEventListener("click", (e) => {
+    const sq = e.target.closest && e.target.closest("[data-jump]"), tp = sq && S.lastTopic && findTopic(...S.lastTopic.split("/"));
+    if (tp) (sq.dataset.jump === "bank" ? toBank : toCards)(tp);
+  });
   document.addEventListener("click", (e) => { const a = e.target.closest && e.target.closest("a[href^='#']"); if (a && a.getAttribute("href") === location.hash && !e.defaultPrevented) { e.preventDefault(); route(); } });
   function route() {
     const h = decodeURIComponent(location.hash.slice(1));
@@ -1473,9 +1500,9 @@
     if (h === "cynnydd" && onboarded()) { renderTop("progress"); return progressView(); }
     if (h === "geirfa") { renderTop("gloss"); return glossary(); }
     if (a === "cwrs") {
-      const map = { gwersi: "gwersi", banc: "banc", cwis: "banc", ymarferol: S.subject === "physics" ? "ymarferol" : null, cardiau: "gwersi" }, tab = map[b] || null;
+      const map = { gwersi: "gwersi", banc: "banc", cwis: "banc", ymarferol: "banc", cardiau: "cardiau" }, tab = map[b] || null;
       renderTop("course");
-      return course(tab, tab === "ymarferol" ? c : c && d ? `${c}/${d}` : null);
+      return course(tab, c && d ? `${c}/${d}` : null);
     }
     const tp = a && b && findTopic(a, b);
     if (tp && tp.unit.subj !== S.subject) { const c0 = S.courses.find((x) => x.s === tp.unit.subj); S.subject = tp.unit.subj; if (c0) S.year = c0.y; else { S.year = S.year || 13; S.courses.push({ s: S.subject, y: S.year }); } save(); }
