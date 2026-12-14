@@ -206,3 +206,9 @@ h1 { letter-spacing: -.04em; }
   .field.hasunit { flex-wrap: nowrap; }
   .unitpick { flex-basis: auto; }
 }
+
+/* Tables inside lesson text */
+.mdtabw { overflow-x: auto; margin: 10px 0 4px; }
+.mdtab { border-collapse: collapse; font-size: .92rem; min-width: 100%; }
+.mdtab th, .mdtab td { border: 1px solid var(--line); padding: 7px 10px; text-align: left; vertical-align: top; }
+.mdtab th { background: var(--bg2, #f4f4f1); font-weight: 600; }

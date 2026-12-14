@@ -196,7 +196,10 @@
   const $ = (s, r = document) => r.querySelector(s);
   const app = $("#app");
   const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
-  const md = (s) => esc(s).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>")
+  // Markdown tables: consecutive lines starting and ending with "|"; the first row is the header.
+  const mdTable = (block) => { const rows = block.trim().split("\n").map((l) => l.trim()).filter((l) => !/^\|[\s:|-]+\|$/.test(l)).map((l) => l.replace(/^\||\|$/g, "").split("|").map((c) => c.trim()));
+    return `<div class="mdtabw"><table class="mdtab"><thead><tr>${rows[0].map((c) => `<th>${c}</th>`).join("")}</tr></thead><tbody>${rows.slice(1).map((r) => `<tr>${r.map((c) => `<td>${c}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`; };
+  const md = (s) => esc(s).replace(/(^|\n)((?:[ \t]*\|[^\n]*\|[ \t]*(?:\n|$))+)/g, (m, pre, block) => pre + mdTable(block) + "\n").replace(/\*\*(.+?)\*\*/g, "<b>$1</b>")
     .replace(/(^|\n)[ \t]*- (.+)/g, '$1<span class="li">$2</span>').replace(/(^|\n)[ \t]*(\d)\. (.+)/g, '$1<span class="li n" data-n="$2">$3</span>')
     .replace(/\s*\n\s*\n\s*/g, '<span class="pg"></span>').replace(/\n/g, "<br>").replace(/<br>(?=<span class="li)/g, "").replace(/(<span class="li[^>]*>[^<]*(?:<(?!\/span>)[^<]*)*<\/span>)<br>/g, "$1");
   function math(el) { if (window.renderMathInElement) renderMathInElement(el, { delimiters: [{ left: "$$", right: "$$", display: true }, { left: "$", right: "$", display: false }], throwOnError: false }); termify(el); }
