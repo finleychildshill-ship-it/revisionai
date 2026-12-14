@@ -105,10 +105,10 @@
     { d: 1, m: 2, q: [R`Mae'r graff yn dangos grym yn erbyn estyniad ar gyfer sbring. Cyfrifwch gysonyn y sbring a'r egni sy'n cael ei storio ar estyniad o $0.040$ m.`, R`The graph shows force against extension for a spring. Calculate the spring constant and the energy stored at an extension of $0.040$ m.`],
       g: GR({ x: [0, 0.052], y: [0, 10.5], xt: 0.01, yt: 2, xl: "x / m", yl: "F / N", fns: [{ f: (x) => 200 * x, to: 0.045 }], pts: [[0.04, 8, "(0.040, 8.0)", 0]] }),
       a: [["$k$ / N m$^{-1}$", 200, 0.5], ["$E$ / J", 0.16, 0.002]], h: [R`$k$ = graddiant. $E = \tfrac{1}{2}Fx$.`, R`$k$ = gradient. $E = \tfrac{1}{2}Fx$.`], s: [R`$k = \dfrac{8.0}{0.040} = 200$ N m$^{-1}$`, R`$E = \tfrac{1}{2} \times 8.0 \times 0.040 = 0.16$ J`] },
-    { d: 2, m: 2, q: [R`Mae'r graff yn dangos straen yn erbyn straen tynnol ar gyfer gwifren fetel. Cyfrifwch fodwlws Young y metel.`, R`The graph shows stress against strain for a metal wire. Calculate the Young modulus of the metal.`],
-      g: GR({ x: [0, 0.0052], y: [0, 5.4], xt: 0.001, yt: 1, xl: ["straen tynnol", "strain"], yl: ["straen / 10⁸ Pa", "stress / 10⁸ Pa"], fns: [{ f: (e) => e <= 0.002 ? 2000 * e : 4 + 1 * (1 - Math.exp(-(e - 0.002) / 0.0008)), to: 0.005 }], pts: [[0.002, 4, "(0.0020, 4.0)", 0]] }),
+    { d: 2, m: 2, q: [R`Mae'r graff yn dangos diriant yn erbyn straen ar gyfer gwifren fetel. Cyfrifwch fodwlws Young y metel.`, R`The graph shows stress against strain for a metal wire. Calculate the Young modulus of the metal.`],
+      g: GR({ x: [0, 0.0052], y: [0, 5.4], xt: 0.001, yt: 1, xl: ["straen", "strain"], yl: ["diriant / 10⁸ Pa", "stress / 10⁸ Pa"], fns: [{ f: (e) => e <= 0.002 ? 2000 * e : 4 + 1 * (1 - Math.exp(-(e - 0.002) / 0.0008)), to: 0.005 }], pts: [[0.002, 4, "(0.0020, 4.0)", 0]] }),
       a: [["$E$ / Pa", 2.0e11, 0.02e11]], h: [R`Modwlws Young = graddiant y rhan linol.`, R`Young modulus = gradient of the linear part.`], s: [R`$E = \dfrac{4.0 \times 10^8}{0.0020} = 2.0 \times 10^{11}$ Pa`] },
-    mc(1, 1, [R`Mae'r graff yn dangos cromliniau straen–straen tynnol ar gyfer tri defnydd, A, B ac C. Pa un sy'n frau?`, R`The graph shows stress–strain curves for three materials, A, B and C. Which one is brittle?`],
+    mc(1, 1, [R`Mae'r graff yn dangos cromliniau diriant–straen ar gyfer tri defnydd, A, B ac C. Pa un sy'n frau?`, R`The graph shows stress–strain curves for three materials, A, B and C. Which one is brittle?`],
       [["A", "A"], ["B", "B"], ["C", "C"], ["Does dim un yn frau", "None of them is brittle"]],
       [[R`Mae A yn llinol hyd at y pwynt torri, heb ddadffurfiad plastig, felly mae'n frau.`, R`A is linear right up to the breaking point, with no plastic deformation, so it is brittle.`]], [R`Chwiliwch am y gromlin sy'n stopio heb ran blastig.`, R`Look for the curve that stops with no plastic region.`]),
     mc(2, 1, [R`Mae'r graff yn dangos llwytho a dadlwytho band rwber. Beth mae'r arwynebedd rhwng y ddwy gromlin yn ei gynrychioli?`, R`The graph shows loading and unloading of a rubber band. What does the area between the two curves represent?`],
@@ -120,7 +120,7 @@
   ]);
   // Curve figures for the two multiple-choice questions above.
   (() => { const B = window.BANK["p-solids"];
-    B.find((q) => q.id === "p-solids~data-3").g = GR({ x: [0, 0.32], y: [0, 9], xl: ["straen tynnol", "strain"], yl: ["straen", "stress"], xt: 0.05, yt: 2, fns: [{ f: (e) => 80 * e, to: 0.09, c: 0 }, { f: (e) => e < 0.04 ? 100 * e : 4 + 1.2 * (1 - Math.exp(-(e - 0.04) / 0.05)), to: 0.25, c: 2 }, { f: (e) => 12 * e + 6 * e * e, to: 0.3, c: 1 }], txt: [[0.09, 7.6, "A", 0], [0.25, 5.6, "B", 2], [0.29, 3.4, "C", 1]] });
+    B.find((q) => q.id === "p-solids~data-3").g = GR({ x: [0, 0.32], y: [0, 9], xl: ["straen", "strain"], yl: ["diriant", "stress"], xt: 0.05, yt: 2, fns: [{ f: (e) => 80 * e, to: 0.09, c: 0 }, { f: (e) => e < 0.04 ? 100 * e : 4 + 1.2 * (1 - Math.exp(-(e - 0.04) / 0.05)), to: 0.25, c: 2 }, { f: (e) => 12 * e + 6 * e * e, to: 0.3, c: 1 }], txt: [[0.09, 7.6, "A", 0], [0.25, 5.6, "B", 2], [0.29, 3.4, "C", 1]] });
     B.find((q) => q.id === "p-solids~data-4").g = GR({ x: [0, 0.32], y: [0, 9], xl: "x / m", yl: "F / N", xt: 0.05, yt: 2, fns: [{ f: (x) => 30 * x - 80 * x * x + 600 * x * x * x, to: 0.3, c: 1 }, { f: (x) => 6 * x + 40 * x * x + 190 * x * x * x, to: 0.3, c: 2 }], shade: [{ f: (x) => 30 * x - 80 * x * x + 600 * x * x * x, g: (x) => 6 * x + 40 * x * x + 190 * x * x * x, from: 0, to: 0.3, c: 4 }], txt: [[0.16, 4.3, ["llwytho", "loading"], 1], [0.24, 2.6, ["dadlwytho", "unloading"], 2]] });
   })();
 

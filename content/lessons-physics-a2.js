@@ -224,5 +224,5 @@ Potential energy: $E_p = qV_E$ or $E_p = mV_g$, including signs.`] },
   const part = L.parts.find((p) => /different materials/.test(p.t[1]));
   if (!part) return;
   const at = part.steps.findIndex((s) => s.mc);
-  part.steps.splice(at < 0 ? part.steps.length : at, 0, { h: ["Archwiliwch y graff straen–straen tynnol", "Explore the stress–strain graph"], r: [R`Dewiswch ddefnydd a symudwch y straen tynnol. Mae'r panel yn esbonio beth sy'n digwydd i'r defnydd **ar y lefel atomig** ym mhob rhan o'r graff.`, R`Choose a material and move the strain. The panel explains what is happening to the material **at the atomic level** in each region of the graph.`], ix: "material" });
+  part.steps.splice(at < 0 ? part.steps.length : at, 0, { h: ["Archwiliwch y graff diriant–straen", "Explore the stress–strain graph"], r: [R`Dewiswch ddefnydd a symudwch y straen. Mae'r panel yn esbonio beth sy'n digwydd i'r defnydd **ar y lefel atomig** ym mhob rhan o'r graff.`, R`Choose a material and move the strain. The panel explains what is happening to the material **at the atomic level** in each region of the graph.`], ix: "material" });
 })();

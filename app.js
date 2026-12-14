@@ -52,7 +52,7 @@
       fcSt: { new: "Newydd", no: "Ddim yn gwybod", close: "Bron", know: "Gwybod" }, fcStatus: "Statws", fcTotal: "cerdyn", fcDueN: "i'w hadolygu heddiw", fcKnownN: "yn gwybod",
       fcCount: (n) => `${n} cerdyn yn cyfateb`, fcStart: (n) => `Dechrau (${n})`, fcAllBtn: "Pob un", fcNone: "Dim cardiau'n cyfateb i'r hidlwyr hyn.", fcHint: "Mae pob statws ymlaen: cliciwch un i'w dynnu allan.",
       fcFlip: "Tapiwch i droi'r cerdyn", fcQ: "Sut aeth hi?", fcNo: "Ddim yn gwybod", fcClose: "Bron", fcKnow: "Gwybod", fcOf: (i, n) => `Cerdyn ${i} o ${n}`, fcDone: "Sesiwn wedi'i gorffen", fcBack: "Yn ôl i'r cardiau", fcAgain: "Sesiwn arall",
-      fcRes: (a, b, c) => `${a} yn gwybod · ${b} bron · ${c} ddim eto`, fcNoNote: "Bydd y cardiau na wyddoch yn dod yn ôl ar ddiwedd y sesiwn.",
+      fcRes: (a, b, c) => `${a} yn gwybod · ${b} bron · ${c} ddim eto`, fcNoNote: "Bydd y cardiau na wyddoch yn dod yn ôl ar ddiwedd y sesiwn.", fcUnitAll: "Adolygu'r uned i gyd", prReset: "Ailosod fy nghynnydd", prResetSure: "Cliciwch eto i ddileu popeth", prResetSub: "Mae hyn yn dileu pob ateb, gwers a cherdyn fflach sydd wedi'u cadw ar y ddyfais hon. Ni ellir ei ddadwneud.",
       stepDesc: { dysgu: (n) => n > 1 ? `${n} nodyn` : "Un nodyn", ymarfer: (a, b) => `${a}/${b} wedi'u meistroli`, cardiau: (a, b) => `${a}/${b} cerdyn yn hyderus`, crynodeb: () => "Y pethau i'w cofio" },
       inTopic: "Yn y pwnc hwn", prevT: "Blaenorol", nextT: "Nesaf",
       sec: { stats: "Ystadegaeth · Statistics", mech: "Mecaneg · Mechanics", de: "Hafaliadau differol · Differential equations", opt: "Opsiynau: dewis un · Options: choose one" },
@@ -118,7 +118,7 @@
       fcSt: { new: "New", no: "Don't know", close: "Nearly", know: "Know" }, fcStatus: "Status", fcTotal: "cards", fcDueN: "due today", fcKnownN: "known",
       fcCount: (n) => `${n} matching cards`, fcStart: (n) => `Start (${n})`, fcAllBtn: "All of them", fcNone: "No cards match these filters.", fcHint: "Every status is on: click one to take it out.",
       fcFlip: "Tap to flip the card", fcQ: "How did it go?", fcNo: "Don't know", fcClose: "Nearly", fcKnow: "Know", fcOf: (i, n) => `Card ${i} of ${n}`, fcDone: "Session finished", fcBack: "Back to the cards", fcAgain: "Another session",
-      fcRes: (a, b, c) => `${a} known · ${b} nearly · ${c} not yet`, fcNoNote: "Cards you don't know come back at the end of the session.",
+      fcRes: (a, b, c) => `${a} known · ${b} nearly · ${c} not yet`, fcNoNote: "Cards you don't know come back at the end of the session.", fcUnitAll: "Review the whole unit", prReset: "Reset my progress", prResetSure: "Click again to delete everything", prResetSub: "This deletes every answer, lesson and flashcard saved on this device. It can't be undone.",
       stepDesc: { dysgu: (n) => n > 1 ? `${n} notes` : "One note", ymarfer: (a, b) => `${a}/${b} mastered`, cardiau: (a, b) => `${a}/${b} cards confident`, crynodeb: () => "The things to remember" },
       inTopic: "In this topic", prevT: "Previous", nextT: "Next",
       sec: { stats: "Ystadegaeth · Statistics", mech: "Mecaneg · Mechanics", de: "Hafaliadau differol · Differential equations", opt: "Opsiynau: dewis un · Options: choose one" },
@@ -223,58 +223,8 @@
   const md = (s) => esc(s).replace(/(^|\n)((?:[ \t]*\|[^\n]*\|[ \t]*(?:\n|$))+)/g, (m, pre, block) => pre + mdTable(block) + "\n").replace(/\*\*(.+?)\*\*/g, "<b>$1</b>")
     .replace(/(^|\n)[ \t]*- (.+)/g, '$1<span class="li">$2</span>').replace(/(^|\n)[ \t]*(\d)\. (.+)/g, '$1<span class="li n" data-n="$2">$3</span>')
     .replace(/\s*\n\s*\n\s*/g, '<span class="pg"></span>').replace(/\n/g, "<br>").replace(/<br>(?=<span class="li)/g, "").replace(/(<span class="li[^>]*>[^<]*(?:<(?!\/span>)[^<]*)*<\/span>)<br>/g, "$1");
-  function math(el) { if (window.renderMathInElement) renderMathInElement(el, { delimiters: [{ left: "$$", right: "$$", display: true }, { left: "$", right: "$", display: false }], throwOnError: false }); termify(el); }
+  function math(el) { if (window.renderMathInElement) renderMathInElement(el, { delimiters: [{ left: "$$", right: "$$", display: true }, { left: "$", right: "$", display: false }], throwOnError: false }); }
 
-  // ---------- Welsh term boxes ----------
-  // In Welsh mode, the first time a glossary term appears in a block of text it gets a small square after it;
-  // tapping the square shows the English. Mutated forms (e.g. "gyflymiad", "nghyflymiad") are matched too.
-  let TERMS = null;
-  const TERM_SKIP = new Set(["gwaith", "waith", "ngwaith", "normal", "faint", "fodd", "wedd"]); // everyday words: "gwaith" also means "times", "faint" = how many, "fodd" = way
-  const MUT = { c: ["g", "ngh", "ch"], p: ["b", "mh", "ph"], t: ["d", "nh", "th"], g: ["", "ng"], b: ["f", "m"], d: ["dd", "n"], ll: ["l"], m: ["f"], rh: ["r"] };
-  function termList() {
-    const nG = (window.GLOSSARY_P || []).length + (window.GLOSSARY || []).length;
-    if (TERMS && TERMS.n === nG) return TERMS;
-    const map = new Map();
-    [...(window.GLOSSARY_P || []), ...(window.GLOSSARY || [])].forEach(([cy, en]) => {
-      const cys = String(cy).replace(/\s*\([^)]*\)/g, "").split("/").map((x) => x.trim()).filter((x) => x.length >= 4);
-      const ens = String(en).split("/").map((x) => x.trim());
-      cys.forEach((w, i) => {
-        const e1 = ens[i] || ens[0], low = w.toLowerCase();
-        if (TERM_SKIP.has(low)) return;
-        if (!map.has(low)) map.set(low, e1);
-        const k = low.startsWith("ll") ? "ll" : low.startsWith("rh") ? "rh" : low[0];
-        (MUT[k] || []).forEach((m) => { const v = m + low.slice(k.length); if (v.length >= 4 && !TERM_SKIP.has(v) && !map.has(v)) map.set(v, e1); });
-      });
-    });
-    const keys = [...map.keys()].sort((a, b) => b.length - a.length).map((k) => k.replace(/[.*+?^${}()|[\]\\]/g, "\\$&").replace(/\s+/g, "\\s+"));
-    TERMS = { n: nG, map, re: new RegExp("(?<![\\p{L}'’])(" + keys.join("|") + ")(?![\\p{L}])", "giu") };
-    return TERMS;
-  }
-  function termify(root) {
-    if (S.lang !== "cy" || !root || !root.querySelectorAll) return;
-    const { map, re } = termList(), seen = new Set();
-    root.querySelectorAll(".gt").forEach((x) => seen.add(x.dataset.k));
-    const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, { acceptNode: (n) => n.nodeValue.trim().length > 3 && !n.parentElement.closest(".katex, button, a, label, summary, input, select, textarea, option, .gt, .gpop, svg, code, h1, .show") ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT });
-    const nodes = []; while (walker.nextNode()) nodes.push(walker.currentNode);
-    nodes.forEach((n) => {
-      const t = n.nodeValue; re.lastIndex = 0; let m, last = 0, frag = null;
-      while ((m = re.exec(t))) {
-        const k = m[1].toLowerCase().replace(/\s+/g, " "); if (seen.has(k) || !map.has(k)) continue; seen.add(k);
-        frag = frag || document.createDocumentFragment();
-        frag.append(t.slice(last, m.index));
-        const sp = document.createElement("span"); sp.className = "gt"; sp.dataset.k = k;
-        sp.append(m[1]); const b = document.createElement("button"); b.type = "button"; b.className = "gsq"; b.dataset.en = map.get(k); b.setAttribute("aria-label", "English: " + map.get(k)); b.title = map.get(k);
-        sp.append(b); frag.append(sp); last = m.index + m[0].length;
-      }
-      if (frag) { frag.append(t.slice(last)); n.replaceWith(frag); }
-    });
-  }
-  document.addEventListener("click", (e) => {
-    const b = e.target.closest && e.target.closest(".gsq"), old = document.querySelector(".gpop");
-    if (old) old.remove(); if (!b) return;
-    e.preventDefault(); e.stopPropagation();
-    const pop = document.createElement("span"); pop.className = "gpop"; pop.textContent = b.dataset.en; b.parentElement.append(pop);
-  }, true);
   const shuffle = (a) => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = (Math.random() * (i + 1)) | 0; [a[i], a[j]] = [a[j], a[i]]; } return a; };
 
   // ---------- Graph plotter ----------
@@ -785,7 +735,7 @@
   }
   // Pre-filtered jumps from a topic into the subject-wide bank and flashcards.
   const toBank = (tp) => { S.bf = Object.assign(S.bf || {}, { unit: tp.unit.id, topic: tp.id }); bankSeen = false; save(); };
-  const toCards = (tp) => { S.ff = { unit: tp.unit.id, topic: tp.id }; fcSeen = false; save(); };
+  const toCards = (tp) => { S.ff = { topic: tp.id }; fcSeen = false; save(); };
   function nextLink(tp, cur) {
     const X = TX(), idx = STEPS.indexOf(cur), list = topics(), nt = list[list.indexOf(tp) + 1];
     if (cur === "ymarfer") {
@@ -895,7 +845,7 @@
   // A lesson step with ix: "shm" | "cap" | "field" | "material" shows a widget students can drive, with tasks to answer.
   const IXT = {
     cy: { play: "Chwarae", pause: "Saib", check: "Gwirio", task: "Tasg", right: "Cywir!", notYet: "Ddim eto. Rho gynnig arall.", amp: "Osgled $A$", freq: "Amledd $f$", time: "Amser $t$",
-      x: "dadleoliad", v: "cyflymder", a: "cyflymiad", R: "Gwrthiant $R$", C: "Cynhwysiant $C$", charge: "Gwefru", discharge: "Dadwefru", tau: "Cysonyn amser", strain: "Straen tynnol", q1: "Gwefr A", q2: "Gwefr B",
+      x: "dadleoliad", v: "cyflymder", a: "cyflymiad", R: "Gwrthiant $R$", C: "Cynhwysiant $C$", charge: "Gwefru", discharge: "Dadwefru", tau: "Cysonyn amser", strain: "Straen", q1: "Gwefr A", q2: "Gwefr B",
       probe: "Cliciwch neu llusgwch ar y diagram i fesur y maes mewn pwynt.", E: "Cryfder maes", V: "Potensial", dir: "Mae'r saeth yn dangos cyfeiriad y grym ar wefr bositif.", mat: { metal: "Metel hydwyth", glass: "Gwydr (brau)", rubber: "Rwber" } },
     en: { play: "Play", pause: "Pause", check: "Check", task: "Task", right: "Correct!", notYet: "Not yet. Try again.", amp: "Amplitude $A$", freq: "Frequency $f$", time: "Time $t$",
       x: "displacement", v: "velocity", a: "acceleration", R: "Resistance $R$", C: "Capacitance $C$", charge: "Charging", discharge: "Discharging", tau: "Time constant", strain: "Strain", q1: "Charge A", q2: "Charge B",
@@ -1020,11 +970,11 @@
 
   function ixMaterial(box) {
     const T = ixT(), W = 560, H = 330, mats = {
-      metal: { f: (e) => e < 2 ? 3.5 * e : e < 2.5 ? 7 + 0.4 * (e - 2) : e < 8 ? 7.2 + 2.2 * Math.sqrt((e - 2.5) / 5.5) : 9.4 - 0.6 * (e - 8) ** 2, end: 9,
-        regions: [[0, 2, ["**Ardal elastig (deddf Hooke):** straen ∝ straen tynnol. Mae'r bondiau rhwng atomau'n ymestyn ychydig; tynnwch y llwyth ac mae'n dychwelyd yn llwyr. Graddiant = modwlws Young.", "**Elastic region (Hooke's law):** stress ∝ strain. Bonds between atoms stretch a little; remove the load and it returns completely. Gradient = Young modulus."]],
-          [2, 2.5, ["**Terfan elastig / pwynt ildio:** mae dadleoliadau'n dechrau symud. Ar ôl hyn, mae rhywfaint o'r estyniad yn barhaol.", "**Elastic limit / yield point:** dislocations start to move. After this, some of the extension is permanent."]],
-          [2.5, 8, ["**Anffurfiad plastig:** mae rhesi o atomau'n llithro dros ei gilydd drwy ddadleoliadau. Mae'r wifren yn ymestyn llawer am ychydig mwy o straen.", "**Plastic deformation:** rows of atoms slide over each other via dislocations. The wire stretches a lot for a little more stress."]],
-          [8, 9, ["**Straen mwyaf (UTS), yna gyddfu:** mae'r wifren yn culhau mewn un man ac yn torri.", "**Ultimate tensile stress, then necking:** the wire narrows at one point and breaks."]]] },
+      metal: { f: (e) => e <= 3 ? 2.4 * e : e <= 7 ? 7.2 + 2 * (1 - Math.exp(-(e - 3) / 0.83)) : 7.2 + 2 * (1 - Math.exp(-4 / 0.83)) - 0.3 * (e - 7) ** 2, end: 9,
+        regions: [[0, 3, ["**Ardal elastig (deddf Hooke):** diriant ∝ straen. Mae'r bondiau rhwng atomau'n ymestyn ychydig; tynnwch y llwyth ac mae'n dychwelyd yn llwyr. Graddiant = modwlws Young.", "**Elastic region (Hooke's law):** stress ∝ strain. Bonds between atoms stretch a little; remove the load and it returns completely. Gradient = Young modulus."]],
+          [3, 3.9, ["**Terfan cyfrannedd, terfan elastig a phwynt ildio:** mae dadleoliadau'n dechrau symud. Ar ôl hyn, mae rhywfaint o'r estyniad yn barhaol.", "**Limit of proportionality, elastic limit and yield point:** dislocations start to move. After this, some of the extension is permanent."]],
+          [3.9, 7, ["**Anffurfiad plastig:** mae rhesi o atomau'n llithro dros ei gilydd drwy ddadleoliadau. Mae'r wifren yn ymestyn llawer am ychydig mwy o ddiriant.", "**Plastic deformation:** rows of atoms slide over each other via dislocations. The wire stretches a lot for a little more stress."]],
+          [7, 9, ["**Diriant torri uchaf, yna gyddfu:** mae'r wifren yn culhau mewn un man ac yn torri.", "**Ultimate tensile stress, then necking:** the wire narrows at one point and breaks."]]] },
       glass: { f: (e) => 3.6 * e, end: 2.2, regions: [[0, 2.2, ["**Elastig nes torri:** dim dadleoliadau i symud (amorffaidd), felly dim anffurfiad plastig. Mae crac bach ar yr arwyneb yn lledu ac mae'n torri'n sydyn.", "**Elastic until it snaps:** no dislocations to move (amorphous), so no plastic deformation. A tiny surface crack spreads and it breaks suddenly."]]] },
       rubber: { f: (e) => 0.9 * e - 0.05 * e * e + 0.012 * e ** 3 * (e > 6 ? 1 : 0.2), end: 9, regions: [[0, 6, ["**Cadwyni'n sythu:** mae cadwyni polymer hir sydd wedi'u plygu'n sythu, felly mae'n ymestyn yn hawdd (graddiant bach).", "**Chains straighten:** long tangled polymer chains straighten out, so it stretches easily (small gradient)."]], [6, 9, ["**Cadwyni'n syth:** nawr mae'r bondiau eu hunain yn ymestyn, felly mae'n mynd yn llawer anystwythach.", "**Chains straight:** now the bonds themselves stretch, so it becomes much stiffer."]]] }
     };
@@ -1047,7 +997,7 @@
     $$("#e").oninput = () => { st = draw(); };
     box.querySelectorAll("[data-mat]").forEach((b) => b.onclick = () => { mk = b.dataset.mat; box.querySelectorAll("[data-mat]").forEach((x) => x.classList.toggle("on", x === b)); st = draw(); });
     ixTasks(box, [
-      { q: ["Ar gyfer y metel, symudwch i'r ardal lle mae'r **anffurfiad yn barhaol** ond cyn y straen mwyaf.", "For the metal, move into the region where **deformation is permanent** but before the maximum stress."], ok: (s) => s.mk === "metal" && s.reg === 2, why: ["Anffurfiad plastig: dadleoliadau'n symud.", "Plastic deformation: dislocations move."] },
+      { q: ["Ar gyfer y metel, symudwch i'r ardal lle mae'r **anffurfiad yn barhaol** ond cyn y diriant mwyaf.", "For the metal, move into the region where **deformation is permanent** but before the maximum stress."], ok: (s) => s.mk === "metal" && s.reg === 2, why: ["Anffurfiad plastig: dadleoliadau'n symud.", "Plastic deformation: dislocations move."] },
       { q: ["Pa ddefnydd sy'n torri **heb** anffurfiad plastig? Dewiswch ef.", "Which material breaks **without** plastic deformation? Select it."], ok: (s) => s.mk === "glass", why: ["Mae gwydr yn frau: dim dadleoliadau, felly mae craciau'n lledu.", "Glass is brittle: no dislocations, so cracks spread."] }
     ], () => st);
   }
@@ -1181,7 +1131,14 @@
         <div class="prrow head"><span>${X.prTopic}</span><span>${X.prLearn}</span><span>${X.prPractice}</span><span>${X.prAcc}</span><span></span></div>
         ${u.topics.map((tp) => { const x = topicStats(tp), pr = tp.q.filter(qDone).length / tp.q.length;
           return `<div class="prrow"><a href="#${tkey(tp)}">${esc(L([tp.cy, tp.en]))}</a><span>${S.les[tkey(tp)] ? I.check : "–"}</span><span>${bar(pr)}</span><span class="lvl ${x.level}">${x.tries ? Math.round(x.acc * 100) + "%" : ""} ${X.prLevel[x.level]}</span><a class="btn plain" href="#${tkey(tp)}/ymarfer">${X.prGo} ${I.arrow}</a></div>`; }).join("")}
-      </div></div>`).join("")}`;
+      </div></div>`).join("")}
+      <div class="resetwrap"><p>${X.prResetSub}</p><button type="button" class="btn danger" id="prReset">${X.prReset}</button></div>`;
+    const rb = $("#prReset");
+    rb.onclick = () => {
+      if (!rb.classList.contains("sure")) { rb.classList.add("sure"); rb.textContent = X.prResetSure; return; }
+      ["q", "les", "bank", "fc", "cards", "sum"].forEach((k) => S[k] = {}); delete S.lastTopic; delete S.bf; delete S.ff; save();
+      progressView();
+    };
   }
 
   // ---------- Question bank tab ----------
@@ -1391,48 +1348,25 @@
   let fcSeen = false;
   const FC_GAP = [0, 1, 3, 7, 14, 30];
   function cardsArea(pane) {
-    const X = TX(), F = (S.ff = S.ff || { unit: "all", topic: "all" }), ALLST = ["new", "no", "close", "know"];
-    if (!fcSeen || !Array.isArray(F.st) || !F.st.length) { F.st = ALLST.slice(); fcSeen = true; }
-    const all = allCards();
-    const filtered = () => all.filter((e) => (F.unit === "all" || e.u.id === F.unit) && (F.topic === "all" || e.tp.id === F.topic) && F.st.includes(fcStatus(e.key)));
+    const X = TX(), all = allCards(), t = today();
     // Due cards first (lowest box first), then new cards in course order, then the rest.
-    const ordered = (list) => { const t = today(), rank = (e) => { const r = fcRec(e.key); return !r ? 1 : r.due <= t ? 0 : 2; };
+    const ordered = (list) => { const rank = (e) => { const r = fcRec(e.key); return !r ? 1 : r.due <= t ? 0 : 2; };
       return list.map((e, i) => [e, i]).sort((a, b) => rank(a[0]) - rank(b[0]) || ((fcRec(a[0].key) || {}).b || 0) - ((fcRec(b[0].key) || {}).b || 0) || a[1] - b[1]).map((x) => x[0]); };
-    const unitOpts = `<option value="all">${X.bankAllUnits}</option>` + units().map((u) => `<option value="${u.id}"${F.unit === u.id ? " selected" : ""}>${esc(L([u.cy, u.en]).replace(/:.*/, ""))}</option>`).join("");
-    const topicOpts = () => `<option value="all">${X.bankAllTopics}</option>` + units().filter((u) => F.unit === "all" || u.id === F.unit).flatMap((u) => u.topics).filter((tp) => tp.c.length).map((tp) => `<option value="${tp.id}"${F.topic === tp.id ? " selected" : ""}>${esc(L([tp.cy, tp.en]))}</option>`).join("");
+    // Arriving from a topic's practice page: go straight into that topic's cards.
+    const F = S.ff || {}; if (F.topic && !fcSeen) { fcSeen = true; const list = all.filter((e) => e.tp.id === F.topic); S.ff = {}; save(); if (list.length) return runCards(pane, ordered(list)); }
+    fcSeen = true;
     const nDue = all.filter((e) => fcDue(e.key)).length, nKnow = all.filter((e) => fcStatus(e.key) === "know").length;
-    pane.innerHTML = `<div class="bank fcarea">
-      <div class="fcstats"><div><b>${all.length}</b><small>${X.fcTotal}</small></div><div><b>${nDue}</b><small>${X.fcDueN}</small></div><div><b>${nKnow}</b><small>${X.fcKnownN}</small></div></div>
-      <div class="bfilters">
-        <label><span>${X.bankUnit}</span><select id="cU">${unitOpts}</select></label>
-        <label><span>${X.bankTopic}</span><select id="cT">${topicOpts()}</select></label>
-        <div class="fgroup"><span>${X.fcStatus}</span><div class="chips">${ALLST.map((v) => `<button type="button" class="chip tog fc-${v}${F.st.includes(v) ? " on" : ""}" data-v="${v}" aria-pressed="${F.st.includes(v)}">${I.check}<span>${X.fcSt[v]}</span></button>`).join("")}</div></div>
-        <p class="fhint">${X.fcHint} <button type="button" class="linkbtn" id="cReset">${X.bankReset}</button></p>
-      </div>
-      <div class="bbar"><span id="ccount" class="muted"></span><span class="sp"></span><button class="btn" id="cAll">${X.fcAllBtn}</button><button class="btn primary" id="cStart"></button></div>
-      <div id="ctopics" class="fctopics"></div></div>`;
-    const draw = () => {
-      const list = filtered(), n = Math.min(20, list.length);
-      $("#ccount").textContent = X.fcCount(list.length);
-      $("#cStart").innerHTML = `${X.fcStart(n)} ${I.arrow}`; $("#cStart").disabled = $("#cAll").disabled = !list.length;
-      const by = new Map(); list.forEach((e) => { if (!by.has(e.tp)) by.set(e.tp, []); by.get(e.tp).push(e); });
-      $("#ctopics").innerHTML = list.length ? [...by].map(([tp, es]) => { const k = es.filter((e) => fcStatus(e.key) === "know").length;
-        return `<button class="fctopic" style="--uc:${tp.unit.colour}" data-t="${tp.id}" data-u="${tp.unit.id}"><span class="u-dot"></span><span class="tn">${esc(L([tp.cy, tp.en]))}</span><span class="mini"><i style="width:${Math.round(k / es.length * 100)}%"></i></span><small>${k}/${es.length}</small></button>`; }).join("")
-        : `<div class="empty"><h3>${X.fcNone}</h3></div>`;
-      pane.querySelectorAll(".fctopic").forEach((b) => b.onclick = () => { F.unit = b.dataset.u; F.topic = b.dataset.t; save(); cardsArea(pane); });
-    };
-    $("#cU").onchange = (e) => { F.unit = e.target.value; F.topic = "all"; $("#cT").innerHTML = topicOpts(); save(); draw(); };
-    $("#cT").onchange = (e) => { F.topic = e.target.value; save(); draw(); };
-    pane.querySelectorAll(".chip[data-v]").forEach((b) => b.onclick = () => {
-      const v = b.dataset.v, on = F.st.includes(v);
-      if (on && F.st.length === 1) { F.st = ALLST.slice(); pane.querySelectorAll(".chip[data-v]").forEach((x) => { x.classList.add("on"); x.setAttribute("aria-pressed", "true"); }); }
-      else { F.st = on ? F.st.filter((x) => x !== v) : [...F.st, v]; b.classList.toggle("on", !on); b.setAttribute("aria-pressed", String(!on)); }
-      save(); draw();
+    let h = `<div class="fcarea"><div class="fcstats"><div><b>${all.length}</b><small>${X.fcTotal}</small></div><div><b>${nDue}</b><small>${X.fcDueN}</small></div><div><b>${nKnow}</b><small>${X.fcKnownN}</small></div></div>`;
+    units().forEach((u) => {
+      const tps = u.topics.filter((tp) => tp.c.length); if (!tps.length) return;
+      h += `<section class="fcunit" style="--uc:${u.colour}"><div class="unit-title"><span class="u-dot"></span><h2>${esc(L([u.cy, u.en]))}</h2><button type="button" class="linkbtn fcall" data-u="${u.id}">${X.fcUnitAll}</button></div><div class="fctopics">`;
+      tps.forEach((tp) => { const k = tp.c.filter((_, j) => fcStatus(fcKey(tp, j)) === "know").length;
+        h += `<button class="fctopic" style="--uc:${u.colour}" data-t="${tp.id}"><span class="u-dot"></span><span class="tn">${esc(L([tp.cy, tp.en]))}</span><span class="mini"><i style="width:${Math.round(k / tp.c.length * 100)}%"></i></span><small>${k}/${tp.c.length}</small></button>`; });
+      h += `</div></section>`;
     });
-    $("#cReset").onclick = () => { F.unit = "all"; F.topic = "all"; F.st = ALLST.slice(); save(); cardsArea(pane); };
-    $("#cStart").onclick = () => runCards(pane, ordered(filtered()).slice(0, 20));
-    $("#cAll").onclick = () => runCards(pane, ordered(filtered()));
-    draw();
+    pane.innerHTML = h + `</div>`;
+    pane.querySelectorAll(".fctopic").forEach((b) => b.onclick = () => runCards(pane, ordered(all.filter((e) => e.tp.id === b.dataset.t))));
+    pane.querySelectorAll(".fcall").forEach((b) => b.onclick = () => runCards(pane, ordered(all.filter((e) => e.u.id === b.dataset.u)).slice(0, 30)));
   }
   function runCards(pane, queue) {
     const X = TX(), tally = [0, 0, 0], again = new Set(), rated = new Set();

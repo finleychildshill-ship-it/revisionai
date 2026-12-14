@@ -259,3 +259,11 @@ h1 { letter-spacing: -.04em; }
 .qpre ol { margin: 8px 0 0; padding-left: 20px; } .qpre p { margin: 8px 0 0; }
 .qsvg { margin: 10px 0; overflow-x: auto; } .qsvg svg { width: 100%; max-width: 600px; height: auto; display: block; }
 .fcarea .chip { white-space: nowrap; }
+.fcunit { margin-top: 24px; }
+.fcunit .unit-title { display: flex; align-items: center; gap: 10px; }
+.fcunit .unit-title h2 { margin: 0; }
+.fcunit .fcall { margin-left: auto; font-size: .85rem; white-space: nowrap; }
+.resetwrap { margin: 40px 0 10px; padding-top: 20px; border-top: 1px solid var(--line); text-align: center; }
+.resetwrap p { color: var(--muted); font-size: .88rem; margin: 0 0 10px; }
+.btn.danger { border-color: #e5a3ab; color: #9f1d2c; background: transparent; }
+.btn.danger.sure { background: #c0283b; border-color: #c0283b; color: #fff; }

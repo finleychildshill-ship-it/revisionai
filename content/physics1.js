@@ -93,14 +93,14 @@
       c: [["Gwaith", "Work", R`$W = Fx\cos\theta$`, R`$W = Fx\cos\theta$`], ["Pŵer", "Power", R`$P = \dfrac{W}{t} = Fv$`, R`$P = \dfrac{W}{t} = Fv$`], ["Egni potensial elastig", "Elastic potential energy", R`$\tfrac{1}{2}kx^2 = \tfrac{1}{2}Fx$`, R`$\tfrac{1}{2}kx^2 = \tfrac{1}{2}Fx$`]]
     },
     {
-      id: "p-solids", cy: "Solidau dan straen", en: "Solids under stress",
+      id: "p-solids", cy: "Solidau dan ddiriant", en: "Solids under stress",
       n: [
-        [R`**Deddf Hooke:** $F = kx$ hyd at y terfan cyfrannedd. **Straen** $\sigma = \dfrac{F}{A}$ (Pa), **straen tynnol** $\varepsilon = \dfrac{\Delta l}{l}$ (dim uned).`, R`**Hooke's law:** $F = kx$ up to the limit of proportionality. **Stress** $\sigma = \dfrac{F}{A}$ (Pa), **strain** $\varepsilon = \dfrac{\Delta l}{l}$ (no unit).`],
+        [R`**Deddf Hooke:** $F = kx$ hyd at y terfan cyfrannedd. **Diriant** $\sigma = \dfrac{F}{A}$ (Pa), **straen** $\varepsilon = \dfrac{\Delta l}{l}$ (dim uned).`, R`**Hooke's law:** $F = kx$ up to the limit of proportionality. **Stress** $\sigma = \dfrac{F}{A}$ (Pa), **strain** $\varepsilon = \dfrac{\Delta l}{l}$ (no unit).`],
         [R`**Modwlws Young** $E = \dfrac{\sigma}{\varepsilon}$. **Egni straen** $= \tfrac{1}{2}Fx$ = arwynebedd o dan graff grym–estyniad.`, R`**Young modulus** $E = \dfrac{\sigma}{\varepsilon}$. **Strain energy** $= \tfrac{1}{2}Fx$ = area under the force–extension graph.`],
         [R`**Metelau:** grisialog, hydwyth (anffurfiad plastig drwy **ddadleoliadau**). **Brau** (gwydr): dim anffurfiad plastig, craciau'n lledu. **Rwber:** polymer, dolen **hysteresis**: egni wedi'i golli fel gwres.`, R`**Metals:** crystalline, ductile (plastic deformation by **dislocations**). **Brittle** (glass): no plastic deformation, cracks spread. **Rubber:** polymer, **hysteresis** loop: energy lost as heat.`]
       ],
       q: [
-        { id: "pq-sol-1", m: 2, q: [R`Mae grym $200$ N yn gweithredu ar wifren gydag arwynebedd trawstoriad $1.0 \times 10^{-6}$ m$^2$. Darganfyddwch y straen.`, R`A $200$ N force acts on a wire with cross-sectional area $1.0 \times 10^{-6}$ m$^2$. Find the stress.`], a: [["Pa", 2e8, 1e5]],
+        { id: "pq-sol-1", m: 2, q: [R`Mae grym $200$ N yn gweithredu ar wifren gydag arwynebedd trawstoriad $1.0 \times 10^{-6}$ m$^2$. Darganfyddwch y diriant.`, R`A $200$ N force acts on a wire with cross-sectional area $1.0 \times 10^{-6}$ m$^2$. Find the stress.`], a: [["Pa", 2e8, 1e5]],
           h: R`$\sigma = \dfrac{F}{A}$`, s: [R`$\dfrac{200}{1.0 \times 10^{-6}} = 2.0 \times 10^8$ Pa`] },
         { id: "pq-sol-2", m: 4, q: [R`Mae gwifren $1.50$ m o hyd ac arwynebedd $2.0 \times 10^{-7}$ m$^2$ yn ymestyn $1.5$ mm o dan lwyth $50$ N. Darganfyddwch y modwlws Young.`, R`A wire $1.50$ m long with area $2.0 \times 10^{-7}$ m$^2$ extends by $1.5$ mm under a $50$ N load. Find the Young modulus.`], a: [["Pa", 2.5e11, 1e9]],
           h: R`$E = \dfrac{F/A}{\Delta l / l}$`, s: [R`$\sigma = \dfrac{50}{2.0 \times 10^{-7}} = 2.5 \times 10^8$ Pa`, R`$\varepsilon = \dfrac{1.5 \times 10^{-3}}{1.50} = 1.0 \times 10^{-3}$`, R`$E = 2.5 \times 10^{11}$ Pa`] },
@@ -109,7 +109,7 @@
         { id: "pq-sol-4", m: 1, q: [R`Mae llwytho a dadlwytho rwber yn rhoi dolen ar y graff grym–estyniad. Beth mae arwynebedd y ddolen yn ei gynrychioli?`, R`Loading and unloading rubber gives a loop on the force–extension graph. What does the area of the loop represent?`], o: [["Egni wedi'i drosglwyddo'n wres", "Energy transferred as heat"], ["Egni wedi'i storio yn y rwber", "Energy stored in the rubber"], ["Modwlws Young", "The Young modulus"]], k: 0,
           h: [R`Hysteresis.`, R`Hysteresis.`], s: [[R`Mae llai o egni'n dod allan wrth ddadlwytho nag a aeth i mewn: mae'r gwahaniaeth yn wres.`], [R`Less energy comes out on unloading than went in: the difference is heat.`]] }
       ],
-      c: [["Straen", "Stress", R`$\sigma = \dfrac{F}{A}$`, R`$\sigma = \dfrac{F}{A}$`], ["Straen tynnol", "Strain", R`$\varepsilon = \dfrac{\Delta l}{l}$`, R`$\varepsilon = \dfrac{\Delta l}{l}$`], ["Modwlws Young", "Young modulus", R`$E = \dfrac{\sigma}{\varepsilon}$`, R`$E = \dfrac{\sigma}{\varepsilon}$`]]
+      c: [["Diriant", "Stress", R`$\sigma = \dfrac{F}{A}$`, R`$\sigma = \dfrac{F}{A}$`], ["Straen", "Strain", R`$\varepsilon = \dfrac{\Delta l}{l}$`, R`$\varepsilon = \dfrac{\Delta l}{l}$`], ["Modwlws Young", "Young modulus", R`$E = \dfrac{\sigma}{\varepsilon}$`, R`$E = \dfrac{\sigma}{\varepsilon}$`]]
     },
     {
       id: "p-stars", cy: "Defnyddio pelydriad i ymchwilio i sêr", en: "Using radiation to investigate stars",

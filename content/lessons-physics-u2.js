@@ -531,7 +531,7 @@ Ar gyfer metelau gwahanol: llinellau **paralel** â rhyngdoriadau gwahanol.`, R`
 - **$y$-intercept** $= -\phi$.
 
 For different metals: **parallel** lines with different intercepts.`],
-        { g: { x: [0, 12], y: [-4, 6], xt: 2, yt: 2, fns: [{ f: (f) => 0.8 * f - 3.2, from: 4 }, { f: (f) => 0.8 * f - 3.2, to: 4, dash: 1 }], txt: [[4, 0.7, "f₀", 1], [0.8, -3.6, "−φ", 2, "start"], [11.3, -0.6, "f", 3], [0.6, 5.6, ["E_k max", "E_k max"], 3, "start"]], cap: [R`Graddiant $= h$; rhyngdoriad ar yr echelin $f$ $= f_0$.`, R`Gradient $= h$; intercept on the $f$-axis $= f_0$.`] } }),
+        { g: { x: [0, 12], y: [-4, 6], xt: 2, yt: 2, fns: [{ f: (f) => 0.8 * f - 3.2, from: 4 }, { f: (f) => 0.8 * f - 3.2, to: 4, dash: 1 }], txt: [[4, 0.7, "f₀", 1], [0.8, -3.6, "−φ", 2, "start"], [11.3, -0.6, "f", 3], [0.6, 5.6, ["Ek max", "Ek max"], 3, "start"]], cap: [R`Graddiant $= h$; rhyngdoriad ar yr echelin $f$ $= f_0$.`, R`Gradient $= h$; intercept on the $f$-axis $= f_0$.`] } }),
       MC([R`Mae arddwysedd golau uwchfioled ar fetel yn dyblu. Beth sy'n digwydd?`, R`The intensity of ultraviolet light on a metal doubles. What happens?`], [["Mae nifer y ffotoelectronau'n dyblu; nid yw $E_{k\\max}$ yn newid", "The number of photoelectrons doubles; $E_{k\\max}$ doesn't change"], ["Mae $E_{k\\max}$ yn dyblu", "$E_{k\\max}$ doubles"], ["Mae'r ffwythiant gwaith yn haneru", "The work function halves"]], [R`Mwy o ffotonau o'r **un** egni: mwy o electronau, yr un egni mwyaf.`, R`More photons of the **same** energy: more electrons, same maximum energy.`])
     ] },
     { t: ["Lefelau egni a sbectra llinell", "Energy levels and line spectra"], steps: [
