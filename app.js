@@ -41,7 +41,7 @@
       courseName: "Mathemateg", wjec: "CBAC", tabs: { gwersi: "Gwersi", banc: "Banc cwestiynau", ymarferol: "Ffiseg ymarferol", cwis: "Cwis", cardiau: "Cardiau fflach", papurau: "Papurau ymarfer" },
       bankTitle: "Banc cwestiynau", bankSub: (n) => `${n} cwestiwn mewn arddull arholiad. Dim awgrymiadau: rho gynnig arni, yna gwirio'r cynllun marcio. Mae'r rhifau'n newid bob tro.`, bankCorrect: "yn gywir",
       bankUnit: "Uned", bankTopic: "Pwnc", bankDiff: "Lefel", bankStatus: "Statws", bankAllUnits: "Pob uned", bankAllTopics: "Pob pwnc",
-      bankSt: { all: "Pob un", new: "Heb eu gwneud", wrong: "I'w hailwneud", ok: "Cywir" }, bankRandom: "10 ar hap", bankStart: "Dechrau", bankCount: (n) => `${n} cwestiwn`,
+      bankSt: { all: "Pob un", new: "Heb eu gwneud", wrong: "I'w hailwneud", ok: "Cywir" }, hcPick: "Dewis dy gwrs", hcPickTag: "Dechrau yma", hcPickSub: "Clicia ar gwrs i ddechrau. Gelli di ychwanegu neu newid cyrsiau unrhyw bryd.", hcStart: "Dechrau", hcMineTag: "Parhau", hcMineSub: "Dewis cwrs i barhau o ble gadewaist ti.", bankHint: "Mae popeth wedi'i ddewis i ddechrau. Clicia i dynnu rhywbeth allan.", bankReset: "Dangos popeth eto", bankRandom: "10 ar hap", bankStart: "Dechrau", bankCount: (n) => `${n} cwestiwn`,
       bankNone: "Dim cwestiynau'n cyfateb i'r hidlwyr hyn.", bankMore: (n) => `Dangos mwy (${n} ar ôl)`, bankBack: "Yn ôl i'r banc", bankScore: "Sgôr",
       overall: "Cynnydd cyffredinol", searchPh: "Chwilio am bwnc", expandAll: "Agor y cyfan", collapseAll: "Cau'r cyfan", contBtn: "Parhau", nextFor: "Nesaf:",
       topics: "pwnc", topicN: (n) => `Pwnc ${n}`, mastered: "Wedi'i feistroli", inprog: "Ar y gweill", notStarted: "Heb ddechrau",
@@ -100,7 +100,7 @@
       courseName: "Mathematics", wjec: "WJEC", tabs: { gwersi: "Lessons", banc: "Question bank", ymarferol: "Practical physics", cwis: "Quiz", cardiau: "Flashcards", papurau: "Practice papers" },
       bankTitle: "Question bank", bankSub: (n) => `${n} exam-style questions. No hints: have a go, then check the mark scheme. The numbers change every time.`, bankCorrect: "correct",
       bankUnit: "Unit", bankTopic: "Topic", bankDiff: "Level", bankStatus: "Status", bankAllUnits: "All units", bankAllTopics: "All topics",
-      bankSt: { all: "All", new: "Not tried", wrong: "To redo", ok: "Correct" }, bankRandom: "Random 10", bankStart: "Start", bankCount: (n) => `${n} question${n === 1 ? "" : "s"}`,
+      bankSt: { all: "All", new: "Not tried", wrong: "To redo", ok: "Correct" }, hcPick: "Choose your course", hcPickTag: "Start here", hcPickSub: "Click a course to begin. You can add or change courses at any time.", hcStart: "Start", hcMineTag: "Carry on", hcMineSub: "Pick a course to carry on where you left off.", bankHint: "Everything is selected to start with. Click to take something out.", bankReset: "Show everything again", bankRandom: "Random 10", bankStart: "Start", bankCount: (n) => `${n} question${n === 1 ? "" : "s"}`,
       bankNone: "No questions match these filters.", bankMore: (n) => `Show more (${n} left)`, bankBack: "Back to the bank", bankScore: "Score",
       overall: "Overall progress", searchPh: "Search topics", expandAll: "Expand all", collapseAll: "Collapse all", contBtn: "Continue", nextFor: "Next:",
       topics: "topics", topicN: (n) => `Topic ${n}`, mastered: "Mastered", inprog: "In progress", notStarted: "Not started",
@@ -510,11 +510,12 @@
           <div class="cta-row">
             ${onboarded()
               ? `<a class="btn primary lg" href="#cwrs">${esc(t("cont", `${subjName(subjObj(), S.year)}`))} ${I.arrow}</a><a class="btn lg" href="#cyrsiau">${TX().myCourses}</a>`
-              : `<a class="btn primary lg" href="#blwyddyn">${X.start} ${I.arrow}</a>`}
+              : `<button class="btn primary lg" type="button" onclick="document.querySelector('.hcourses').scrollIntoView({behavior:'smooth',block:'start'})">${X.start} ${I.arrow}</button>`}
           </div>
         </div>
         <p class="hero-r">${X.landSub2}</p>
       </section>
+      ${homeCourses()}
       <section class="show" aria-hidden="true">
         <div class="show-stage">
           <div class="sc s1"><div class="tag">${X.mk.phys}</div><b>${X.mk.physT}</b>${plot(vt, "#0f766e")}</div>
@@ -535,6 +536,27 @@
       </section>`;
     math(app);
   }
+
+  // Courses on the home page: your own (with progress) or, before you have any, every live course one click away.
+  function homeCourses() {
+    const X = TX(), yl = (y) => { const o = YEARS.find((v) => v.id === y); return L([o.cy[0], o.en[0]]) + " · " + L([o.cy[1], o.en[1]]); };
+    const mine = S.courses.filter((c) => SUBJECTS.some((x) => x.id === c.s && x.live && x.live.includes(c.y)));
+    const opts = mine.length ? mine : SUBJECTS.filter((s) => s.live).flatMap((s) => s.live.map((y) => ({ s: s.id, y })));
+    const card = (c) => { const so = SUBJECTS.find((x) => x.id === c.s), pct = Math.round(coursePctFor(c.s, c.y) * 100), act = mine.length && c.s === S.subject && c.y === S.year;
+      return `<a class="hcourse${act ? " act" : ""}" href="#cwrs" data-hs="${c.s}" data-hy="${c.y}" style="--sc:${so.c}">
+        <span class="cicon">${esc(so.m)}</span><span class="hc-t"><b>${esc(subjName(so, c.y))}</b><small>${esc(yl(c.y))}</small></span>
+        ${mine.length ? `<span class="hc-p"><span class="bar"><i style="width:${pct}%"></i></span><em>${pct}%</em></span>` : ""}
+        <span class="hc-go">${mine.length ? X.open : X.hcStart} ${I.arrow}</span></a>`; };
+    return `<section class="hcourses">
+      <div class="hc-head"><div><span class="hc-step">${mine.length ? X.hcMineTag : X.hcPickTag}</span><h2>${mine.length ? X.myCourses : X.hcPick}</h2>
+        <p class="muted">${mine.length ? X.hcMineSub : X.hcPickSub}</p></div>
+        ${mine.length ? `<a class="btn plain" href="#blwyddyn">+ ${X.addCourse}</a>` : ""}</div>
+      <div class="hc-grid">${opts.map(card).join("")}</div></section>`;
+  }
+  document.addEventListener("click", (e) => { const a = e.target.closest && e.target.closest("a[data-hs]"); if (!a) return;
+    const s = a.dataset.hs, y = +a.dataset.hy; S.subject = s; S.year = y; delete S.pickY;
+    if (!S.courses.some((c) => c.s === s && c.y === y)) { const ex = S.courses.find((c) => c.s === s); if (ex) ex.y = y; else S.courses.push({ s, y }); }
+    save(); });
 
   // ---------- Onboarding ----------
   function yearView() {
@@ -728,7 +750,7 @@
           ${bankItems(tp.id).length ? `<a class="gbank" href="#cwrs/banc" id="gbank">${I.list} <span><b>${X.bankLink}</b><small>${X.bankLinkSub(bankItems(tp.id).length, (() => { let t = 0, c = 0; bankItems(tp.id).forEach((it) => { const r = S.bank[it.id]; if (r) { t += r.tries; c += r.correct; } }); return t ? Math.round(c / t * 100) : null; })())}</small></span></a>` : ""}
           <div class="gnav">${prev ? `<a class="btn" href="#${tkey(prev)}">${I.left} ${X.prevT}</a>` : ""}${next ? `<a class="btn" href="#${tkey(next)}">${X.nextT} ${I.right}</a>` : ""}</div></aside>
       </div></div>`;
-    const gb = $("#gbank"); if (gb) gb.onclick = () => { S.bf = Object.assign(S.bf || { diff: [1, 2, 3], status: "all" }, { unit: tp.unit.id, topic: tp.id }); save(); };
+    const gb = $("#gbank"); if (gb) gb.onclick = () => { S.bf = Object.assign(S.bf || {}, { unit: tp.unit.id, topic: tp.id }); bankSeen = false; save(); };
     const refreshGuide = () => {
       const g = $("#gsteps"); if (g) g.innerHTML = guide();
       const m = $(".mstate"), s2 = statusOf(tp);
@@ -1141,24 +1163,33 @@
   }
 
   // ---------- Question bank tab ----------
+  let bankSeen = false; // level/type/status filters start fully on at each visit to the site
   function bankTab(pane) {
-    const X = TX(), F = (S.bf = S.bf || { unit: "all", topic: "all", diff: [1, 2, 3], status: "all" }); F.kind = F.kind || "all";
+    const X = TX(), F = (S.bf = S.bf || { unit: "all", topic: "all" });
+    // Level, type and status are toggles that all start switched on: everything shows, and a click takes that group out.
+    const ALLF = { diff: [1, 2, 3], kinds: ["recall", "apply", "eval"], st: ["new", "wrong", "ok"] };
+    const resetToggles = () => Object.keys(ALLF).forEach((k) => F[k] = ALLF[k].slice());
+    if (!bankSeen) { resetToggles(); bankSeen = true; }
+    Object.keys(ALLF).forEach((k) => { if (!Array.isArray(F[k]) || !F[k].length) F[k] = ALLF[k].slice(); });
+    delete F.kind; delete F.status;
     const all = [];
     units().forEach((u) => u.topics.forEach((tp) => bankItems(tp.id).forEach((item) => all.push({ item, tp, u }))));
     const statusOfItem = (id) => { const r = S.bank[id]; return !r || !r.tries ? "new" : r.lastOk ? "ok" : "wrong"; };
-    const filtered = () => all.filter((e) => (F.unit === "all" || e.u.id === F.unit) && (F.topic === "all" || e.tp.id === F.topic) && F.diff.includes(e.item.d || 2) && (F.status === "all" || statusOfItem(e.item.id) === F.status) && (F.kind === "all" || kindOf(e.item) === F.kind));
+    const filtered = () => all.filter((e) => (F.unit === "all" || e.u.id === F.unit) && (F.topic === "all" || e.tp.id === F.topic) && F.diff.includes(e.item.d || 2) && F.st.includes(statusOfItem(e.item.id)) && F.kinds.includes(kindOf(e.item)));
     let shown = 30;
     const unitOpts = `<option value="all">${X.bankAllUnits}</option>` + units().map((u) => `<option value="${u.id}"${F.unit === u.id ? " selected" : ""}>${esc(L([u.cy, u.en]).replace(/:.*/, ""))}</option>`).join("");
     const topicOpts = () => `<option value="all">${X.bankAllTopics}</option>` + units().filter((u) => F.unit === "all" || u.id === F.unit).flatMap((u) => u.topics).filter((tp) => bankItems(tp.id).length).map((tp) => `<option value="${tp.id}"${F.topic === tp.id ? " selected" : ""}>${esc(L([tp.cy, tp.en]))}</option>`).join("");
     const done = all.filter((e) => statusOfItem(e.item.id) === "ok").length;
+    const tg = (key, label, name) => `<div class="fgroup"><span>${label}</span><div class="chips">${ALLF[key].map((v) => `<button type="button" class="chip tog${key === "diff" ? " d" + v : ""}${F[key].includes(v) ? " on" : ""}" data-g="${key}" data-v="${v}" aria-pressed="${F[key].includes(v)}">${I.check}<span>${name(v)}</span></button>`).join("")}</div></div>`;
     pane.innerHTML = `<div class="bank">
       <div class="bhead"><div><h2>${X.bankTitle}</h2><p class="muted">${X.bankSub(all.length)}</p></div><div class="bstat"><b>${done}</b><span>/ ${all.length} ${X.bankCorrect}</span></div></div>
       <div class="bfilters">
         <label><span>${X.bankUnit}</span><select id="fU">${unitOpts}</select></label>
         <label><span>${X.bankTopic}</span><select id="fT">${topicOpts()}</select></label>
-        <div class="fgroup"><span>${X.bankDiff}</span><div class="chips">${[1, 2, 3].map((d) => `<button type="button" class="chip d${d}${F.diff.includes(d) ? " on" : ""}" data-d="${d}">${L(DIFF[d])}</button>`).join("")}</div></div>
-        <div class="fgroup"><span>${X.bankKind}</span><div class="chips">${["all", "recall", "apply", "eval"].map((k) => `<button type="button" class="chip${F.kind === k ? " on" : ""}" data-kind="${k}">${k === "all" ? X.bankSt.all : L(KIND[k])}</button>`).join("")}</div></div>
-        <div class="fgroup"><span>${X.bankStatus}</span><div class="chips">${["all", "new", "wrong", "ok"].map((k) => `<button type="button" class="chip${F.status === k ? " on" : ""}" data-s="${k}">${X.bankSt[k]}</button>`).join("")}</div></div>
+        ${tg("diff", X.bankDiff, (d) => L(DIFF[d]))}
+        ${tg("kinds", X.bankKind, (k) => L(KIND[k]))}
+        ${tg("st", X.bankStatus, (k) => X.bankSt[k])}
+        <p class="fhint">${X.bankHint} <button type="button" class="linkbtn" id="fReset">${X.bankReset}</button></p>
       </div>
       <div class="bbar"><span id="bcount" class="muted"></span><span class="sp"></span><button class="btn" id="bRand">${I.retry} ${X.bankRandom}</button><button class="btn primary" id="bStart">${X.bankStart} ${I.arrow}</button></div>
       <div class="blist" id="blist"></div><div class="row-c" id="bmore"></div></div>`;
@@ -1184,9 +1215,13 @@
     };
     $("#fU").onchange = (e) => { F.unit = e.target.value; F.topic = "all"; $("#fT").innerHTML = topicOpts(); save(); shown = 30; draw(); };
     $("#fT").onchange = (e) => { F.topic = e.target.value; save(); shown = 30; draw(); };
-    pane.querySelectorAll(".chip[data-d]").forEach((b) => b.onclick = () => { const d = +b.dataset.d; F.diff = F.diff.includes(d) ? F.diff.filter((x) => x !== d) : [...F.diff, d]; b.classList.toggle("on"); save(); shown = 30; draw(); });
-    pane.querySelectorAll(".chip[data-kind]").forEach((b) => b.onclick = () => { F.kind = b.dataset.kind; pane.querySelectorAll(".chip[data-kind]").forEach((x) => x.classList.toggle("on", x === b)); save(); shown = 30; draw(); });
-    pane.querySelectorAll(".chip[data-s]").forEach((b) => b.onclick = () => { F.status = b.dataset.s; pane.querySelectorAll(".chip[data-s]").forEach((x) => x.classList.toggle("on", x === b)); save(); shown = 30; draw(); });
+    pane.querySelectorAll(".chip[data-g]").forEach((b) => b.onclick = () => {
+      const g = b.dataset.g, v = g === "diff" ? +b.dataset.v : b.dataset.v, on = F[g].includes(v);
+      if (on && F[g].length === 1) { F[g] = ALLF[g].slice(); pane.querySelectorAll(`.chip[data-g="${g}"]`).forEach((x) => { x.classList.add("on"); x.setAttribute("aria-pressed", "true"); }); }
+      else { F[g] = on ? F[g].filter((x) => x !== v) : [...F[g], v]; b.classList.toggle("on", !on); b.setAttribute("aria-pressed", String(!on)); }
+      save(); shown = 30; draw();
+    });
+    $("#fReset").onclick = () => { F.unit = "all"; F.topic = "all"; resetToggles(); save(); bankTab(pane); };
     $("#bStart").onclick = () => start(filtered().slice(0, 10));
     $("#bRand").onclick = () => start(helpers(Date.now() % 1e9).shuffle(filtered()).slice(0, 10));
     draw();
