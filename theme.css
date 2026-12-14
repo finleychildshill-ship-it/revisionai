@@ -199,3 +199,10 @@ h1 { letter-spacing: -.04em; }
 .gsq:hover, .gsq:focus-visible { background: #16a34a; outline: none; }
 .gpop { position: absolute; left: 0; top: calc(100% + 4px); z-index: 50; white-space: nowrap; font: 600 .8rem Inter, sans-serif; color: #fff; background: #111; padding: 5px 9px; border-radius: 8px; box-shadow: 0 6px 18px rgba(0,0,0,.18); }
 .gpop::before { content: ""; position: absolute; top: -4px; left: 10px; width: 8px; height: 8px; background: #111; transform: rotate(45deg); }
+
+/* Phone: answer rows stack; inputs keep their normal height and the unit buttons sit underneath */
+@media (max-width: 600px) {
+  .field input, .field.hasunit input { flex: none; width: 100%; }
+  .field.hasunit { flex-wrap: nowrap; }
+  .unitpick { flex-basis: auto; }
+}

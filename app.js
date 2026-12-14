@@ -230,7 +230,7 @@
     if (S.lang !== "cy" || !root || !root.querySelectorAll) return;
     const { map, re } = termList(), seen = new Set();
     root.querySelectorAll(".gt").forEach((x) => seen.add(x.dataset.k));
-    const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, { acceptNode: (n) => n.nodeValue.trim().length > 3 && !n.parentElement.closest(".katex, button, a, label, input, select, textarea, option, .gt, .gpop, svg, .tchip-off, code, h1") ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT });
+    const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, { acceptNode: (n) => n.nodeValue.trim().length > 3 && !n.parentElement.closest(".katex, button, a, label, input, select, textarea, option, .gt, .gpop, svg, code, h1, .show") ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT });
     const nodes = []; while (walker.nextNode()) nodes.push(walker.currentNode);
     nodes.forEach((n) => {
       const t = n.nodeValue; re.lastIndex = 0; let m, last = 0, frag = null;
@@ -560,7 +560,7 @@
           <h1>${X.landTitle2}</h1>
           <div class="cta-row">
             ${onboarded()
-              ? `<a class="btn primary lg" href="#cwrs">${esc(t("cont", `${subjName(subjObj(), S.year)}`))} ${I.arrow}</a><a class="btn lg" href="#cyrsiau">${TX().myCourses}</a>`
+              ? `<a class="btn primary lg" href="#cwrs">${esc(t("cont", `${subjName(subjObj(), S.year)}`))} ${I.arrow}</a>`
               : `<button class="btn primary lg" type="button" onclick="document.querySelector('.hcourses').scrollIntoView({behavior:'smooth',block:'start'})">${X.start} ${I.arrow}</button>`}
           </div>
         </div>
