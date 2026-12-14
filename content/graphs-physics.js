@@ -58,6 +58,23 @@ window.GRAPHS = Object.assign(window.GRAPHS || {}, {
 });
 
 window.GLOSSARY_P = [
+  ["pellter llorweddol", "horizontal distance"], ["pellter", "distance"], ["llorweddol", "horizontal"], ["fertigol", "vertical"], ["uchder", "height"],
+  ["amser hedfan", "time of flight"], ["o orffwys", "from rest"], ["gwrthiant aer", "air resistance"], ["cydran", "component"], ["cydeffaith", "resultant"],
+  ["arafiad", "deceleration"], ["pellter stopio", "stopping distance"], ["amser ymateb", "reaction time"], ["llethr", "slope"], ["colyn", "pivot"],
+
+  ["amrediad", "range (horizontal distance of a projectile)"], ["taflegryn", "projectile"], ["cyflymder terfynol", "terminal velocity"], ["tyniant", "tension"],
+  ["ffrithiant", "friction"], ["grym adwaith", "reaction force"], ["llusg", "drag"], ["gwthiad", "thrust"], ["ysgogiad", "impulse"], ["estyniad", "extension"],
+  ["cysonyn sbring", "spring constant"], ["terfan elastig", "elastic limit"], ["terfan cyfrannedd", "limit of proportionality"], ["gwasgedd", "pressure"],
+  ["cyfaint", "volume"], ["cyfnod", "period"], ["amledd onglaidd", "angular frequency"], ["cyflymiad mewngyrchol", "centripetal acceleration"],
+  ["foltedd", "voltage"], ["gwrthydd", "resistor"], ["thermistor", "thermistor"], ["cyfeiliornad hap", "random error"], ["cyfeiliornad systematig", "systematic error"],
+  ["cyfeiliornad sero", "zero error"], ["manwl gywir", "precise"], ["graddiant", "gradient"], ["rhyngdoriad", "intercept"], ["cyfernod", "coefficient"],
+  ["dargludedd thermol", "thermal conductivity"], ["gwres cudd sbesiffig", "specific latent heat"], ["deddf Hubble", "Hubble's law"], ["rhuddiad", "redshift"],
+  ["mater tywyll", "dark matter"], ["cyflymder dianc", "escape velocity"], ["maes disgyrchiant", "gravitational field"], ["deuelectrig", "dielectric"],
+  ["fflwcs", "flux"], ["dwysedd fflwcs magnetig", "magnetic flux density"], ["trawsnewidydd", "transformer"], ["ceryntau trolif", "eddy currents"],
+  ["dadfeiliad", "decay"], ["niwclews", "nucleus"], ["niwclysau", "nuclei"], ["ïoneiddio", "ionising"], ["egni clymu fesul niwcleon", "binding energy per nucleon"],
+  ["diffyg màs", "mass defect"], ["gwaith allan", "work function"], ["foltedd atal", "stopping potential"], ["ffibr optegol", "optical fibre"],
+  ["gwasgariad amlfoddol", "multipath dispersion"], ["cyfwng", "interval"], ["osgiliadur", "oscillator"], ["dirgryniad", "vibration"],
+
   ["dadleoliad", "displacement"], ["cyflymder", "velocity"], ["buanedd", "speed"], ["cyflymiad", "acceleration"], ["grym", "force"], ["pwysau", "weight"],
   ["màs", "mass"], ["momentwm", "momentum"], ["gwrthdrawiad", "collision"], ["egni cinetig", "kinetic energy"], ["egni potensial", "potential energy"], ["gwaith", "work"],
   ["pŵer", "power"], ["effeithlonrwydd", "efficiency"], ["dwysedd", "density"], ["moment", "moment"], ["craidd disgyrchiant", "centre of gravity"], ["ecwilibriwm", "equilibrium"],

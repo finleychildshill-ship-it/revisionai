@@ -199,7 +199,58 @@
   const md = (s) => esc(s).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>")
     .replace(/(^|\n)[ \t]*- (.+)/g, '$1<span class="li">$2</span>').replace(/(^|\n)[ \t]*(\d)\. (.+)/g, '$1<span class="li n" data-n="$2">$3</span>')
     .replace(/\s*\n\s*\n\s*/g, '<span class="pg"></span>').replace(/\n/g, "<br>").replace(/<br>(?=<span class="li)/g, "").replace(/(<span class="li[^>]*>[^<]*(?:<(?!\/span>)[^<]*)*<\/span>)<br>/g, "$1");
-  function math(el) { if (window.renderMathInElement) renderMathInElement(el, { delimiters: [{ left: "$$", right: "$$", display: true }, { left: "$", right: "$", display: false }], throwOnError: false }); }
+  function math(el) { if (window.renderMathInElement) renderMathInElement(el, { delimiters: [{ left: "$$", right: "$$", display: true }, { left: "$", right: "$", display: false }], throwOnError: false }); termify(el); }
+
+  // ---------- Welsh term boxes ----------
+  // In Welsh mode, the first time a glossary term appears in a block of text it gets a small square after it;
+  // tapping the square shows the English. Mutated forms (e.g. "gyflymiad", "nghyflymiad") are matched too.
+  let TERMS = null;
+  const TERM_SKIP = new Set(["gwaith", "waith", "ngwaith", "normal", "faint", "fodd", "wedd"]); // everyday words: "gwaith" also means "times", "faint" = how many, "fodd" = way
+  const MUT = { c: ["g", "ngh", "ch"], p: ["b", "mh", "ph"], t: ["d", "nh", "th"], g: ["", "ng"], b: ["f", "m"], d: ["dd", "n"], ll: ["l"], m: ["f"], rh: ["r"] };
+  function termList() {
+    const nG = (window.GLOSSARY_P || []).length + (window.GLOSSARY || []).length;
+    if (TERMS && TERMS.n === nG) return TERMS;
+    const map = new Map();
+    [...(window.GLOSSARY_P || []), ...(window.GLOSSARY || [])].forEach(([cy, en]) => {
+      const cys = String(cy).replace(/\s*\([^)]*\)/g, "").split("/").map((x) => x.trim()).filter((x) => x.length >= 4);
+      const ens = String(en).split("/").map((x) => x.trim());
+      cys.forEach((w, i) => {
+        const e1 = ens[i] || ens[0], low = w.toLowerCase();
+        if (TERM_SKIP.has(low)) return;
+        if (!map.has(low)) map.set(low, e1);
+        const k = low.startsWith("ll") ? "ll" : low.startsWith("rh") ? "rh" : low[0];
+        (MUT[k] || []).forEach((m) => { const v = m + low.slice(k.length); if (v.length >= 4 && !TERM_SKIP.has(v) && !map.has(v)) map.set(v, e1); });
+      });
+    });
+    const keys = [...map.keys()].sort((a, b) => b.length - a.length).map((k) => k.replace(/[.*+?^${}()|[\]\\]/g, "\\$&").replace(/\s+/g, "\\s+"));
+    TERMS = { n: nG, map, re: new RegExp("(?<![\\p{L}'’])(" + keys.join("|") + ")(?![\\p{L}])", "giu") };
+    return TERMS;
+  }
+  function termify(root) {
+    if (S.lang !== "cy" || !root || !root.querySelectorAll) return;
+    const { map, re } = termList(), seen = new Set();
+    root.querySelectorAll(".gt").forEach((x) => seen.add(x.dataset.k));
+    const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, { acceptNode: (n) => n.nodeValue.trim().length > 3 && !n.parentElement.closest(".katex, button, a, label, input, select, textarea, option, .gt, .gpop, svg, .tchip-off, code, h1") ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT });
+    const nodes = []; while (walker.nextNode()) nodes.push(walker.currentNode);
+    nodes.forEach((n) => {
+      const t = n.nodeValue; re.lastIndex = 0; let m, last = 0, frag = null;
+      while ((m = re.exec(t))) {
+        const k = m[1].toLowerCase().replace(/\s+/g, " "); if (seen.has(k) || !map.has(k)) continue; seen.add(k);
+        frag = frag || document.createDocumentFragment();
+        frag.append(t.slice(last, m.index));
+        const sp = document.createElement("span"); sp.className = "gt"; sp.dataset.k = k;
+        sp.append(m[1]); const b = document.createElement("button"); b.type = "button"; b.className = "gsq"; b.dataset.en = map.get(k); b.setAttribute("aria-label", "English: " + map.get(k)); b.title = map.get(k);
+        sp.append(b); frag.append(sp); last = m.index + m[0].length;
+      }
+      if (frag) { frag.append(t.slice(last)); n.replaceWith(frag); }
+    });
+  }
+  document.addEventListener("click", (e) => {
+    const b = e.target.closest && e.target.closest(".gsq"), old = document.querySelector(".gpop");
+    if (old) old.remove(); if (!b) return;
+    e.preventDefault(); e.stopPropagation();
+    const pop = document.createElement("span"); pop.className = "gpop"; pop.textContent = b.dataset.en; b.parentElement.append(pop);
+  }, true);
   const shuffle = (a) => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = (Math.random() * (i + 1)) | 0; [a[i], a[j]] = [a[j], a[i]]; } return a; };
 
   // ---------- Graph plotter ----------
