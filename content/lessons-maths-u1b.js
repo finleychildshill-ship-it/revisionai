@@ -227,11 +227,11 @@ For example, $\log_2 8 = 3$ because $2^3 = 8$. A log **undoes** an exponential.
 - $\log_e x$ is the **natural logarithm**, written $\ln x$.
 - Since $\ln$ and $e^x$ are inverses: $\ln(e^x) = x$ and $e^{\ln x} = x$.`),
         T(R`**Deddfau logiau** (yn dod o ddeddfau indecsau):
-$$\log a + \log b = \log(ab) \qquad \log a - \log b = \log\dfrac{a}{b} \qquad k\log a = \log a^k$$
+$$\begin{gathered}\log a + \log b = \log(ab) \qquad \log a - \log b = \log\dfrac{a}{b} \\ k\log a = \log a^k\end{gathered}$$
 Hefyd: $\log_a a = 1$ a $\log_a 1 = 0$.
 
 **Gofal:** nid oes rheol ar gyfer $\log(a + b)$.`, R`**Laws of logs** (they come from the laws of indices):
-$$\log a + \log b = \log(ab) \qquad \log a - \log b = \log\dfrac{a}{b} \qquad k\log a = \log a^k$$
+$$\begin{gathered}\log a + \log b = \log(ab) \qquad \log a - \log b = \log\dfrac{a}{b} \\ k\log a = \log a^k\end{gathered}$$
 Also: $\log_a a = 1$ and $\log_a 1 = 0$.
 
 **Careful:** there is no rule for $\log(a + b)$.`,

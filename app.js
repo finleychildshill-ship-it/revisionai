@@ -223,7 +223,17 @@
   const md = (s) => esc(s).replace(/(^|\n)((?:[ \t]*\|[^\n]*\|[ \t]*(?:\n|$))+)/g, (m, pre, block) => pre + mdTable(block) + "\n").replace(/\*\*(.+?)\*\*/g, "<b>$1</b>")
     .replace(/(^|\n)[ \t]*- (.+)/g, '$1<span class="li">$2</span>').replace(/(^|\n)[ \t]*(\d)\. (.+)/g, '$1<span class="li n" data-n="$2">$3</span>')
     .replace(/\s*\n\s*\n\s*/g, '<span class="pg"></span>').replace(/\n/g, "<br>").replace(/<br>(?=<span class="li)/g, "").replace(/(<span class="li[^>]*>[^<]*(?:<(?!\/span>)[^<]*)*<\/span>)<br>/g, "$1");
-  function math(el) { if (window.renderMathInElement) renderMathInElement(el, { delimiters: [{ left: "$$", right: "$$", display: true }, { left: "$", right: "$", display: false }], throwOnError: false }); }
+  function math(el) { if (window.renderMathInElement) { renderMathInElement(el, { delimiters: [{ left: "$$", right: "$$", display: true }, { left: "$", right: "$", display: false }], throwOnError: false }); fitMath(el); } }
+  // Shrink display equations that are wider than their box (phones), down to 62% size; anything still wider scrolls sideways.
+  function fitMath(el) {
+    requestAnimationFrame(() => el.querySelectorAll(".katex-display").forEach((d) => {
+      const k = d.querySelector(".katex"); if (!k) return;
+      k.style.fontSize = "";
+      const box = d.clientWidth - (parseFloat(getComputedStyle(d).paddingLeft) || 0) - (parseFloat(getComputedStyle(d).paddingRight) || 0), w = k.scrollWidth;
+      if (box > 0 && w > box) k.style.fontSize = Math.max(0.62, Math.floor(box / w * 100) / 100) + "em";
+    }));
+  }
+  let fitT; addEventListener("resize", () => { clearTimeout(fitT); fitT = setTimeout(() => fitMath(document), 150); });
 
   const shuffle = (a) => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = (Math.random() * (i + 1)) | 0; [a[i], a[j]] = [a[j], a[i]]; } return a; };
 

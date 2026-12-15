@@ -36,12 +36,14 @@ To choose a sample, you often need a **sampling frame**: a list of all the membe
 **Samplu systematig:** dewiswch bob $k$fed aelod o restr, gyda $k = \dfrac{\text{maint y boblogaeth}}{\text{maint y sampl}}$, a man cychwyn **ar hap** rhwng $1$ a $k$. Cyflym, ond gall fod yn duedd os oes patrwm yn y rhestr.
 
 **Samplu haenedig:** rhannwch y boblogaeth yn **haenau** (grwpiau, e.e. blynyddoedd ysgol), a chymerwch sampl hap o bob haen **mewn cyfrannedd** â'i maint:
-$$\text{nifer o'r haen} = \dfrac{\text{maint yr haen}}{\text{maint y boblogaeth}} \times \text{maint y sampl}$$`, R`**Simple random sampling:** number every member of the sampling frame, then use random numbers (calculator or computer) to choose. Every sample of the same size is **equally likely**. Ignore repeats.
+$$\text{nifer o'r haen} = \dfrac{\text{maint yr haen}}{\text{maint y boblogaeth}} \times n$$
+lle $n$ yw maint y sampl.`, R`**Simple random sampling:** number every member of the sampling frame, then use random numbers (calculator or computer) to choose. Every sample of the same size is **equally likely**. Ignore repeats.
 
 **Systematic sampling:** choose every $k$th member of a list, with $k = \dfrac{\text{population size}}{\text{sample size}}$, and a **random** start between $1$ and $k$. Quick, but can be biased if the list has a pattern.
 
 **Stratified sampling:** split the population into **strata** (groups, e.g. school years), and take a random sample from each stratum **in proportion** to its size:
-$$\text{number from the stratum} = \dfrac{\text{stratum size}}{\text{population size}} \times \text{sample size}$$`),
+$$\text{number from stratum} = \dfrac{\text{stratum size}}{\text{population size}} \times n$$
+where $n$ is the sample size.`),
         EX(R`Mae gan ysgol $240$ disgybl ym Mlwyddyn 12 ac $160$ ym Mlwyddyn 13. Disgrifiwch sut i gymryd sampl haenedig o $50$.`, R`A school has $240$ pupils in Year 12 and $160$ in Year 13. Describe how to take a stratified sample of $50$.`,
           [R`Cyfanswm $400$`, R`Bl. 12: $\dfrac{240}{400} \times 50 = 30$; Bl. 13: $\dfrac{160}{400} \times 50 = 20$`, R`Rhifo pob disgybl ym mhob blwyddyn a defnyddio rhifau hap i ddewis $30$ o Fl. 12 ac $20$ o Fl. 13`],
           [R`Total $400$`, R`Y12: $\dfrac{240}{400} \times 50 = 30$; Y13: $\dfrac{160}{400} \times 50 = 20$`, R`Number the pupils in each year and use random numbers to choose $30$ from Y12 and $20$ from Y13`]),
