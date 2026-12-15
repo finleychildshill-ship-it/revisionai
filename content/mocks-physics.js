@@ -259,3 +259,39 @@ $$n \to p + e^- + \bar{\nu}_e$$`],
     ]
   });
 })();
+
+// ---------- 6-mark questions (kind: "six") ----------
+// One extended-response question each, marked by ticking the indicative content, which suggests a level.
+(() => {
+  (window.MOCKS = window.MOCKS || []).push({
+    id: "p1-six1", kind: "six", subj: "physics", unit: "p1", as: true, mins: 8, total: 6, kit: ["pen", "paper"],
+    t: ["UG Uned 1: mesur $g$ drwy gwymp rhydd", "AS Unit 1: measuring $g$ by free fall"],
+    qs: [{ topic: "p-kin",
+      q: [R`Mae'r cyflymiad oherwydd disgyrchiant, $g$, yn cael ei fesur yn y labordy drwy ollwng gwrthrych o ddisymudedd.`, R`The acceleration due to gravity, $g$, is measured in the laboratory by dropping an object from rest.`],
+      p: [{ l: "", ty: "qer", m: 6,
+        q: [R`Disgrifiwch arbrawf i ddarganfod gwerth $g$ drwy gwymp rhydd. Dylech gynnwys y cyfarpar, y mesuriadau, sut i ddadansoddi'r canlyniadau gan ddefnyddio graff, a sut i leihau ansicrwydd.`, R`Describe an experiment to determine $g$ by free fall. You should include the apparatus, the measurements, how to analyse the results using a graph, and how to reduce uncertainty.`],
+        ind: [
+          [R`Cyfarpar: pêl ddur/gwrthrych bach dwys, electromagnet (neu ryddhau â llaw) a phad trap / clwydi golau wedi'u cysylltu ag amserydd electronig`, R`Apparatus: a steel ball/small dense object, an electromagnet (or hand release) and a trapdoor / light gates connected to an electronic timer`],
+          [R`Mesur yr uchder $h$ (o waelod y bêl i'r pad) â riwl fetr`, R`Measure the height $h$ (from the bottom of the ball to the pad) with a metre rule`],
+          [R`Mesur yr amser cwympo $t$ â'r amserydd (yn dechrau pan mae'r bêl yn cael ei rhyddhau)`, R`Measure the fall time $t$ with the timer (starting when the ball is released)`],
+          [R`Ailadrodd ar gyfer amrediad o uchderau (o leiaf $5$), ac ailadrodd pob un a chymryd cymedr $t$`, R`Repeat for a range of heights (at least $5$), and repeat each one and take the mean $t$`],
+          [R`O $s = ut + \tfrac{1}{2}at^2$ gydag $u = 0$: $h = \tfrac{1}{2}gt^2$`, R`From $s = ut + \tfrac{1}{2}at^2$ with $u = 0$: $h = \tfrac{1}{2}gt^2$`],
+          [R`Plotio $h$ yn erbyn $t^2$: llinell syth drwy'r tarddbwynt`, R`Plot $h$ against $t^2$: a straight line through the origin`],
+          [R`Graddiant $= \tfrac{1}{2}g$, felly $g = 2 \times$ graddiant`, R`Gradient $= \tfrac{1}{2}g$, so $g = 2 \times$ gradient`],
+          [R`Lleihau ansicrwydd: defnyddio gwrthrych dwys (gwrthiant aer dibwys), uchderau mawr (ansicrwydd canrannol llai yn $t$ ac $h$), amserydd electronig yn hytrach na stopwats, osgoi gwall paralacs wrth fesur $h$`, R`Reducing uncertainty: use a dense object (negligible air resistance), large heights (smaller percentage uncertainty in $t$ and $h$), an electronic timer not a stopwatch, avoid parallax error when measuring $h$`]],
+        lv: [[R`**Lefel 3 (5–6 marc):** cyfarpar, mesuriadau, dadansoddiad graff **llawn** (gan gynnwys $g = 2 \times$ graddiant) a **dau** ddull o leihau ansicrwydd. Esboniad clir, wedi'i drefnu'n rhesymegol.`, R`**Level 3 (5–6 marks):** apparatus, measurements, a **full** graph analysis (including $g = 2 \times$ gradient) and **two** ways to reduce uncertainty. A clear, logically organised account.`],
+          [R`**Lefel 2 (3–4 marc):** cyfarpar a mesuriadau, a rhywfaint o ddadansoddiad (e.e. $h = \tfrac{1}{2}gt^2$ neu graff) **neu** un dull o leihau ansicrwydd. Rhywfaint o strwythur.`, R`**Level 2 (3–4 marks):** apparatus and measurements, with some analysis (e.g. $h = \tfrac{1}{2}gt^2$ or a graph) **or** one way to reduce uncertainty. Some structure.`],
+          [R`**Lefel 1 (1–2 marc):** rhai pwyntiau perthnasol, e.e. gollwng pêl a'i hamseru. Ychydig o strwythur.`, R`**Level 1 (1–2 marks):** some relevant points, e.g. dropping a ball and timing it. Little structure.`],
+          [R`**0 marc:** dim byd sy'n haeddu marc.`, R`**0 marks:** nothing worthy of credit.`]],
+        model: [R`Mae pêl ddur yn cael ei dal gan electromagnet uwchben pad trap. Mae diffodd yr electromagnet yn rhyddhau'r bêl ac yn dechrau amserydd electronig; mae'r bêl yn taro'r pad, sy'n stopio'r amserydd. Rwy'n mesur yr uchder $h$ o waelod y bêl i'r pad â riwl fetr, gan edrych ar lefel y llygad i osgoi paralacs, ac yn cofnodi'r amser $t$.
+
+Rwy'n ailadrodd ar gyfer o leiaf pum uchder rhwng tua $0.30$ m ac $1.5$ m, gan gymryd tri darlleniad ar gyfer pob uchder a chyfrifo'r cymedr. Gan fod $u = 0$, mae $s = ut + \tfrac{1}{2}at^2$ yn rhoi $h = \tfrac{1}{2}gt^2$, felly mae graff o $h$ yn erbyn $t^2$ yn llinell syth drwy'r tarddbwynt gyda graddiant $\tfrac{1}{2}g$. Rwy'n cyfrifo $g = 2 \times$ graddiant.
+
+I leihau ansicrwydd, rwy'n defnyddio pêl ddur ddwys fel bod gwrthiant aer yn ddibwys, amserydd electronig yn lle stopwats (dim amser ymateb), ac uchderau mawr fel bod yr ansicrwydd canrannol yn $h$ a $t$ yn llai. Mae'r graff hefyd yn dangos unrhyw wall systematig (e.e. oedi wrth i'r electromagnet ryddhau) fel rhyngdoriad, heb effeithio ar y graddiant.`,
+          R`A steel ball is held by an electromagnet above a trapdoor. Switching off the electromagnet releases the ball and starts an electronic timer; the ball hits the trapdoor, which stops the timer. I measure the height $h$ from the bottom of the ball to the trapdoor with a metre rule, looking at eye level to avoid parallax, and record the time $t$.
+
+I repeat for at least five heights between about $0.30$ m and $1.5$ m, taking three readings at each height and working out the mean. Since $u = 0$, $s = ut + \tfrac{1}{2}at^2$ gives $h = \tfrac{1}{2}gt^2$, so a graph of $h$ against $t^2$ is a straight line through the origin with gradient $\tfrac{1}{2}g$. I calculate $g = 2 \times$ gradient.
+
+To reduce uncertainty, I use a dense steel ball so that air resistance is negligible, an electronic timer instead of a stopwatch (no reaction time), and large heights so that the percentage uncertainty in $h$ and $t$ is smaller. The graph also shows any systematic error (e.g. a delay as the electromagnet releases) as an intercept, without affecting the gradient.`] }] }]
+  });
+})();

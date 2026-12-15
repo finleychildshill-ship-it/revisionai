@@ -670,7 +670,7 @@
     const X = TX(), nBank = units().reduce((n, u) => n + u.topics.reduce((m, tp) => m + bankItems(tp.id).length, 0), 0);
     const fcAll = allCards(), nCards = fcAll.length, nDue = fcAll.filter((e) => fcDue(e.key)).length;
     const row = (href, ic, t, sub, meta) => `<a href="${href}"><span class="ci">${ic}</span><span><b>${t}</b><small>${sub}</small>${meta ? `<span class="meta">${meta}</span>` : ""}</span><span class="go">${I.right}</span></a>`;
-    return `<div class="cpath">${row("#cwrs/gwersi", I.book, X.pathLearn, X.pathLearnSub, X.pathNext(esc(L([nt.cy, nt.en]))))}${row("#cwrs/banc", I.pen, X.pathPrac, X.pathPracSub, X.pathBank(nBank))}${nCards ? row("#cwrs/cardiau", I.cards, X.tabs.cardiau, X.fcPathSub, X.fcPathMeta(nCards, nDue)) : ""}${mocksFor(S.subject).length ? row("#cwrs/ffug", I.list, MX().title, MX().row, (() => { const ms = mocksFor(S.subject), done = ms.filter((p) => ((S.mocks || {})[p.id] || {}).res && S.mocks[p.id].res.length).length; return MX().papers(ms.length, done); })()) : ""}${row("#cynnydd", I.chart, X.pathProg, X.pathProgSub, X.pathDone(pct))}</div>`;
+    return `<div class="cpath">${row("#cwrs/gwersi", I.book, X.pathLearn, X.pathLearnSub, X.pathNext(esc(L([nt.cy, nt.en]))))}${row("#cwrs/banc", I.pen, X.pathPrac, X.pathPracSub, X.pathBank(nBank))}${nCards ? row("#cwrs/cardiau", I.cards, X.tabs.cardiau, X.fcPathSub, X.fcPathMeta(nCards, nDue)) : ""}${mocksFor(S.subject).length ? row("#cwrs/ffug", I.list, MX().title, MX().row, (() => { const ms = mocksFor(S.subject), done = ms.filter((p) => ((S.mocks || {})[p.id] || {}).res && S.mocks[p.id].res.length).length; return MX().papers(ms.length, done); })()) : ""}${mocksFor(S.subject, "six").length ? row("#cwrs/6marc", I.pen, MX().sixTitle, MX().sixRow, MX().qs(mocksFor(S.subject, "six").length)) : ""}${row("#cynnydd", I.chart, X.pathProg, X.pathProgSub, X.pathDone(pct))}</div>`;
   }
   function subHead(title, sub, back = "#cwrs", backLabel) {
     return `<div class="shead"><a class="back" href="${back}">${I.left} ${esc(backLabel || subjName(subjObj(), S.year))}</a><h1>${title}</h1>${sub ? `<p>${sub}</p>` : ""}</div>`;
@@ -1446,8 +1446,11 @@
   // Original papers in WJEC style (content/mocks-*.js). Typed numbers and tick-box parts are marked automatically;
   // written answers and the 6-mark QER are self-marked against the mark scheme. Progress lives in S.mocks[id].
   const MOCKS = window.MOCKS || [];
-  const mocksFor = (subj) => MOCKS.filter((p) => p.subj === subj && (S.year === 13 || p.as));
+  const mocksFor = (subj, kind = "mock") => MOCKS.filter((p) => p.subj === subj && (p.kind || "mock") === kind && (S.year === 13 || p.as));
+  const mockBase = (p) => (p && p.kind === "six" ? "#cwrs/6marc" : "#cwrs/ffug");
   const MX = () => L([{
+    sixIntro: "Ticiwch bob pwynt o'r cynnwys dangosol sydd yn eich ateb. Bydd hyn yn awgrymu lefel; yna dewiswch eich marc a phwyswch Cyflwyno.", sixTitle: "Cwestiynau 6 marc", sixSub: "Cwestiynau ymateb estynedig (AYE) fel y rhai yn yr arholiad. Ysgrifennwch eich ateb, yna marciwch ef yn erbyn y cynnwys dangosol a'r lefelau.", sixRow: "Ymarfer y cwestiynau ysgrifennu hir", qs: (n) => `${n} cwestiwn`,
+    tickInd: "Ticiwch bob pwynt sydd yn eich ateb:", suggest: (l, a, b) => `Mae hyn yn awgrymu Lefel ${l} (${a}–${b} marc). Dewiswch y marc uchaf os yw eich ateb yn glir ac wedi'i drefnu'n dda, a'r isaf os nad yw.`, suggest0: "Ticiwch y pwyntiau sydd yn eich ateb i weld pa lefel sy'n debygol.", model: "Ateb enghreifftiol", level: "Lefel", lvl: (l) => `Lefel ${l}`,
     title: "Arholiadau ffug", sub: "Papurau gwreiddiol yn arddull CBAC, wedi'u hamseru ac wedi'u marcio. Nid papurau CBAC go iawn yw'r rhain.",
     row: "Papurau llawn wedi'u hamseru, yn arddull CBAC", papers: (n, d) => `${n} papur · ${d} wedi'u gwneud`, marks: (n) => `${n} marc`, mins: (n) => n >= 60 ? `${Math.floor(n / 60)} awr${n % 60 ? ` ${n % 60} munud` : ""}` : `${n} munud`,
     start: "Dechrau", cont: "Parhau", review: "Gweld y marcio", again: "Dechrau eto", againSure: "Cliciwch eto i ddileu eich atebion", best: (s, t) => `Gorau: ${s}/${t}`,
@@ -1460,6 +1463,8 @@
     auto: "Wedi'i farcio'n awtomatig", ind: "Cynnwys dangosol", levels: "Lefelau", pickMark: "Dewiswch eich marc:", finish: "Gorffen a marcio", finishSure: "Cliciwch eto i orffen: ni allwch newid eich atebion wedyn",
     total: "Cyfanswm", save: "Cadw'r canlyniad", saved: "Wedi'i gadw", resTitle: "Eich canlyniad", revise: "Adolygu", byQ: "Fesul cwestiwn", unmarked: (n) => `${n} rhan heb eu marcio eto`, typeHere: "Ysgrifennwch eich ateb…", submit: "Cyflwyno fy marc", notReady: (n) => `Marciwch ${n} rhan arall yn gyntaf`, partsMarked: "rhan wedi'u marcio", markIntro: "Marciwch bob rhan: mae'r rhai â thic gwyrdd wedi'u marcio'n barod. Ar gyfer y gweddill, ticiwch y pwyntiau yn y cynllun marcio sydd yn eich ateb, yna pwyswch Cyflwyno.", showQ: "Dangos y cwestiwn", showFig: "Dangos y diagram", gradeEst: "Gradd debygol", toNext: (n, g) => `${n} marc arall ar gyfer ${g}`, gbNote: (y) => `Ffiniau cyfartalog yr uned hon mewn arholiadau CBAC go iawn (${y}). Mae'r ffiniau'n newid bob blwyddyn, ac nid papur CBAC yw hwn, felly dim ond amcangyfrif yw'r radd.`, reviewBtn: "Gweld y marcio", backRes: "Yn ôl i'r canlyniad", zero: "Dim un o'r rhain (0 marc)", pickAll: "Ticiwch bob un sy'n gywir",
   }, {
+    sixIntro: "Tick each point of the indicative content that is in your answer. This suggests a level; then choose your mark and press Submit.", sixTitle: "6-mark questions", sixSub: "Extended response (QER) questions like the ones in the exam. Write your answer, then mark it against the indicative content and the levels.", sixRow: "Practise the long written questions", qs: (n) => `${n} question${n > 1 ? "s" : ""}`,
+    tickInd: "Tick each point that is in your answer:", suggest: (l, a, b) => `This suggests Level ${l} (${a}–${b} marks). Choose the higher mark if your answer is clear and well organised, the lower one if not.`, suggest0: "Tick the points in your answer to see which level is likely.", model: "Model answer", level: "Level", lvl: (l) => `Level ${l}`,
     title: "Mock exams", sub: "Original papers in WJEC style, timed and marked. These are not real WJEC papers.",
     row: "Full timed papers in WJEC style", papers: (n, d) => `${n} paper${n > 1 ? "s" : ""} · ${d} done`, marks: (n) => `${n} marks`, mins: (n) => n >= 60 ? `${Math.floor(n / 60)} hour${n >= 120 ? "s" : ""}${n % 60 ? ` ${n % 60} minutes` : ""}` : `${n} minutes`,
     start: "Start", cont: "Continue", review: "See the marking", again: "Start again", againSure: "Click again to delete your answers", best: (s, t) => `Best: ${s}/${t}`,
@@ -1484,31 +1489,33 @@
       return Array.isArray(aw) ? Math.min(p.m, aw.reduce((n, k) => n + p.ms[k][2], 0)) : null;
     }
     if (p.ty === "pick") { const s = ans || [], wrong = s.filter((i) => !p.c.includes(i)).length + p.c.filter((i) => !s.includes(i)).length; return Math.max(0, p.m - wrong); }
-    if (p.ty === "qer") return typeof aw === "number" ? aw : null;
+    if (p.ty === "qer") return aw && typeof aw.m === "number" ? aw.m : typeof aw === "number" ? aw : null;
     return Array.isArray(aw) ? Math.min(p.m, aw.reduce((n, k) => n + p.ms[k][2], 0)) : null;
   }
   const autoOk = (p, st, key) => p.ty === "num" && partMark(p, Object.assign({}, st, { aw: {} }), key) === p.m;
   function mockScore(paper, st) { let s = 0, left = 0; mparts(paper).forEach(({ p, key }) => { const m = partMark(p, st, key); if (m == null) left++; else s += m; }); return { s, left }; }
 
-  function mockList() {
-    const X = MX(), list = mocksFor(S.subject);
-    app.innerHTML = `${subHead(esc(X.title), esc(X.sub))}<div class="mlist">${list.map((p) => {
+  function mockList(kind = "mock") {
+    const X = MX(), list = mocksFor(S.subject, kind), six = kind === "six";
+    app.innerHTML = `${subHead(esc(six ? X.sixTitle : X.title), esc(six ? X.sixSub : X.sub))}<div class="mlist">${list.map((p) => {
       const st = (S.mocks || {})[p.id], best = st && st.res && st.res.length ? Math.max(...st.res.map((r) => r.s)) : null, busy = false;
-      return `<a class="mcard" href="#cwrs/ffug/${p.id}"><span class="mc-t"><b>${esc(L(p.t))}</b><small>${esc(X.marks(p.total))} · ${esc(X.mins(p.mins))}</small></span>
+      return `<a class="mcard" href="${mockBase(p)}/${p.id}"><span class="mc-t"><b>${esc(L(p.t))}</b><small>${esc(X.marks(p.total))} · ${esc(X.mins(p.mins))}</small></span>
         ${best != null ? `<span class="mc-best">${esc(X.best(best, p.total))}</span>` : ""}<span class="mc-go">${st && st.sub ? X.review : st && st.done ? X.cont : X.start} ${I.arrow}</span></a>`;
     }).join("")}</div>`;
+    math(app);
   }
 
   let mockTick, mockLive = null, mockReview = null;
-  addEventListener("hashchange", () => { if (!location.hash.startsWith("#cwrs/ffug/" + mockLive)) mockLive = null; mockReview = null; });
+  addEventListener("hashchange", () => { const p = MOCKS.find((x) => x.id === mockLive); if (!p || location.hash !== `${mockBase(p)}/${p.id}`) mockLive = null; mockReview = null; });
   function mockPaper(id) {
     const X = MX(), paper = MOCKS.find((p) => p.id === id);
     if (!paper) { location.hash = "#cwrs/ffug"; return; }
+    const six = paper.kind === "six";
     let st = mstate(id), lost = false;
     clearInterval(mockTick);
     // An unfinished attempt only survives while the paper stays open: leaving or reloading clears it.
     if (!st.done && st.t0 && mockLive !== id) { S.mocks[id] = { ans: {}, aw: {}, done: 0, res: st.res }; st = S.mocks[id]; save(); lost = true; }
-    const top = subHead(esc(L(paper.t)), "", "#cwrs/ffug", X.title);
+    const top = subHead(esc(L(paper.t)), "", mockBase(paper), six ? X.sixTitle : X.title);
     if (!st.done && !st.t0) {
       const kit = (paper.kit || ["pen", "paper", "calc"]).map((k) => `<li>${esc(X.kit[k])}</li>`).join("");
       app.innerHTML = `${top}<div class="m-intro">${lost ? `<p class="m-lost">${esc(X.lost)}</p>` : ""}
@@ -1529,11 +1536,12 @@
         return `<div class="r-q"><span class="r-n">${qi + 1}</span><span class="r-bar"><i style="width:${Math.round(pc * 100)}%" class="${pc >= 0.7 ? "hi" : pc >= 0.4 ? "mid" : "lo"}"></i></span><b>${got}/${qm}</b>${tp ? `<a href="#${tkey(tp)}/dysgu">${esc(L([tp.cy, tp.en]))} ${I.right}</a>` : "<span></span>"}</div>`; }).join("");
       app.innerHTML = `${top}<div class="r-card">
           <div class="r-score"><small>${X.resTitle}</small><b>${s}<span>/${paper.total}</span></b><em>${Math.round(s / paper.total * 100)}%</em></div>
-          ${gb ? `<div class="r-grade"><small>${X.gradeEst}</small><b>${g}</b>${up ? `<em>${esc(X.toNext(gb[up] - s, up))}</em>` : ""}</div>` : ""}
+          ${gb ? `<div class="r-grade"><small>${X.gradeEst}</small><b>${g}</b>${up ? `<em>${esc(X.toNext(gb[up] - s, up))}</em>` : ""}</div>` : six && paper.total === 6 ? `<div class="r-grade"><small>${X.level}</small><b>${s >= 5 ? 3 : s >= 3 ? 2 : s >= 1 ? 1 : 0}</b></div>` : ""}
         </div>
         ${gb ? `<div class="r-bands">${grades.map((k) => `<span class="${k === g ? "on" : ""}"><b>${k}</b>${gb[k]}+</span>`).join("")}</div><p class="r-note">${esc(X.gbNote(paper.gbYears))}</p>` : ""}
-        <h2 class="r-h">${X.byQ}</h2><div class="r-qs">${qrows}</div>
+        ${paper.qs.length > 1 ? `<h2 class="r-h">${X.byQ}</h2><div class="r-qs">${qrows}</div>` : (() => { const tp = ALL_TOPICS.find((t) => t.id === paper.qs[0].topic); return tp ? `<div class="r-qs"><div class="r-q"><span></span><a href="#${tkey(tp)}/dysgu">${X.revise}: ${esc(L([tp.cy, tp.en]))} ${I.right}</a></div></div>` : ""; })()}
         <div class="r-act"><button class="btn" id="mReview">${X.reviewBtn}</button><button class="btn" id="mAgain">${X.again}</button></div>`;
+      math(app);
       $("#mReview").onclick = () => { mockReview = id; mockPaper(id); scrollTo({ top: 0, behavior: "instant" }); };
       again($("#mAgain"));
       return;
@@ -1556,9 +1564,16 @@
     };
     const scheme = (p, key) => {
       const auto = p.ty === "pick" || autoOk(p, st, key);
-      if (p.ty === "qer") return `<details class="k-ms" open><summary>${X.ind}</summary><ul>${p.ind.map((x) => `<li>${md(L(x))}</li>`).join("")}</ul></details>
-        <div class="k-lv">${p.lv.map((x) => `<p>${md(L(x))}</p>`).join("")}</div>
-        <div class="k-ask">${X.pickMark}</div><div class="m-qer">${[...Array(p.m + 1)].map((_, i) => `<button class="${st.aw[key] === i ? "on" : ""}" data-qer="${key}" data-v="${i}">${i}</button>`).join("")}</div>`;
+      if (p.ty === "qer") {
+        const aw = st.aw[key] && typeof st.aw[key] === "object" ? st.aw[key] : { pts: [] }, n = aw.pts.length, N = p.ind.length;
+        const band = n >= Math.ceil(N * 0.7) ? [3, 5, 6] : n >= Math.ceil(N * 0.4) ? [2, 3, 4] : n >= 1 ? [1, 1, 2] : null;
+        return `<div class="k-ask">${X.tickInd}</div><div class="k-pts">${p.ind.map((x, k) => { const on = aw.pts.includes(k);
+            return `<label class="k-pt ${on ? "on" : ""}"><input type="checkbox" data-qi="${key}" data-i="${k}" ${on ? "checked" : ""}><span>${md(L(x))}</span><em></em></label>`; }).join("")}</div>
+          <details class="k-ms"><summary>${X.levels}</summary><div class="k-lv">${p.lv.map((x) => `<p>${md(L(x))}</p>`).join("")}</div></details>
+          <p class="k-sug">${esc(band ? X.suggest(...band) : X.suggest0)}</p>
+          <div class="k-ask">${X.pickMark}</div><div class="m-qer">${[...Array(p.m + 1)].map((_, i) => `<button class="${aw.m === i ? "on" : ""} ${band && i >= band[1] && i <= band[2] ? "sug" : ""}" data-qer="${key}" data-v="${i}">${i}</button>`).join("")}</div>
+          ${p.model ? `<details class="k-ms"><summary>${X.model}</summary><div class="k-model">${md(L(p.model))}</div></details>` : ""}`;
+      }
       const pts = p.ms.map((x, k) => { const on = auto ? true : (st.aw[key] || []).includes(k);
         return `<label class="k-pt ${on ? "on" : ""}"><input type="checkbox" data-tk="${key}" data-i="${k}" ${on ? "checked" : ""} ${auto ? "disabled" : ""}><span>${md(L([x[0], x[1]]))}</span><em>${x[2]}</em></label>`; }).join("");
       if (auto) return `<details class="k-ms"><summary>${X.ms}</summary><div class="k-pts">${pts}</div></details>`;
@@ -1573,7 +1588,7 @@
     };
     const qs = paper.qs.map((q, qi) => {
       const stem = `${q.q ? `<div class="m-stem">${md(L(q.q))}</div>` : ""}${q.g ? figure(q.g, "#0369a1") : ""}`;
-      return `<section class="m-q ${done ? "k" : ""}"><h2>${X.q(qi + 1)}</h2>${done ? `<details class="k-stem"><summary>${X.showQ}</summary>${stem}</details>` : stem}
+      return `<section class="m-q ${done ? "k" : ""}">${paper.qs.length > 1 ? `<h2>${X.q(qi + 1)}</h2>` : ""}${done ? `<details class="k-stem"><summary>${X.showQ}</summary>${stem}</details>` : stem}
         ${q.p.map((p, pi) => partHtml(p, qi, pi)).join("")}</section>`;
     }).join("");
     const nMarked = parts.length - left;
@@ -1581,7 +1596,7 @@
       ? `<div class="m-foot"><span class="m-timer" id="mTimer"></span><span class="sp"></span><button class="btn primary" id="mFinish">${X.finish}</button></div>`
       : st.sub ? `<div class="m-foot"><span>${X.total}: <b>${s} / ${paper.total}</b></span><span class="sp"></span><button class="btn primary" id="mBack">${X.backRes}</button></div>`
       : `<div class="m-foot"><span class="k-prog"><b>${nMarked}/${parts.length}</b> ${X.partsMarked}<span class="bar"><i style="width:${Math.round(nMarked / parts.length * 100)}%"></i></span></span><span class="sp"></span><button class="btn primary" id="mSubmit" ${left ? "aria-disabled=\"true\"" : ""}>${X.submit}</button></div>`;
-    const intro = done ? `<div class="k-intro">${esc(X.markIntro)}</div>` : `<div class="m-intro"><div class="m-meta"><span>${esc(X.marks(paper.total))}</span><span>${esc(X.mins(paper.mins))}</span></div></div>`;
+    const intro = done ? `<div class="k-intro">${esc(six ? X.sixIntro : X.markIntro)}</div>` : `<div class="m-intro"><div class="m-meta"><span>${esc(X.marks(paper.total))}</span><span>${esc(X.mins(paper.mins))}</span></div></div>`;
     app.innerHTML = `${top}${intro}<div class="m-paper">${qs}</div>${foot}`;
     math(app);
     // Answers are saved as they are typed.
@@ -1591,7 +1606,9 @@
     const keep = (fn) => { const y = scrollY; fn(); save(); mockPaper(id); scrollTo({ top: y, behavior: "instant" }); };
     app.querySelectorAll("input[data-tk]").forEach((cb) => cb.addEventListener("change", () => keep(() => { const k = cb.dataset.tk, arr = new Set(st.aw[k] || []); cb.checked ? arr.add(+cb.dataset.i) : arr.delete(+cb.dataset.i); st.aw[k] = [...arr]; })));
     app.querySelectorAll("[data-zero]").forEach((b) => b.addEventListener("click", () => keep(() => { st.aw[b.dataset.zero] = []; })));
-    app.querySelectorAll("[data-qer]").forEach((b) => b.addEventListener("click", () => keep(() => { st.aw[b.dataset.qer] = +b.dataset.v; })));
+    const qa = (k) => (st.aw[k] = st.aw[k] && typeof st.aw[k] === "object" ? st.aw[k] : { pts: [] });
+    app.querySelectorAll("[data-qer]").forEach((b) => b.addEventListener("click", () => keep(() => { qa(b.dataset.qer).m = +b.dataset.v; })));
+    app.querySelectorAll("input[data-qi]").forEach((cb) => cb.addEventListener("change", () => keep(() => { const o = qa(cb.dataset.qi), set = new Set(o.pts); cb.checked ? set.add(+cb.dataset.i) : set.delete(+cb.dataset.i); o.pts = [...set]; })));
     const fin = $("#mFinish");
     if (fin) fin.onclick = () => {
       if (!fin.dataset.sure) { fin.dataset.sure = 1; fin.textContent = X.finishSure; return; }
@@ -1636,6 +1653,7 @@
     if (needSubject()) return;
     if (h === "geirfa") { renderTop("gloss"); return glossary(); }
     if (a === "cwrs" && b === "ffug") { renderTop("course"); return c ? mockPaper(c) : mockList(); }
+    if (a === "cwrs" && b === "6marc") { renderTop("course"); return c ? mockPaper(c) : mockList("six"); }
     if (a === "cwrs") {
       const map = { gwersi: "gwersi", banc: "banc", cwis: "banc", ymarferol: "banc", cardiau: "cardiau" }, tab = map[b] || null;
       renderTop("course");
