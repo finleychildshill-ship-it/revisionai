@@ -1560,7 +1560,7 @@
         <div class="k-lv">${p.lv.map((x) => `<p>${md(L(x))}</p>`).join("")}</div>
         <div class="k-ask">${X.pickMark}</div><div class="m-qer">${[...Array(p.m + 1)].map((_, i) => `<button class="${st.aw[key] === i ? "on" : ""}" data-qer="${key}" data-v="${i}">${i}</button>`).join("")}</div>`;
       const pts = p.ms.map((x, k) => { const on = auto ? true : (st.aw[key] || []).includes(k);
-        return `<label class="k-pt ${on ? "on" : ""}"><input type="checkbox" data-tk="${key}" data-i="${k}" ${on ? "checked" : ""} ${auto ? "disabled" : ""}><span>${md(L(x[0]))}</span><em>${x[2]}</em></label>`; }).join("");
+        return `<label class="k-pt ${on ? "on" : ""}"><input type="checkbox" data-tk="${key}" data-i="${k}" ${on ? "checked" : ""} ${auto ? "disabled" : ""}><span>${md(L([x[0], x[1]]))}</span><em>${x[2]}</em></label>`; }).join("");
       if (auto) return `<details class="k-ms"><summary>${X.ms}</summary><div class="k-pts">${pts}</div></details>`;
       return `<div class="k-ask">${X.tickMs}</div><div class="k-pts">${pts}</div><button class="k-zero ${Array.isArray(st.aw[key]) && !st.aw[key].length ? "on" : ""}" data-zero="${key}">${X.zero}</button>`;
     };
