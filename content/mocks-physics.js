@@ -261,14 +261,14 @@ $$n \to p + e^- + \bar{\nu}_e$$`],
 })();
 
 // ---------- 6-mark questions (kind: "six") ----------
-// One extended-response question each, marked by ticking the indicative content, which suggests a level.
+// One extended-response question each, marked simply: one mark per mark-scheme point in the answer, up to 6.
 (() => {
   (window.MOCKS = window.MOCKS || []).push({
     id: "p1-six1", kind: "six", subj: "physics", unit: "p1", as: true, mins: 8, total: 6, kit: ["pen", "paper"],
     t: ["UG Uned 1: mesur $g$ drwy gwymp rhydd", "AS Unit 1: measuring $g$ by free fall"],
     qs: [{ topic: "p-kin",
       q: [R`Mae'r cyflymiad oherwydd disgyrchiant, $g$, yn cael ei fesur yn y labordy drwy ollwng gwrthrych o ddisymudedd.`, R`The acceleration due to gravity, $g$, is measured in the laboratory by dropping an object from rest.`],
-      p: [{ l: "", ty: "qer", m: 6,
+      p: [{ l: "", ty: "qer", m: 6, perPoint: 1,
         q: [R`Disgrifiwch arbrawf i ddarganfod gwerth $g$ drwy gwymp rhydd. Dylech gynnwys y cyfarpar, y mesuriadau, sut i ddadansoddi'r canlyniadau gan ddefnyddio graff, a sut i leihau ansicrwydd.`, R`Describe an experiment to determine $g$ by free fall. You should include the apparatus, the measurements, how to analyse the results using a graph, and how to reduce uncertainty.`],
         ind: [
           [R`Cyfarpar: pêl ddur/gwrthrych bach dwys, electromagnet (neu ryddhau â llaw) a phad trap / clwydi golau wedi'u cysylltu ag amserydd electronig`, R`Apparatus: a steel ball/small dense object, an electromagnet (or hand release) and a trapdoor / light gates connected to an electronic timer`],
