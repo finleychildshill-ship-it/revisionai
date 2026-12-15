@@ -1451,7 +1451,10 @@
     title: "Arholiadau ffug", sub: "Papurau gwreiddiol yn arddull CBAC, wedi'u hamseru ac wedi'u marcio. Nid papurau CBAC go iawn yw'r rhain.",
     row: "Papurau llawn wedi'u hamseru, yn arddull CBAC", papers: (n, d) => `${n} papur · ${d} wedi'u gwneud`, marks: (n) => `${n} marc`, mins: (n) => n >= 60 ? `${Math.floor(n / 60)} awr${n % 60 ? ` ${n % 60} munud` : ""}` : `${n} munud`,
     start: "Dechrau", cont: "Parhau", review: "Gweld y marcio", again: "Dechrau eto", againSure: "Cliciwch eto i ddileu eich atebion", best: (s, t) => `Gorau: ${s}/${t}`,
-    rules: ["Atebwch bob cwestiwn. Mae'r marciau ar gyfer pob rhan mewn cromfachau.", "Teipiwch atebion rhifiadol yn y blychau; dangoswch eich gwaith ar bapur.", "Pan fyddwch chi'n gorffen, byddwch chi'n marcio eich atebion ysgrifenedig yn erbyn y cynllun marcio. Byddwch yn onest!", "Mae angen cyfrifiannell a Llyfryn Data CBAC."],
+    rules: ["Atebwch bob cwestiwn. Mae'r marciau ar gyfer pob rhan mewn cromfachau.", "Teipiwch atebion rhifiadol yn y blychau; dangoswch eich gwaith ar bapur.", "Pan fyddwch chi'n gorffen, byddwch chi'n marcio eich atebion ysgrifenedig yn erbyn y cynllun marcio. Byddwch yn onest!"],
+    need: "Bydd angen:", kit: { pen: "beiro", paper: "papur ar gyfer eich gwaith cyfrifo", calc: "cyfrifiannell", nocalc: "dim cyfrifiannell: papur heb gyfrifiannell yw hwn", data: "Llyfryn Data CBAC" },
+    warn: "Mae'r amserydd yn dechrau cyn gynted ag y byddwch chi'n pwyso'r botwm isod. Os byddwch chi'n gadael y dudalen hon (neu'n ei hail-lwytho) cyn gorffen, bydd eich atebion yn cael eu colli a bydd rhaid i chi ddechrau eto.",
+    lost: "Cafodd eich ymgais ddiwethaf ei chlirio oherwydd i chi adael y papur cyn gorffen.", begin: "Dechrau'r amserydd",
     qer: (q) => `Bydd ansawdd yr ymateb estynedig (AYE) yn cael ei asesu yng nghwestiwn ${q}.`,
     timer: "Amser ar ôl", timeUp: "Amser ar ben", q: (n) => `Cwestiwn ${n}`, yours: "Eich ateb", none: "(dim ateb)", answer: "Ateb", ms: "Cynllun marcio", tickMs: "Ticiwch bob pwynt rydych chi wedi'i ennill:",
     auto: "Wedi'i farcio'n awtomatig", ind: "Cynnwys dangosol", levels: "Lefelau", pickMark: "Dewiswch eich marc:", finish: "Gorffen a marcio", finishSure: "Cliciwch eto i orffen: ni allwch newid eich atebion wedyn",
@@ -1460,7 +1463,10 @@
     title: "Mock exams", sub: "Original papers in WJEC style, timed and marked. These are not real WJEC papers.",
     row: "Full timed papers in WJEC style", papers: (n, d) => `${n} paper${n > 1 ? "s" : ""} · ${d} done`, marks: (n) => `${n} marks`, mins: (n) => n >= 60 ? `${Math.floor(n / 60)} hour${n >= 120 ? "s" : ""}${n % 60 ? ` ${n % 60} minutes` : ""}` : `${n} minutes`,
     start: "Start", cont: "Continue", review: "See the marking", again: "Start again", againSure: "Click again to delete your answers", best: (s, t) => `Best: ${s}/${t}`,
-    rules: ["Answer every question. The marks for each part are in brackets.", "Type numerical answers in the boxes; show your working on paper.", "When you finish, you mark your written answers against the mark scheme. Be honest!", "You need a calculator and the WJEC Data Booklet."],
+    rules: ["Answer every question. The marks for each part are in brackets.", "Type numerical answers in the boxes; show your working on paper.", "When you finish, you mark your written answers against the mark scheme. Be honest!"],
+    need: "You will need:", kit: { pen: "a pen", paper: "paper for your working", calc: "a calculator", nocalc: "no calculator: this is a non-calculator paper", data: "the WJEC Data Booklet" },
+    warn: "The timer starts as soon as you press the button below. If you leave this page (or reload it) before you finish, your answers will be lost and you'll have to start again.",
+    lost: "Your last attempt was cleared because you left the paper before finishing.", begin: "Start the timer",
     qer: (q) => `The quality of extended response (QER) will be assessed in question ${q}.`,
     timer: "Time left", timeUp: "Time's up", q: (n) => `Question ${n}`, yours: "Your answer", none: "(no answer)", answer: "Answer", ms: "Mark scheme", tickMs: "Tick each point you earned:",
     auto: "Marked automatically", ind: "Indicative content", levels: "Levels", pickMark: "Choose your mark:", finish: "Finish and mark", finishSure: "Click again to finish: you can't change your answers after this",
@@ -1487,18 +1493,32 @@
   function mockList() {
     const X = MX(), list = mocksFor(S.subject);
     app.innerHTML = `${subHead(esc(X.title), esc(X.sub))}<div class="mlist">${list.map((p) => {
-      const st = (S.mocks || {})[p.id], best = st && st.res && st.res.length ? Math.max(...st.res.map((r) => r.s)) : null, busy = st && !st.done && Object.keys(st.ans).length;
+      const st = (S.mocks || {})[p.id], best = st && st.res && st.res.length ? Math.max(...st.res.map((r) => r.s)) : null, busy = false;
       return `<a class="mcard" href="#cwrs/ffug/${p.id}"><span class="mc-t"><b>${esc(L(p.t))}</b><small>${esc(X.marks(p.total))} · ${esc(X.mins(p.mins))}</small></span>
         ${best != null ? `<span class="mc-best">${esc(X.best(best, p.total))}</span>` : ""}<span class="mc-go">${st && st.done ? X.review : busy ? X.cont : X.start} ${I.arrow}</span></a>`;
     }).join("")}</div>`;
   }
 
-  let mockTick;
+  let mockTick, mockLive = null;
+  addEventListener("hashchange", () => { if (!location.hash.startsWith("#cwrs/ffug/" + mockLive)) mockLive = null; });
   function mockPaper(id) {
     const X = MX(), paper = MOCKS.find((p) => p.id === id);
     if (!paper) { location.hash = "#cwrs/ffug"; return; }
-    const st = mstate(id), done = !!st.done;
+    let st = mstate(id), lost = false;
     clearInterval(mockTick);
+    // An unfinished attempt only survives while the paper stays open: leaving or reloading clears it.
+    if (!st.done && st.t0 && mockLive !== id) { S.mocks[id] = { ans: {}, aw: {}, done: 0, res: st.res }; st = S.mocks[id]; save(); lost = true; }
+    if (!st.done && !st.t0) {
+      const kit = (paper.kit || ["pen", "paper", "calc"]).map((k) => `<li>${esc(X.kit[k])}</li>`).join("");
+      app.innerHTML = `${subHead(esc(L(paper.t)), "", "#cwrs/ffug", X.title)}<div class="m-intro">${lost ? `<p class="m-lost">${esc(X.lost)}</p>` : ""}
+        <div class="m-meta"><span>${esc(X.marks(paper.total))}</span><span>${esc(X.mins(paper.mins))}</span></div>
+        <div class="m-sub">${X.need}</div><ul class="m-kit">${kit}</ul>
+        <ul>${X.rules.map((r) => `<li>${esc(r)}</li>`).join("")}${paper.qerAt ? `<li>${esc(X.qer(paper.qerAt))}</li>` : ""}</ul>
+        <p class="m-warn">${esc(X.warn)}</p><button class="btn primary lg" id="mBegin">${X.begin} ${I.arrow}</button></div>`;
+      $("#mBegin").onclick = () => { st.t0 = Date.now(); mockLive = id; save(); mockPaper(id); scrollTo({ top: 0, behavior: "instant" }); };
+      return;
+    }
+    const done = !!st.done;
     const field = (p, key) => {
       const a = st.ans[key];
       if (done) {
@@ -1531,7 +1551,7 @@
     };
     const { s, left } = mockScore(paper, st);
     const head = `<div class="m-intro"><div class="m-meta"><span>${esc(X.marks(paper.total))}</span><span>${esc(X.mins(paper.mins))}</span></div>
-      ${done ? "" : `<ul>${X.rules.map((r) => `<li>${esc(r)}</li>`).join("")}${paper.qerAt ? `<li>${esc(X.qer(paper.qerAt))}</li>` : ""}</ul>`}</div>`;
+      </div>`;
     const res = done && !left ? (() => {
       const qrows = paper.qs.map((q, qi) => { const qm = q.p.reduce((n, p) => n + p.m, 0), got = q.p.reduce((n, p, pi) => n + (partMark(p, st, `${qi}.${pi}`) || 0), 0), tp = ALL_TOPICS.find((t) => t.id === q.topic);
         return `<tr><td>${esc(X.q(qi + 1))}</td><td>${got} / ${qm}</td><td>${tp ? `<a href="#${tkey(tp)}/dysgu">${X.revise}: ${esc(L([tp.cy, tp.en]))}</a>` : ""}</td></tr>`; }).join("");
@@ -1561,13 +1581,12 @@
       st.done = 1; st.end = Date.now(); save(); mockPaper(id); scrollTo({ top: 0, behavior: "instant" });
     };
     const ag = $("#mAgain");
-    if (ag) ag.onclick = () => { if (!ag.dataset.sure) { ag.dataset.sure = 1; ag.textContent = X.againSure; return; } const r = st.res; S.mocks[id] = { ans: {}, aw: {}, done: 0, res: r }; save(); mockPaper(id); scrollTo({ top: 0, behavior: "instant" }); };
+    if (ag) ag.onclick = () => { if (!ag.dataset.sure) { ag.dataset.sure = 1; ag.textContent = X.againSure; return; } const r = st.res; S.mocks[id] = { ans: {}, aw: {}, done: 0, res: r }; mockLive = null; save(); mockPaper(id); scrollTo({ top: 0, behavior: "instant" }); };
     // Record the score once every part has a mark (and again if it changes).
     if (done && !left) { const last = st.res[st.res.length - 1]; if (!last || last.end !== st.end) st.res.push({ s, end: st.end }); else last.s = s; save(); }
     // Countdown (not enforced: it just tells you when the time is up).
     const tEl = $("#mTimer");
     if (tEl) {
-      st.t0 = st.t0 || Date.now(); save();
       const draw = () => { if (!document.body.contains(tEl)) return clearInterval(mockTick); const left = paper.mins * 60000 - (Date.now() - st.t0);
         tEl.classList.toggle("over", left <= 0); const m = Math.floor(Math.abs(left) / 60000), sec = Math.floor(Math.abs(left) / 1000) % 60;
         tEl.innerHTML = left > 0 ? `${X.timer} <b>${Math.floor(m / 60)}:${String(m % 60).padStart(2, "0")}:${String(sec).padStart(2, "0")}</b>` : `<b>${X.timeUp}</b>`; };

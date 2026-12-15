@@ -4,12 +4,12 @@
 // Part types: num (typed numbers, auto-marked: a = [[label, value, tol, unit]]), pick (tick every correct option:
 // o = options, c = indices of correct ones; one mark lost per wrong or missing tick), text (written answer,
 // self-marked against ms), qer (6-mark extended response, marked by level: ind = indicative content, lv = levels).
-// ms = mark scheme points [[cy, en, marks]]; topic = site topic id for the revision link. Welsh is a first draft.
+// kit = what to bring (pen, paper, calc or nocalc, data). ms = mark scheme points [[cy, en, marks]]; topic = site topic id for the revision link. Welsh is a first draft.
 (() => {
   const ax = (x0, x1, y0, y1, xl, yl) => [[x1, y0, xl, 3, "end"], [x0, y1, yl, 3, "start"]];
 
   (window.MOCKS = window.MOCKS || []).push({
-    id: "p1-m1", subj: "physics", unit: "p1", as: true, mins: 90, total: 80, qerAt: "6(a)",
+    id: "p1-m1", subj: "physics", unit: "p1", as: true, mins: 90, kit: ["pen", "paper", "calc", "data"], total: 80, qerAt: "6(a)",
     t: ["Arholiad ffug 1: UG Uned 1, Mudiant, Egni a Mater", "Mock exam 1: AS Unit 1, Motion, Energy and Matter"],
     qs: [
       // ===================== Q1 (8) Basic physics =====================
