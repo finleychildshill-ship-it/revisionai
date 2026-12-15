@@ -13,7 +13,7 @@ window.GRAPHS = Object.assign(window.GRAPHS || {}, {
     pts: [[2, 7, ["terfan elastig", "elastic limit"], 1], [2.5, 7.2, "", 2], [8, 9.4, "UTS", 0], [9, 8.8, ["torri", "break"], 3]], txt: [[9.5, 0.4, "ε", 3], [0.4, 9.6, "σ", 3]],
     cap: [R`Diriant–straen metel hydwyth: llinell syth (Hooke), yna ildio ac anffurfiad plastig.`, R`Stress–strain for a ductile metal: straight line (Hooke), then yield and plastic deformation.`] }],
   "p-stars": [{ step: 1, x: [0, 2.5], y: [0, 1.1], xt: 0.5, yt: 0.25, fns: [{ f: (l) => l < 0.05 ? NaN : planck(l, 6000) / planck(0.483, 6000), c: 2 }, { f: (l) => l < 0.05 ? NaN : planck(l, 4500) / planck(0.483, 6000), c: 1 }],
-    pts: [[0.483, 1, "6000 K", 2], [0.644, 0.316, "4500 K", 1]], txt: [[2.35, 0.05, "λ / μm", 3]],
+    pts: [[0.483, 1, "6000 K", 2], [0.644, 0.237, "4500 K", 1]], txt: [[2.35, 0.05, "λ / μm", 3]],
     cap: [R`Poethach: brig ar donfedd fyrrach (Wien) ac arwynebedd llawer mwy (Stefan, $T^4$).`, R`Hotter: peak at shorter wavelength (Wien) and much larger area (Stefan, $T^4$).`] }],
   "p-resist": [{ step: 1, x: [-6, 6], y: [-3.2, 3.2], xt: 2, yt: 1, fns: [{ f: (v) => v * 0.5 }, { f: (v) => 3.3 * Math.tanh(v / 3.3), c: 1 }], txt: [[5, 2.0, ["gwifren", "wire"], 0], [4.6, 3.1, "lamp", 1], [5.7, -0.35, "V", 3], [0.35, 3.0, "I", 3]],
     cap: [R`Gwifren ar dymheredd cyson: Ohmig. Lamp ffilament: graddiant yn lleihau wrth i'r gwrthiant godi.`, R`Wire at constant temperature: ohmic. Filament lamp: gradient falls as resistance rises.`] }],

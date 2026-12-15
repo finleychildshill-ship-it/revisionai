@@ -145,7 +145,7 @@
       a: [["$T$ / K", 2900, 30]], h: [R`Mae'r brig ar $1.0$ μm $= 1.0 \times 10^{-6}$ m.`, R`The peak is at $1.0$ μm $= 1.0 \times 10^{-6}$ m.`], s: [R`$\lambda_{\max} = 1.0 \times 10^{-6}$ m`, R`$T = \dfrac{2.90 \times 10^{-3}}{1.0 \times 10^{-6}} = 2900$ K`] }
   ]);
   (() => { const q = window.BANK["p-stars"].find((x) => x.id === "p-stars~data-2"); q.g = GR({ x: [0, 2000], y: [0, 2.1], xt: 250, yt: 0.5, xl: "λ / nm", yl: ["arddwysedd", "intensity"], fns: [{ f: bb(7000, 2.0), from: 80, to: 2000, c: 2 }, { f: bb(4500, 2.0 * Math.pow(4500 / 7000, 5)), from: 80, to: 2000, c: 1 }], txt: [[560, 1.85, "X", 2], [900, 0.32, "Y", 1]] });
-    const q4 = window.BANK["p-stars"].find((x) => x.id === "p-stars~data-4"); q4.g = { x: [380, 720], y: [0, 1], axes: 0, H: 120, spectrum: [380, 720, 0.15, 0.85], lines: [[434, 0.15, 434, 0.85, 9, "thick"], [486, 0.15, 486, 0.85, 9, "thick"], [589, 0.15, 589, 0.85, 9, "thick"], [656, 0.15, 656, 0.85, 9, "thick"]] }; })();
+    const q4 = window.BANK["p-stars"].find((x) => x.id === "p-stars~data-4"); q4.g = { x: [370, 760], y: [-0.55, 1.2], axes: 0, H: 170, spectrum: [380, 750, 0.15, 0.85, { abs: [410, 434, 486, 589, 656] }], lines: [[380, 0.02, 750, 0.02, 3], ...[400, 450, 500, 550, 600, 650, 700, 750].map((l) => [l, 0.02, l, -0.07, 3])], txt: [...[400, 500, 600, 700].map((l) => [l, -0.33, String(l), 3]), [750, -0.33, "λ / nm", 3, "end"]] }; })();
 
   D("p-particles", [
     mc(1, 1, [R`Mae'r tabl yn dangos cyfansoddiad cwarciau pedwar gronyn. Pa un sy'n fyson?`, R`The table shows the quark make-up of four particles. Which one is a meson?`],

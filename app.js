@@ -458,8 +458,18 @@
     s += `<g clip-path="url(#${axes ? id + "c" : ""})">`.replace('url(#)', "none");
     s += sbody;
     (sp.polys || []).forEach(([pts, c, op]) => { s += `<polygon points="${pts.map(([x, y]) => `${sx(x)},${sy(y)}`).join(" ")}" fill="${op >= 0.5 ? col(c) : `url(#${id}g${ci(c)})`}" fill-opacity="${op >= 0.5 ? op : 1}" stroke="${col(c)}" stroke-width="2.2" stroke-linejoin="round"/>`; });
-    if (sp.spectrum) { const [a, b, ya, yb] = sp.spectrum, gid = id + "spec", stops = [[380, 270], [440, 240], [490, 190], [530, 120], [580, 58], [620, 25], [700, 0], [750, 0]];
-      s += `<defs><linearGradient id="${gid}" x1="0" x2="1">${stops.map(([l, h]) => `<stop offset="${((l - a) / (b - a)).toFixed(3)}" stop-color="hsl(${h} 90% ${l > 690 || l < 400 ? 30 : 52}%)"/>`).join("")}</linearGradient></defs><rect x="${sx(a)}" y="${sy(yb)}" width="${sx(b) - sx(a)}" height="${sy(ya) - sy(yb)}" rx="6" fill="url(#${gid})"/>`; }
+    if (sp.spectrum) { const [a, b, ya, yb, o = {}] = sp.spectrum, gid = id + "spec", em = !!o.em, x0 = sx(a), x1 = sx(b), yT = sy(yb), yB = sy(ya), hgt = yB - yT;
+      // Wavelength (nm) to an sRGB colour (Bruton's approximation, with intensity falling off at both ends of the visible range).
+      const wl = (l) => { let r = 0, g2 = 0, b2 = 0; if (l < 440) { r = -(l - 440) / 60; b2 = 1; } else if (l < 490) { g2 = (l - 440) / 50; b2 = 1; } else if (l < 510) { g2 = 1; b2 = -(l - 510) / 20; } else if (l < 580) { r = (l - 510) / 70; g2 = 1; } else if (l < 645) { r = 1; g2 = -(l - 645) / 65; } else r = 1;
+        const f = l < 420 ? 0.3 + 0.7 * (l - 380) / 40 : l > 700 ? 0.3 + 0.7 * (780 - l) / 80 : 1, c = (v) => Math.round(255 * Math.pow(Math.max(0, v) * f, 0.8));
+        return `rgb(${c(r)},${c(g2)},${c(b2)})`; };
+      const X = (l) => x0 + (x1 - x0) * (l - a) / (b - a);
+      s += `<defs><linearGradient id="${gid}" x1="0" x2="1">${[...Array(Math.round((b - a) / 5) + 1)].map((_, i) => { const l = a + i * 5; return `<stop offset="${((l - a) / (b - a)).toFixed(4)}" stop-color="${wl(l)}"/>`; }).join("")}</linearGradient></defs>`;
+      if (em) { s += `<rect x="${x0}" y="${yT}" width="${x1 - x0}" height="${hgt}" rx="4" fill="#0b0b10"/>`;
+        (o.em || []).forEach((l) => { s += `<rect x="${X(l) - 2.2}" y="${yT + 2}" width="4.4" height="${hgt - 4}" fill="${wl(l)}"/><rect x="${X(l) - 5}" y="${yT + 2}" width="10" height="${hgt - 4}" fill="${wl(l)}" fill-opacity=".28"/>`; });
+      } else { s += `<rect x="${x0}" y="${yT}" width="${x1 - x0}" height="${hgt}" rx="4" fill="url(#${gid})"/>`;
+        (o.abs || []).forEach((l) => { s += `<rect x="${X(l) - 4}" y="${yT}" width="8" height="${hgt}" fill="#000" fill-opacity=".22"/><rect x="${X(l) - 1.3}" y="${yT}" width="2.6" height="${hgt}" fill="#000" fill-opacity=".82"/>`; }); }
+      s += `<rect x="${x0}" y="${yT}" width="${x1 - x0}" height="${hgt}" rx="4" fill="none" stroke="rgba(0,0,0,.25)"/>`; }
     (sp.bars || []).forEach(([a, b, h, c]) => { const base = Math.max(0, y0); s += `<rect x="${sx(a) + 1}" y="${sy(h)}" width="${Math.max(1, sx(b) - sx(a) - 2)}" height="${sy(base) - sy(h)}" rx="4" fill="${col(c)}" fill-opacity=".85"/>`; });
     (sp.shade || []).forEach((sh) => {
       const n = 140, a = sh.from, b = sh.to; let d = "";
