@@ -1458,7 +1458,7 @@
     qer: (q) => `Bydd ansawdd yr ymateb estynedig (AYE) yn cael ei asesu yng nghwestiwn ${q}.`,
     timer: "Amser ar ôl", timeUp: "Amser ar ben", q: (n) => `Cwestiwn ${n}`, yours: "Eich ateb", none: "(dim ateb)", answer: "Ateb", ms: "Cynllun marcio", tickMs: "Ticiwch bob pwynt rydych chi wedi'i ennill:",
     auto: "Wedi'i farcio'n awtomatig", ind: "Cynnwys dangosol", levels: "Lefelau", pickMark: "Dewiswch eich marc:", finish: "Gorffen a marcio", finishSure: "Cliciwch eto i orffen: ni allwch newid eich atebion wedyn",
-    total: "Cyfanswm", save: "Cadw'r canlyniad", saved: "Wedi'i gadw", resTitle: "Eich canlyniad", revise: "Adolygu", byQ: "Fesul cwestiwn", unmarked: (n) => `${n} rhan heb eu marcio eto`, typeHere: "Ysgrifennwch eich ateb…", zero: "Dim un o'r rhain (0 marc)", pickAll: "Ticiwch bob un sy'n gywir",
+    total: "Cyfanswm", save: "Cadw'r canlyniad", saved: "Wedi'i gadw", resTitle: "Eich canlyniad", revise: "Adolygu", byQ: "Fesul cwestiwn", unmarked: (n) => `${n} rhan heb eu marcio eto`, typeHere: "Ysgrifennwch eich ateb…", submit: "Cyflwyno fy marc", notReady: (n) => `Marciwch ${n} rhan arall yn gyntaf`, partsMarked: "rhan wedi'u marcio", markIntro: "Marciwch bob rhan: mae'r rhai â thic gwyrdd wedi'u marcio'n barod. Ar gyfer y gweddill, ticiwch y pwyntiau yn y cynllun marcio sydd yn eich ateb, yna pwyswch Cyflwyno.", showQ: "Dangos y cwestiwn", showFig: "Dangos y diagram", gradeEst: "Gradd debygol", toNext: (n, g) => `${n} marc arall ar gyfer ${g}`, gbNote: (y) => `Ffiniau cyfartalog yr uned hon mewn arholiadau CBAC go iawn (${y}). Mae'r ffiniau'n newid bob blwyddyn, ac nid papur CBAC yw hwn, felly dim ond amcangyfrif yw'r radd.`, reviewBtn: "Gweld y marcio", backRes: "Yn ôl i'r canlyniad", zero: "Dim un o'r rhain (0 marc)", pickAll: "Ticiwch bob un sy'n gywir",
   }, {
     title: "Mock exams", sub: "Original papers in WJEC style, timed and marked. These are not real WJEC papers.",
     row: "Full timed papers in WJEC style", papers: (n, d) => `${n} paper${n > 1 ? "s" : ""} · ${d} done`, marks: (n) => `${n} marks`, mins: (n) => n >= 60 ? `${Math.floor(n / 60)} hour${n >= 120 ? "s" : ""}${n % 60 ? ` ${n % 60} minutes` : ""}` : `${n} minutes`,
@@ -1470,7 +1470,7 @@
     qer: (q) => `The quality of extended response (QER) will be assessed in question ${q}.`,
     timer: "Time left", timeUp: "Time's up", q: (n) => `Question ${n}`, yours: "Your answer", none: "(no answer)", answer: "Answer", ms: "Mark scheme", tickMs: "Tick each point you earned:",
     auto: "Marked automatically", ind: "Indicative content", levels: "Levels", pickMark: "Choose your mark:", finish: "Finish and mark", finishSure: "Click again to finish: you can't change your answers after this",
-    total: "Total", save: "Save result", saved: "Saved", resTitle: "Your result", revise: "Revise", byQ: "By question", unmarked: (n) => `${n} part${n > 1 ? "s" : ""} still to mark`, typeHere: "Write your answer…", zero: "None of these (0 marks)", pickAll: "Tick every one that is correct",
+    total: "Total", save: "Save result", saved: "Saved", resTitle: "Your result", revise: "Revise", byQ: "By question", unmarked: (n) => `${n} part${n > 1 ? "s" : ""} still to mark`, typeHere: "Write your answer…", submit: "Submit my mark", notReady: (n) => `Mark ${n} more part${n > 1 ? "s" : ""} first`, partsMarked: "parts marked", markIntro: "Mark every part: the ones with a green tick are already marked. For the rest, tick the mark-scheme points that are in your answer, then press Submit.", showQ: "Show the question", showFig: "Show the diagram", gradeEst: "Likely grade", toNext: (n, g) => `${n} more mark${n > 1 ? "s" : ""} for ${g}`, gbNote: (y) => `Average boundaries for this unit in real WJEC exams (${y}). Boundaries change every year and this isn't a WJEC paper, so the grade is only an estimate.`, reviewBtn: "See the marking", backRes: "Back to the result", zero: "None of these (0 marks)", pickAll: "Tick every one that is correct",
   }]);
   const mstate = (id) => { S.mocks = S.mocks || {}; return (S.mocks[id] = S.mocks[id] || { ans: {}, aw: {}, done: 0, res: [] }); };
   const mparts = (paper) => paper.qs.flatMap((q, qi) => q.p.map((p, pi) => ({ q, qi, p, pi, key: `${qi}.${pi}` })));
@@ -1495,12 +1495,12 @@
     app.innerHTML = `${subHead(esc(X.title), esc(X.sub))}<div class="mlist">${list.map((p) => {
       const st = (S.mocks || {})[p.id], best = st && st.res && st.res.length ? Math.max(...st.res.map((r) => r.s)) : null, busy = false;
       return `<a class="mcard" href="#cwrs/ffug/${p.id}"><span class="mc-t"><b>${esc(L(p.t))}</b><small>${esc(X.marks(p.total))} · ${esc(X.mins(p.mins))}</small></span>
-        ${best != null ? `<span class="mc-best">${esc(X.best(best, p.total))}</span>` : ""}<span class="mc-go">${st && st.done ? X.review : busy ? X.cont : X.start} ${I.arrow}</span></a>`;
+        ${best != null ? `<span class="mc-best">${esc(X.best(best, p.total))}</span>` : ""}<span class="mc-go">${st && st.sub ? X.review : st && st.done ? X.cont : X.start} ${I.arrow}</span></a>`;
     }).join("")}</div>`;
   }
 
-  let mockTick, mockLive = null;
-  addEventListener("hashchange", () => { if (!location.hash.startsWith("#cwrs/ffug/" + mockLive)) mockLive = null; });
+  let mockTick, mockLive = null, mockReview = null;
+  addEventListener("hashchange", () => { if (!location.hash.startsWith("#cwrs/ffug/" + mockLive)) mockLive = null; mockReview = null; });
   function mockPaper(id) {
     const X = MX(), paper = MOCKS.find((p) => p.id === id);
     if (!paper) { location.hash = "#cwrs/ffug"; return; }
@@ -1508,9 +1508,10 @@
     clearInterval(mockTick);
     // An unfinished attempt only survives while the paper stays open: leaving or reloading clears it.
     if (!st.done && st.t0 && mockLive !== id) { S.mocks[id] = { ans: {}, aw: {}, done: 0, res: st.res }; st = S.mocks[id]; save(); lost = true; }
+    const top = subHead(esc(L(paper.t)), "", "#cwrs/ffug", X.title);
     if (!st.done && !st.t0) {
       const kit = (paper.kit || ["pen", "paper", "calc"]).map((k) => `<li>${esc(X.kit[k])}</li>`).join("");
-      app.innerHTML = `${subHead(esc(L(paper.t)), "", "#cwrs/ffug", X.title)}<div class="m-intro">${lost ? `<p class="m-lost">${esc(X.lost)}</p>` : ""}
+      app.innerHTML = `${top}<div class="m-intro">${lost ? `<p class="m-lost">${esc(X.lost)}</p>` : ""}
         <div class="m-meta"><span>${esc(X.marks(paper.total))}</span><span>${esc(X.mins(paper.mins))}</span></div>
         <div class="m-sub">${X.need}</div><ul class="m-kit">${kit}</ul>
         <ul>${X.rules.map((r) => `<li>${esc(r)}</li>`).join("")}${paper.qerAt ? `<li>${esc(X.qer(paper.qerAt))}</li>` : ""}</ul>
@@ -1518,54 +1519,70 @@
       $("#mBegin").onclick = () => { st.t0 = Date.now(); mockLive = id; save(); mockPaper(id); scrollTo({ top: 0, behavior: "instant" }); };
       return;
     }
-    const done = !!st.done;
+    const done = !!st.done, { s, left } = mockScore(paper, st), parts = mparts(paper);
+    const again = (b) => { if (!b) return; b.onclick = () => { if (!b.dataset.sure) { b.dataset.sure = 1; b.textContent = X.againSure; return; } S.mocks[id] = { ans: {}, aw: {}, done: 0, res: st.res }; mockLive = null; save(); mockPaper(id); scrollTo({ top: 0, behavior: "instant" }); }; };
+
+    // ----- Results screen (after Submit) -----
+    if (st.sub && !mockReview) {
+      const gb = paper.gb, grades = gb ? Object.keys(gb) : [], g = grades.find((k) => s >= gb[k]) || "U", gi = grades.indexOf(g), up = gi > 0 ? grades[gi - 1] : g === "U" && grades.length ? grades[grades.length - 1] : null;
+      const qrows = paper.qs.map((q, qi) => { const qm = q.p.reduce((n, p) => n + p.m, 0), got = q.p.reduce((n, p, pi) => n + (partMark(p, st, `${qi}.${pi}`) || 0), 0), tp = ALL_TOPICS.find((t) => t.id === q.topic), pc = got / qm;
+        return `<div class="r-q"><span class="r-n">${qi + 1}</span><span class="r-bar"><i style="width:${Math.round(pc * 100)}%" class="${pc >= 0.7 ? "hi" : pc >= 0.4 ? "mid" : "lo"}"></i></span><b>${got}/${qm}</b>${tp ? `<a href="#${tkey(tp)}/dysgu">${esc(L([tp.cy, tp.en]))} ${I.right}</a>` : "<span></span>"}</div>`; }).join("");
+      app.innerHTML = `${top}<div class="r-card">
+          <div class="r-score"><small>${X.resTitle}</small><b>${s}<span>/${paper.total}</span></b><em>${Math.round(s / paper.total * 100)}%</em></div>
+          ${gb ? `<div class="r-grade"><small>${X.gradeEst}</small><b>${g}</b>${up ? `<em>${esc(X.toNext(gb[up] - s, up))}</em>` : ""}</div>` : ""}
+        </div>
+        ${gb ? `<div class="r-bands">${grades.map((k) => `<span class="${k === g ? "on" : ""}"><b>${k}</b>${gb[k]}+</span>`).join("")}</div><p class="r-note">${esc(X.gbNote(paper.gbYears))}</p>` : ""}
+        <h2 class="r-h">${X.byQ}</h2><div class="r-qs">${qrows}</div>
+        <div class="r-act"><button class="btn" id="mReview">${X.reviewBtn}</button><button class="btn" id="mAgain">${X.again}</button></div>`;
+      $("#mReview").onclick = () => { mockReview = id; mockPaper(id); scrollTo({ top: 0, behavior: "instant" }); };
+      again($("#mAgain"));
+      return;
+    }
+
+    // ----- Answering, or marking -----
+    const yours = (p, key) => {
+      const a = st.ans[key];
+      if (p.ty === "num") { const ok = autoOk(p, st, key);
+        return `<div class="k-your ${ok ? "ok" : "no"}">${p.a.map((x, i) => `<span>${esc(lab(x[0]))} = <b>${esc((a || [])[i] || "–")}</b> ${esc(x[3] || "")}</span>`).join("")}
+          ${ok ? `<i class="k-ic">${I.check}</i>` : `<span class="k-right">${X.answer}: ${p.a.map((x) => `${md(fmtAns(x[1]))} ${esc(x[3] || "")}`).join(", ")}</span>`}</div>`; }
+      if (p.ty === "pick") return `<div class="m-picks">${p.o.map((o, i) => { const on = (a || []).includes(i), ok = p.c.includes(i); return `<span class="mpk done ${ok ? "ok" : ""} ${on ? "on" : ""} ${on && !ok ? "bad" : ""}">${on ? I.check : ""}${md(L(o))}</span>`; }).join("")}</div>`;
+      return `<div class="k-text">${a ? esc(a).replace(/\n/g, "<br>") : `<em>${X.none}</em>`}</div>`;
+    };
     const field = (p, key) => {
       const a = st.ans[key];
-      if (done) {
-        let h = "";
-        if (p.ty === "num") h = `<div class="m-your">${p.a.map((x, i) => `<span><small>${esc(lab(x[0]))}</small> <b>${esc((a || [])[i] || X.none)}</b> ${esc(x[3] || "")}</span>`).join("")}</div>
-          <div class="m-ans">${X.answer}: ${p.a.map((x) => `${esc(lab(x[0]))} = ${md(fmtAns(x[1]))} ${esc(x[3] || "")}`).join("; ")}</div>`;
-        else if (p.ty === "pick") h = `<div class="m-picks">${p.o.map((o, i) => { const on = (a || []).includes(i), ok = p.c.includes(i); return `<span class="mpk ${ok ? "ok" : ""} ${on ? "on" : ""}">${on ? I.check : ""}${md(L(o))}</span>`; }).join("")}</div>`;
-        else h = `<div class="m-your text"><small>${X.yours}</small><div>${a ? esc(a).replace(/\n/g, "<br>") : X.none}</div></div>`;
-        return h;
-      }
       if (p.ty === "num") return `<div class="m-num">${p.a.map((x, i) => `<label><span>${esc(lab(x[0]))} =</span><input inputmode="decimal" autocomplete="off" data-k="${key}" data-i="${i}" value="${esc((a || [])[i] || "")}"><em>${esc(x[3] || "")}</em></label>`).join("")}</div>`;
       if (p.ty === "pick") return `<div class="m-picks"><small>${X.pickAll}</small>${p.o.map((o, i) => `<label class="mpk ${(a || []).includes(i) ? "on" : ""}"><input type="checkbox" data-k="${key}" data-i="${i}" ${(a || []).includes(i) ? "checked" : ""}>${md(L(o))}</label>`).join("")}</div>`;
       return `<textarea class="m-text ${p.ty === "qer" ? "big" : ""}" data-k="${key}" placeholder="${X.typeHere}" rows="${p.ty === "qer" ? 9 : Math.max(2, p.m + 1)}">${esc(a || "")}</textarea>`;
     };
-    const marking = (p, key) => {
-      if (!done) return "";
-      const m = partMark(p, st, key), auto = p.ty === "pick" || autoOk(p, st, key);
-      let h = `<div class="m-mark ${m == null ? "todo" : m === p.m ? "full" : m ? "some" : "zero"}"><div class="m-mhead"><b>${X.ms}</b><span class="m-score">${m == null ? "–" : m} / ${p.m}</span></div>`;
-      if (p.ty === "qer") {
-        h += `<div class="m-sub">${X.ind}</div><ul>${p.ind.map((x) => `<li>${md(L(x))}</li>`).join("")}</ul><div class="m-sub">${X.levels}</div>${p.lv.map((x) => `<p class="m-lv">${md(L(x))}</p>`).join("")}
-          <div class="m-sub">${X.pickMark}</div><div class="m-qer">${[...Array(p.m + 1)].map((_, i) => `<button class="${st.aw[key] === i ? "on" : ""}" data-qer="${key}" data-v="${i}">${i}</button>`).join("")}</div>`;
-      } else {
-        if (auto) h += `<div class="m-auto">${I.check} ${X.auto}</div>`;
-        h += `${auto ? "" : `<div class="m-sub">${X.tickMs}</div>`}<div class="m-pts">${p.ms.map((x, k) => {
-          const on = auto ? m === p.m : (st.aw[key] || []).includes(k);
-          return `<label class="m-pt ${on ? "on" : ""}"><input type="checkbox" data-tk="${key}" data-i="${k}" ${on ? "checked" : ""} ${auto ? "disabled" : ""}><span>${md(L(x[0]))}</span><em>[${x[2]}]</em></label>`;
-        }).join("")}</div>${auto ? "" : `<button class="m-zero ${Array.isArray(st.aw[key]) && !st.aw[key].length ? "on" : ""}" data-zero="${key}">${X.zero}</button>`}`;
-      }
-      return h + "</div>";
+    const scheme = (p, key) => {
+      const auto = p.ty === "pick" || autoOk(p, st, key);
+      if (p.ty === "qer") return `<details class="k-ms" open><summary>${X.ind}</summary><ul>${p.ind.map((x) => `<li>${md(L(x))}</li>`).join("")}</ul></details>
+        <div class="k-lv">${p.lv.map((x) => `<p>${md(L(x))}</p>`).join("")}</div>
+        <div class="k-ask">${X.pickMark}</div><div class="m-qer">${[...Array(p.m + 1)].map((_, i) => `<button class="${st.aw[key] === i ? "on" : ""}" data-qer="${key}" data-v="${i}">${i}</button>`).join("")}</div>`;
+      const pts = p.ms.map((x, k) => { const on = auto ? true : (st.aw[key] || []).includes(k);
+        return `<label class="k-pt ${on ? "on" : ""}"><input type="checkbox" data-tk="${key}" data-i="${k}" ${on ? "checked" : ""} ${auto ? "disabled" : ""}><span>${md(L(x[0]))}</span><em>${x[2]}</em></label>`; }).join("");
+      if (auto) return `<details class="k-ms"><summary>${X.ms}</summary><div class="k-pts">${pts}</div></details>`;
+      return `<div class="k-ask">${X.tickMs}</div><div class="k-pts">${pts}</div><button class="k-zero ${Array.isArray(st.aw[key]) && !st.aw[key].length ? "on" : ""}" data-zero="${key}">${X.zero}</button>`;
     };
-    const { s, left } = mockScore(paper, st);
-    const head = `<div class="m-intro"><div class="m-meta"><span>${esc(X.marks(paper.total))}</span><span>${esc(X.mins(paper.mins))}</span></div>
-      </div>`;
-    const res = done && !left ? (() => {
-      const qrows = paper.qs.map((q, qi) => { const qm = q.p.reduce((n, p) => n + p.m, 0), got = q.p.reduce((n, p, pi) => n + (partMark(p, st, `${qi}.${pi}`) || 0), 0), tp = ALL_TOPICS.find((t) => t.id === q.topic);
-        return `<tr><td>${esc(X.q(qi + 1))}</td><td>${got} / ${qm}</td><td>${tp ? `<a href="#${tkey(tp)}/dysgu">${X.revise}: ${esc(L([tp.cy, tp.en]))}</a>` : ""}</td></tr>`; }).join("");
-      return `<div class="m-result"><div class="m-big"><small>${X.resTitle}</small><b>${s} / ${paper.total}</b><span>${Math.round(s / paper.total * 100)}%</span></div>
-        <table class="m-byq"><thead><tr><th colspan="3">${X.byQ}</th></tr></thead><tbody>${qrows}</tbody></table></div>`;
-    })() : "";
-    const qs = paper.qs.map((q, qi) => `<section class="m-q"><h2>${X.q(qi + 1)}</h2>${q.q ? `<div class="m-stem">${md(L(q.q))}</div>` : ""}${q.g ? figure(q.g, "#0369a1") : ""}
-      ${q.p.map((p, pi) => { const key = `${qi}.${pi}`; return `<div class="m-part" id="mp-${qi}-${pi}"><div class="m-ptop"><span class="m-lab">${esc(p.l)}</span><div class="m-qt">${md(L(p.q))}</div><span class="m-mk">[${p.m}${p.ty === "qer" ? (S.lang === "cy" ? " AYE" : " QER") : ""}]</span></div>
-        ${p.g ? figure(p.g, "#0369a1") : ""}${field(p, key)}${marking(p, key)}</div>`; }).join("")}</section>`).join("");
-    const foot = done
-      ? `<div class="m-foot"><span>${X.total}: <b>${s} / ${paper.total}</b>${left ? ` · <em>${esc(X.unmarked(left))}</em>` : ""}</span>
-          <span class="sp"></span><button class="btn" id="mAgain">${X.again}</button></div>`
-      : `<div class="m-foot"><span class="m-timer" id="mTimer"></span><span class="sp"></span><button class="btn primary" id="mFinish">${X.finish}</button></div>`;
-    app.innerHTML = `${subHead(esc(L(paper.t)), "", "#cwrs/ffug", X.title)}${res}${head}<div class="m-paper">${qs}</div>${foot}`;
+    const partHtml = (p, qi, pi) => {
+      const key = `${qi}.${pi}`, tag = `[${p.m}${p.ty === "qer" ? (S.lang === "cy" ? " AYE" : " QER") : ""}]`;
+      if (!done) return `<div class="m-part" id="mp-${qi}-${pi}"><div class="m-ptop"><span class="m-lab">${esc(p.l)}</span><div class="m-qt">${md(L(p.q))}</div><span class="m-mk">${tag}</span></div>${p.g ? figure(p.g, "#0369a1") : ""}${field(p, key)}</div>`;
+      const m = partMark(p, st, key), cls = m == null ? "todo" : m === p.m ? "full" : m ? "some" : "zero";
+      return `<div class="k-part ${cls}" id="mp-${qi}-${pi}"><div class="k-head"><span class="m-lab">${esc(p.l)}</span><div class="k-q">${md(L(p.q))}</div><span class="k-pill">${m == null ? "?" : m}/${p.m}</span></div>
+        ${p.g ? `<details class="k-fig"><summary>${X.showFig}</summary>${figure(p.g, "#0369a1")}</details>` : ""}${yours(p, key)}${scheme(p, key)}</div>`;
+    };
+    const qs = paper.qs.map((q, qi) => {
+      const stem = `${q.q ? `<div class="m-stem">${md(L(q.q))}</div>` : ""}${q.g ? figure(q.g, "#0369a1") : ""}`;
+      return `<section class="m-q ${done ? "k" : ""}"><h2>${X.q(qi + 1)}</h2>${done ? `<details class="k-stem"><summary>${X.showQ}</summary>${stem}</details>` : stem}
+        ${q.p.map((p, pi) => partHtml(p, qi, pi)).join("")}</section>`;
+    }).join("");
+    const nMarked = parts.length - left;
+    const foot = !done
+      ? `<div class="m-foot"><span class="m-timer" id="mTimer"></span><span class="sp"></span><button class="btn primary" id="mFinish">${X.finish}</button></div>`
+      : st.sub ? `<div class="m-foot"><span>${X.total}: <b>${s} / ${paper.total}</b></span><span class="sp"></span><button class="btn primary" id="mBack">${X.backRes}</button></div>`
+      : `<div class="m-foot"><span class="k-prog"><b>${nMarked}/${parts.length}</b> ${X.partsMarked}<span class="bar"><i style="width:${Math.round(nMarked / parts.length * 100)}%"></i></span></span><span class="sp"></span><button class="btn primary" id="mSubmit" ${left ? "aria-disabled=\"true\"" : ""}>${X.submit}</button></div>`;
+    const intro = done ? `<div class="k-intro">${esc(X.markIntro)}</div>` : `<div class="m-intro"><div class="m-meta"><span>${esc(X.marks(paper.total))}</span><span>${esc(X.mins(paper.mins))}</span></div></div>`;
+    app.innerHTML = `${top}${intro}<div class="m-paper">${qs}</div>${foot}`;
     math(app);
     // Answers are saved as they are typed.
     app.querySelectorAll("input[data-k]:not([type=checkbox])").forEach((inp) => inp.addEventListener("input", () => { const k = inp.dataset.k, arr = (st.ans[k] = st.ans[k] || []); arr[+inp.dataset.i] = inp.value; save(); }));
@@ -1580,10 +1597,13 @@
       if (!fin.dataset.sure) { fin.dataset.sure = 1; fin.textContent = X.finishSure; return; }
       st.done = 1; st.end = Date.now(); save(); mockPaper(id); scrollTo({ top: 0, behavior: "instant" });
     };
-    const ag = $("#mAgain");
-    if (ag) ag.onclick = () => { if (!ag.dataset.sure) { ag.dataset.sure = 1; ag.textContent = X.againSure; return; } const r = st.res; S.mocks[id] = { ans: {}, aw: {}, done: 0, res: r }; mockLive = null; save(); mockPaper(id); scrollTo({ top: 0, behavior: "instant" }); };
-    // Record the score once every part has a mark (and again if it changes).
-    if (done && !left) { const last = st.res[st.res.length - 1]; if (!last || last.end !== st.end) st.res.push({ s, end: st.end }); else last.s = s; save(); }
+    const sub = $("#mSubmit");
+    if (sub) sub.onclick = () => {
+      if (left) { const first = parts.find(({ p, key }) => partMark(p, st, key) == null); const el = first && document.getElementById(`mp-${first.qi}-${first.pi}`); if (el) el.scrollIntoView({ behavior: "smooth", block: "center" }); sub.textContent = X.notReady(left); return; }
+      st.sub = 1; st.res.push({ s, end: st.end }); mockReview = null; save(); mockPaper(id); scrollTo({ top: 0, behavior: "instant" });
+    };
+    const bk = $("#mBack");
+    if (bk) bk.onclick = () => { mockReview = null; mockPaper(id); scrollTo({ top: 0, behavior: "instant" }); };
     // Countdown (not enforced: it just tells you when the time is up).
     const tEl = $("#mTimer");
     if (tEl) {
@@ -1593,7 +1613,6 @@
       draw(); mockTick = setInterval(draw, 1000);
     }
   }
-  // Model answers to 3 s.f., in standard form when large or small (shown with KaTeX).
   const fmtAns = (v) => { const t = Number(v).toPrecision(3); if (!/e/.test(t) && Math.abs(v) < 1e4) return `$${t}$`; const [m, e] = Number(v).toExponential(2).split("e"); return `$${m} \\times 10^{${+e}}$`; };
 
   // index.html loads lessons, banks and cards for the active subject only; switching subject reloads to fetch the other.
