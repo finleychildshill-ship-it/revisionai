@@ -33,77 +33,21 @@
 </header>
 <main id="app"></main>
 <footer class="foot"><div class="foot-in"><span data-i18n="footer"></span></div></footer>
-<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
-<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<script>
+// Load only the content for the subject being studied. Unit outlines and Ymarfer for both subjects always load,
+// so course progress stays right. Files run in this order, then app.js. If storage is blocked, everything loads.
+(function () {
+  var subj = null, ok = true;
+  try { localStorage.setItem("__t", "1"); localStorage.removeItem("__t"); subj = (JSON.parse(localStorage.getItem("wjecmaths.v2") || "{}") || {}).subject || null; } catch (e) { ok = false; }
+  var want = ok ? (subj ? [subj] : []) : ["maths", "physics"];
+  window.__SUBJ_LOADED = want;
+  var K = "https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/", F = [["unit1","s"],["unit2","s"],["unit3","s"],["unit4","s"],["physics1","s"],["physics2","s"],["physics3","s"],["physics4","s"],["lessons-maths-u1a","m"],["lessons-maths-u1b","m"],["lessons-maths-u2a","m"],["lessons-maths-u2b","m"],["lessons-maths-u3","m"],["lessons-maths-u4a","m"],["lessons-maths-u4b","m"],["lessons-maths-spec","m"],["lessons-physics","p"],["lessons-physics-u1","p"],["lessons-physics-a2","p"],["scenes-physics-u1","p"],["bank-p1","p"],["bank-p2","p"],["bank-p3","p"],["bank-p4","p"],["bank-m1","m"],["bank-m2","m"],["bank-m3","m"],["bank-extra","s"],["bank-mx1","m"],["bank-mx2","m"],["bank-mx3","m"],["bank-mx4","m"],["bank-p1x","p"],["bank-p1y","p"],["bank-p2x","p"],["bank-p2y","p"],["bank-p2z","p"],["bank-p3x","p"],["bank-p3y","p"],["bank-p3z","p"],["bank-p4x","p"],["bank-p4y","p"],["bank-p4z","p"],["bank-p5","p"],["bank-p6","p"],["bank-review","s"],["bank-eval","s"],["practical-physics","p"],["bank-practicals","p"],["bank-data-1","s"],["bank-data-2","s"],["bank-data-3","s"],["graphs-physics","p"],["lessons-physics-u2","p"],["lessons-physics-u3","p"],["lessons-physics-u4","p"],["lessons-physics-opt","p"],["figs-physics","p"],["lessons-physics-spec","p"],["mocks-physics","p"],["maths-u1","s"],["maths-u2","s"],["maths-u3","s"],["maths-u4","s"],["ymarfer-physics","s"],["cards-physics-1","p"],["cards-physics-2","p"],["glossary","s"]];
+  var src = [K + "katex.min.js", K + "contrib/auto-render.min.js"];
+  F.forEach(function (f) { if (f[1] === "s" || (f[1] === "m" && want.indexOf("maths") > -1) || (f[1] === "p" && want.indexOf("physics") > -1)) src.push("content/" + f[0] + ".js"); });
+  src.push("app.js");
+  src.forEach(function (u) { var e = document.createElement("script"); e.src = u; e.async = false; document.head.appendChild(e); });
+})();
+</script>
 <script>const R = String.raw; window.BANK = {}; window.BANK_ADD = (t, items) => { const L = (window.BANK[t] = window.BANK[t] || []); items.forEach((x) => { if (!x.id) x.id = t + "~" + (L.length + 1); L.push(x); }); };</script>
-<script defer src="content/unit1.js"></script>
-<script defer src="content/unit2.js"></script>
-<script defer src="content/unit3.js"></script>
-<script defer src="content/unit4.js"></script>
-<script defer src="content/physics1.js"></script>
-<script defer src="content/physics2.js"></script>
-<script defer src="content/physics3.js"></script>
-<script defer src="content/physics4.js"></script>
-<script defer src="content/lessons-pure.js"></script>
-<script defer src="content/lessons-applied.js"></script>
-<script defer src="content/lessons-maths-u1a.js"></script>
-<script defer src="content/lessons-maths-u1b.js"></script>
-<script defer src="content/lessons-maths-u2a.js"></script>
-<script defer src="content/lessons-maths-u2b.js"></script>
-<script defer src="content/lessons-maths-u3.js"></script>
-<script defer src="content/lessons-maths-u4a.js"></script>
-<script defer src="content/lessons-maths-u4b.js"></script>
-<script defer src="content/lessons-physics.js"></script>
-<script defer src="content/lessons-physics-u1.js"></script>
-<script defer src="content/lessons-physics-a2.js"></script>
-<script defer src="content/scenes-physics-u1.js"></script>
-<script defer src="content/bank-p1.js"></script>
-<script defer src="content/bank-p2.js"></script>
-<script defer src="content/bank-p3.js"></script>
-<script defer src="content/bank-p4.js"></script>
-<script defer src="content/bank-m1.js"></script>
-<script defer src="content/bank-m2.js"></script>
-<script defer src="content/bank-m3.js"></script>
-<script defer src="content/bank-extra.js"></script>
-<script defer src="content/bank-mx1.js"></script>
-<script defer src="content/bank-mx2.js"></script>
-<script defer src="content/bank-mx3.js"></script>
-<script defer src="content/bank-mx4.js"></script>
-<script defer src="content/bank-p1x.js"></script>
-<script defer src="content/bank-p1y.js"></script>
-<script defer src="content/bank-p2x.js"></script>
-<script defer src="content/bank-p2y.js"></script>
-<script defer src="content/bank-p2z.js"></script>
-<script defer src="content/bank-p3x.js"></script>
-<script defer src="content/bank-p3y.js"></script>
-<script defer src="content/bank-p3z.js"></script>
-<script defer src="content/bank-p4x.js"></script>
-<script defer src="content/bank-p4y.js"></script>
-<script defer src="content/bank-p4z.js"></script>
-<script defer src="content/bank-p5.js"></script>
-<script defer src="content/bank-p6.js"></script>
-<script defer src="content/bank-review.js"></script>
-<script defer src="content/bank-eval.js"></script>
-<script defer src="content/practical-physics.js"></script>
-<script defer src="content/bank-practicals.js"></script>
-<script defer src="content/bank-data-1.js"></script>
-<script defer src="content/bank-data-2.js"></script>
-<script defer src="content/bank-data-3.js"></script>
-<script defer src="content/graphs.js"></script>
-<script defer src="content/graphs-physics.js"></script>
-<script defer src="content/lessons-physics-u2.js"></script>
-<script defer src="content/lessons-physics-u3.js"></script>
-<script defer src="content/lessons-physics-u4.js"></script>
-<script defer src="content/lessons-physics-opt.js"></script>
-<script defer src="content/figs-physics.js"></script>
-<script defer src="content/maths-u1.js"></script>
-<script defer src="content/maths-u2.js"></script>
-<script defer src="content/maths-u3.js"></script>
-<script defer src="content/maths-u4.js"></script>
-<script defer src="content/ymarfer-physics.js"></script>
-<script defer src="content/cards-physics-1.js"></script>
-<script defer src="content/cards-physics-2.js"></script>
-<script defer src="content/glossary.js"></script>
-<script defer src="app.js"></script>
 </body>
 </html>
