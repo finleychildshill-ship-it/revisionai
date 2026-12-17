@@ -30,18 +30,6 @@
         { id: "q-fkmo-6", m: 1, q: [R`Mae ysgogiad o $5$ N s yn gweithredu dros $0.02$ s. Darganfyddwch y grym cymedrig.`, R`An impulse of $5$ N s acts over $0.02$ s. Find the average force.`], a: [["N", 250]],
           h: [R`$I = Ft$.`, R`$I = Ft$.`],
           s: [[R`$F = \dfrac{5}{0.02} = 250$ N`], [R`$F = \dfrac{5}{0.02} = 250$ N`]] }
-      ],
-      c: [
-        [R`Momentwm`, R`Momentum`, R`$mv$; fector (mae cyfeiriad yn bwysig); uned N s neu kg m s$^{-1}$.`, R`$mv$; a vector (direction matters); unit N s or kg m s$^{-1}$.`],
-        [R`Ysgogiad`, R`Impulse`, R`$I = Ft = mv - mu$: newid mewn momentwm.`, R`$I = Ft = mv - mu$: change in momentum.`],
-        [R`Cadwraeth momentwm`, R`Conservation of momentum`, R`Heb rymoedd allanol, mae cyfanswm y momentwm yn gyson.`, R`With no external forces, total momentum is constant.`],
-        [R`Deddf arbrofol Newton`, R`Newton's experimental law`, R`Buanedd gwahanu $= e \times$ buanedd nesáu.`, R`Speed of separation $= e \times$ speed of approach.`],
-        [R`Cyfernod adfer $e$`, R`Coefficient of restitution $e$`, R`$0 \le e \le 1$; $e = 1$ elastig perffaith, $e = 0$ hollol anelastig (glynu).`, R`$0 \le e \le 1$; $e = 1$ perfectly elastic, $e = 0$ perfectly inelastic (they stick).`],
-        [R`Gwrthdrawiad â wal`, R`Collision with a wall`, R`$v = eu$; mae'r cyfeiriad yn gwrthdroi.`, R`$v = eu$; the direction reverses.`],
-        [R`Colli egni cinetig`, R`Loss of kinetic energy`, R`EC cyn $-$ EC ar ôl; sero dim ond os yw $e = 1$.`, R`KE before $-$ KE after; zero only if $e = 1$.`],
-        [R`Grym cymedrig`, R`Average force`, R`$F = \dfrac{\text{ysgogiad}}{\text{amser}}$.`, R`$F = \dfrac{\text{impulse}}{\text{time}}$.`],
-        [R`Gwrthdrawiad uniongyrchol`, R`Direct collision`, R`Mae'r cyflymderau ar hyd y llinell sy'n uno'r canolau (1D).`, R`The velocities are along the line of centres (1D).`],
-        [R`Gwiriad cyfeiriad`, R`Direction check`, R`Os yw $v$ yn negatif, mae'r gronyn yn symud y ffordd arall.`, R`If $v$ is negative, the particle moves the other way.`]
       ]
     },
     {
@@ -71,18 +59,6 @@
         { id: "q-fken-6", m: 3, q: [R`Mae gronyn $2$ kg yn cael ei ollwng o ddisymudedd ac yn disgyn $5$ m. Mae gwrthiant aer yn gwneud $20$ J o waith yn ei erbyn. Darganfyddwch ei fuanedd (3 ff.y.).`, R`A $2$ kg particle is released from rest and falls $5$ m. Air resistance does $20$ J of work against it. Find its speed (3 s.f.).`], a: [["m s⁻¹", Math.sqrt(78)]],
           h: [R`EP a gollwyd $-$ gwaith yn erbyn gwrthiant $=$ EC a enillwyd.`, R`GPE lost $-$ work against resistance $=$ KE gained.`],
           s: [[R`$2(9.8)(5) - 20 = \tfrac{1}{2}(2)v^2$`, R`$78 = v^2 \Rightarrow v = 8.83$ m s$^{-1}$`], [R`$2(9.8)(5) - 20 = \tfrac{1}{2}(2)v^2$`, R`$78 = v^2 \Rightarrow v = 8.83$ m s$^{-1}$`]] }
-      ],
-      c: [
-        [R`Gwaith`, R`Work`, R`$Fd\cos\theta$: grym $\times$ pellter yn y cyfeiriad (J).`, R`$Fd\cos\theta$: force $\times$ distance in its direction (J).`],
-        [R`Egni cinetig`, R`Kinetic energy`, R`$\tfrac{1}{2}mv^2$.`, R`$\tfrac{1}{2}mv^2$.`],
-        [R`Egni potensial disgyrchiant`, R`Gravitational potential energy`, R`$mgh$, $h$ uwchlaw lefel cyfeirio.`, R`$mgh$, $h$ above a reference level.`],
-        [R`Deddf Hooke`, R`Hooke's law`, R`$T = \dfrac{\lambda x}{l}$.`, R`$T = \dfrac{\lambda x}{l}$.`],
-        [R`Modwlws elastigedd $\lambda$`, R`Modulus of elasticity $\lambda$`, R`Y tyniant sydd ei angen i ddyblu'r hyd (N).`, R`The tension needed to double the length (N).`],
-        [R`Egni potensial elastig`, R`Elastic potential energy`, R`$\dfrac{\lambda x^2}{2l}$.`, R`$\dfrac{\lambda x^2}{2l}$.`],
-        [R`Egwyddor gwaith-egni`, R`Work-energy principle`, R`Newid yn yr egni mecanyddol = gwaith gan rymoedd heblaw disgyrchiant a thyniannau elastig.`, R`Change in mechanical energy = work done by forces other than gravity and elastic tensions.`],
-        [R`Pŵer`, R`Power`, R`Cyfradd gwneud gwaith; $P = Fv$ (W).`, R`Rate of doing work; $P = Fv$ (W).`],
-        [R`Buanedd mwyaf`, R`Maximum speed`, R`Grym gyrru $=$ cyfanswm gwrthiant (a chydran disgyrchiant ar lethr), felly $a = 0$.`, R`Driving force $=$ total resistance (and the weight component on a slope), so $a = 0$.`],
-        [R`Llinyn llac`, R`Slack string`, R`Nid oes tyniant nac EPE pan fo llinyn yn fyrrach na'i hyd naturiol.`, R`There is no tension or EPE when a string is shorter than its natural length.`]
       ]
     },
     {
@@ -112,18 +88,6 @@
         { id: "q-fkhc-6", m: 2, q: [R`Mae gronyn $0.3$ kg ar fwrdd llyfn wedi'i glymu â llinyn $0.8$ m i bwynt sefydlog. Mae'n symud mewn cylch ar $4$ m s$^{-1}$. Darganfyddwch y tyniant.`, R`A $0.3$ kg particle on a smooth table is tied by a $0.8$ m string to a fixed point. It moves in a circle at $4$ m s$^{-1}$. Find the tension.`], a: [["N", 6]],
           h: [R`$T = \dfrac{mv^2}{r}$.`, R`$T = \dfrac{mv^2}{r}$.`],
           s: [[R`$\dfrac{0.3 \times 16}{0.8} = 6$ N`], [R`$\dfrac{0.3 \times 16}{0.8} = 6$ N`]] }
-      ],
-      c: [
-        [R`Buanedd onglaidd`, R`Angular speed`, R`$\omega$, mewn rad s$^{-1}$; $v = r\omega$.`, R`$\omega$, in rad s$^{-1}$; $v = r\omega$.`],
-        [R`Cyfnod`, R`Period`, R`Amser un cylchdro: $\dfrac{2\pi}{\omega}$.`, R`Time for one revolution: $\dfrac{2\pi}{\omega}$.`],
-        [R`Cyflymiad mewngyrchol`, R`Centripetal acceleration`, R`$r\omega^2 = \dfrac{v^2}{r}$, tuag at y canol.`, R`$r\omega^2 = \dfrac{v^2}{r}$, towards the centre.`],
-        [R`Grym cydeffaith mewn cylch`, R`Resultant force in a circle`, R`$mr\omega^2 = \dfrac{mv^2}{r}$ tuag at y canol: nid grym newydd, ond cydeffaith y grymoedd.`, R`$mr\omega^2 = \dfrac{mv^2}{r}$ towards the centre: not a new force, but the resultant of the forces.`],
-        [R`Pendil conigol`, R`Conical pendulum`, R`$T\cos\theta = mg$, $T\sin\theta = mr\omega^2$; $r = l\sin\theta$.`, R`$T\cos\theta = mg$, $T\sin\theta = mr\omega^2$; $r = l\sin\theta$.`],
-        [R`Pendil conigol: tyniant`, R`Conical pendulum: tension`, R`Mae $T = ml\omega^2$ (mae $\sin\theta$ yn canslo).`, R`$T = ml\omega^2$ (the $\sin\theta$ cancels).`],
-        [R`Trac ar oledd`, R`Banked track`, R`Heb ffrithiant: $\tan\theta = \dfrac{v^2}{rg}$.`, R`Without friction: $\tan\theta = \dfrac{v^2}{rg}$.`],
-        [R`Tro gwastad`, R`Flat bend`, R`Ffrithiant yw'r grym mewngyrchol: $v_{\max} = \sqrt{\mu gr}$.`, R`Friction is the centripetal force: $v_{\max} = \sqrt{\mu gr}$.`],
-        [R`Dau linyn`, R`Two strings`, R`Datryswch yn fertigol (cydbwysedd) ac yn llorweddol (tuag at y canol).`, R`Resolve vertically (equilibrium) and horizontally (towards the centre).`],
-        [R`Rad s$^{-1}$ o cyl/mun`, R`Rad s$^{-1}$ from rev/min`, R`$\omega = \dfrac{2\pi N}{60}$.`, R`$\omega = \dfrac{2\pi N}{60}$.`]
       ]
     },
     {
@@ -153,18 +117,6 @@
         { id: "q-fkvc-6", m: 2, q: [R`Ar gyfer yr un gronyn ($u = 7$ m s$^{-1}$ ar y gwaelod, $r = 0.8$ m), darganfyddwch ei fuanedd pan fo'r llinyn yn llorweddol (3 ff.y.).`, R`For the same particle ($u = 7$ m s$^{-1}$ at the bottom, $r = 0.8$ m), find its speed when the string is horizontal (3 s.f.).`], a: [["m s⁻¹", Math.sqrt(49 - 2 * 9.8 * 0.8)]],
           h: [R`Mae wedi codi $r = 0.8$ m.`, R`It has risen $r = 0.8$ m.`],
           s: [[R`$v^2 = 49 - 2(9.8)(0.8) = 33.32$`, R`$v = 5.77$ m s$^{-1}$`], [R`$v^2 = 49 - 2(9.8)(0.8) = 33.32$`, R`$v = 5.77$ m s$^{-1}$`]] }
-      ],
-      c: [
-        [R`Egni mewn cylch fertigol`, R`Energy in a vertical circle`, R`$\tfrac{1}{2}mu^2 = \tfrac{1}{2}mv^2 + mgh$; mae $h = r(1 - \cos\theta)$ o'r gwaelod.`, R`$\tfrac{1}{2}mu^2 = \tfrac{1}{2}mv^2 + mgh$; $h = r(1 - \cos\theta)$ from the bottom.`],
-        [R`Tyniant ar y gwaelod`, R`Tension at the bottom`, R`$T - mg = \dfrac{mv^2}{r}$: y tyniant mwyaf.`, R`$T - mg = \dfrac{mv^2}{r}$: the greatest tension.`],
-        [R`Tyniant ar y top`, R`Tension at the top`, R`$T + mg = \dfrac{mv^2}{r}$: y tyniant lleiaf.`, R`$T + mg = \dfrac{mv^2}{r}$: the least tension.`],
-        [R`Tyniant ar ongl $\theta$`, R`Tension at angle $\theta$`, R`$T - mg\cos\theta = \dfrac{mv^2}{r}$ ($\theta$ o'r fertigol isaf).`, R`$T - mg\cos\theta = \dfrac{mv^2}{r}$ ($\theta$ from the downward vertical).`],
-        [R`Cwblhau'r cylch (llinyn)`, R`Completing the circle (string)`, R`$T \ge 0$ ar y top $\iff u^2 \ge 5gr$.`, R`$T \ge 0$ at the top $\iff u^2 \ge 5gr$.`],
-        [R`Cwblhau'r cylch (rhoden)`, R`Completing the circle (rod)`, R`$v > 0$ ar y top $\iff u^2 > 4gr$.`, R`$v > 0$ at the top $\iff u^2 > 4gr$.`],
-        [R`Llinyn yn mynd yn llac`, R`String goes slack`, R`Pan fo $T = 0$; wedyn mae'r gronyn yn symud fel tafl.`, R`When $T = 0$; after that the particle moves as a projectile.`],
-        [R`Glain ar wifren`, R`Bead on a wire`, R`Fel rhoden: gall y wifren wthio i'r ddau gyfeiriad.`, R`Like a rod: the wire can push both ways.`],
-        [R`Y tu mewn i sffêr`, R`Inside a sphere`, R`Fel llinyn: dim ond gwthio tuag i mewn y gall yr arwyneb (adwaith $\ge 0$).`, R`Like a string: the surface can only push inwards (reaction $\ge 0$).`],
-        [R`Y tu allan i sffêr`, R`Outside a sphere`, R`$mg\cos\theta - R = \dfrac{mv^2}{r}$; mae'n gadael pan fo $R = 0$.`, R`$mg\cos\theta - R = \dfrac{mv^2}{r}$; it leaves when $R = 0$.`]
       ]
     },
     {
@@ -194,18 +146,6 @@
         { id: "q-fkvx-6", m: 4, q: [R`Ar gyfer yr un ddau ronyn, darganfyddwch yr amser pan maen nhw agosaf a'r pellter lleiaf (3 ff.y.).`, R`For the same two particles, find the time when they are closest and the least distance (3 s.f.).`], a: [["$t$", 1.6], ["$d$", Math.sqrt(33.8)]],
           h: [R`$d^2 = (9 - 4t)^2 + (2 + 2t)^2$; differwch.`, R`$d^2 = (9 - 4t)^2 + (2 + 2t)^2$; differentiate.`],
           s: [[R`$d^2 = 20t^2 - 64t + 85$`, R`$\dfrac{d}{dt}(d^2) = 40t - 64 = 0 \Rightarrow t = 1.6$`, R`$d^2 = 20(2.56) - 64(1.6) + 85 = 33.8$, $d = 5.81$`], [R`$d^2 = 20t^2 - 64t + 85$`, R`$\dfrac{d}{dt}(d^2) = 40t - 64 = 0 \Rightarrow t = 1.6$`, R`$d^2 = 20(2.56) - 64(1.6) + 85 = 33.8$, $d = 5.81$`]] }
-      ],
-      c: [
-        [R`Cyflymder o safle`, R`Velocity from position`, R`$\mathbf{v} = \dfrac{d\mathbf{r}}{dt}$ (differwch bob cydran).`, R`$\mathbf{v} = \dfrac{d\mathbf{r}}{dt}$ (differentiate each component).`],
-        [R`Cyflymiad o gyflymder`, R`Acceleration from velocity`, R`$\mathbf{a} = \dfrac{d\mathbf{v}}{dt} = \dfrac{d^2\mathbf{r}}{dt^2}$.`, R`$\mathbf{a} = \dfrac{d\mathbf{v}}{dt} = \dfrac{d^2\mathbf{r}}{dt^2}$.`],
-        [R`Integru fector`, R`Integrating a vector`, R`$\int \mathbf{v}\,dt + \mathbf{c}$; mae $\mathbf{c}$ yn fector cysonyn.`, R`$\int \mathbf{v}\,dt + \mathbf{c}$; $\mathbf{c}$ is a constant vector.`],
-        [R`Buanedd`, R`Speed`, R`Maint y cyflymder: $|\mathbf{v}|$.`, R`The magnitude of the velocity: $|\mathbf{v}|$.`],
-        [R`Grym o $\mathbf{a}$`, R`Force from $\mathbf{a}$`, R`$\mathbf{F} = m\mathbf{a}$ (fector).`, R`$\mathbf{F} = m\mathbf{a}$ (vector).`],
-        [R`Safle cymharol`, R`Relative position`, R`$\,{}_B\mathbf{r}_A = \mathbf{r}_B - \mathbf{r}_A$ (o $A$ i $B$).`, R`$\,{}_B\mathbf{r}_A = \mathbf{r}_B - \mathbf{r}_A$ (from $A$ to $B$).`],
-        [R`Cyflymder cymharol`, R`Relative velocity`, R`$\,{}_B\mathbf{v}_A = \mathbf{v}_B - \mathbf{v}_A$: sut mae $B$ yn edrych yn symud i rywun ar $A$.`, R`$\,{}_B\mathbf{v}_A = \mathbf{v}_B - \mathbf{v}_A$: how $B$ appears to move to someone on $A$.`],
-        [R`Agosrwydd agosaf`, R`Closest approach`, R`Isafu $|{}_B\mathbf{r}_A|^2$ mewn perthynas â $t$.`, R`Minimise $|{}_B\mathbf{r}_A|^2$ with respect to $t$.`],
-        [R`Amod agosaf`, R`Closest condition`, R`$\,{}_B\mathbf{r}_A \cdot {}_B\mathbf{v}_A = 0$: mae'r safle cymharol yn berpendicwlar i'r cyflymder cymharol.`, R`$\,{}_B\mathbf{r}_A \cdot {}_B\mathbf{v}_A = 0$: the relative position is perpendicular to the relative velocity.`],
-        [R`Gwrthdrawiad`, R`Collision`, R`Mae dau ronyn yn gwrthdaro os yw $\mathbf{r}_A = \mathbf{r}_B$ ar yr un amser $t$ (y ddwy gydran).`, R`Two particles collide if $\mathbf{r}_A = \mathbf{r}_B$ at the same time $t$ (both components).`]
       ]
     }
   ]

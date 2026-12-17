@@ -32,18 +32,6 @@
         { id: "q-fmind-6", m: 2, q: [R`Mae $f(n) = 2^{3n} - 1$ yn rhanadwy â $7$ ar gyfer pob cyfanrif positif $n$. Cyfrifwch $f(2) \div 7$.`, R`$f(n) = 2^{3n} - 1$ is divisible by $7$ for every positive integer $n$. Work out $f(2) \div 7$.`], a: [["", 9]],
           h: [R`$f(2) = 2^6 - 1$.`, R`$f(2) = 2^6 - 1$.`],
           s: [[R`$f(2) = 64 - 1 = 63 = 7 \times 9$`, R`(Cam anwythol: $f(k + 1) - 8f(k) = 2^{3k+3} - 1 - 8 \times 2^{3k} + 8 = 7$.)`], [R`$f(2) = 64 - 1 = 63 = 7 \times 9$`, R`(Inductive step: $f(k + 1) - 8f(k) = 2^{3k+3} - 1 - 8 \times 2^{3k} + 8 = 7$.)`]] }
-      ],
-      c: [
-        [R`Prawf drwy anwythiad`, R`Proof by induction`, R`Prawf ar gyfer pob cyfanrif positif: cam sylfaen, tybiaeth, cam anwythol, casgliad.`, R`A proof for all positive integers: base case, assumption, inductive step, conclusion.`],
-        [R`Cam sylfaen`, R`Base case`, R`Dangos bod y gosodiad yn wir ar gyfer y gwerth cyntaf (fel arfer $n = 1$).`, R`Showing the statement is true for the first value (usually $n = 1$).`],
-        [R`Tybiaeth anwythol`, R`Inductive hypothesis`, R`Tybio bod y gosodiad yn wir ar gyfer $n = k$.`, R`Assuming the statement is true for $n = k$.`],
-        [R`Cam anwythol`, R`Inductive step`, R`Defnyddio'r dybiaeth i ddangos bod y gosodiad yn wir ar gyfer $n = k + 1$.`, R`Using the assumption to show the statement is true for $n = k + 1$.`],
-        [R`Casgliad anwythiad`, R`Induction conclusion`, R`Gwir ar gyfer $n = 1$; os yn wir ar gyfer $n = k$ mae'n wir ar gyfer $n = k + 1$; felly gwir ar gyfer pob $n \in \mathbb{Z}^+$.`, R`True for $n = 1$; if true for $n = k$ it is true for $n = k + 1$; so true for all $n \in \mathbb{Z}^+$.`],
-        [R`Anwythiad cyfres`, R`Induction for a series`, R`Adio'r term $(k + 1)$fed at fformiwla $n = k$ a symleiddio i fformiwla $n = k + 1$.`, R`Add the $(k + 1)$th term to the $n = k$ formula and simplify to the $n = k + 1$ formula.`],
-        [R`Anwythiad rhanadwyedd`, R`Induction for divisibility`, R`Ystyried $f(k + 1) - mf(k)$ a dangos ei fod yn lluosrif o'r rhannydd.`, R`Consider $f(k + 1) - mf(k)$ and show it is a multiple of the divisor.`],
-        [R`Anwythiad matrics`, R`Induction for matrices`, R`Ysgrifennu $\mathbf{M}^{k+1} = \mathbf{M}^k\mathbf{M}$ a defnyddio'r dybiaeth ar gyfer $\mathbf{M}^k$.`, R`Write $\mathbf{M}^{k+1} = \mathbf{M}^k\mathbf{M}$ and use the assumption for $\mathbf{M}^k$.`],
-        [R`Theorem binomial (prawf)`, R`Binomial theorem (proof)`, R`Gellir profi $(a + b)^n = \sum \binom{n}{r}a^{n-r}b^r$ drwy anwythiad, gan ddefnyddio $\binom{k}{r - 1} + \binom{k}{r} = \binom{k + 1}{r}$.`, R`$(a + b)^n = \sum \binom{n}{r}a^{n-r}b^r$ can be proved by induction, using $\binom{k}{r - 1} + \binom{k}{r} = \binom{k + 1}{r}$.`],
-        [R`Nodiant sigma`, R`Sigma notation`, R`$\sum_{r=1}^{n} u_r = u_1 + u_2 + \cdots + u_n$.`, R`$\sum_{r=1}^{n} u_r = u_1 + u_2 + \cdots + u_n$.`]
       ]
     },
     {
@@ -73,18 +61,6 @@
         { id: "q-fmcx-6", m: 4, q: [R`Mae $2 + 3i$ yn wreiddyn o $z^4 - 6z^3 + 23z^2 - 34z + 26 = 0$. Mae'r ddau wreiddyn arall yn bodloni $z^2 + bz + c = 0$. Darganfyddwch $b$ ac $c$.`, R`$2 + 3i$ is a root of $z^4 - 6z^3 + 23z^2 - 34z + 26 = 0$. The other two roots satisfy $z^2 + bz + c = 0$. Find $b$ and $c$.`], a: [["$b$", -2], ["$c$", 2]],
           h: [R`Mae $2 - 3i$ hefyd yn wreiddyn, felly mae $z^2 - 4z + 13$ yn ffactor.`, R`$2 - 3i$ is also a root, so $z^2 - 4z + 13$ is a factor.`],
           s: [[R`Parau cyfiau: $(z - (2 + 3i))(z - (2 - 3i)) = z^2 - 4z + 13$`, R`Rhannu: $z^4 - 6z^3 + 23z^2 - 34z + 26 = (z^2 - 4z + 13)(z^2 - 2z + 2)$`, R`$b = -2$, $c = 2$ (gwreiddiau $1 \pm i$)`], [R`Conjugate pairs: $(z - (2 + 3i))(z - (2 - 3i)) = z^2 - 4z + 13$`, R`Divide: $z^4 - 6z^3 + 23z^2 - 34z + 26 = (z^2 - 4z + 13)(z^2 - 2z + 2)$`, R`$b = -2$, $c = 2$ (roots $1 \pm i$)`]] }
-      ],
-      c: [
-        [R`Rhif dychmygol $i$`, R`Imaginary unit $i$`, R`Y rhif gyda $i^2 = -1$.`, R`The number with $i^2 = -1$.`],
-        [R`Rhif cymhlyg`, R`Complex number`, R`$z = x + iy$, gyda rhan real $x = \text{Re}(z)$ a rhan ddychmygol $y = \text{Im}(z)$.`, R`$z = x + iy$, with real part $x = \text{Re}(z)$ and imaginary part $y = \text{Im}(z)$.`],
-        [R`Cyfiau cymhlyg`, R`Complex conjugate`, R`$z^* = x - iy$. Mae $zz^* = x^2 + y^2$, sy'n real.`, R`$z^* = x - iy$. $zz^* = x^2 + y^2$, which is real.`],
-        [R`Rhannu rhifau cymhlyg`, R`Dividing complex numbers`, R`Lluosi'r rhifiadur a'r enwadur â chyfiau'r enwadur.`, R`Multiply numerator and denominator by the conjugate of the denominator.`],
-        [R`Hafalu rhannau`, R`Equating parts`, R`Os yw $a + bi = c + di$ (gydag $a, b, c, d$ yn real), yna $a = c$ a $b = d$.`, R`If $a + bi = c + di$ (with $a, b, c, d$ real), then $a = c$ and $b = d$.`],
-        [R`Gwreiddiau cyfiau`, R`Conjugate roots`, R`Os oes gan bolynomial gyfernodau real a gwreiddyn $a + bi$, mae $a - bi$ hefyd yn wreiddyn.`, R`If a polynomial has real coefficients and a root $a + bi$, then $a - bi$ is also a root.`],
-        [R`Ffactor cwadratig`, R`Quadratic factor`, R`Mae $(z - w)(z - w^*) = z^2 - 2\text{Re}(w)z + |w|^2$, sydd â chyfernodau real.`, R`$(z - w)(z - w^*) = z^2 - 2\text{Re}(w)z + |w|^2$, which has real coefficients.`],
-        [R`Cwadratig â disgriminant negatif`, R`Quadratic with negative discriminant`, R`Mae $b^2 - 4ac < 0$ yn rhoi dau wreiddyn cymhlyg cyfiau.`, R`$b^2 - 4ac < 0$ gives two complex conjugate roots.`],
-        [R`Ciwbig â chyfernodau real`, R`Cubic with real coefficients`, R`Mae ganddo un gwreiddyn real o leiaf; mae'r gwreiddiau anreal yn bâr cyfiau.`, R`It has at least one real root; any non-real roots are a conjugate pair.`],
-        [R`$\sqrt{-k}$`, R`$\sqrt{-k}$`, R`$\sqrt{-k} = i\sqrt{k}$ ar gyfer $k > 0$, e.e. $\sqrt{-36} = 6i$.`, R`$\sqrt{-k} = i\sqrt{k}$ for $k > 0$, e.g. $\sqrt{-36} = 6i$.`]
       ]
     },
     {
@@ -114,18 +90,6 @@
         { id: "q-fmarg-6", m: 2, q: [R`Mae'r trawsffurfiad $w = z^2$ yn mapio $z = 2 + i$ i $w = u + iv$. Darganfyddwch $u$ a $v$.`, R`The transformation $w = z^2$ maps $z = 2 + i$ to $w = u + iv$. Find $u$ and $v$.`], a: [["$u$", 3], ["$v$", 4]],
           h: [R`$(x + iy)^2 = x^2 - y^2 + 2ixy$.`, R`$(x + iy)^2 = x^2 - y^2 + 2ixy$.`],
           s: [[R`$(2 + i)^2 = 4 + 4i + i^2 = 3 + 4i$`], [R`$(2 + i)^2 = 4 + 4i + i^2 = 3 + 4i$`]] }
-      ],
-      c: [
-        [R`Diagram Argand`, R`Argand diagram`, R`Plân lle mae $z = x + iy$ yn cael ei blotio fel y pwynt $(x, y)$.`, R`A plane where $z = x + iy$ is plotted as the point $(x, y)$.`],
-        [R`Modwlws`, R`Modulus`, R`$|z| = \sqrt{x^2 + y^2}$: pellter $z$ o'r tarddbwynt.`, R`$|z| = \sqrt{x^2 + y^2}$: the distance of $z$ from the origin.`],
-        [R`Arg`, R`Argument`, R`Yr ongl o'r echelin real bositif i $z$, fel arfer $-\pi < \arg z \le \pi$.`, R`The angle from the positive real axis to $z$, usually $-\pi < \arg z \le \pi$.`],
-        [R`Ffurf modwlws-arg`, R`Modulus-argument form`, R`$z = r(\cos\theta + i\sin\theta)$ gyda $r = |z|$, $\theta = \arg z$.`, R`$z = r(\cos\theta + i\sin\theta)$ with $r = |z|$, $\theta = \arg z$.`],
-        [R`Lluosi ar ffurf modwlws-arg`, R`Multiplying in mod-arg form`, R`$|z_1z_2| = |z_1||z_2|$ ac $\arg(z_1z_2) = \arg z_1 + \arg z_2$.`, R`$|z_1z_2| = |z_1||z_2|$ and $\arg(z_1z_2) = \arg z_1 + \arg z_2$.`],
-        [R`Rhannu ar ffurf modwlws-arg`, R`Dividing in mod-arg form`, R`$\left|\dfrac{z_1}{z_2}\right| = \dfrac{|z_1|}{|z_2|}$ ac $\arg\dfrac{z_1}{z_2} = \arg z_1 - \arg z_2$.`, R`$\left|\dfrac{z_1}{z_2}\right| = \dfrac{|z_1|}{|z_2|}$ and $\arg\dfrac{z_1}{z_2} = \arg z_1 - \arg z_2$.`],
-        [R`Locws cylch`, R`Circle locus`, R`$|z - a| = r$: cylch canol $a$, radiws $r$.`, R`$|z - a| = r$: a circle with centre $a$, radius $r$.`],
-        [R`Locws hanerydd perpendicwlar`, R`Perpendicular bisector locus`, R`$|z - a| = |z - b|$: pwyntiau sydd yr un pellter o $a$ a $b$.`, R`$|z - a| = |z - b|$: points the same distance from $a$ and $b$.`],
-        [R`Locws hanner llinell`, R`Half-line locus`, R`$\arg(z - a) = \theta$: hanner llinell o $a$ (heb gynnwys $a$) ar ongl $\theta$.`, R`$\arg(z - a) = \theta$: a half-line from $a$ (not including $a$) at angle $\theta$.`],
-        [R`Trawsffurfiad $w = f(z)$`, R`Transformation $w = f(z)$`, R`Rhowch $z = x + iy$ a $w = u + iv$, mynegwch $u$ a $v$ yn nhermau $x$ ac $y$, yna dilëwch.`, R`Put $z = x + iy$ and $w = u + iv$, express $u$ and $v$ in terms of $x$ and $y$, then eliminate.`]
       ]
     },
     {
@@ -156,18 +120,6 @@
         { id: "q-fmmat-6", m: 3, q: [R`Defnyddiwch fatrics gwrthdro i ddatrys $2x + y = 4$, $5x + 3y = 11$.`, R`Use an inverse matrix to solve $2x + y = 4$, $5x + 3y = 11$.`], a: [["$x$", 1], ["$y$", 2]],
           h: [R`$\begin{pmatrix} 2 & 1 \\ 5 & 3 \end{pmatrix}^{-1} = \begin{pmatrix} 3 & -1 \\ -5 & 2 \end{pmatrix}$ (det $= 1$).`, R`$\begin{pmatrix} 2 & 1 \\ 5 & 3 \end{pmatrix}^{-1} = \begin{pmatrix} 3 & -1 \\ -5 & 2 \end{pmatrix}$ (det $= 1$).`],
           s: [[R`$\begin{pmatrix} x \\ y \end{pmatrix} = \begin{pmatrix} 3 & -1 \\ -5 & 2 \end{pmatrix}\begin{pmatrix} 4 \\ 11 \end{pmatrix} = \begin{pmatrix} 12 - 11 \\ -20 + 22 \end{pmatrix} = \begin{pmatrix} 1 \\ 2 \end{pmatrix}$`], [R`$\begin{pmatrix} x \\ y \end{pmatrix} = \begin{pmatrix} 3 & -1 \\ -5 & 2 \end{pmatrix}\begin{pmatrix} 4 \\ 11 \end{pmatrix} = \begin{pmatrix} 12 - 11 \\ -20 + 22 \end{pmatrix} = \begin{pmatrix} 1 \\ 2 \end{pmatrix}$`]] }
-      ],
-      c: [
-        [R`Trefn matrics`, R`Order of a matrix`, R`Mae gan fatrics $m \times n$ $m$ rhes ac $n$ colofn.`, R`An $m \times n$ matrix has $m$ rows and $n$ columns.`],
-        [R`Cydffurfiol`, R`Conformable`, R`Gellir lluosi $\mathbf{AB}$ os yw nifer colofnau $\mathbf{A}$ = nifer rhesi $\mathbf{B}$.`, R`$\mathbf{AB}$ can be multiplied if the number of columns of $\mathbf{A}$ = the number of rows of $\mathbf{B}$.`],
-        [R`Matrics unfathiant`, R`Identity matrix`, R`$\mathbf{I}$: $1$au ar y groeslin, $0$au fel arall; $\mathbf{AI} = \mathbf{IA} = \mathbf{A}$.`, R`$\mathbf{I}$: $1$s on the diagonal, $0$s elsewhere; $\mathbf{AI} = \mathbf{IA} = \mathbf{A}$.`],
-        [R`Matrics sero`, R`Zero matrix`, R`Pob elfen yn $0$.`, R`Every entry is $0$.`],
-        [R`Trawsddodiad`, R`Transpose`, R`$\mathbf{A}^T$: cyfnewid rhesi a cholofnau.`, R`$\mathbf{A}^T$: swap rows and columns.`],
-        [R`Penderfynydd $2 \times 2$`, R`$2 \times 2$ determinant`, R`$\det\begin{pmatrix} a & b \\ c & d \end{pmatrix} = ad - bc$.`, R`$\det\begin{pmatrix} a & b \\ c & d \end{pmatrix} = ad - bc$.`],
-        [R`Matrics unigol`, R`Singular matrix`, R`Matrics â $\det = 0$; does dim gwrthdro.`, R`A matrix with $\det = 0$; it has no inverse.`],
-        [R`Gwrthdro $2 \times 2$`, R`$2 \times 2$ inverse`, R`$\dfrac{1}{ad - bc}\begin{pmatrix} d & -b \\ -c & a \end{pmatrix}$.`, R`$\dfrac{1}{ad - bc}\begin{pmatrix} d & -b \\ -c & a \end{pmatrix}$.`],
-        [R`Gwrthdro lluoswm`, R`Inverse of a product`, R`$(\mathbf{AB})^{-1} = \mathbf{B}^{-1}\mathbf{A}^{-1}$.`, R`$(\mathbf{AB})^{-1} = \mathbf{B}^{-1}\mathbf{A}^{-1}$.`],
-        [R`Anghymudol`, R`Non-commutative`, R`Yn gyffredinol $\mathbf{AB} \ne \mathbf{BA}$: mae trefn yn bwysig.`, R`In general $\mathbf{AB} \ne \mathbf{BA}$: order matters.`]
       ]
     },
     {
@@ -198,18 +150,6 @@
         { id: "q-fmtr-6", m: 2, q: [R`Darganfyddwch ddelwedd y pwynt $(1, 2, 3)$ o dan gylchdro o $90°$ o amgylch yr echelin $z$, gyda'r matrics $\begin{pmatrix} 0 & -1 & 0 \\ 1 & 0 & 0 \\ 0 & 0 & 1 \end{pmatrix}$.`, R`Find the image of the point $(1, 2, 3)$ under a rotation of $90°$ about the $z$-axis, with matrix $\begin{pmatrix} 0 & -1 & 0 \\ 1 & 0 & 0 \\ 0 & 0 & 1 \end{pmatrix}$.`], a: [["$x$", -2], ["$y$", 1], ["$z$", 3]],
           h: [R`Lluoswch y matrics â'r fector colofn.`, R`Multiply the matrix by the column vector.`],
           s: [[R`$\begin{pmatrix} 0 - 2 + 0 \\ 1 + 0 + 0 \\ 0 + 0 + 3 \end{pmatrix} = \begin{pmatrix} -2 \\ 1 \\ 3 \end{pmatrix}$`, R`Mae $z$ yn aros yr un fath: cylchdro o amgylch yr echelin $z$.`], [R`$\begin{pmatrix} 0 - 2 + 0 \\ 1 + 0 + 0 \\ 0 + 0 + 3 \end{pmatrix} = \begin{pmatrix} -2 \\ 1 \\ 3 \end{pmatrix}$`, R`$z$ stays the same: a rotation about the $z$-axis.`]] }
-      ],
-      c: [
-        [R`Colofnau matrics trawsffurfiad`, R`Columns of a transformation matrix`, R`Delweddau $\begin{pmatrix} 1 \\ 0 \end{pmatrix}$ a $\begin{pmatrix} 0 \\ 1 \end{pmatrix}$.`, R`The images of $\begin{pmatrix} 1 \\ 0 \end{pmatrix}$ and $\begin{pmatrix} 0 \\ 1 \end{pmatrix}$.`],
-        [R`Cylchdro`, R`Rotation`, R`$\theta$ gwrthglocwedd o amgylch $O$: $\begin{pmatrix} \cos\theta & -\sin\theta \\ \sin\theta & \cos\theta \end{pmatrix}$.`, R`$\theta$ anticlockwise about $O$: $\begin{pmatrix} \cos\theta & -\sin\theta \\ \sin\theta & \cos\theta \end{pmatrix}$.`],
-        [R`Adlewyrchiad`, R`Reflection`, R`Yn $y = x\tan\alpha$: $\begin{pmatrix} \cos 2\alpha & \sin 2\alpha \\ \sin 2\alpha & -\cos 2\alpha \end{pmatrix}$.`, R`In $y = x\tan\alpha$: $\begin{pmatrix} \cos 2\alpha & \sin 2\alpha \\ \sin 2\alpha & -\cos 2\alpha \end{pmatrix}$.`],
-        [R`Helaethiad`, R`Enlargement`, R`Ffactor $k$, canol $O$: $\begin{pmatrix} k & 0 \\ 0 & k \end{pmatrix}$.`, R`Scale factor $k$, centre $O$: $\begin{pmatrix} k & 0 \\ 0 & k \end{pmatrix}$.`],
-        [R`Trawsffurfiad cyfansawdd`, R`Composite transformation`, R`$\mathbf{AB}$: $\mathbf{B}$ yn gyntaf, yna $\mathbf{A}$.`, R`$\mathbf{AB}$: $\mathbf{B}$ first, then $\mathbf{A}$.`],
-        [R`Ffactor graddfa arwynebedd`, R`Area scale factor`, R`$|\det\mathbf{M}|$. Mae $\det < 0$ yn golygu bod y cyfeiriadaeth yn cael ei gwrthdroi.`, R`$|\det\mathbf{M}|$. $\det < 0$ means the orientation is reversed.`],
-        [R`Pwynt sefydlog`, R`Invariant point`, R`Pwynt sy'n mapio iddo'i hun: $\mathbf{M}\mathbf{x} = \mathbf{x}$.`, R`A point that maps to itself: $\mathbf{M}\mathbf{x} = \mathbf{x}$.`],
-        [R`Llinell sefydlog`, R`Invariant line`, R`Llinell sy'n mapio iddi hi ei hun (nid o reidrwydd pwynt wrth bwynt).`, R`A line that maps to itself (not necessarily point by point).`],
-        [R`Trawsfudiad $3 \times 3$`, R`$3 \times 3$ translation`, R`$\begin{pmatrix} 1 & 0 & a \\ 0 & 1 & b \\ 0 & 0 & 1 \end{pmatrix}$ yn gweithredu ar $\begin{pmatrix} x \\ y \\ 1 \end{pmatrix}$.`, R`$\begin{pmatrix} 1 & 0 & a \\ 0 & 1 & b \\ 0 & 0 & 1 \end{pmatrix}$ acting on $\begin{pmatrix} x \\ y \\ 1 \end{pmatrix}$.`],
-        [R`Trawsffurfiadau 3D`, R`3D transformations`, R`Adlewyrchiadau yn $x = 0$, $y = 0$, $z = 0$ a chylchdroeon o amgylch yr echelinau.`, R`Reflections in $x = 0$, $y = 0$, $z = 0$ and rotations about the axes.`]
       ]
     },
     {
@@ -239,18 +179,6 @@
         { id: "q-fmrt-6", m: 2, q: [R`Mae gan $x^4 + 2x^3 - 3x^2 + x - 5 = 0$ wreiddiau $\alpha$, $\beta$, $\gamma$, $\delta$. Darganfyddwch $\sum\alpha^2$.`, R`$x^4 + 2x^3 - 3x^2 + x - 5 = 0$ has roots $\alpha$, $\beta$, $\gamma$, $\delta$. Find $\sum\alpha^2$.`], a: [["", 10]],
           h: [R`$\sum\alpha = -2$, $\sum\alpha\beta = -3$.`, R`$\sum\alpha = -2$, $\sum\alpha\beta = -3$.`],
           s: [[R`$\sum\alpha^2 = (\sum\alpha)^2 - 2\sum\alpha\beta = 4 - 2(-3) = 10$`], [R`$\sum\alpha^2 = (\sum\alpha)^2 - 2\sum\alpha\beta = 4 - 2(-3) = 10$`]] }
-      ],
-      c: [
-        [R`Swm gwreiddiau cwadratig`, R`Sum of quadratic roots`, R`$\alpha + \beta = -\dfrac{b}{a}$.`, R`$\alpha + \beta = -\dfrac{b}{a}$.`],
-        [R`Lluoswm gwreiddiau cwadratig`, R`Product of quadratic roots`, R`$\alpha\beta = \dfrac{c}{a}$.`, R`$\alpha\beta = \dfrac{c}{a}$.`],
-        [R`Gwreiddiau ciwbig`, R`Cubic roots`, R`$\sum\alpha = -\dfrac{b}{a}$, $\sum\alpha\beta = \dfrac{c}{a}$, $\alpha\beta\gamma = -\dfrac{d}{a}$.`, R`$\sum\alpha = -\dfrac{b}{a}$, $\sum\alpha\beta = \dfrac{c}{a}$, $\alpha\beta\gamma = -\dfrac{d}{a}$.`],
-        [R`Gwreiddiau cwartig`, R`Quartic roots`, R`$\sum\alpha = -\dfrac{b}{a}$, $\sum\alpha\beta = \dfrac{c}{a}$, $\sum\alpha\beta\gamma = -\dfrac{d}{a}$, $\alpha\beta\gamma\delta = \dfrac{e}{a}$.`, R`$\sum\alpha = -\dfrac{b}{a}$, $\sum\alpha\beta = \dfrac{c}{a}$, $\sum\alpha\beta\gamma = -\dfrac{d}{a}$, $\alpha\beta\gamma\delta = \dfrac{e}{a}$.`],
-        [R`Swm sgwariau'r gwreiddiau`, R`Sum of squares of roots`, R`$\sum\alpha^2 = (\sum\alpha)^2 - 2\sum\alpha\beta$.`, R`$\sum\alpha^2 = (\sum\alpha)^2 - 2\sum\alpha\beta$.`],
-        [R`Swm cilyddion`, R`Sum of reciprocals`, R`Ciwbig: $\sum\dfrac{1}{\alpha} = \dfrac{\sum\alpha\beta}{\alpha\beta\gamma}$.`, R`Cubic: $\sum\dfrac{1}{\alpha} = \dfrac{\sum\alpha\beta}{\alpha\beta\gamma}$.`],
-        [R`Amnewidiad gwreiddiau`, R`Root substitution`, R`I gael gwreiddiau $f(\alpha)$, rhowch $w = f(x)$, gwnewch $x$ yn destun ac amnewidiwch.`, R`To get roots $f(\alpha)$, put $w = f(x)$, make $x$ the subject and substitute.`],
-        [R`Gwreiddiau mewn DRh`, R`Roots in AP`, R`Ysgrifennwch nhw fel $a - d$, $a$, $a + d$; mae $3a = \sum\alpha$.`, R`Write them as $a - d$, $a$, $a + d$; $3a = \sum\alpha$.`],
-        [R`Gwreiddiau mewn DG`, R`Roots in GP`, R`Ysgrifennwch nhw fel $\dfrac{a}{r}$, $a$, $ar$; mae $a^3 = \alpha\beta\gamma$.`, R`Write them as $\dfrac{a}{r}$, $a$, $ar$; $a^3 = \alpha\beta\gamma$.`],
-        [R`Hafaliad o'r gwreiddiau`, R`Equation from roots`, R`Cwadratig: $x^2 - (\text{swm})x + (\text{lluoswm}) = 0$.`, R`Quadratic: $x^2 - (\text{sum})x + (\text{product}) = 0$.`]
       ]
     },
     {
@@ -280,18 +208,6 @@
         { id: "q-fmser-6", m: 4, q: [R`Mae $\dfrac{2}{(r + 1)(r + 3)} = \dfrac{1}{r + 1} - \dfrac{1}{r + 3}$. Darganfyddwch $\displaystyle\sum_{r=1}^{10} \dfrac{2}{(r + 1)(r + 3)}$ i 4 ll.d.`, R`$\dfrac{2}{(r + 1)(r + 3)} = \dfrac{1}{r + 1} - \dfrac{1}{r + 3}$. Find $\displaystyle\sum_{r=1}^{10} \dfrac{2}{(r + 1)(r + 3)}$ to 4 d.p.`], a: [["", 0.6731, 0.0002]],
           h: [R`Mae'r termau'n canslo bob yn ail: mae dau derm yn aros ar y dechrau a dau ar y diwedd.`, R`Terms cancel two apart: two terms remain at the start and two at the end.`],
           s: [[R`$\left(\tfrac{1}{2} - \tfrac{1}{4}\right) + \left(\tfrac{1}{3} - \tfrac{1}{5}\right) + \left(\tfrac{1}{4} - \tfrac{1}{6}\right) + \cdots + \left(\tfrac{1}{11} - \tfrac{1}{13}\right)$`, R`$= \tfrac{1}{2} + \tfrac{1}{3} - \tfrac{1}{12} - \tfrac{1}{13} = \tfrac{105}{156} = 0.6731$`], [R`$\left(\tfrac{1}{2} - \tfrac{1}{4}\right) + \left(\tfrac{1}{3} - \tfrac{1}{5}\right) + \left(\tfrac{1}{4} - \tfrac{1}{6}\right) + \cdots + \left(\tfrac{1}{11} - \tfrac{1}{13}\right)$`, R`$= \tfrac{1}{2} + \tfrac{1}{3} - \tfrac{1}{12} - \tfrac{1}{13} = \tfrac{105}{156} = 0.6731$`]] }
-      ],
-      c: [
-        [R`Swm $r$`, R`Sum of $r$`, R`$\sum_{r=1}^{n} r = \tfrac{1}{2}n(n + 1)$.`, R`$\sum_{r=1}^{n} r = \tfrac{1}{2}n(n + 1)$.`],
-        [R`Swm $r^2$`, R`Sum of $r^2$`, R`$\sum_{r=1}^{n} r^2 = \tfrac{1}{6}n(n + 1)(2n + 1)$.`, R`$\sum_{r=1}^{n} r^2 = \tfrac{1}{6}n(n + 1)(2n + 1)$.`],
-        [R`Swm $r^3$`, R`Sum of $r^3$`, R`$\sum_{r=1}^{n} r^3 = \tfrac{1}{4}n^2(n + 1)^2 = \left(\sum r\right)^2$.`, R`$\sum_{r=1}^{n} r^3 = \tfrac{1}{4}n^2(n + 1)^2 = \left(\sum r\right)^2$.`],
-        [R`Swm cysonyn`, R`Sum of a constant`, R`$\sum_{r=1}^{n} c = cn$.`, R`$\sum_{r=1}^{n} c = cn$.`],
-        [R`Llinoledd sigma`, R`Linearity of sigma`, R`$\sum(af(r) + bg(r)) = a\sum f(r) + b\sum g(r)$.`, R`$\sum(af(r) + bg(r)) = a\sum f(r) + b\sum g(r)$.`],
-        [R`Newid y terfan isaf`, R`Changing the lower limit`, R`$\sum_{r=k}^{n} u_r = \sum_{r=1}^{n} u_r - \sum_{r=1}^{k-1} u_r$.`, R`$\sum_{r=k}^{n} u_r = \sum_{r=1}^{n} u_r - \sum_{r=1}^{k-1} u_r$.`],
-        [R`Dull gwahaniaethau`, R`Method of differences`, R`Ysgrifennu $u_r = f(r) - f(r + 1)$ fel bod y termau'n canslo, gan adael $f(1) - f(n + 1)$.`, R`Write $u_r = f(r) - f(r + 1)$ so the terms cancel, leaving $f(1) - f(n + 1)$.`],
-        [R`Cyfres delesgopig`, R`Telescoping series`, R`Cyfres lle mae bron pob term yn canslo.`, R`A series where almost every term cancels.`],
-        [R`Ffracsiynau rhannol ar gyfer cyfresi`, R`Partial fractions for series`, R`$\dfrac{1}{r(r + 1)} = \dfrac{1}{r} - \dfrac{1}{r + 1}$.`, R`$\dfrac{1}{r(r + 1)} = \dfrac{1}{r} - \dfrac{1}{r + 1}$.`],
-        [R`Gwirio swm`, R`Checking a sum`, R`Rhowch $n = 1$ neu $n = 2$ yn eich ateb a chymharwch â'r termau.`, R`Put $n = 1$ or $n = 2$ into your answer and compare with the terms.`]
       ]
     },
     {
@@ -322,18 +238,6 @@
         { id: "q-fmln-6", m: 3, q: [R`Dangoswch fod y llinellau $\mathbf{r} = \begin{pmatrix} 1 \\ 0 \\ 1 \end{pmatrix} + \lambda\begin{pmatrix} 1 \\ 1 \\ 0 \end{pmatrix}$ ac $\mathbf{r} = \begin{pmatrix} 2 \\ 3 \\ 1 \end{pmatrix} + \mu\begin{pmatrix} 0 \\ 1 \\ 0 \end{pmatrix}$ yn croestorri, a darganfyddwch y pwynt.`, R`Show that the lines $\mathbf{r} = \begin{pmatrix} 1 \\ 0 \\ 1 \end{pmatrix} + \lambda\begin{pmatrix} 1 \\ 1 \\ 0 \end{pmatrix}$ and $\mathbf{r} = \begin{pmatrix} 2 \\ 3 \\ 1 \end{pmatrix} + \mu\begin{pmatrix} 0 \\ 1 \\ 0 \end{pmatrix}$ intersect, and find the point.`], a: [["$x$", 2], ["$y$", 1], ["$z$", 1]],
           h: [R`Hafalwch y cydrannau $x$, $y$ a $z$.`, R`Equate the $x$, $y$ and $z$ components.`],
           s: [[R`$x$: $1 + \lambda = 2 \Rightarrow \lambda = 1$`, R`$y$: $\lambda = 3 + \mu \Rightarrow \mu = -2$`, R`$z$: $1 = 1$ ✓, felly maen nhw'n croestorri yn $(2, 1, 1)$`], [R`$x$: $1 + \lambda = 2 \Rightarrow \lambda = 1$`, R`$y$: $\lambda = 3 + \mu \Rightarrow \mu = -2$`, R`$z$: $1 = 1$ ✓, so they intersect at $(2, 1, 1)$`]] }
-      ],
-      c: [
-        [R`Hafaliad fector llinell`, R`Vector equation of a line`, R`$\mathbf{r} = \mathbf{a} + \lambda\mathbf{d}$: pwynt $\mathbf{a}$, cyfeiriad $\mathbf{d}$.`, R`$\mathbf{r} = \mathbf{a} + \lambda\mathbf{d}$: point $\mathbf{a}$, direction $\mathbf{d}$.`],
-        [R`Hafaliad Cartesaidd llinell`, R`Cartesian equation of a line`, R`$\dfrac{x - a_1}{d_1} = \dfrac{y - a_2}{d_2} = \dfrac{z - a_3}{d_3}$.`, R`$\dfrac{x - a_1}{d_1} = \dfrac{y - a_2}{d_2} = \dfrac{z - a_3}{d_3}$.`],
-        [R`Fector normal`, R`Normal vector`, R`Fector ar ongl sgwâr i blân.`, R`A vector at right angles to a plane.`],
-        [R`Hafaliad plân (lluoswm sgalar)`, R`Plane equation (scalar product)`, R`$\mathbf{r} \cdot \mathbf{n} = \mathbf{a} \cdot \mathbf{n}$.`, R`$\mathbf{r} \cdot \mathbf{n} = \mathbf{a} \cdot \mathbf{n}$.`],
-        [R`Hafaliad Cartesaidd plân`, R`Cartesian equation of a plane`, R`$n_1x + n_2y + n_3z = d$.`, R`$n_1x + n_2y + n_3z = d$.`],
-        [R`Plân paramedrig`, R`Parametric plane`, R`$\mathbf{r} = \mathbf{a} + \lambda\mathbf{b} + \mu\mathbf{c}$, gyda $\mathbf{b}$ ac $\mathbf{c}$ yn y plân.`, R`$\mathbf{r} = \mathbf{a} + \lambda\mathbf{b} + \mu\mathbf{c}$, with $\mathbf{b}$ and $\mathbf{c}$ in the plane.`],
-        [R`Llinellau croestoriadol`, R`Intersecting lines`, R`Mae gwerthoedd $\lambda$, $\mu$ sy'n bodloni'r tair cydran.`, R`There are values of $\lambda$, $\mu$ satisfying all three components.`],
-        [R`Llinellau sgiw`, R`Skew lines`, R`Ddim yn baralel a ddim yn croestorri.`, R`Not parallel and not intersecting.`],
-        [R`Llinellau paralel`, R`Parallel lines`, R`Mae'r fectorau cyfeiriad yn lluosrifau o'i gilydd.`, R`The direction vectors are multiples of each other.`],
-        [R`Llinell yn cwrdd â phlân`, R`Line meeting a plane`, R`Amnewid y pwynt cyffredinol i hafaliad y plân; dim datrysiad = paralel.`, R`Substitute the general point into the plane equation; no solution = parallel.`]
       ]
     },
     {
@@ -363,18 +267,6 @@
         { id: "q-fmang-6", m: 2, q: [R`Darganfyddwch $k$ fel bod $\begin{pmatrix} 2 \\ k \\ -1 \end{pmatrix}$ ac $\begin{pmatrix} 3 \\ 1 \\ 4 \end{pmatrix}$ yn berpendicwlar.`, R`Find $k$ so that $\begin{pmatrix} 2 \\ k \\ -1 \end{pmatrix}$ and $\begin{pmatrix} 3 \\ 1 \\ 4 \end{pmatrix}$ are perpendicular.`], a: [["$k$", -2]],
           h: [R`Lluoswm sgalar $= 0$.`, R`Scalar product $= 0$.`],
           s: [[R`$6 + k - 4 = 0 \Rightarrow k = -2$`], [R`$6 + k - 4 = 0 \Rightarrow k = -2$`]] }
-      ],
-      c: [
-        [R`Lluoswm sgalar`, R`Scalar product`, R`$\mathbf{a} \cdot \mathbf{b} = a_1b_1 + a_2b_2 + a_3b_3 = |\mathbf{a}||\mathbf{b}|\cos\theta$.`, R`$\mathbf{a} \cdot \mathbf{b} = a_1b_1 + a_2b_2 + a_3b_3 = |\mathbf{a}||\mathbf{b}|\cos\theta$.`],
-        [R`Fectorau perpendicwlar`, R`Perpendicular vectors`, R`$\mathbf{a} \cdot \mathbf{b} = 0$.`, R`$\mathbf{a} \cdot \mathbf{b} = 0$.`],
-        [R`Ongl rhwng llinellau`, R`Angle between lines`, R`$\cos\theta = \dfrac{|\mathbf{d}_1 \cdot \mathbf{d}_2|}{|\mathbf{d}_1||\mathbf{d}_2|}$ (ongl lem).`, R`$\cos\theta = \dfrac{|\mathbf{d}_1 \cdot \mathbf{d}_2|}{|\mathbf{d}_1||\mathbf{d}_2|}$ (acute angle).`],
-        [R`Ongl rhwng planau`, R`Angle between planes`, R`Yr ongl rhwng y normalau: $\cos\theta = \dfrac{|\mathbf{n}_1 \cdot \mathbf{n}_2|}{|\mathbf{n}_1||\mathbf{n}_2|}$.`, R`The angle between the normals: $\cos\theta = \dfrac{|\mathbf{n}_1 \cdot \mathbf{n}_2|}{|\mathbf{n}_1||\mathbf{n}_2|}$.`],
-        [R`Ongl rhwng llinell a phlân`, R`Angle between line and plane`, R`$\sin\theta = \dfrac{|\mathbf{d} \cdot \mathbf{n}|}{|\mathbf{d}||\mathbf{n}|}$ ($90°$ llai'r ongl gyda'r normal).`, R`$\sin\theta = \dfrac{|\mathbf{d} \cdot \mathbf{n}|}{|\mathbf{d}||\mathbf{n}|}$ ($90°$ minus the angle with the normal).`],
-        [R`Pellter pwynt i blân`, R`Point to plane distance`, R`$\dfrac{|\mathbf{n} \cdot \mathbf{p} - d|}{|\mathbf{n}|}$ ar gyfer y plân $\mathbf{r} \cdot \mathbf{n} = d$.`, R`$\dfrac{|\mathbf{n} \cdot \mathbf{p} - d|}{|\mathbf{n}|}$ for the plane $\mathbf{r} \cdot \mathbf{n} = d$.`],
-        [R`Pellter pwynt i linell`, R`Point to line distance`, R`Darganfod $\lambda$ fel bod $(\mathbf{a} + \lambda\mathbf{d} - \mathbf{p}) \cdot \mathbf{d} = 0$, yna hyd y fector.`, R`Find $\lambda$ so that $(\mathbf{a} + \lambda\mathbf{d} - \mathbf{p}) \cdot \mathbf{d} = 0$, then the length of the vector.`],
-        [R`Pellter rhwng llinellau sgiw`, R`Distance between skew lines`, R`Fector rhwng pwyntiau cyffredinol, perpendicwlar i'r ddau gyfeiriad: dau hafaliad ar gyfer $\lambda$ a $\mu$.`, R`Vector between general points, perpendicular to both directions: two equations for $\lambda$ and $\mu$.`],
-        [R`Fector uned`, R`Unit vector`, R`$\hat{\mathbf{a}} = \dfrac{\mathbf{a}}{|\mathbf{a}|}$.`, R`$\hat{\mathbf{a}} = \dfrac{\mathbf{a}}{|\mathbf{a}|}$.`],
-        [R`Maint fector 3D`, R`Magnitude of a 3D vector`, R`$|\mathbf{a}| = \sqrt{a_1^2 + a_2^2 + a_3^2}$.`, R`$|\mathbf{a}| = \sqrt{a_1^2 + a_2^2 + a_3^2}$.`]
       ]
     }
   ]

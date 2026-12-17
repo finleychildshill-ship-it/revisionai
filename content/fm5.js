@@ -20,18 +20,6 @@
           Q("q-fbes-4", 2, [R`Mae $T = \tfrac{1}{5}(2X_1 + kX_2)$, lle mae $X_1$, $X_2$ o'r un boblogaeth gyda chymedr $\mu$. Darganfyddwch $k$ fel bod $T$ yn ddiduedd ar gyfer $\mu$.`, R`$T = \tfrac{1}{5}(2X_1 + kX_2)$, where $X_1$, $X_2$ come from the same population with mean $\mu$. Find $k$ so that $T$ is unbiased for $\mu$.`], [["$k$", 3, 0.001]], [R`$E(T) = \mu$.`, R`$E(T) = \mu$.`], [R`$E(T) = \tfrac{1}{5}(2 + k)\mu = \mu \Rightarrow k = 3$`]),
           Q("q-fbes-5", 2, [R`Mae myfyriwr yn cyfrifo $\dfrac{S_{xx}}{n} = 4.5$ ar gyfer sampl o $10$. Beth yw'r amcangyfrif diduedd o $\sigma^2$?`, R`A student works out $\dfrac{S_{xx}}{n} = 4.5$ for a sample of $10$. What is the unbiased estimate of $\sigma^2$?`], [["", 5, 0.001]], [R`Lluoswch ag $\dfrac{n}{n - 1}$.`, R`Multiply by $\dfrac{n}{n - 1}$.`], [R`$S_{xx} = 45$; $s^2 = \tfrac{45}{9} = 5$`]),
           Q("q-fbes-6", 2, [R`Mae gan sampl A ($n = 5$) gymedr $20.4$, ac mae gan sampl B ($n = 15$) o'r un boblogaeth gymedr $21.2$. Darganfyddwch yr amcangyfrif diduedd gorau o $\mu$ gan ddefnyddio'r holl ddata.`, R`Sample A ($n = 5$) has mean $20.4$, and sample B ($n = 15$) from the same population has mean $21.2$. Find the best unbiased estimate of $\mu$ using all the data.`], [["", 21, 0.001]], [R`Cyfunwch y symiau, nid y cymedrau.`, R`Combine the totals, not the means.`], [R`$\dfrac{5(20.4) + 15(21.2)}{20} = \dfrac{102 + 318}{20} = 21.0$`])
-        ],
-        c: [
-          [R`Amcangyfrifwr`, R`Estimator`, R`Ystadegyn sy'n amcangyfrif paramedr.`, R`A statistic that estimates a parameter.`],
-          [R`Diduedd`, R`Unbiased`, R`$E(T) = \theta$.`, R`$E(T) = \theta$.`],
-          [R`Gogwydd`, R`Bias`, R`$E(T) - \theta$.`, R`$E(T) - \theta$.`],
-          [R`Amcangyfrif o $\mu$`, R`Estimate of $\mu$`, R`$\bar{x} = \dfrac{\sum x}{n}$.`, R`$\bar{x} = \dfrac{\sum x}{n}$.`],
-          [R`Amcangyfrif o $\sigma^2$`, R`Estimate of $\sigma^2$`, R`$s^2 = \dfrac{S_{xx}}{n - 1}$.`, R`$s^2 = \dfrac{S_{xx}}{n - 1}$.`],
-          [R`$S_{xx}$`, R`$S_{xx}$`, R`$\sum x^2 - \dfrac{(\sum x)^2}{n}$.`, R`$\sum x^2 - \dfrac{(\sum x)^2}{n}$.`],
-          [R`Effeithlonrwydd`, R`Efficiency`, R`O ddau amcangyfrifwr diduedd, mae'r amrywiant lleiaf yn well.`, R`Of two unbiased estimators, the smaller variance is better.`],
-          [R`$E(aX + bY)$`, R`$E(aX + bY)$`, R`$aE(X) + bE(Y)$.`, R`$aE(X) + bE(Y)$.`],
-          [R`$\text{Var}(aX + bY)$`, R`$\text{Var}(aX + bY)$`, R`$a^2\text{Var}(X) + b^2\text{Var}(Y)$ (annibynnol).`, R`$a^2\text{Var}(X) + b^2\text{Var}(Y)$ (independent).`],
-          [R`$\text{Var}(\bar{X})$`, R`$\text{Var}(\bar{X})$`, R`$\dfrac{\sigma^2}{n}$.`, R`$\dfrac{\sigma^2}{n}$.`]
         ]
       },
       {
@@ -49,18 +37,6 @@
           Q("q-fbcm-4", 3, [R`Mae dau fag yn cael eu dewis ar hap (màs $N(500, 4^2)$ g). Darganfyddwch y tebygolrwydd bod eu masau'n gwahaniaethu o fwy na $5$ g (3 ff.y.).`, R`Two bags are chosen at random (mass $N(500, 4^2)$ g). Find the probability that their masses differ by more than $5$ g (3 s.f.).`], [["", 0.376759]], [R`$D = X_1 - X_2 \sim N(0, 32)$; $P(\lvert D\rvert > 5)$.`, R`$D = X_1 - X_2 \sim N(0, 32)$; $P(\lvert D\rvert > 5)$.`], [R`$P(\lvert D\rvert > 5) = 2P\left(Z > \tfrac{5}{\sqrt{32}}\right) = 2P(Z > 0.884) = 0.377$`]),
           Q("q-fbcm-5", 2, [R`Mae sampl o $25$ yn cael ei chymryd o $N(40, 10^2)$. Darganfyddwch $P(\bar{X} > 43)$ (3 ff.y.).`, R`A sample of $25$ is taken from $N(40, 10^2)$. Find $P(\bar{X} > 43)$ (3 s.f.).`], [["", 0.066807]], [R`$\bar{X} \sim N\left(40, \tfrac{100}{25}\right)$.`, R`$\bar{X} \sim N\left(40, \tfrac{100}{25}\right)$.`], [R`$\text{SD}(\bar{X}) = 2$; $P(Z > 1.5) = 0.0668$`]),
           Q("q-fbcm-6", 3, [R`Mae nifer y galwadau mewn munud yn $\text{Po}(3.2)$. Defnyddiwch theorem y terfan canolog i amcangyfrif y tebygolrwydd bod cymedr $50$ munud yn llai na $3$ (3 ff.y.).`, R`The number of calls in a minute is $\text{Po}(3.2)$. Use the central limit theorem to estimate the probability that the mean of $50$ minutes is less than $3$ (3 s.f.).`], [["", 0.214598]], [R`Ar gyfer Poisson, cymedr $=$ amrywiant $= 3.2$.`, R`For Poisson, mean $=$ variance $= 3.2$.`], [R`$\bar{X} \approx N\left(3.2, \tfrac{3.2}{50}\right)$`, R`$P\left(Z < \tfrac{3 - 3.2}{\sqrt{0.064}}\right) = P(Z < -0.791) = 0.215$`])
-        ],
-        c: [
-          [R`$aX + bY$ (normalau annibynnol)`, R`$aX + bY$ (independent normals)`, R`Normal, cymedr $a\mu_X + b\mu_Y$, amrywiant $a^2\sigma_X^2 + b^2\sigma_Y^2$.`, R`Normal, mean $a\mu_X + b\mu_Y$, variance $a^2\sigma_X^2 + b^2\sigma_Y^2$.`],
-          [R`$\text{Var}(X - Y)$`, R`$\text{Var}(X - Y)$`, R`$\sigma_X^2 + \sigma_Y^2$ (adio).`, R`$\sigma_X^2 + \sigma_Y^2$ (add).`],
-          [R`Swm $n$ arsylwad`, R`Sum of $n$ observations`, R`$N(n\mu, n\sigma^2)$.`, R`$N(n\mu, n\sigma^2)$.`],
-          [R`$nX$`, R`$nX$`, R`$N(n\mu, n^2\sigma^2)$: un arsylwad wedi'i luosi.`, R`$N(n\mu, n^2\sigma^2)$: one observation multiplied.`],
-          [R`Dosraniad $\bar{X}$`, R`Distribution of $\bar{X}$`, R`$N\left(\mu, \dfrac{\sigma^2}{n}\right)$ os yw $X$ yn normal.`, R`$N\left(\mu, \dfrac{\sigma^2}{n}\right)$ if $X$ is normal.`],
-          [R`Gwall safonol`, R`Standard error`, R`$\dfrac{\sigma}{\sqrt{n}}$: gwyriad safonol $\bar{X}$.`, R`$\dfrac{\sigma}{\sqrt{n}}$: the standard deviation of $\bar{X}$.`],
-          [R`Theorem y Terfan Canolog`, R`Central Limit Theorem`, R`Ar gyfer $n$ mawr, mae $\bar{X}$ tua normal beth bynnag yw $X$.`, R`For large $n$, $\bar{X}$ is approximately normal whatever $X$ is.`],
-          [R`$P(\lvert D\rvert > k)$`, R`$P(\lvert D\rvert > k)$`, R`$2P(D > k)$ os yw cymedr $D$ yn $0$.`, R`$2P(D > k)$ if $D$ has mean $0$.`],
-          [R`Annibyniaeth`, R`Independence`, R`Angenrheidiol i adio amrywiannau.`, R`Needed to add variances.`],
-          [R`Safoni`, R`Standardising`, R`$Z = \dfrac{X - \mu}{\sigma}$.`, R`$Z = \dfrac{X - \mu}{\sigma}$.`]
         ]
       },
       {
@@ -78,18 +54,6 @@
           Q("q-fbzt-4", 4, [R`Sampl A: $n = 30$, $\bar{x} = 68.2$, $\sigma^2 = 40$. Sampl B: $n = 40$, $\bar{y} = 65.1$, $\sigma^2 = 50$. Profwch $H_0: \mu_A = \mu_B$ yn erbyn $H_1: \mu_A > \mu_B$. Darganfyddwch $z$ a'r gwerth $p$ (3 ff.y.).`, R`Sample A: $n = 30$, $\bar{x} = 68.2$, $\sigma^2 = 40$. Sample B: $n = 40$, $\bar{y} = 65.1$, $\sigma^2 = 50$. Test $H_0: \mu_A = \mu_B$ against $H_1: \mu_A > \mu_B$. Find $z$ and the $p$-value (3 s.f.).`], [["$z$", 1.92873], ["$p$", 0.026882]], [R`$\text{SE} = \sqrt{\tfrac{40}{30} + \tfrac{50}{40}}$.`, R`$\text{SE} = \sqrt{\tfrac{40}{30} + \tfrac{50}{40}}$.`], [[R`$\text{SE} = \sqrt{1.333 + 1.25} = 1.607$; $z = \tfrac{3.1}{1.607} = 1.93$`, R`$p = 0.0269 < 0.05$: tystiolaeth fod cymedr A yn fwy.`], [R`$\text{SE} = \sqrt{1.333 + 1.25} = 1.607$; $z = \tfrac{3.1}{1.607} = 1.93$`, R`$p = 0.0269 < 0.05$: evidence that A's mean is greater.`]]),
           Q("q-fbzt-5", 3, [R`Mae $X \sim N(\mu, 81)$. Ar gyfer sampl o $36$, profwch $H_0: \mu = 100$ yn erbyn $H_1: \mu < 100$ ar $5\%$. Darganfyddwch y rhanbarth critigol ar gyfer $\bar{x}$ (gwerth critigol $z = 1.6449$, 2 ll.d.).`, R`$X \sim N(\mu, 81)$. For a sample of $36$, test $H_0: \mu = 100$ against $H_1: \mu < 100$ at $5\%$. Find the critical region for $\bar{x}$ (critical value $z = 1.6449$, 2 d.p.).`], [["$\\bar{x} <$", 97.53265, 0.006]], [R`$\text{SE} = \tfrac{9}{6} = 1.5$.`, R`$\text{SE} = \tfrac{9}{6} = 1.5$.`], [R`$100 - 1.6449 \times 1.5 = 97.53$`, [R`Gwrthod $H_0$ os yw $\bar{x} < 97.53$`], [R`Reject $H_0$ if $\bar{x} < 97.53$`]].flat().slice(0, 1).concat([[R`Gwrthod $H_0$ os yw $\bar{x} < 97.53$`, R`Reject $H_0$ if $\bar{x} < 97.53$`][0]]), { s: [[R`$100 - 1.6449 \times 1.5 = 97.53$`, R`Gwrthod $H_0$ os yw $\bar{x} < 97.53$`], [R`$100 - 1.6449 \times 1.5 = 97.53$`, R`Reject $H_0$ if $\bar{x} < 97.53$`]] }),
           Q("q-fbzt-6", 1, [R`Mae prawf yn rhoi gwerth $p$ o $0.03$ ar lefel arwyddocâd $5\%$. Pa gasgliad sy'n gywir?`, R`A test gives a $p$-value of $0.03$ at the $5\%$ significance level. Which conclusion is correct?`], [], [R`Cymharwch $p$ â $0.05$.`, R`Compare $p$ with $0.05$.`], [[R`$0.03 < 0.05$: gwrthod $H_0$. Nid yw hyn yn **profi** bod $H_1$ yn wir.`], [R`$0.03 < 0.05$: reject $H_0$. This does not **prove** that $H_1$ is true.`]], { o: [["Gwrthod $H_0$: mae tystiolaeth o blaid $H_1$", "Reject $H_0$: there is evidence for $H_1$"], ["Mae $H_1$ wedi'i brofi'n wir", "$H_1$ has been proved true"], ["Derbyn $H_0$", "Accept $H_0$"], ["Mae tebygolrwydd o $0.03$ bod $H_0$ yn wir", "There is a probability of $0.03$ that $H_0$ is true"]], k: 0 })
-        ],
-        c: [
-          [R`Ystadegyn $z$ (cymedr)`, R`$z$ statistic (mean)`, R`$\dfrac{\bar{x} - \mu_0}{\sigma/\sqrt{n}}$.`, R`$\dfrac{\bar{x} - \mu_0}{\sigma/\sqrt{n}}$.`],
-          [R`$z$ ar gyfer gwahaniaeth`, R`$z$ for a difference`, R`$\dfrac{\bar{x} - \bar{y}}{\sqrt{\sigma_X^2/n_X + \sigma_Y^2/n_Y}}$.`, R`$\dfrac{\bar{x} - \bar{y}}{\sqrt{\sigma_X^2/n_X + \sigma_Y^2/n_Y}}$.`],
-          [R`Gwerth $p$`, R`$p$-value`, R`Tebygolrwydd canlyniad mor eithafol neu'n fwy, os yw $H_0$ yn wir.`, R`The probability of a result as extreme or more, if $H_0$ is true.`],
-          [R`Gwerth critigol $5\%$ un-gynffon`, R`$5\%$ one-tailed critical value`, R`$1.6449$.`, R`$1.6449$.`],
-          [R`Gwerth critigol $5\%$ dwy-gynffon`, R`$5\%$ two-tailed critical value`, R`$1.96$.`, R`$1.96$.`],
-          [R`Gwerth critigol $1\%$ dwy-gynffon`, R`$1\%$ two-tailed critical value`, R`$2.5758$.`, R`$2.5758$.`],
-          [R`Rhanbarth critigol`, R`Critical region`, R`Gwerthoedd yr ystadegyn sy'n arwain at wrthod $H_0$.`, R`The values of the statistic that lead to rejecting $H_0$.`],
-          [R`Sampl mawr`, R`Large sample`, R`Defnyddiwch $s$ yn lle $\sigma$ (TTC).`, R`Use $s$ in place of $\sigma$ (CLT).`],
-          [R`Casgliad`, R`Conclusion`, R`Yn y cyd-destun; "tystiolaeth", nid "prawf".`, R`In context; "evidence", not "proof".`],
-          [R`$H_1$ dwy-gynffon`, R`Two-tailed $H_1$`, R`$\mu \ne \mu_0$: hanerwch y lefel ym mhob cynffon.`, R`$\mu \ne \mu_0$: halve the level in each tail.`]
         ]
       },
       {
@@ -107,18 +71,6 @@
           Q("q-fbtt-4", 1, [R`Beth yw'r gwerth critigol ar gyfer prawf $t$ dwy-gynffon ar $1\%$ gyda sampl o $15$ (3 ll.d.)?`, R`What is the critical value for a two-tailed $t$-test at $1\%$ with a sample of $15$ (3 d.p.)?`], [["", 2.977, 0.001]], [R`$\nu = 14$, colofn $0.005$.`, R`$\nu = 14$, the $0.005$ column.`], [R`$t_{14}(0.005) = 2.977$`]),
           Q("q-fbtt-5", 4, [R`Ar gyfer sampl o $12$ o boblogaeth normal, $\sum x = 150.6$ a $\sum x^2 = 1900.5$. Darganfyddwch $\bar{x}$, $s^2$ a'r ystadegyn $t$ ar gyfer $H_0: \mu = 12$ (3 ff.y.).`, R`For a sample of $12$ from a normal population, $\sum x = 150.6$ and $\sum x^2 = 1900.5$. Find $\bar{x}$, $s^2$ and the $t$ statistic for $H_0: \mu = 12$ (3 s.f.).`], [["$\\bar{x}$", 12.55], ["$s^2$", 0.951818], ["$t$", 1.952883]], [R`$s^2 = \dfrac{\sum x^2 - n\bar{x}^2}{n - 1}$.`, R`$s^2 = \dfrac{\sum x^2 - n\bar{x}^2}{n - 1}$.`], [R`$\bar{x} = 12.55$; $S_{xx} = 1900.5 - 12(12.55)^2 = 10.47$`, R`$s^2 = \tfrac{10.47}{11} = 0.9518$`, R`$t = \dfrac{0.55}{\sqrt{0.9518/12}} = 1.95$`]),
           Q("q-fbtt-6", 1, [R`Pa ragdybiaeth sydd ei hangen ar gyfer prawf $t$ ar sampl fach?`, R`Which assumption is needed for a $t$-test on a small sample?`], [], [R`Mae'r dosraniad $t$ yn dod o samplu o normal.`, R`The $t$-distribution comes from sampling from a normal.`], [[R`Mae'r boblogaeth (neu'r gwahaniaethau) yn normal.`], [R`The population (or the differences) is normal.`]], { o: [["Mae'r boblogaeth yn normal", "The population is normal"], ["Mae $\\sigma$ yn hysbys", "$\\sigma$ is known"], ["Mae'r sampl yn fwy na $30$", "The sample is bigger than $30$"], ["Mae'r data'n ddosraniad Poisson", "The data are Poisson"]], k: 0 })
-        ],
-        c: [
-          [R`Ystadegyn $t$`, R`$t$ statistic`, R`$\dfrac{\bar{x} - \mu_0}{s/\sqrt{n}}$.`, R`$\dfrac{\bar{x} - \mu_0}{s/\sqrt{n}}$.`],
-          [R`Graddau rhyddid`, R`Degrees of freedom`, R`$\nu = n - 1$ ar gyfer un sampl.`, R`$\nu = n - 1$ for one sample.`],
-          [R`Pryd i ddefnyddio $t$`, R`When to use $t$`, R`Poblogaeth normal, $\sigma$ anhysbys, sampl fach.`, R`Normal population, $\sigma$ unknown, small sample.`],
-          [R`Siâp y dosraniad $t$`, R`Shape of the $t$-distribution`, R`Cymesur, cynffonnau trymach na $Z$.`, R`Symmetric, heavier tails than $Z$.`],
-          [R`$\nu \to \infty$`, R`$\nu \to \infty$`, R`Mae $t$ yn mynd yn $N(0, 1)$.`, R`$t$ becomes $N(0, 1)$.`],
-          [R`Data pâr`, R`Paired data`, R`Profwch y gwahaniaethau gyda phrawf un sampl.`, R`Test the differences with a one-sample test.`],
-          [R`$H_0$ data pâr`, R`Paired $H_0$`, R`$\mu_d = 0$.`, R`$\mu_d = 0$.`],
-          [R`Colofn y tabl`, R`Table column`, R`Dwy-gynffon $5\%$: $0.025$; un-gynffon $5\%$: $0.05$.`, R`Two-tailed $5\%$: $0.025$; one-tailed $5\%$: $0.05$.`],
-          [R`$t_9$, dwy-gynffon $5\%$`, R`$t_9$, two-tailed $5\%$`, R`$2.262$.`, R`$2.262$.`],
-          [R`Pam mae $t > z$`, R`Why $t > z$`, R`Mae amcangyfrif $\sigma$ yn ychwanegu ansicrwydd.`, R`Estimating $\sigma$ adds uncertainty.`]
         ]
       },
       {
@@ -136,18 +88,6 @@
           Q("q-fbnp-4", 2, [R`Mewn prawf Mann–Whitney gyda samplau o faint $6$ a $9$, swm rhengoedd y sampl o $6$ yw $47$. Darganfyddwch $U_1$ ac $U_2$.`, R`In a Mann–Whitney test with samples of size $6$ and $9$, the rank sum of the sample of $6$ is $47$. Find $U_1$ and $U_2$.`], [["$U_1$", 26, 0.001], ["$U_2$", 28, 0.001]], [R`$U_1 = R - \tfrac{1}{2}m(m + 1)$, $U_1 + U_2 = mn$.`, R`$U_1 = R - \tfrac{1}{2}m(m + 1)$, $U_1 + U_2 = mn$.`], [R`$U_1 = 47 - 21 = 26$`, R`$U_2 = 54 - 26 = 28$`]),
           Q("q-fbnp-5", 2, [R`O dablau: (a) gwerth critigol Wilcoxon ar gyfer $n = 12$, $5\%$ dwy-gynffon; (b) gwerth critigol Mann–Whitney ar gyfer $m = 6$, $n = 8$, $5\%$ un-gynffon.`, R`From tables: (a) the Wilcoxon critical value for $n = 12$, $5\%$ two-tailed; (b) the Mann–Whitney critical value for $m = 6$, $n = 8$, $5\%$ one-tailed.`], [["(a)", 13, 0.001], ["(b)", 10, 0.001]], [R`Mae dwy-gynffon $5\%$ yn defnyddio colofn $0.025$.`, R`Two-tailed $5\%$ uses the $0.025$ column.`], [R`(a) $13$`, R`(b) $10$`]),
           Q("q-fbnp-6", 1, [R`Pryd mae prawf amharametrig yn well na phrawf $t$?`, R`When is a non-parametric test better than a $t$-test?`], [], [R`Mae angen normal ar brawf $t$.`, R`A $t$-test needs normality.`], [[R`Pan na allwn dybio bod y boblogaeth yn normal.`], [R`When we can't assume the population is normal.`]], { o: [["Pan na ellir tybio bod y boblogaeth yn normal", "When the population can't be assumed normal"], ["Pan fo'r sampl yn fawr iawn", "When the sample is very large"], ["Pan fo $\\sigma$ yn hysbys", "When $\\sigma$ is known"], ["Bob amser: mae'n fwy pwerus", "Always: it is more powerful"]], k: 0 })
-        ],
-        c: [
-          [R`Amharametrig`, R`Non-parametric`, R`Dim rhagdybiaeth am ddosraniad y boblogaeth; profi'r canolrif.`, R`No assumption about the population distribution; tests the median.`],
-          [R`Wilcoxon: pryd`, R`Wilcoxon: when`, R`Un sampl (canolrif) neu ddata pâr.`, R`One sample (median) or paired data.`],
-          [R`Mann–Whitney: pryd`, R`Mann–Whitney: when`, R`Dau sampl annibynnol.`, R`Two independent samples.`],
-          [R`$T^+ + T^-$`, R`$T^+ + T^-$`, R`$\tfrac{1}{2}n(n + 1)$.`, R`$\tfrac{1}{2}n(n + 1)$.`],
-          [R`$d = 0$ (Wilcoxon)`, R`$d = 0$ (Wilcoxon)`, R`Anwybyddwch, a lleihewch $n$.`, R`Ignore it, and reduce $n$.`],
-          [R`$U_1$`, R`$U_1$`, R`$R_1 - \tfrac{1}{2}m(m + 1)$.`, R`$R_1 - \tfrac{1}{2}m(m + 1)$.`],
-          [R`$U_1 + U_2$`, R`$U_1 + U_2$`, R`$mn$.`, R`$mn$.`],
-          [R`Penderfyniad`, R`Decision`, R`Gwrthod $H_0$ os yw'r ystadegyn $\le$ gwerth critigol.`, R`Reject $H_0$ if the statistic is $\le$ the critical value.`],
-          [R`Pa ystadegyn (un-gynffon)`, R`Which statistic (one-tailed)`, R`Yr un a fyddai'n fach pe bai $H_1$ yn wir.`, R`The one that would be small if $H_1$ were true.`],
-          [R`Rhestru`, R`Ranking`, R`Mann–Whitney: pob gwerth gyda'i gilydd; Wilcoxon: $\lvert d\rvert$.`, R`Mann–Whitney: all values together; Wilcoxon: $\lvert d\rvert$.`]
         ]
       },
       {
@@ -165,18 +105,6 @@
           Q("q-fbci-4", 3, [R`Sampl A: $n = 25$, $\bar{x} = 34.1$, $\sigma = 4$. Sampl B: $n = 30$, $\bar{y} = 31.5$, $\sigma = 5$. Darganfyddwch gyfwng hyder $95\%$ ar gyfer $\mu_A - \mu_B$ (2 ll.d.). Ydy'r cyfwng yn awgrymu gwahaniaeth?`, R`Sample A: $n = 25$, $\bar{x} = 34.1$, $\sigma = 4$. Sample B: $n = 30$, $\bar{y} = 31.5$, $\sigma = 5$. Find a $95\%$ confidence interval for $\mu_A - \mu_B$ (2 d.p.). Does the interval suggest a difference?`], [["isaf|lower", 0.220934, 0.006], ["uchaf|upper", 4.979066, 0.006]], [R`$\text{SE} = \sqrt{\tfrac{16}{25} + \tfrac{25}{30}}$.`, R`$\text{SE} = \sqrt{\tfrac{16}{25} + \tfrac{25}{30}}$.`], [[R`$\text{SE} = 1.2138$; $2.6 \pm 1.96 \times 1.2138 = 2.6 \pm 2.379$`, R`$(0.22, 4.98)$: nid yw'n cynnwys $0$, felly mae'n awgrymu bod $\mu_A > \mu_B$.`], [R`$\text{SE} = 1.2138$; $2.6 \pm 1.96 \times 1.2138 = 2.6 \pm 2.379$`, R`$(0.22, 4.98)$: it doesn't contain $0$, so it suggests $\mu_A > \mu_B$.`]]),
           Q("q-fbci-5", 3, [R`Mewn arolwg, mae $64$ o $200$ person yn dweud eu bod yn beicio i'r gwaith. Darganfyddwch gyfwng hyder $95\%$ bras ar gyfer y gyfran (3 ll.d.).`, R`In a survey, $64$ out of $200$ people say they cycle to work. Find an approximate $95\%$ confidence interval for the proportion (3 d.p.).`], [["isaf|lower", 0.25535, 0.0006], ["uchaf|upper", 0.38465, 0.0006]], [R`$\hat{p} = 0.32$.`, R`$\hat{p} = 0.32$.`], [R`$\sqrt{\tfrac{0.32 \times 0.68}{200}} = 0.03298$; $1.96 \times 0.03298 = 0.0647$`, R`$(0.255, 0.385)$`]),
           Q("q-fbci-6", 3, [R`Mae $\sigma = 6$. Beth yw'r maint sampl lleiaf fel bod lled cyfwng hyder $95\%$ ar gyfer $\mu$ yn $2$ neu lai?`, R`$\sigma = 6$. What is the smallest sample size so that the width of a $95\%$ confidence interval for $\mu$ is $2$ or less?`], [["$n$", 139, 0.001]], [R`Lled $= 2 \times 1.96\tfrac{\sigma}{\sqrt{n}}$.`, R`Width $= 2 \times 1.96\tfrac{\sigma}{\sqrt{n}}$.`], [R`$2 \times 1.96 \times \tfrac{6}{\sqrt{n}} \le 2 \Rightarrow \sqrt{n} \ge 11.76$`, [R`$n \ge 138.3$, felly $n = 139$`, R`$n \ge 138.3$, so $n = 139$`][0]], { s: [[R`$2 \times 1.96 \times \tfrac{6}{\sqrt{n}} \le 2 \Rightarrow \sqrt{n} \ge 11.76$`, R`$n \ge 138.3$, felly $n = 139$`], [R`$2 \times 1.96 \times \tfrac{6}{\sqrt{n}} \le 2 \Rightarrow \sqrt{n} \ge 11.76$`, R`$n \ge 138.3$, so $n = 139$`]] })
-        ],
-        c: [
-          [R`Cyfwng hyder`, R`Confidence interval`, R`Amrediad sy'n cynnwys $\mu$ mewn cyfran benodol o samplau ailadroddus.`, R`A range that contains $\mu$ in a stated proportion of repeated samples.`],
-          [R`$z$ ar gyfer $95\%$`, R`$z$ for $95\%$`, R`$1.96$.`, R`$1.96$.`],
-          [R`$z$ ar gyfer $99\%$`, R`$z$ for $99\%$`, R`$2.576$.`, R`$2.576$.`],
-          [R`$z$ ar gyfer $90\%$`, R`$z$ for $90\%$`, R`$1.645$.`, R`$1.645$.`],
-          [R`CH: $\sigma$ hysbys`, R`CI: $\sigma$ known`, R`$\bar{x} \pm z\tfrac{\sigma}{\sqrt{n}}$.`, R`$\bar{x} \pm z\tfrac{\sigma}{\sqrt{n}}$.`],
-          [R`CH: $\sigma$ anhysbys`, R`CI: $\sigma$ unknown`, R`$\bar{x} \pm t_{n-1}\tfrac{s}{\sqrt{n}}$ (normal, sampl fach).`, R`$\bar{x} \pm t_{n-1}\tfrac{s}{\sqrt{n}}$ (normal, small sample).`],
-          [R`CH: gwahaniaeth`, R`CI: difference`, R`$(\bar{x} - \bar{y}) \pm z\sqrt{\tfrac{\sigma_X^2}{n_X} + \tfrac{\sigma_Y^2}{n_Y}}$.`, R`$(\bar{x} - \bar{y}) \pm z\sqrt{\tfrac{\sigma_X^2}{n_X} + \tfrac{\sigma_Y^2}{n_Y}}$.`],
-          [R`CH: cyfran`, R`CI: proportion`, R`$\hat{p} \pm z\sqrt{\tfrac{\hat{p}(1 - \hat{p})}{n}}$.`, R`$\hat{p} \pm z\sqrt{\tfrac{\hat{p}(1 - \hat{p})}{n}}$.`],
-          [R`Lled`, R`Width`, R`$2 \times z\tfrac{\sigma}{\sqrt{n}}$: pedair gwaith $n$ i haneru'r lled.`, R`$2 \times z\tfrac{\sigma}{\sqrt{n}}$: four times $n$ to halve the width.`],
-          [R`Cyfwng heb $0$`, R`Interval without $0$`, R`Ar gyfer gwahaniaeth: tystiolaeth o wahaniaeth.`, R`For a difference: evidence of a difference.`]
         ]
       }
     ]

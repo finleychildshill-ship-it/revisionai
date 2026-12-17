@@ -20,18 +20,6 @@
           Q("q-fnva-4", 3, [R`Mae gronyn yn symud ar hyd yr echelin $x$ gydag $a = 4 - x$. Mae'n dechrau o ddisymudedd yn $x = 0$. Darganfyddwch ei fuanedd mwyaf a lle mae'n digwydd.`, R`A particle moves along the $x$-axis with $a = 4 - x$. It starts from rest at $x = 0$. Find its greatest speed and where it happens.`], [["$v$", 4, 0.01], ["$x$", 4, 0.01]], [R`$\tfrac{1}{2}v^2 = \int(4 - x)\,dx$; mae'r buanedd mwyaf pan $a = 0$.`, R`$\tfrac{1}{2}v^2 = \int(4 - x)\,dx$; the greatest speed is when $a = 0$.`], [R`$\tfrac{1}{2}v^2 = 4x - \tfrac{1}{2}x^2 \Rightarrow v^2 = 8x - x^2$`, R`$a = 0$ pan / when $x = 4$: $v^2 = 32 - 16 = 16$, $v = 4$ m s$^{-1}$`]),
           Q("q-fnva-5", 4, [R`Mae car $800$ kg yn cychwyn o ddisymudedd. Y grym gyrru yw $2400$ N a'r gwrthiant yw $30v$ N. Darganfyddwch y cyflymder terfynol a'r amser i gyrraedd $40$ m s$^{-1}$ (3 ff.y.).`, R`An $800$ kg car starts from rest. The driving force is $2400$ N and the resistance is $30v$ N. Find the terminal velocity and the time to reach $40$ m s$^{-1}$ (3 s.f.).`], [["$v_T$", 80, 0.01], ["$t$", 18.483925]], [R`$800\dfrac{dv}{dt} = 2400 - 30v$.`, R`$800\dfrac{dv}{dt} = 2400 - 30v$.`], [R`$a = 0$: $v_T = \tfrac{2400}{30} = 80$ m s$^{-1}$`, R`$\displaystyle\int_0^{40} \frac{800\,dv}{2400 - 30v} = \frac{80}{3}\ln\frac{80}{40} = 18.5$ s`]),
           Q("q-fnva-6", 3, [R`Mae gronyn $2$ kg yn cael ei ollwng o ddisymudedd ac yn disgyn gyda gwrthiant aer $0.4v$ N. Darganfyddwch y cyflymder terfynol a'r cyflymder ar ôl $5$ s (3 ff.y.).`, R`A $2$ kg particle is released from rest and falls with air resistance $0.4v$ N. Find the terminal velocity and the velocity after $5$ s (3 s.f.).`], [["$v_T$", 49, 0.01], ["$v(5)$", 30.973907]], [R`$2\dfrac{dv}{dt} = 19.6 - 0.4v$.`, R`$2\dfrac{dv}{dt} = 19.6 - 0.4v$.`], [R`$v_T = \tfrac{19.6}{0.4} = 49$ m s$^{-1}$`, R`$v = 49(1 - e^{-0.2t})$; $v(5) = 49(1 - e^{-1}) = 31.0$ m s$^{-1}$`])
-        ],
-        c: [
-          [R`$a(t)$`, R`$a(t)$`, R`Integrwch o ran $t$.`, R`Integrate with respect to $t$.`],
-          [R`$a(v)$, angen $t$`, R`$a(v)$, need $t$`, R`$\dfrac{dv}{dt} = f(v)$: gwahanu.`, R`$\dfrac{dv}{dt} = f(v)$: separate.`],
-          [R`$a(v)$, angen $x$`, R`$a(v)$, need $x$`, R`$v\dfrac{dv}{dx} = f(v)$.`, R`$v\dfrac{dv}{dx} = f(v)$.`],
-          [R`$a(x)$`, R`$a(x)$`, R`$\tfrac{1}{2}v^2 = \int a\,dx$.`, R`$\tfrac{1}{2}v^2 = \int a\,dx$.`],
-          [R`$v\dfrac{dv}{dx}$`, R`$v\dfrac{dv}{dx}$`, R`Cyflymiad, wedi'i ysgrifennu o ran $x$.`, R`Acceleration, written in terms of $x$.`],
-          [R`Cyflymder terfynol`, R`Terminal velocity`, R`Pan fo $a = 0$: grymoedd yn cydbwyso.`, R`When $a = 0$: forces balance.`],
-          [R`Gwrthiant $kv$`, R`Resistance $kv$`, R`$v$ yn agosáu'n esbonyddol at $v_T$.`, R`$v$ approaches $v_T$ exponentially.`],
-          [R`Buanedd mwyaf`, R`Greatest speed`, R`Pan $a = 0$.`, R`When $a = 0$.`],
-          [R`Cysonyn integru`, R`Constant of integration`, R`Darganfyddwch o'r amodau cychwynnol.`, R`Find it from the initial conditions.`],
-          [R`Cyfeiriad y gwrthiant`, R`Direction of resistance`, R`Yn erbyn y mudiant bob amser.`, R`Always against the motion.`]
         ]
       },
       {
@@ -49,18 +37,6 @@
           Q("q-fnim-4", 4, [R`Mae sffêr llyfn yn taro wal lefn ar $8$ m s$^{-1}$ ar ongl $30°$ i'r wal, gydag $e = 0.5$. Darganfyddwch y buanedd ar ôl yr ardrawiad a'r ongl newydd â'r wal (3 ff.y.).`, R`A smooth sphere hits a smooth wall at $8$ m s$^{-1}$ at an angle of $30°$ to the wall, with $e = 0.5$. Find the speed after the impact and the new angle with the wall (3 s.f.).`], [["buanedd|speed", 7.211103], ["ongl|angle (°)", 16.102114]], [R`Paralel: heb newid; perpendicwlar: $\times e$.`, R`Parallel: unchanged; perpendicular: $\times e$.`], [R`Paralel / parallel: $8\cos 30° = 6.928$; perpendicwlar / perpendicular: $0.5 \times 8\sin 30° = 2$`, R`$\sqrt{48 + 4} = 7.21$ m s$^{-1}$; $\tan^{-1}\tfrac{2}{6.928} = 16.1°$`]),
           Q("q-fnim-5", 2, [R`Os yw màs y sffêr yn y cwestiwn blaenorol yn $0.4$ kg, darganfyddwch yr egni cinetig a gollwyd.`, R`If the mass of the sphere in the previous question is $0.4$ kg, find the kinetic energy lost.`], [["J", 2.4, 0.01]], [R`$\tfrac{1}{2}m(u^2 - v^2)$.`, R`$\tfrac{1}{2}m(u^2 - v^2)$.`], [R`$\tfrac{1}{2}(0.4)(64 - 52) = 2.4$ J`]),
           Q("q-fnim-6", 3, [R`Mae grym $\mathbf{F} = (2t\mathbf{i} + 3\mathbf{j})$ N yn gweithredu ar ronyn $2$ kg o $t = 0$ i $t = 2$. Mae'r gronyn yn dechrau o ddisymudedd. Darganfyddwch yr ysgogiad a'r buanedd terfynol (3 ff.y.).`, R`A force $\mathbf{F} = (2t\mathbf{i} + 3\mathbf{j})$ N acts on a $2$ kg particle from $t = 0$ to $t = 2$. The particle starts from rest. Find the impulse and the final speed (3 s.f.).`], [["$\\mathbf{i}$", 4, 0.002], ["$\\mathbf{j}$", 6, 0.002], ["buanedd|speed", 3.605551]], [R`$\mathbf{I} = \int_0^2 \mathbf{F}\,dt$.`, R`$\mathbf{I} = \int_0^2 \mathbf{F}\,dt$.`], [R`$\mathbf{I} = [t^2\mathbf{i} + 3t\mathbf{j}]_0^2 = 4\mathbf{i} + 6\mathbf{j}$ N s`, R`$\mathbf{v} = 2\mathbf{i} + 3\mathbf{j}$; $\sqrt{13} = 3.61$ m s$^{-1}$`])
-        ],
-        c: [
-          [R`Ysgogiad (fector)`, R`Impulse (vector)`, R`$\mathbf{I} = m\mathbf{v} - m\mathbf{u}$.`, R`$\mathbf{I} = m\mathbf{v} - m\mathbf{u}$.`],
-          [R`Ysgogiad grym newidiol`, R`Impulse of a variable force`, R`$\int \mathbf{F}\,dt$.`, R`$\int \mathbf{F}\,dt$.`],
-          [R`Cadwraeth momentwm`, R`Conservation of momentum`, R`Cyfanswm $m\mathbf{v}$ yr un fath cyn ac ar ôl.`, R`Total $m\mathbf{v}$ is the same before and after.`],
-          [R`Cydrannau`, R`Components`, R`Cadwch $\mathbf{i}$ a $\mathbf{j}$ ar wahân.`, R`Keep $\mathbf{i}$ and $\mathbf{j}$ separate.`],
-          [R`Wal lefn: paralel`, R`Smooth wall: parallel`, R`Cydran heb newid.`, R`Component unchanged.`],
-          [R`Wal lefn: perpendicwlar`, R`Smooth wall: perpendicular`, R`Wedi'i gwrthdroi a $\times e$.`, R`Reversed and $\times e$.`],
-          [R`Ongl ar ôl taro`, R`Angle after impact`, R`$\tan\beta = e\tan\alpha$ (onglau â'r wal).`, R`$\tan\beta = e\tan\alpha$ (angles with the wall).`],
-          [R`Colled EC`, R`KE loss`, R`$\tfrac{1}{2}m(u^2 - v^2)$.`, R`$\tfrac{1}{2}m(u^2 - v^2)$.`],
-          [R`Glynu`, R`Coalescing`, R`Un cyflymder cyffredin ar ôl.`, R`One common velocity afterwards.`],
-          [R`Buanedd o fector`, R`Speed from a vector`, R`$\sqrt{v_x^2 + v_y^2}$.`, R`$\sqrt{v_x^2 + v_y^2}$.`]
         ]
       },
       {
@@ -78,18 +54,6 @@
           Q("q-fncm-4", 3, [R`Mae'r lamina siâp L yn y cwestiwn blaenorol yn cael ei hongian yn rhydd o'r cornel $(6, 0)$. Darganfyddwch yr ongl rhwng yr ymyl $y = 0$ a'r fertigol (3 ff.y.).`, R`The L-shaped lamina in the previous question is freely suspended from the corner $(6, 0)$. Find the angle between the edge $y = 0$ and the vertical (3 s.f.).`], [["°", 30.068583]], [R`Mae $G$ yn union o dan $(6, 0)$.`, R`$G$ is directly below $(6, 0)$.`], [R`Fector o $(6, 0)$ i $G$ / vector from $(6, 0)$ to $G$: $(-3.8, 2.2)$`, R`$\tan^{-1}\tfrac{2.2}{3.8} = 30.1°$`]),
           Q("q-fncm-5", 4, [R`Mae tegan wedi'i wneud o hemisffêr solet (radiws $3$ cm) gyda silindr solet (radiws $3$ cm, uchder $6$ cm) ar ei ben, o'r un defnydd. Darganfyddwch bellter y craidd màs uwchben y plân cyffwrdd (3 ff.y.).`, R`A toy is made of a solid hemisphere (radius $3$ cm) with a solid cylinder (radius $3$ cm, height $6$ cm) on top, of the same material. Find the distance of the centre of mass above the plane where they join (3 s.f.).`], [["cm", 1.96875]], [R`Hemisffêr: $\tfrac{3}{8}r$ o dan y plân.`, R`Hemisphere: $\tfrac{3}{8}r$ below the plane.`], [R`Cyfeintiau / volumes: $18\pi$ (hemisffêr / hemisphere), $54\pi$ (silindr / cylinder)`, R`$\bar{y} = \dfrac{54\pi(3) + 18\pi(-1.125)}{72\pi} = 1.97$ cm`]),
           Q("q-fncm-6", 2, [R`Darganfyddwch bellter craidd màs lamina hanner cylch unffurf, radiws $6$ cm, o'r diamedr (3 ff.y.).`, R`Find the distance of the centre of mass of a uniform semicircular lamina, radius $6$ cm, from the diameter (3 s.f.).`], [["cm", 2.546479]], [R`$\tfrac{4r}{3\pi}$.`, R`$\tfrac{4r}{3\pi}$.`], [R`$\dfrac{4(6)}{3\pi} = \dfrac{8}{\pi} = 2.55$ cm`])
-        ],
-        c: [
-          [R`Craidd màs system`, R`Centre of mass of a system`, R`$\bar{x} = \dfrac{\sum m_ix_i}{\sum m_i}$.`, R`$\bar{x} = \dfrac{\sum m_ix_i}{\sum m_i}$.`],
-          [R`Lamina: $\bar{x}$`, R`Lamina: $\bar{x}$`, R`$\dfrac{\int xy\,dx}{\int y\,dx}$.`, R`$\dfrac{\int xy\,dx}{\int y\,dx}$.`],
-          [R`Lamina: $\bar{y}$`, R`Lamina: $\bar{y}$`, R`$\dfrac{\int \frac{1}{2}y^2\,dx}{\int y\,dx}$.`, R`$\dfrac{\int \frac{1}{2}y^2\,dx}{\int y\,dx}$.`],
-          [R`Solid cylchdro: $\bar{x}$`, R`Solid of revolution: $\bar{x}$`, R`$\dfrac{\int xy^2\,dx}{\int y^2\,dx}$.`, R`$\dfrac{\int xy^2\,dx}{\int y^2\,dx}$.`],
-          [R`Hemisffêr solet`, R`Solid hemisphere`, R`$\tfrac{3}{8}r$ o'r wyneb gwastad.`, R`$\tfrac{3}{8}r$ from the flat face.`],
-          [R`Côn solet`, R`Solid cone`, R`$\tfrac{1}{4}h$ o'r gwaelod.`, R`$\tfrac{1}{4}h$ from the base.`],
-          [R`Lamina hanner cylch`, R`Semicircular lamina`, R`$\tfrac{4r}{3\pi}$ o'r diamedr.`, R`$\tfrac{4r}{3\pi}$ from the diameter.`],
-          [R`Lamina triongl`, R`Triangular lamina`, R`Ar gymedr y fertigau.`, R`At the mean of the vertices.`],
-          [R`Twll`, R`Hole`, R`Tynnwch ei arwynebedd (màs negatif).`, R`Subtract its area (negative mass).`],
-          [R`Hongian yn rhydd`, R`Freely suspended`, R`$G$ yn union o dan y pwynt hongian.`, R`$G$ directly below the point of suspension.`]
         ]
       },
       {
@@ -107,18 +71,6 @@
           Q("q-fnrb-4", 3, [R`Mae ciwboid unffurf, lled $0.4$ m ac uchder $1$ m, yn sefyll ar inclein garw ($\mu = 0.5$). Mae ongl yr inclein yn cynyddu'n araf. Darganfyddwch yr ongl lle byddai'n llithro a'r ongl lle byddai'n dymchwel (3 ff.y.). Pa un sy'n digwydd gyntaf?`, R`A uniform cuboid, width $0.4$ m and height $1$ m, stands on a rough incline ($\mu = 0.5$). The angle of the incline increases slowly. Find the angle at which it would slide and the angle at which it would topple (3 s.f.). Which happens first?`], [["llithro|slide (°)", 26.565051], ["dymchwel|topple (°)", 21.801409]], [R`Llithro: $\tan\theta = \mu$; dymchwel: $\tan\theta = \tfrac{0.4}{1}$.`, R`Slide: $\tan\theta = \mu$; topple: $\tan\theta = \tfrac{0.4}{1}$.`], [[R`Llithro: $\tan^{-1}0.5 = 26.6°$`, R`Dymchwel: $\tan^{-1}0.4 = 21.8°$`, R`Mae'n dymchwel gyntaf.`], [R`Slide: $\tan^{-1}0.5 = 26.6°$`, R`Topple: $\tan^{-1}0.4 = 21.8°$`, R`It topples first.`]]),
           Q("q-fnrb-5", 3, [R`Mae trawst unffurf $AB$, $6$ m, pwysau $120$ N, yn gorwedd ar ddau gynhalydd, $C$ ($1$ m o $A$) a $D$ ($5$ m o $A$). Mae llwyth $80$ N yn $A$. Darganfyddwch yr adweithiau yn $C$ a $D$.`, R`A uniform beam $AB$, $6$ m, weight $120$ N, rests on two supports, $C$ ($1$ m from $A$) and $D$ ($5$ m from $A$). A load of $80$ N is at $A$. Find the reactions at $C$ and $D$.`], [["$R_C$", 160, 0.01], ["$R_D$", 40, 0.01]], [R`Momentau o amgylch $C$.`, R`Moments about $C$.`], [R`$R_D \times 4 + 80 \times 1 = 120 \times 2 \Rightarrow R_D = 40$ N`, R`$R_C = 200 - 40 = 160$ N`]),
           Q("q-fnrb-6", 1, [R`Pa amodau sy'n angenrheidiol ar gyfer ecwilibriwm corff anhyblyg?`, R`Which conditions are needed for a rigid body to be in equilibrium?`], [], [R`Gall grymoedd gydbwyso ond dal i droi'r corff.`, R`Forces can balance and still turn the body.`], [[R`Cydeffaith sero **a** moment cyfan sero.`], [R`Zero resultant **and** zero total moment.`]], { o: [["Cydeffaith grym sero a moment sero o amgylch unrhyw bwynt", "Zero resultant force and zero moment about any point"], ["Cydeffaith grym sero yn unig", "Zero resultant force only"], ["Moment sero o amgylch y craidd màs yn unig", "Zero moment about the centre of mass only"], ["Ffrithiant yn hafal i $\\mu R$", "Friction equal to $\\mu R$"]], k: 0 })
-        ],
-        c: [
-          [R`Ecwilibriwm`, R`Equilibrium`, R`Cydeffaith sero a moment sero.`, R`Zero resultant and zero moment.`],
-          [R`Moment`, R`Moment`, R`Grym $\times$ pellter perpendicwlar.`, R`Force $\times$ perpendicular distance.`],
-          [R`Wal lefn`, R`Smooth wall`, R`Adwaith normal yn unig.`, R`Normal reaction only.`],
-          [R`Llawr garw`, R`Rough floor`, R`Adwaith normal a ffrithiant.`, R`Normal reaction and friction.`],
-          [R`Ffrithiant terfannol`, R`Limiting friction`, R`$F = \mu R$.`, R`$F = \mu R$.`],
-          [R`Colfach`, R`Hinge`, R`Grym mewn cyfeiriad anhysbys: dwy gydran.`, R`A force in an unknown direction: two components.`],
-          [R`Ar fin dymchwel`, R`About to topple`, R`Fertigol drwy $G$ yn mynd drwy'r ymyl.`, R`Vertical through $G$ passes through the edge.`],
-          [R`Llithro ar inclein`, R`Sliding on an incline`, R`$\tan\theta = \mu$.`, R`$\tan\theta = \mu$.`],
-          [R`Dymchwel ar inclein`, R`Toppling on an incline`, R`$\tan\theta = \tfrac{\text{lled}}{\text{uchder}}$.`, R`$\tan\theta = \tfrac{\text{width}}{\text{height}}$.`],
-          [R`Dewis pwynt momentau`, R`Choosing a moments point`, R`Lle mae grymoedd anhysbys yn gweithredu.`, R`Where unknown forces act.`]
         ]
       },
       {
@@ -136,18 +88,6 @@
           Q("q-fnsh-4", 4, [R`Mae gronyn $0.4$ kg yn hongian ar sbring, hyd naturiol $0.8$ m, modwlws $39.2$ N. Darganfyddwch yr estyniad yn y safle ecwilibriwm a chyfnod osgiliadau fertigol bach (3 ff.y.).`, R`A $0.4$ kg particle hangs on a spring, natural length $0.8$ m, modulus $39.2$ N. Find the extension in the equilibrium position and the period of small vertical oscillations (3 s.f.).`], [["$e$ (m)", 0.08, 0.001], ["$T$ (s)", 0.567691]], [R`$mg = \tfrac{\lambda e}{l}$; $\omega^2 = \tfrac{\lambda}{ml}$.`, R`$mg = \tfrac{\lambda e}{l}$; $\omega^2 = \tfrac{\lambda}{ml}$.`], [R`$3.92 = \tfrac{39.2e}{0.8} \Rightarrow e = 0.08$ m`, R`$\omega^2 = \tfrac{39.2}{0.32} = 122.5$; $T = \tfrac{2\pi}{\sqrt{122.5}} = 0.568$ s`]),
           Q("q-fnsh-5", 1, [R`Darganfyddwch gyfnod pendil syml o hyd $2$ m (3 ff.y.).`, R`Find the period of a simple pendulum of length $2$ m (3 s.f.).`], [["s", 2.838454]], [R`$T = 2\pi\sqrt{\tfrac{l}{g}}$.`, R`$T = 2\pi\sqrt{\tfrac{l}{g}}$.`], [R`$2\pi\sqrt{\tfrac{2}{9.8}} = 2.84$ s`]),
           Q("q-fnsh-6", 1, [R`Pa un sy'n diffinio mudiant harmonig syml?`, R`Which defines simple harmonic motion?`], [], [R`Meddyliwch am $\ddot{x} = -\omega^2x$.`, R`Think of $\ddot{x} = -\omega^2x$.`], [[R`Cyflymiad mewn cyfrannedd â'r dadleoliad, tuag at bwynt sefydlog.`], [R`Acceleration proportional to displacement, towards a fixed point.`]], { o: [["Cyflymiad mewn cyfrannedd â'r dadleoliad ac wedi'i gyfeirio tuag at bwynt sefydlog", "Acceleration proportional to displacement and directed towards a fixed point"], ["Buanedd cyson ar gylch", "Constant speed on a circle"], ["Cyflymiad cyson", "Constant acceleration"], ["Cyflymder mewn cyfrannedd â'r dadleoliad", "Velocity proportional to displacement"]], k: 0 })
-        ],
-        c: [
-          [R`MHS`, R`SHM`, R`$\ddot{x} = -\omega^2x$.`, R`$\ddot{x} = -\omega^2x$.`],
-          [R`Cyfnod`, R`Period`, R`$T = \tfrac{2\pi}{\omega}$.`, R`$T = \tfrac{2\pi}{\omega}$.`],
-          [R`$v^2$`, R`$v^2$`, R`$\omega^2(a^2 - x^2)$.`, R`$\omega^2(a^2 - x^2)$.`],
-          [R`Buanedd mwyaf`, R`Greatest speed`, R`$a\omega$, yn y canol.`, R`$a\omega$, at the centre.`],
-          [R`Cyflymiad mwyaf`, R`Greatest acceleration`, R`$a\omega^2$, yn yr eithafion.`, R`$a\omega^2$, at the extremes.`],
-          [R`Cyfraith Hooke`, R`Hooke's law`, R`$T = \tfrac{\lambda e}{l}$.`, R`$T = \tfrac{\lambda e}{l}$.`],
-          [R`Ecwilibriwm yn hongian`, R`Hanging equilibrium`, R`$mg = \tfrac{\lambda e}{l}$.`, R`$mg = \tfrac{\lambda e}{l}$.`],
-          [R`$\omega^2$ sbring`, R`Spring $\omega^2$`, R`$\tfrac{\lambda}{ml}$ (neu $\tfrac{k}{m}$).`, R`$\tfrac{\lambda}{ml}$ (or $\tfrac{k}{m}$).`],
-          [R`Pendil syml`, R`Simple pendulum`, R`$T = 2\pi\sqrt{\tfrac{l}{g}}$ (onglau bach).`, R`$T = 2\pi\sqrt{\tfrac{l}{g}}$ (small angles).`],
-          [R`Llinyn llac`, R`Slack string`, R`Dim tyniant pan fo'r estyniad yn negatif.`, R`No tension when the extension is negative.`]
         ]
       },
       {
@@ -165,18 +105,6 @@
           Q("q-fndm-4", 3, [R`Mae gronyn $2$ kg ar sbring gyda chysonyn $50$ N m$^{-1}$ ac yn symud mewn hylif sy'n rhoi gwrthiant $c\dot{x}$ N. Darganfyddwch y gwerth $c$ sy'n rhoi gwanychiad critigol.`, R`A $2$ kg particle is on a spring with constant $50$ N m$^{-1}$ and moves in a liquid giving resistance $c\dot{x}$ N. Find the value of $c$ that gives critical damping.`], [["$c$", 20, 0.001]], [R`$2\ddot{x} + c\dot{x} + 50x = 0$.`, R`$2\ddot{x} + c\dot{x} + 50x = 0$.`], [R`Gwreiddyn ailadroddus / repeated root: $c^2 = 4(2)(50) = 400 \Rightarrow c = 20$`]),
           Q("q-fndm-5", 4, [R`Mae $\ddot{x} + 2\dot{x} + 10x = 0$, gydag $x = 1$ ac $\dot{x} = 0$ pan $t = 0$. Darganfyddwch $x$ pan $t = 0.5$ (3 ff.y.).`, R`$\ddot{x} + 2\dot{x} + 10x = 0$, with $x = 1$ and $\dot{x} = 0$ when $t = 0$. Find $x$ when $t = 0.5$ (3 s.f.).`], [["", 0.244575]], [R`$m = -1 \pm 3i$.`, R`$m = -1 \pm 3i$.`], [R`$x = e^{-t}(A\cos 3t + B\sin 3t)$; $A = 1$; $\dot{x}(0) = -A + 3B = 0 \Rightarrow B = \tfrac{1}{3}$`, R`$x(0.5) = e^{-0.5}\left(\cos 1.5 + \tfrac{1}{3}\sin 1.5\right) = 0.245$`]),
           Q("q-fndm-6", 4, [R`Mae $\ddot{x} + 5\dot{x} + 4x = 0$, gydag $x = 3$ ac $\dot{x} = 0$ pan $t = 0$. Darganfyddwch $x$ pan $t = 1$ (3 ff.y.).`, R`$\ddot{x} + 5\dot{x} + 4x = 0$, with $x = 3$ and $\dot{x} = 0$ when $t = 0$. Find $x$ when $t = 1$ (3 s.f.).`], [["", 1.453202]], [R`$m = -1, -4$: gorwanychiad.`, R`$m = -1, -4$: heavy damping.`], [R`$x = Ae^{-t} + Be^{-4t}$; $A + B = 3$, $-A - 4B = 0 \Rightarrow A = 4$, $B = -1$`, R`$x(1) = 4e^{-1} - e^{-4} = 1.45$`])
-        ],
-        c: [
-          [R`Hafaliad gwanychol`, R`Damped equation`, R`$\ddot{x} + 2b\dot{x} + \omega^2x = 0$.`, R`$\ddot{x} + 2b\dot{x} + \omega^2x = 0$.`],
-          [R`Gwanychiad ysgafn`, R`Light damping`, R`$b < \omega$: osgiliad sy'n marw.`, R`$b < \omega$: a dying oscillation.`],
-          [R`Gwanychiad critigol`, R`Critical damping`, R`$b = \omega$: $(A + Bt)e^{-bt}$.`, R`$b = \omega$: $(A + Bt)e^{-bt}$.`],
-          [R`Gorwanychiad`, R`Heavy damping`, R`$b > \omega$: dwy esbonyddol, dim osgiliad.`, R`$b > \omega$: two exponentials, no oscillation.`],
-          [R`Gwreiddiau cymhlyg $-b \pm qi$`, R`Complex roots $-b \pm qi$`, R`$e^{-bt}(A\cos qt + B\sin qt)$.`, R`$e^{-bt}(A\cos qt + B\sin qt)$.`],
-          [R`"Cyfnod" gwanychol`, R`Damped "period"`, R`$\tfrac{2\pi}{q}$.`, R`$\tfrac{2\pi}{q}$.`],
-          [R`$m\ddot{x} + c\dot{x} + kx = 0$: critigol`, R`$m\ddot{x} + c\dot{x} + kx = 0$: critical`, R`$c^2 = 4mk$.`, R`$c^2 = 4mk$.`],
-          [R`Cyflymaf heb osgiliadu`, R`Fastest without oscillating`, R`Gwanychiad critigol.`, R`Critical damping.`],
-          [R`Amodau cychwynnol`, R`Initial conditions`, R`Dau amod ($x$ ac $\dot{x}$) ar gyfer dau gysonyn.`, R`Two conditions ($x$ and $\dot{x}$) for two constants.`],
-          [R`Wrth i $t \to \infty$`, R`As $t \to \infty$`, R`$x \to 0$ ym mhob achos gwanychol.`, R`$x \to 0$ in every damped case.`]
         ]
       }
     ]

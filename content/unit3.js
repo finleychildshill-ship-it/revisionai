@@ -18,11 +18,6 @@
           h: [R`$2x - 1 = 5$ neu $2x - 1 = -5$`, R`$2x - 1 = 5$ or $2x - 1 = -5$`], s: [R`$2x - 1 = 5 \Rightarrow x = 3$`, R`$2x - 1 = -5 \Rightarrow x = -2$`] },
         { id: "q-fun-3", m: 3, q: [R`Ysgrifennwch $\dfrac{5x + 1}{(x - 1)(x + 1)}$ yn y ffurf $\dfrac{A}{x - 1} + \dfrac{B}{x + 1}$.`, R`Write $\dfrac{5x + 1}{(x - 1)(x + 1)}$ in the form $\dfrac{A}{x - 1} + \dfrac{B}{x + 1}$.`], a: [["$A =$", 3], ["$B =$", 2]],
           h: [R`$5x + 1 = A(x + 1) + B(x - 1)$; rhowch $x = 1$ ac $x = -1$.`, R`$5x + 1 = A(x + 1) + B(x - 1)$; put $x = 1$ and $x = -1$.`], s: [R`$x = 1$: $6 = 2A \Rightarrow A = 3$`, R`$x = -1$: $-4 = -2B \Rightarrow B = 2$`] }
-      ],
-      c: [
-        [R`$fg(x)$`, R`$fg(x)$`, R`$f(g(x))$: $g$ yn gyntaf`, R`$f(g(x))$: $g$ first`],
-        [R`Parth $f^{-1}$`, R`Domain of $f^{-1}$`, R`Amrediad $f$`, R`Range of $f$`],
-        [R`Graff $y = f^{-1}(x)$`, R`Graph of $y = f^{-1}(x)$`, R`Adlewyrchiad $y = f(x)$ yn $y = x$`, R`Reflection of $y = f(x)$ in $y = x$`]
       ]
     },
     {
@@ -36,8 +31,7 @@
           h: [R`$\dfrac{dy}{dt} = 2$, $\dfrac{dx}{dt} = 2t$`, R`$\dfrac{dy}{dt} = 2$, $\dfrac{dx}{dt} = 2t$`], s: [R`$\dfrac{dy}{dx} = \dfrac{2}{2t} = \dfrac{1}{t}$`, R`$t = 2$: $\dfrac{1}{2}$`] },
         { id: "q-par-2", m: 2, q: [R`Ar gyfer yr un gromlin, mae'r hafaliad Cartesaidd yn $y^2 = kx$. Darganfyddwch $k$.`, R`For the same curve, the Cartesian equation is $y^2 = kx$. Find $k$.`], a: [["$k =$", 4]],
           h: [R`$t = \dfrac{y}{2}$`, R`$t = \dfrac{y}{2}$`], s: [R`$x = \left(\dfrac{y}{2}\right)^2 \Rightarrow y^2 = 4x$`] }
-      ],
-      c: [[R`$\dfrac{dy}{dx}$ (parametrig)`, R`$\dfrac{dy}{dx}$ (parametric)`, R`$\dfrac{dy/dt}{dx/dt}$`, R`$\dfrac{dy/dt}{dx/dt}$`]]
+      ]
     },
     {
       id: "series", cy: "Dilyniannau a chyfresi", en: "Sequences and series",
@@ -55,11 +49,6 @@
           h: [R`Rhifyddol gyda $a = 3$, $d = 2$, $n = 10$.`, R`Arithmetic with $a = 3$, $d = 2$, $n = 10$.`], s: [R`$S_{10} = \dfrac{10}{2}(3 + 21) = 120$`] },
         { id: "q-ser-4", m: 3, q: [R`Darganfyddwch gyfernod $x^2$ yn ehangiad $(1 + x)^{1/2}$.`, R`Find the coefficient of $x^2$ in the expansion of $(1 + x)^{1/2}$.`], a: [["", -0.125, 0.0001]],
           h: [R`$\dfrac{n(n-1)}{2}$ gydag $n = \tfrac{1}{2}$.`, R`$\dfrac{n(n-1)}{2}$ with $n = \tfrac{1}{2}$.`], s: [R`$\dfrac{\frac{1}{2} \times \left(-\frac{1}{2}\right)}{2} = -\dfrac{1}{8}$`] }
-      ],
-      c: [
-        [R`$S_\infty$ geometrig`, R`Geometric $S_\infty$`, R`$\dfrac{a}{1 - r}$, $|r| < 1$`, R`$\dfrac{a}{1 - r}$, $|r| < 1$`],
-        [R`$S_n$ rhifyddol`, R`Arithmetic $S_n$`, R`$\dfrac{n}{2}(a + l)$`, R`$\dfrac{n}{2}(a + l)$`],
-        [R`Dilysrwydd $(1 + x)^n$, $n$ ddim yn gyfanrif`, R`Validity of $(1 + x)^n$, $n$ not an integer`, R`$|x| < 1$`, R`$|x| < 1$`]
       ]
     },
     {
@@ -77,12 +66,6 @@
           h: [R`$\sin x = 0.8$ (triongl 3–4–5).`, R`$\sin x = 0.8$ (3–4–5 triangle).`], s: [R`$\sin 2x = 2(0.8)(0.6) = 0.96$`, R`$\cos 2x = 2(0.36) - 1 = -0.28$`] },
         { id: "q-trig2-3", m: 4, q: [R`Ysgrifennwch $3\sin x + 4\cos x$ yn y ffurf $R\sin(x + \alpha)$, gydag $\alpha$ mewn radianau i 3 lle degol. Nodwch y gwerth mwyaf.`, R`Write $3\sin x + 4\cos x$ in the form $R\sin(x + \alpha)$, with $\alpha$ in radians to 3 decimal places. State the maximum value.`], a: [["$R =$", 5], [R`$\alpha =$`, 0.927, 0.0005], ["Macs|Max", 5]],
           h: [R`$R\cos\alpha = 3$, $R\sin\alpha = 4$`, R`$R\cos\alpha = 3$, $R\sin\alpha = 4$`], s: [R`$R = \sqrt{9 + 16} = 5$`, R`$\tan\alpha = \dfrac{4}{3} \Rightarrow \alpha \approx 0.927$`, R`Max $= R = 5$`] }
-      ],
-      c: [
-        [R`$\sin 2A$`, R`$\sin 2A$`, R`$2\sin A\cos A$`, R`$2\sin A\cos A$`],
-        [R`$\cos 2A$`, R`$\cos 2A$`, R`$\cos^2 A - \sin^2 A$`, R`$\cos^2 A - \sin^2 A$`],
-        ["Arwynebedd sector", "Sector area", R`$\tfrac{1}{2}r^2\theta$`, R`$\tfrac{1}{2}r^2\theta$`],
-        [R`$1 + \tan^2 x$`, R`$1 + \tan^2 x$`, R`$\sec^2 x$`, R`$\sec^2 x$`]
       ]
     },
     {
@@ -102,12 +85,6 @@
           h: [R`Rheol y cyniferydd.`, R`Quotient rule.`], s: [R`$\dfrac{dy}{dx} = \dfrac{\frac{1}{x} \cdot x - \ln x}{x^2} = \dfrac{1 - \ln x}{x^2}$`, R`$x = 1$: $\dfrac{1 - 0}{1} = 1$`] },
         { id: "q-diff2-4", m: 3, q: [R`Darganfyddwch raddiant y cylch $x^2 + y^2 = 25$ yn y pwynt $(3, 4)$.`, R`Find the gradient of the circle $x^2 + y^2 = 25$ at the point $(3, 4)$.`], a: [["", -0.75, 0.001]],
           h: [R`$2x + 2y\dfrac{dy}{dx} = 0$`, R`$2x + 2y\dfrac{dy}{dx} = 0$`], s: [R`$\dfrac{dy}{dx} = -\dfrac{x}{y} = -\dfrac{3}{4}$`] }
-      ],
-      c: [
-        [R`$\dfrac{d}{dx}\ln x$`, R`$\dfrac{d}{dx}\ln x$`, R`$\dfrac{1}{x}$`, R`$\dfrac{1}{x}$`],
-        ["Rheol y lluoswm", "Product rule", R`$u'v + uv'$`, R`$u'v + uv'$`],
-        ["Rheol y cyniferydd", "Quotient rule", R`$\dfrac{u'v - uv'}{v^2}$`, R`$\dfrac{u'v - uv'}{v^2}$`],
-        [R`$\dfrac{d}{dx}(y^2)$`, R`$\dfrac{d}{dx}(y^2)$`, R`$2y\dfrac{dy}{dx}$`, R`$2y\dfrac{dy}{dx}$`]
       ]
     },
     {
@@ -127,11 +104,6 @@
           h: R`$du = 2x\,dx$; terfannau/limits $1 \to 2$`, s: [R`$\displaystyle\int_1^2 u^3\,du = \left[\tfrac{u^4}{4}\right]_1^2$`, R`$= 4 - \tfrac{1}{4} = 3.75$`] },
         { id: "q-int2-4", m: 4, q: [R`Datryswch $\dfrac{dy}{dx} = 2y$ gyda $y = 3$ pan fo $x = 0$. Darganfyddwch $y$ pan fo $x = 1$, yn gywir i 2 le degol.`, R`Solve $\dfrac{dy}{dx} = 2y$ with $y = 3$ when $x = 0$. Find $y$ when $x = 1$, correct to 2 decimal places.`], a: [["$y =$", 22.17, 0.005]],
           h: R`$\displaystyle\int \frac{1}{y}dy = \int 2\,dx$`, s: [R`$\ln y = 2x + c \Rightarrow y = Ae^{2x}$`, R`$A = 3$`, R`$y = 3e^2 \approx 22.17$`] }
-      ],
-      c: [
-        [R`$\displaystyle\int \tfrac{1}{x}dx$`, R`$\displaystyle\int \tfrac{1}{x}dx$`, R`$\ln|x| + c$`, R`$\ln|x| + c$`],
-        ["Integru fesul rhan", "Integration by parts", R`$uv - \displaystyle\int v\,u'\,dx$`, R`$uv - \displaystyle\int v\,u'\,dx$`],
-        [R`$\displaystyle\int \sin x\,dx$`, R`$\displaystyle\int \sin x\,dx$`, R`$-\cos x + c$`, R`$-\cos x + c$`]
       ]
     },
     {
@@ -149,10 +121,6 @@
           h: R`$x_1 = \sqrt[3]{2}$`, s: [R`$x_1 = 1.2599$, $x_2 = 1.3123$, $x_3 = 1.3224$`] },
         { id: "q-num-3", m: 3, q: [R`Defnyddiwch y rheol trapesiwm gyda $4$ stribed i amcangyfrif $\displaystyle\int_0^2 x^2\,dx$.`, R`Use the trapezium rule with $4$ strips to estimate $\displaystyle\int_0^2 x^2\,dx$.`], a: [["", 2.75, 0.001]],
           h: R`$h = 0.5$; $y = 0, 0.25, 1, 2.25, 4$`, s: [R`$\tfrac{0.5}{2}[0 + 2(0.25 + 1 + 2.25) + 4]$`, R`$= 0.25 \times 11 = 2.75$`] }
-      ],
-      c: [
-        ["Newton–Raphson", "Newton–Raphson", R`$x_n - \dfrac{f(x_n)}{f'(x_n)}$`, R`$x_n - \dfrac{f(x_n)}{f'(x_n)}$`],
-        ["Rheol trapesiwm", "Trapezium rule", R`$\tfrac{h}{2}[y_0 + 2(\ldots) + y_n]$`, R`$\tfrac{h}{2}[y_0 + 2(\ldots) + y_n]$`]
       ]
     }
   ]

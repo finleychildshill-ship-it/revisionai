@@ -22,18 +22,6 @@
       { m: 2, q: [R`Mae $P(A) = 0.5$, $P(B) = 0.4$ a $P(A \cap B) = 0.2$. Darganfyddwch $P(A \mid B)$.`, R`$P(A) = 0.5$, $P(B) = 0.4$ and $P(A \cap B) = 0.2$. Find $P(A \mid B)$.`], a: [["", 0.5, 0.001]], h: [R`$P(A \mid B) = \dfrac{P(A \cap B)}{P(B)}$`, R`$P(A \mid B) = \dfrac{P(A \cap B)}{P(B)}$`], s: [R`$\dfrac{0.2}{0.4} = 0.5$`] },
       { m: 2, q: [R`Mae $P(A) = 0.6$ a $P(A \cap B) = 0.15$. Darganfyddwch $P(B \mid A)$.`, R`$P(A) = 0.6$ and $P(A \cap B) = 0.15$. Find $P(B \mid A)$.`], a: [["", 0.25, 0.001]], h: [R`Rhannwch â $P(A)$.`, R`Divide by $P(A)$.`], s: [R`$\dfrac{0.15}{0.6} = 0.25$`] }
     ],
-    c: [
-      ["Tebygolrwydd amodol", "Conditional probability", R`$P(A \mid B)$: tebygolrwydd $A$ o wybod bod $B$ wedi digwydd.`, R`$P(A \mid B)$: the probability of $A$ given that $B$ has happened.`],
-      ["Fformiwla", "Formula", R`$P(A \mid B) = \dfrac{P(A \cap B)}{P(B)}$`, R`$P(A \mid B) = \dfrac{P(A \cap B)}{P(B)}$`],
-      ["Rheol lluosi", "Multiplication rule", R`$P(A \cap B) = P(A) \times P(B \mid A)$`, R`$P(A \cap B) = P(A) \times P(B \mid A)$`],
-      ["Annibyniaeth", "Independence", R`$A$ a $B$ yn annibynnol os $P(A \mid B) = P(A)$.`, R`$A$ and $B$ are independent if $P(A \mid B) = P(A)$.`],
-      ["O dabl dwyffordd", "From a two-way table", "Defnyddio rhes neu golofn yr amod fel y cyfanswm newydd.", "Use the row or column of the condition as the new total."],
-      ["O ddiagram Venn", "From a Venn diagram", R`$P(A \mid B)$ = y gorgyffwrdd ÷ y cyfan o $B$.`, R`$P(A \mid B)$ = the overlap ÷ all of $B$.`],
-      ["Diagram canghennog", "Tree diagram", "Mae'r ail set o ganghennau yn debygolrwyddau amodol.", "The second set of branches are conditional probabilities."],
-      ["Cyfanswm tebygolrwydd", "Total probability", R`$P(B) = P(A)P(B \mid A) + P(A')P(B \mid A')$`, R`$P(B) = P(A)P(B \mid A) + P(A')P(B \mid A')$`],
-      ["Gwrthdroi'r amod", "Reversing the condition", R`$P(A \mid B) = \dfrac{P(A)P(B \mid A)}{P(B)}$`, R`$P(A \mid B) = \dfrac{P(A)P(B \mid A)}{P(B)}$`],
-      [R`$P(A \mid B)$ a $P(B \mid A)$`, R`$P(A \mid B)$ and $P(B \mid A)$`, "Nid ydynt yr un fath fel arfer: mae'r enwadur yn wahanol.", "They are not usually the same: the denominator is different."]
-    ],
     d: [
       { d: 1, m: 1, q: [R`Mae'r tabl dwyffordd yn dangos sut mae $60$ o ddisgyblion yn teithio. Mae merch yn cael ei dewis ar hap. Darganfyddwch y tebygolrwydd ei bod yn teithio ar y bws (3 lle degol).`, R`The two-way table shows how $60$ pupils travel. A girl is chosen at random. Find the probability that she travels by bus (3 decimal places).`],
         tbl: { h: ["", ["Cerdded", "Walk"], ["Bws", "Bus"], ["Cyfanswm", "Total"]], r: [[["Bechgyn", "Boys"], "18", "12", "30"], [["Merched", "Girls"], "14", "16", "30"], [["Cyfanswm", "Total"], "32", "28", "60"]] },
@@ -65,18 +53,6 @@
     q: [
       { m: 2, q: [R`Mae $X \sim N(50, 16)$. Darganfyddwch $P(X < 56)$ (4 lle degol).`, R`$X \sim N(50, 16)$. Find $P(X < 56)$ (4 decimal places).`], a: [["", 0.9332, 0.00005]], h: [R`$\sigma = 4$; $z = \dfrac{56 - 50}{4}$.`, R`$\sigma = 4$; $z = \dfrac{56 - 50}{4}$.`], s: [R`$z = 1.5$`, R`$\Phi(1.5) = 0.9332$`] }
     ],
-    c: [
-      ["Dosraniad normal", "Normal distribution", R`$X \sim N(\mu, \sigma^2)$: siâp cloch, cymesur o gwmpas $\mu$.`, R`$X \sim N(\mu, \sigma^2)$: bell-shaped, symmetrical about $\mu$.`],
-      ["Safoni", "Standardising", R`$Z = \dfrac{X - \mu}{\sigma}$, gyda $Z \sim N(0, 1)$.`, R`$Z = \dfrac{X - \mu}{\sigma}$, with $Z \sim N(0, 1)$.`],
-      ["Nodiant", "Notation", R`Yr ail baramedr yw'r **amrywiant** $\sigma^2$, nid y gwyriad safonol.`, R`The second parameter is the **variance** $\sigma^2$, not the standard deviation.`],
-      ["Rheol 68–95–99.7", "68–95–99.7 rule", R`Tua $68\%$ o fewn $1\sigma$, $95\%$ o fewn $2\sigma$, $99.7\%$ o fewn $3\sigma$.`, R`About $68\%$ within $1\sigma$, $95\%$ within $2\sigma$, $99.7\%$ within $3\sigma$.`],
-      ["Pwyntiau ffurfdro", "Points of inflection", R`Ar $\mu \pm \sigma$.`, R`At $\mu \pm \sigma$.`],
-      [R`$P(Z > z)$`, R`$P(Z > z)$`, R`$1 - \Phi(z)$`, R`$1 - \Phi(z)$`],
-      [R`$P(Z < -z)$`, R`$P(Z < -z)$`, R`$1 - \Phi(z)$ (cymesuredd)`, R`$1 - \Phi(z)$ (symmetry)`],
-      ["Gwrthdro normal", "Inverse normal", R`O debygolrwydd yn ôl i werth: $x = \mu + z\sigma$.`, R`From a probability back to a value: $x = \mu + z\sigma$.`],
-      ["Darganfod $\\mu$ neu $\\sigma$", "Finding $\\mu$ or $\\sigma$", R`Ysgrifennu $\dfrac{x - \mu}{\sigma} = z$ ar gyfer pob tebygolrwydd a datrys.`, R`Write $\dfrac{x - \mu}{\sigma} = z$ for each probability and solve.`],
-      ["Newidyn di-dor", "Continuous variable", R`$P(X = a) = 0$, felly mae $P(X < a) = P(X \le a)$.`, R`$P(X = a) = 0$, so $P(X < a) = P(X \le a)$.`]
-    ],
     d: [
       { d: 1, m: 1, q: [R`Mae'r graff yn dangos $X \sim N(100, 15^2)$ gyda $X > 130$ wedi'i liwio. Darganfyddwch yr arwynebedd wedi'i liwio (4 lle degol).`, R`The graph shows $X \sim N(100, 15^2)$ with $X > 130$ shaded. Find the shaded area (4 decimal places).`],
         g: ncurve(100, 15, 130, 154), a: [["", 0.0228, 0.00005]], h: [R`$z = \dfrac{130 - 100}{15}$`, R`$z = \dfrac{130 - 100}{15}$`], s: [R`$z = 2$`, R`$1 - \Phi(2) = 1 - 0.9772 = 0.0228$`] },
@@ -97,18 +73,6 @@
     q: [
       { m: 2, q: [R`Mae $X$ yn unffurf ddi-dor ar $[2, 8]$. Darganfyddwch $E(X)$ a $\text{Var}(X)$.`, R`$X$ is continuous uniform on $[2, 8]$. Find $E(X)$ and $\text{Var}(X)$.`], a: [["$E(X)$", 5, 0.01], ["$\\text{Var}(X)$", 3, 0.01]], h: [R`$E(X) = \dfrac{a + b}{2}$, $\text{Var}(X) = \dfrac{(b - a)^2}{12}$`, R`$E(X) = \dfrac{a + b}{2}$, $\text{Var}(X) = \dfrac{(b - a)^2}{12}$`], s: [R`$E(X) = 5$`, R`$\text{Var}(X) = \dfrac{36}{12} = 3$`] },
       { m: 1, q: [R`Mae $X$ yn unffurf ddi-dor ar $[2, 8]$. Darganfyddwch $P(X < 4)$ (3 lle degol).`, R`$X$ is continuous uniform on $[2, 8]$. Find $P(X < 4)$ (3 decimal places).`], a: [["", 0.333, 0.0005]], h: [R`Cyfran o'r cyfwng.`, R`Fraction of the interval.`], s: [R`$\dfrac{4 - 2}{8 - 2} = \dfrac{1}{3} = 0.333$`] }
-    ],
-    c: [
-      ["Dosraniad unffurf di-dor", "Continuous uniform distribution", R`$X \sim U[a, b]$: dwysedd cyson $\dfrac{1}{b - a}$ ar $[a, b]$.`, R`$X \sim U[a, b]$: constant density $\dfrac{1}{b - a}$ on $[a, b]$.`],
-      ["Cymedr unffurf", "Uniform mean", R`$E(X) = \dfrac{a + b}{2}$`, R`$E(X) = \dfrac{a + b}{2}$`],
-      ["Amrywiant unffurf", "Uniform variance", R`$\text{Var}(X) = \dfrac{(b - a)^2}{12}$`, R`$\text{Var}(X) = \dfrac{(b - a)^2}{12}$`],
-      ["Tebygolrwydd unffurf", "Uniform probability", R`$P(c < X < d) = \dfrac{d - c}{b - a}$ (arwynebedd petryal).`, R`$P(c < X < d) = \dfrac{d - c}{b - a}$ (area of a rectangle).`],
-      ["Brasamcan normal i'r binomaidd", "Normal approximation to the binomial", R`$B(n, p) \approx N(np, np(1 - p))$ pan mae $n$ yn fawr a $p$ yn agos at $0.5$.`, R`$B(n, p) \approx N(np, np(1 - p))$ when $n$ is large and $p$ is close to $0.5$.`],
-      ["Cywiriad di-dor", "Continuity correction", R`$P(X \le 55) \to P(Y < 55.5)$; $P(X < 55) \to P(Y < 54.5)$.`, R`$P(X \le 55) \to P(Y < 55.5)$; $P(X < 55) \to P(Y < 54.5)$.`],
-      ["Dewis model: binomaidd", "Choosing a model: binomial", "Nifer sefydlog o dreialon, llwyddo neu fethu.", "A fixed number of trials, success or failure."],
-      ["Dewis model: Poisson", "Choosing a model: Poisson", "Cyfrif digwyddiadau ar hap mewn cyfwng; cymedr ≈ amrywiant.", "Counting random events in an interval; mean ≈ variance."],
-      ["Dewis model: normal", "Choosing a model: normal", "Data di-dor, cymesur, siâp cloch.", "Continuous, symmetrical, bell-shaped data."],
-      ["Dewis model: unffurf", "Choosing a model: uniform", "Pob gwerth mewn amrediad yr un mor debygol.", "Every value in a range equally likely."]
     ],
     d: [
       { d: 1, m: 1, q: [R`Mae'r graff yn dangos ffwythiant dwysedd $X \sim U[0, 4]$. Darganfyddwch $P(1 < X < 2.5)$ (yr arwynebedd wedi'i liwio).`, R`The graph shows the density function of $X \sim U[0, 4]$. Find $P(1 < X < 2.5)$ (the shaded area).`],
@@ -134,18 +98,6 @@
     q: [
       { m: 2, q: [R`Mae $X \sim N(\mu, 5^2)$. Mae sampl o $25$ yn rhoi $\bar{x} = 52$. Cyfrifwch yr ystadegyn prawf $z$ ar gyfer $H_0: \mu = 50$.`, R`$X \sim N(\mu, 5^2)$. A sample of $25$ gives $\bar{x} = 52$. Calculate the test statistic $z$ for $H_0: \mu = 50$.`], a: [["$z$", 2, 0.005]], h: [R`$z = \dfrac{\bar{x} - \mu}{\sigma / \sqrt{n}}$`, R`$z = \dfrac{\bar{x} - \mu}{\sigma / \sqrt{n}}$`], s: [R`$z = \dfrac{2}{5/5} = 2$`] },
       { m: 2, q: [R`Mae $X \sim N(50, 4^2)$. Beth yw gwyriad safonol cymedr sampl o $16$?`, R`$X \sim N(50, 4^2)$. What is the standard deviation of the mean of a sample of $16$?`], a: [["", 1, 0.005]], h: [R`$\dfrac{\sigma}{\sqrt{n}}$`, R`$\dfrac{\sigma}{\sqrt{n}}$`], s: [R`$\dfrac{4}{\sqrt{16}} = 1$`] }
-    ],
-    c: [
-      ["Dosraniad cymedr sampl", "Distribution of the sample mean", R`Os $X \sim N(\mu, \sigma^2)$, yna $\bar{X} \sim N\left(\mu, \dfrac{\sigma^2}{n}\right)$.`, R`If $X \sim N(\mu, \sigma^2)$, then $\bar{X} \sim N\left(\mu, \dfrac{\sigma^2}{n}\right)$.`],
-      ["Cyfeiliornad safonol", "Standard error", R`$\dfrac{\sigma}{\sqrt{n}}$: gwyriad safonol $\bar{X}$.`, R`$\dfrac{\sigma}{\sqrt{n}}$: the standard deviation of $\bar{X}$.`],
-      ["Ystadegyn prawf", "Test statistic", R`$z = \dfrac{\bar{x} - \mu_0}{\sigma / \sqrt{n}}$`, R`$z = \dfrac{\bar{x} - \mu_0}{\sigma / \sqrt{n}}$`],
-      ["Rhagdybiaethau", "Hypotheses", R`$H_0: \mu = \mu_0$; $H_1: \mu > \mu_0$, $\mu < \mu_0$ neu $\mu \ne \mu_0$.`, R`$H_0: \mu = \mu_0$; $H_1: \mu > \mu_0$, $\mu < \mu_0$ or $\mu \ne \mu_0$.`],
-      [R`Gwerthoedd critigol $5\%$`, R`$5\%$ critical values`, R`Un gynffon: $1.645$. Dwy gynffon: $1.96$.`, R`One-tailed: $1.645$. Two-tailed: $1.96$.`],
-      [R`Gwerthoedd critigol $1\%$`, R`$1\%$ critical values`, R`Un gynffon: $2.326$. Dwy gynffon: $2.576$.`, R`One-tailed: $2.326$. Two-tailed: $2.576$.`],
-      ["Penderfyniad", "Decision", R`Gwrthod $H_0$ os yw $z$ yn y rhanbarth critigol (neu'r gwerth-$p$ yn llai na'r lefel arwyddocâd).`, R`Reject $H_0$ if $z$ is in the critical region (or the $p$-value is less than the significance level).`],
-      ["Gwerth-$p$", "$p$-value", R`E.e. ar gyfer $H_1: \mu > \mu_0$, $p = P(Z > z)$.`, R`E.g. for $H_1: \mu > \mu_0$, $p = P(Z > z)$.`],
-      ["Rhanbarth critigol ar gyfer $\\bar{x}$", "Critical region for $\\bar{x}$", R`$\bar{x} > \mu_0 + 1.645\dfrac{\sigma}{\sqrt{n}}$ (un gynffon $5\%$).`, R`$\bar{x} > \mu_0 + 1.645\dfrac{\sigma}{\sqrt{n}}$ (one-tailed $5\%$).`],
-      ["Casgliad mewn cyd-destun", "Conclusion in context", "Dweud a oes tystiolaeth bod y cymedr wedi newid, yn nhermau'r cwestiwn.", "Say whether there is evidence the mean has changed, in the terms of the question."]
     ],
     d: [
       mc(1, 1, [R`Mae'r graff yn dangos $N(0, 1)$ gyda rhanbarthau critigol prawf dwy gynffon $5\%$ ($|z| > 1.96$). Yr ystadegyn prawf yw $z = 2.3$. Beth yw'r casgliad?`, R`The graph shows $N(0, 1)$ with the critical regions of a two-tailed $5\%$ test ($|z| > 1.96$). The test statistic is $z = 2.3$. What is the conclusion?`],
@@ -180,18 +132,6 @@
         [["Peidio â gwrthod $H_0$: dim tystiolaeth o gydberthyniad", "Do not reject $H_0$: no evidence of correlation"], ["Gwrthod $H_0$: cydberthyniad negatif", "Reject $H_0$: negative correlation"], ["Gwrthod $H_0$ gan fod $r$ yn negatif", "Reject $H_0$ because $r$ is negative"], ["Mae $\\rho = 0$", "$\\rho = 0$"]],
         [[R`$0.55 < 0.5760$, felly nid yw'n arwyddocaol. (Nid yw hyn yn profi bod $\rho = 0$.)`, R`$0.55 < 0.5760$, so it isn't significant. (This doesn't prove $\rho = 0$.)`]], [R`Cymharwch faint $r$.`, R`Compare the size of $r$.`])
     ],
-    c: [
-      ["Prawf cydberthyniad", "Correlation test", R`Profi a yw cydberthyniad y boblogaeth $\rho$ yn wahanol i $0$.`, R`Test whether the population correlation $\rho$ is different from $0$.`],
-      ["Rhagdybiaeth nwl", "Null hypothesis", R`$H_0: \rho = 0$`, R`$H_0: \rho = 0$`],
-      ["Rhagdybiaeth arall", "Alternative hypothesis", R`$H_1: \rho > 0$, $\rho < 0$ (un gynffon) neu $\rho \ne 0$ (dwy gynffon).`, R`$H_1: \rho > 0$, $\rho < 0$ (one-tailed) or $\rho \ne 0$ (two-tailed).`],
-      ["Gwerth critigol", "Critical value", R`O'r tablau, yn dibynnu ar $n$, y lefel arwyddocâd a nifer y cynffonnau.`, R`From the tables, depending on $n$, the significance level and the number of tails.`],
-      ["Penderfyniad", "Decision", R`Gwrthod $H_0$ os yw $|r|$ yn fwy na'r gwerth critigol (a'r arwydd cywir ar gyfer un gynffon).`, R`Reject $H_0$ if $|r|$ is greater than the critical value (with the right sign for one tail).`],
-      ["Effaith $n$", "Effect of $n$", "Mae'r gwerth critigol yn lleihau wrth i $n$ gynyddu.", "The critical value gets smaller as $n$ increases."],
-      ["Tybiaeth", "Assumption", "Mae'r data'n dod o ddosraniad normal deu-newidyn.", "The data come from a bivariate normal distribution."],
-      ["$r$ a $\\rho$", "$r$ and $\\rho$", R`$r$: PMCC y sampl. $\rho$: cydberthyniad y boblogaeth.`, R`$r$: the sample PMCC. $\rho$: the population correlation.`],
-      ["Arwyddocaol ond gwan", "Significant but weak", R`Gyda $n$ mawr, gall $r$ bach fod yn arwyddocaol.`, R`With a large $n$, a small $r$ can be significant.`],
-      ["Casgliad mewn cyd-destun", "Conclusion in context", "E.e. 'mae tystiolaeth o gydberthyniad positif rhwng oriau adolygu a marciau'.", "E.g. 'there is evidence of positive correlation between revision hours and marks'."]
-    ],
     d: [
       mc(1, 1, [R`Mae'r diagram gwasgariad yn dangos $8$ pwynt gyda $r = 0.81$. Gwerth critigol un gynffon $5\%$ ar gyfer $n = 8$ yw $0.6215$. Beth yw'r casgliad ar gyfer $H_1: \rho > 0$?`, R`The scatter diagram shows $8$ points with $r = 0.81$. The one-tailed $5\%$ critical value for $n = 8$ is $0.6215$. What is the conclusion for $H_1: \rho > 0$?`],
         [["Gwrthod $H_0$: tystiolaeth o gydberthyniad positif", "Reject $H_0$: evidence of positive correlation"], ["Peidio â gwrthod $H_0$", "Do not reject $H_0$"], ["Mae'r cydberthyniad yn berffaith", "The correlation is perfect"], ["Mae angen prawf dwy gynffon", "A two-tailed test is needed"]],
@@ -222,18 +162,6 @@
       { m: 1, q: [R`Ar gyfer $h = 5 + 3\sin(30t)°$, darganfyddwch $h$ pan $t = 1$.`, R`For $h = 5 + 3\sin(30t)°$, find $h$ when $t = 1$.`], a: [["m", 6.5, 0.01]], h: [R`$\sin 30° = 0.5$`, R`$\sin 30° = 0.5$`], s: [R`$5 + 3(0.5) = 6.5$ m`] },
       { m: 2, q: [R`Ar gyfer $h = 5 + 3\sin(30t)°$, pryd mae'r dyfnder mwyaf yn digwydd gyntaf?`, R`For $h = 5 + 3\sin(30t)°$, when does the greatest depth first occur?`], a: [["$t$ / h", 3, 0.01]], h: [R`$\sin(30t)° = 1$`, R`$\sin(30t)° = 1$`], s: [R`$30t = 90 \Rightarrow t = 3$`] }
     ],
-    c: [
-      ["Modelu cyfnodol", "Periodic modelling", R`$y = a + b\sin(ct + d)$: llanw, olwynion mawr, tymheredd.`, R`$y = a + b\sin(ct + d)$: tides, big wheels, temperature.`],
-      ["Osgled", "Amplitude", R`$|b|$: hanner y gwahaniaeth rhwng y mwyaf a'r lleiaf.`, R`$|b|$: half the difference between the greatest and least.`],
-      ["Llinell ganol", "Centre line", R`$a$: cyfartaledd y mwyaf a'r lleiaf.`, R`$a$: the average of the greatest and least.`],
-      ["Cyfnod (graddau)", "Period (degrees)", R`$\dfrac{360°}{c}$`, R`$\dfrac{360°}{c}$`],
-      ["Cyfnod (radianau)", "Period (radians)", R`$\dfrac{2\pi}{c}$`, R`$\dfrac{2\pi}{c}$`],
-      ["Gwerth mwyaf a lleiaf", "Greatest and least value", R`$a + |b|$ ac $a - |b|$.`, R`$a + |b|$ and $a - |b|$.`],
-      ["Olwyn fawr", "Big wheel", R`$h = a - r\cos(\omega t)$ os yw'n dechrau ar y gwaelod.`, R`$h = a - r\cos(\omega t)$ if it starts at the bottom.`],
-      ["Datrys mewn cyd-destun", "Solving in context", "Darganfod pob datrysiad yn yr amrediad amser, nid dim ond yr un cyntaf.", "Find every solution in the time range, not just the first."],
-      ["Ffurf $R\\sin(x + \\alpha)$ mewn cyd-destun", "$R\\sin(x + \\alpha)$ form in context", R`Mae $R$ yn rhoi'r osgled a'r gwerth mwyaf yn uniongyrchol.`, R`$R$ gives the amplitude and greatest value directly.`],
-      ["Cyfyngiadau model", "Model limitations", "Mae'r patrwm yn tybio bod y cylch yn ailadrodd yn union; gall amodau go iawn newid.", "The pattern assumes the cycle repeats exactly; real conditions can change."]
-    ],
     d: [
       { d: 1, m: 2, q: [R`Mae'r graff yn dangos $h = 5 + 3\sin(30t)°$ (dyfnder y llanw). Pryd mae'r dyfnder lleiaf yn digwydd, a beth ydyw?`, R`The graph shows $h = 5 + 3\sin(30t)°$ (tide depth). When does the least depth occur, and what is it?`],
         g: GR({ x: [0, 25], y: [0, 9.5], xt: 3, yt: 1, xl: "t / h", yl: "h / m", fns: [{ f: tide, to: 24 }], pts: [[9, 2, "", 1], [3, 8, "", 9]] }), a: [["$t$ / h", 9, 0.01], ["$h$ / m", 2, 0.01]], h: [R`$\sin(30t)° = -1$`, R`$\sin(30t)° = -1$`], s: [R`$30t = 270 \Rightarrow t = 9$`, R`$h = 5 - 3 = 2$ m`] },
@@ -261,18 +189,6 @@
         [[R`Mae'n oeri, felly mae'r gyfradd yn negatif ($k > 0$), ac mae'n dibynnu ar $\theta - 20$.`, R`It is cooling, so the rate is negative ($k > 0$), and it depends on $\theta - 20$.`]], [R`Arwydd: oeri.`, R`Sign: cooling.`]),
       { m: 1, q: [R`Mae $\dfrac{dP}{dt} = 0.05P$. Darganfyddwch gyfradd y twf pan $P = 200$.`, R`$\dfrac{dP}{dt} = 0.05P$. Find the rate of growth when $P = 200$.`], a: [["", 10, 0.01]], h: [R`Amnewidiwch.`, R`Substitute.`], s: [R`$0.05 \times 200 = 10$`] }
     ],
-    c: [
-      ["Cyfradd newid", "Rate of change", R`$\dfrac{dy}{dt}$: pa mor gyflym mae $y$ yn newid gydag amser.`, R`$\dfrac{dy}{dt}$: how fast $y$ changes with time.`],
-      ["Mewn cyfrannedd â", "Proportional to", R`"Mewn cyfrannedd â $y$" → $ky$.`, R`"Proportional to $y$" → $ky$.`],
-      ["Mewn cyfrannedd gwrthdro â", "Inversely proportional to", R`$\dfrac{k}{y}$`, R`$\dfrac{k}{y}$`],
-      ["Lleihau", "Decreasing", R`Rhoi arwydd minws: $\dfrac{dy}{dt} = -ky$ gyda $k > 0$.`, R`Use a minus sign: $\dfrac{dy}{dt} = -ky$ with $k > 0$.`],
-      ["Twf esbonyddol", "Exponential growth", R`$\dfrac{dP}{dt} = kP$`, R`$\dfrac{dP}{dt} = kP$`],
-      ["Deddf oeri Newton", "Newton's law of cooling", R`$\dfrac{d\theta}{dt} = -k(\theta - \theta_0)$`, R`$\dfrac{d\theta}{dt} = -k(\theta - \theta_0)$`],
-      ["Cyfraddau cysylltiedig", "Connected rates", R`$\dfrac{dV}{dt} = \dfrac{dV}{dr} \times \dfrac{dr}{dt}$`, R`$\dfrac{dV}{dt} = \dfrac{dV}{dr} \times \dfrac{dr}{dt}$`],
-      ["Silindr", "Cylinder", R`$V = \pi r^2 h$, felly $\dfrac{dV}{dt} = \pi r^2\dfrac{dh}{dt}$ ($r$ cyson).`, R`$V = \pi r^2 h$, so $\dfrac{dV}{dt} = \pi r^2\dfrac{dh}{dt}$ ($r$ constant).`],
-      ["Sffêr", "Sphere", R`$V = \tfrac{4}{3}\pi r^3$, $\dfrac{dV}{dr} = 4\pi r^2$.`, R`$V = \tfrac{4}{3}\pi r^3$, $\dfrac{dV}{dr} = 4\pi r^2$.`],
-      ["Darganfod $k$", "Finding $k$", "Amnewid gwerthoedd a roddir o'r gyfradd a'r newidyn.", "Substitute given values of the rate and the variable."]
-    ],
     d: [
       { d: 1, m: 1, q: [R`Mae'r graff yn dangos twf poblogaeth sy'n bodloni $\dfrac{dP}{dt} = kP$, gyda'r tangiad ar $P = 100$ â graddiant $5$. Darganfyddwch $k$.`, R`The graph shows a population growing with $\dfrac{dP}{dt} = kP$, with the tangent at $P = 100$ having gradient $5$. Find $k$.`],
         g: GR({ x: [0, 32], y: [0, 450], xt: 5, yt: 50, xl: "t", yl: "P", fns: [{ f: (t) => 100 * Math.exp(0.05 * t), to: 30, c: 0 }, { f: (t) => 100 + 5 * t, from: -0, to: 20, c: 1, dash: 1 }], pts: [[0, 100, "(0, 100)", 9]] }), a: [["$k =$", 0.05, 0.0005]],
@@ -298,18 +214,6 @@
       { m: 3, q: [R`Mae $\dfrac{dy}{dx} = 3y$ ac $y = 2$ pan $x = 0$. Darganfyddwch $y$ pan $x = 0.5$ (3 lle degol).`, R`$\dfrac{dy}{dx} = 3y$ and $y = 2$ when $x = 0$. Find $y$ when $x = 0.5$ (3 decimal places).`], a: [["$y$", 8.963, 0.0005]], h: [R`Gwahanu newidynnau: $\ln y = 3x + c$.`, R`Separate the variables: $\ln y = 3x + c$.`], s: [R`$y = 2e^{3x}$`, R`$y(0.5) = 2e^{1.5} = 8.963$`] },
       { m: 3, q: [R`Mae $\dfrac{dy}{dx} = \dfrac{y}{x}$ ac $y = 4$ pan $x = 2$. Darganfyddwch $y$ pan $x = 5$.`, R`$\dfrac{dy}{dx} = \dfrac{y}{x}$ and $y = 4$ when $x = 2$. Find $y$ when $x = 5$.`], a: [["$y$", 10, 0.01]], h: [R`$\ln y = \ln x + c \Rightarrow y = Ax$`, R`$\ln y = \ln x + c \Rightarrow y = Ax$`], s: [R`$y = Ax$, $A = 2$`, R`$y(5) = 10$`] }
     ],
-    c: [
-      ["Gwahanu newidynnau", "Separating the variables", R`$\dfrac{dy}{dx} = f(x)g(y) \Rightarrow \displaystyle\int \dfrac{1}{g(y)}\,dy = \displaystyle\int f(x)\,dx$`, R`$\dfrac{dy}{dx} = f(x)g(y) \Rightarrow \displaystyle\int \dfrac{1}{g(y)}\,dy = \displaystyle\int f(x)\,dx$`],
-      ["Datrysiad cyffredinol", "General solution", R`Yn cynnwys cysonyn integru $c$: teulu o gromliniau.`, R`Contains a constant of integration $c$: a family of curves.`],
-      ["Datrysiad penodol", "Particular solution", "Defnyddio amod cychwynnol i ddarganfod $c$.", "Use an initial condition to find $c$."],
-      [R`$\dfrac{dy}{dx} = ky$`, R`$\dfrac{dy}{dx} = ky$`, R`$y = Ae^{kx}$`, R`$y = Ae^{kx}$`],
-      ["Oeri Newton wedi'i ddatrys", "Newton cooling solved", R`$\theta = \theta_0 + Ae^{-kt}$`, R`$\theta = \theta_0 + Ae^{-kt}$`],
-      ["Cysonyn fel $\\ln A$", "Constant as $\\ln A$", R`Ysgrifennu $+\ln A$ yn lle $+c$ i symleiddio i $y = Ae^{\ldots}$.`, R`Write $+\ln A$ instead of $+c$ to simplify to $y = Ae^{\ldots}$.`],
-      ["Hanner oes", "Half-life", R`Ar gyfer $y = Ae^{-kt}$: $t_{1/2} = \dfrac{\ln 2}{k}$.`, R`For $y = Ae^{-kt}$: $t_{1/2} = \dfrac{\ln 2}{k}$.`],
-      ["Ymddygiad tymor hir", "Long-term behaviour", R`Gadael $t \to \infty$: e.e. $e^{-kt} \to 0$.`, R`Let $t \to \infty$: e.g. $e^{-kt} \to 0$.`],
-      ["Gwirio datrysiad", "Checking a solution", "Differu'r datrysiad a'i amnewid yn ôl yn yr hafaliad.", "Differentiate the solution and substitute it back into the equation."],
-      ["Ffracsiynau rhannol mewn hafaliadau differol", "Partial fractions in differential equations", R`E.e. $\displaystyle\int \dfrac{1}{y(1 - y)}\,dy$ ar gyfer twf logistig.`, R`E.g. $\displaystyle\int \dfrac{1}{y(1 - y)}\,dy$ for logistic growth.`]
-    ],
     d: [
       { d: 1, m: 1, q: [R`Mae'r graff yn dangos $P = 100e^{0.2t}$, datrysiad $\dfrac{dP}{dt} = 0.2P$. Darganfyddwch $P$ pan $t = 5$ (2 le degol).`, R`The graph shows $P = 100e^{0.2t}$, the solution of $\dfrac{dP}{dt} = 0.2P$. Find $P$ when $t = 5$ (2 decimal places).`],
         g: GR({ x: [0, 8.5], y: [0, 520], xt: 1, yt: 50, xl: "t", yl: "P", fns: [{ f: (t) => 100 * Math.exp(0.2 * t), to: 8 }], pts: [[5, 100 * Math.E, "", 1]] }), a: [["$P$", 271.83, 0.01]], h: [R`$100e^{1}$`, R`$100e^{1}$`], s: [R`$P = 100e = 271.83$`] },
@@ -333,18 +237,6 @@
       { m: 2, q: [R`Mae $\mathbf{v} = 3t^2\,\mathbf{i} + 4\,\mathbf{j}$. Darganfyddwch faint y cyflymiad pan $t = 2$.`, R`$\mathbf{v} = 3t^2\,\mathbf{i} + 4\,\mathbf{j}$. Find the magnitude of the acceleration when $t = 2$.`], a: [["m s$^{-2}$", 12, 0.01]], h: [R`$\mathbf{a} = \dfrac{d\mathbf{v}}{dt}$`, R`$\mathbf{a} = \dfrac{d\mathbf{v}}{dt}$`], s: [R`$\mathbf{a} = 6t\,\mathbf{i} = 12\mathbf{i}$`, R`$12$ m s$^{-2}$`] },
       { m: 3, q: [R`Mae gronyn yn dechrau gyda $\mathbf{u} = 2\mathbf{i} + \mathbf{j}$ m s$^{-1}$ a chyflymiad cyson $\mathbf{a} = \mathbf{i} - 2\mathbf{j}$ m s$^{-2}$. Darganfyddwch ei fuanedd pan $t = 3$ (2 le degol).`, R`A particle starts with $\mathbf{u} = 2\mathbf{i} + \mathbf{j}$ m s$^{-1}$ and constant acceleration $\mathbf{a} = \mathbf{i} - 2\mathbf{j}$ m s$^{-2}$. Find its speed when $t = 3$ (2 decimal places).`], a: [["m s$^{-1}$", 7.07, 0.005]],
         h: [R`$\mathbf{v} = \mathbf{u} + \mathbf{a}t$`, R`$\mathbf{v} = \mathbf{u} + \mathbf{a}t$`], s: [R`$\mathbf{v} = 5\mathbf{i} - 5\mathbf{j}$`, R`$\sqrt{50} = 7.07$ m s$^{-1}$`] }
-    ],
-    c: [
-      ["Fector safle", "Position vector", R`$\mathbf{r}$: safle'r gronyn o'r tarddbwynt.`, R`$\mathbf{r}$: the particle's position from the origin.`],
-      ["Cyflymder fel fector", "Velocity as a vector", R`$\mathbf{v} = \dfrac{d\mathbf{r}}{dt}$: differu pob cydran.`, R`$\mathbf{v} = \dfrac{d\mathbf{r}}{dt}$: differentiate each component.`],
-      ["Cyflymiad fel fector", "Acceleration as a vector", R`$\mathbf{a} = \dfrac{d\mathbf{v}}{dt}$`, R`$\mathbf{a} = \dfrac{d\mathbf{v}}{dt}$`],
-      ["Integru fectorau", "Integrating vectors", R`$\mathbf{v} = \displaystyle\int \mathbf{a}\,dt$ gyda chysonyn fector.`, R`$\mathbf{v} = \displaystyle\int \mathbf{a}\,dt$ with a vector constant.`],
-      ["Hafaliadau suvat fector", "Vector suvat", R`$\mathbf{v} = \mathbf{u} + \mathbf{a}t$; $\mathbf{r} = \mathbf{r}_0 + \mathbf{u}t + \tfrac{1}{2}\mathbf{a}t^2$ ($\mathbf{a}$ cyson).`, R`$\mathbf{v} = \mathbf{u} + \mathbf{a}t$; $\mathbf{r} = \mathbf{r}_0 + \mathbf{u}t + \tfrac{1}{2}\mathbf{a}t^2$ ($\mathbf{a}$ constant).`],
-      ["Buanedd", "Speed", R`$|\mathbf{v}| = \sqrt{v_x^2 + v_y^2}$`, R`$|\mathbf{v}| = \sqrt{v_x^2 + v_y^2}$`],
-      ["Cyfeiriad symud", "Direction of motion", R`Cyfeiriad $\mathbf{v}$, e.e. ongl $\tan^{-1}\dfrac{v_y}{v_x}$ gyda $\mathbf{i}$.`, R`The direction of $\mathbf{v}$, e.g. angle $\tan^{-1}\dfrac{v_y}{v_x}$ with $\mathbf{i}$.`],
-      ["Symud yn baralel i fector", "Moving parallel to a vector", R`Mae $\mathbf{v}$ yn lluosrif o'r fector hwnnw.`, R`$\mathbf{v}$ is a multiple of that vector.`],
-      ["Dau ronyn yn cyfarfod", "Two particles meeting", R`$\mathbf{r}_A = \mathbf{r}_B$ ar yr un $t$ (y ddwy gydran).`, R`$\mathbf{r}_A = \mathbf{r}_B$ at the same $t$ (both components).`],
-      ["Croesi echelin", "Crossing an axis", R`Rhoi'r gydran berthnasol yn hafal i sero.`, R`Set the relevant component to zero.`]
     ],
     d: [
       { d: 2, m: 2, q: [R`Mae'r graff yn dangos llwybr $\mathbf{r} = 2t\,\mathbf{i} + (8 - t^2)\,\mathbf{j}$ ar gyfer $t \ge 0$. Darganfyddwch $t$ a $x$ pan mae'n croesi'r echelin $x$ (2 le degol).`, R`The graph shows the path $\mathbf{r} = 2t\,\mathbf{i} + (8 - t^2)\,\mathbf{j}$ for $t \ge 0$. Find $t$ and $x$ when it crosses the $x$-axis (2 decimal places).`],
@@ -372,18 +264,6 @@
       { m: 3, q: [R`Mae gronyn yn cael ei daflu ar $20$ m s$^{-1}$ ar $30°$ i'r llorwedd. Darganfyddwch yr amser hedfan a'r uchder mwyaf (2 le degol).`, R`A particle is projected at $20$ m s$^{-1}$ at $30°$ to the horizontal. Find the time of flight and the greatest height (2 decimal places).`], a: [["$t$ / s", 2.04, 0.005], ["$H$ / m", 5.10, 0.005]],
         h: [R`$u_y = 20\sin 30° = 10$.`, R`$u_y = 20\sin 30° = 10$.`], s: [R`$t = \dfrac{2 \times 10}{9.8} = 2.04$ s`, R`$H = \dfrac{10^2}{2 \times 9.8} = 5.10$ m`] },
       { m: 2, q: [R`Mae gronyn yn cael ei daflu ar $14$ m s$^{-1}$ ar $45°$. Darganfyddwch yr amrediad ar dir gwastad.`, R`A particle is projected at $14$ m s$^{-1}$ at $45°$. Find the range on level ground.`], a: [["m", 20, 0.01]], h: [R`$R = \dfrac{u^2\sin 2\theta}{g}$`, R`$R = \dfrac{u^2\sin 2\theta}{g}$`], s: [R`$R = \dfrac{196 \times 1}{9.8} = 20$ m`] }
-    ],
-    c: [
-      ["Model taflegryn", "Projectile model", R`Gronyn, dim gwrthiant aer, $g$ cyson i lawr.`, R`A particle, no air resistance, constant $g$ downwards.`],
-      ["Cydrannau cychwynnol", "Initial components", R`$u_x = u\cos\theta$, $u_y = u\sin\theta$.`, R`$u_x = u\cos\theta$, $u_y = u\sin\theta$.`],
-      ["Symudiad llorweddol", "Horizontal motion", R`Cyflymder cyson: $x = u\cos\theta \cdot t$.`, R`Constant velocity: $x = u\cos\theta \cdot t$.`],
-      ["Symudiad fertigol", "Vertical motion", R`Cyflymiad $-g$: $y = u\sin\theta \cdot t - \tfrac{1}{2}gt^2$.`, R`Acceleration $-g$: $y = u\sin\theta \cdot t - \tfrac{1}{2}gt^2$.`],
-      ["Uchder mwyaf", "Greatest height", R`$v_y = 0$: $H = \dfrac{u^2\sin^2\theta}{2g}$.`, R`$v_y = 0$: $H = \dfrac{u^2\sin^2\theta}{2g}$.`],
-      ["Amser hedfan", "Time of flight", R`$y = 0$: $T = \dfrac{2u\sin\theta}{g}$.`, R`$y = 0$: $T = \dfrac{2u\sin\theta}{g}$.`],
-      ["Amrediad", "Range", R`$R = \dfrac{u^2\sin 2\theta}{g}$; mwyaf pan $\theta = 45°$.`, R`$R = \dfrac{u^2\sin 2\theta}{g}$; greatest when $\theta = 45°$.`],
-      ["Hafaliad y llwybr", "Equation of the path", R`$y = x\tan\theta - \dfrac{gx^2}{2u^2\cos^2\theta}$: parabola.`, R`$y = x\tan\theta - \dfrac{gx^2}{2u^2\cos^2\theta}$: a parabola.`],
-      ["Buanedd ar amser $t$", "Speed at time $t$", R`$\sqrt{v_x^2 + v_y^2}$ gyda $v_y = u\sin\theta - gt$.`, R`$\sqrt{v_x^2 + v_y^2}$ with $v_y = u\sin\theta - gt$.`],
-      ["Ar y pwynt uchaf", "At the highest point", R`Mae'r cyflymder yn llorweddol: buanedd $= u\cos\theta$.`, R`The velocity is horizontal: speed $= u\cos\theta$.`]
     ],
     d: [
       { d: 2, m: 2, q: [R`Mae'r graff yn dangos llwybr gronyn a daflwyd ar $20$ m s$^{-1}$ ar $30°$. Darganfyddwch yr amrediad a'r uchder mwyaf (2 le degol).`, R`The graph shows the path of a particle projected at $20$ m s$^{-1}$ at $30°$. Find the range and the greatest height (2 decimal places).`],
@@ -414,18 +294,6 @@
         [["Mae'r grym cydeffaith yn sero", "The resultant force is zero"], ["Mae pob grym yn sero", "Every force is zero"], ["Mae'n rhaid iddo fod yn ddisymud", "It must be at rest"], ["Mae'r grymoedd i gyd yr un maint", "The forces are all the same size"]],
         [[R`Ecwilibriwm: grym cydeffaith sero. Gall fod yn ddisymud neu'n symud â chyflymder cyson.`, R`Equilibrium: zero resultant force. It may be at rest or moving at constant velocity.`]], [R`Deddf gyntaf Newton.`, R`Newton's first law.`])
     ],
-    c: [
-      ["Ecwilibriwm", "Equilibrium", "Grym cydeffaith sero ym mhob cyfeiriad.", "Zero resultant force in every direction."],
-      ["Cydrannu", "Resolving", R`Hollti grym $F$ ar ongl $\theta$: $F\cos\theta$ ar hyd, $F\sin\theta$ ar draws.`, R`Split a force $F$ at angle $\theta$: $F\cos\theta$ along, $F\sin\theta$ across.`],
-      ["Cydrannu mewn dau gyfeiriad", "Resolving in two directions", "Ysgrifennu dau hafaliad (e.e. llorweddol a fertigol) a'u datrys gyda'i gilydd.", "Write two equations (e.g. horizontal and vertical) and solve them together."],
-      ["Triongl grymoedd", "Triangle of forces", "Mae tri grym mewn ecwilibriwm yn ffurfio triongl caeedig wrth eu tynnu pen-wrth-gynffon.", "Three forces in equilibrium form a closed triangle when drawn tip to tail."],
-      ["Llinyn ar ongl", "String at an angle", R`Tyniant $T$ ar $\theta$ i'r fertigol: $T\cos\theta$ i fyny, $T\sin\theta$ i'r ochr.`, R`Tension $T$ at $\theta$ to the vertical: $T\cos\theta$ up, $T\sin\theta$ sideways.`],
-      ["Ar arwyneb llyfn ar oleddf", "On a smooth incline", R`Ar hyd: $mg\sin\theta$. Ar draws: $R = mg\cos\theta$.`, R`Along: $mg\sin\theta$. Across: $R = mg\cos\theta$.`],
-      ["Dewis cyfeiriadau", "Choosing directions", "Cydrannu ar hyd ac ar draws grym anhysbys i'w osgoi mewn un hafaliad.", "Resolve along and across an unknown force to avoid it in one equation."],
-      ["Maint y cydeffaith", "Size of the resultant", R`$\sqrt{X^2 + Y^2}$ o'r cyfansymiau llorweddol $X$ a fertigol $Y$.`, R`$\sqrt{X^2 + Y^2}$ from the horizontal total $X$ and vertical total $Y$.`],
-      ["Cyfeiriad y cydeffaith", "Direction of the resultant", R`$\tan\alpha = \dfrac{Y}{X}$`, R`$\tan\alpha = \dfrac{Y}{X}$`],
-      ["Gwirio ateb", "Checking an answer", "Amnewid y grymoedd yn ôl yn y ddau hafaliad.", "Substitute the forces back into both equations."]
-    ],
     d: [
       { d: 2, m: 3, q: [R`Mae bob $5$ kg yn hongian ar linyn sydd ar $40°$ i'r fertigol, wedi'i ddal gan rym llorweddol $P$. Darganfyddwch $T$ a $P$ (2 le degol).`, R`A $5$ kg bob hangs on a string at $40°$ to the vertical, held by a horizontal force $P$. Find $T$ and $P$ (2 decimal places).`],
         g: { x: [-3, 4], y: [-4.2, 0.6], equal: 1, axes: 0, fixed: 1, lines: [[-3, 0, 4, 0, 9, "thick"], [0, 0, 3 * Math.sin(40 * deg), -3 * Math.cos(40 * deg), 9], [0, 0, 0, -2.6, 3, "dash"], arrow(1.93, -2.3, 3.3, -2.3, 2), arrow(1.93, -2.3, 1.93, -3.9, 1)], pts: [[1.93, -2.3, "", 9]], txt: [[0.25, -1.0, "40°", 3, "start"], [3.3, -2.0, "P", 2], [2.1, -3.7, "5g", 1, "start"], [0.7, -1.5, "T", 9, "end"]] },
@@ -452,18 +320,6 @@
       { m: 2, q: [R`Mae bloc $5$ kg ar arwyneb llorweddol garw gyda $\mu = 0.3$. Darganfyddwch y ffrithiant mwyaf.`, R`A $5$ kg block is on a rough horizontal surface with $\mu = 0.3$. Find the maximum friction.`], a: [["N", 14.7, 0.01]], h: [R`$F_{\max} = \mu R$, $R = mg$`, R`$F_{\max} = \mu R$, $R = mg$`], s: [R`$0.3 \times 49 = 14.7$ N`] },
       { m: 2, q: [R`Mae'r bloc $5$ kg ($\mu = 0.3$) yn cael ei wthio gan rym llorweddol $20$ N. Darganfyddwch y cyflymiad.`, R`The $5$ kg block ($\mu = 0.3$) is pushed by a horizontal force of $20$ N. Find the acceleration.`], a: [["m s$^{-2}$", 1.06, 0.005]], h: [R`$20 - 14.7 = 5a$`, R`$20 - 14.7 = 5a$`], s: [R`$a = \dfrac{5.3}{5} = 1.06$ m s$^{-2}$`] },
       { m: 2, q: [R`Mae bloc $4$ kg ar fin llithro pan mae grym llorweddol $10$ N yn cael ei roi arno. Darganfyddwch $\mu$ (3 lle degol).`, R`A $4$ kg block is about to slip when a horizontal force of $10$ N is applied. Find $\mu$ (3 decimal places).`], a: [["$\\mu$", 0.255, 0.0005]], h: [R`Ffrithiant cyfyngol: $10 = \mu(39.2)$.`, R`Limiting friction: $10 = \mu(39.2)$.`], s: [R`$\mu = \dfrac{10}{39.2} = 0.255$`] }
-    ],
-    c: [
-      ["Ffrithiant", "Friction", "Grym sy'n gwrthwynebu symud (neu duedd i symud) ar hyd arwyneb.", "A force opposing motion (or the tendency to move) along a surface."],
-      ["Cyfraith ffrithiant", "Law of friction", R`$F \le \mu R$`, R`$F \le \mu R$`],
-      ["Ffrithiant cyfyngol", "Limiting friction", R`$F = \mu R$: ar fin llithro, neu'n llithro.`, R`$F = \mu R$: about to slip, or sliding.`],
-      ["Cyfernod ffrithiant", "Coefficient of friction", R`$\mu \ge 0$; $\mu = 0$ ar arwyneb llyfn.`, R`$\mu \ge 0$; $\mu = 0$ on a smooth surface.`],
-      ["Mewn disymudedd", "At rest", R`Mae'r ffrithiant mor fawr ag sydd ei angen, hyd at $\mu R$.`, R`Friction is as large as needed, up to $\mu R$.`],
-      ["Adwaith normal gyda grym ar ongl", "Normal reaction with an angled force", R`Tynnu ar $\theta$ uwchben: $R = mg - P\sin\theta$.`, R`Pulling at $\theta$ above: $R = mg - P\sin\theta$.`],
-      ["Gwthio ar ongl i lawr", "Pushing at an angle downwards", R`$R = mg + P\sin\theta$`, R`$R = mg + P\sin\theta$`],
-      ["Arafu oherwydd ffrithiant", "Slowing due to friction", R`Ar arwyneb llorweddol: arafiad $= \mu g$.`, R`On a horizontal surface: deceleration $= \mu g$.`],
-      ["Cyfeiriad ffrithiant", "Direction of friction", "Dirgroes i'r symudiad (neu'r symudiad a fyddai'n digwydd).", "Opposite to the motion (or the motion that would happen)."],
-      ["Pwli gyda bwrdd garw", "Pulley with a rough table", R`$m_2 g - T = m_2 a$; $T - \mu m_1 g = m_1 a$.`, R`$m_2 g - T = m_2 a$; $T - \mu m_1 g = m_1 a$.`]
     ],
     d: [
       { d: 2, m: 3, q: [R`Mae blwch $10$ kg yn cael ei dynnu gan rym $50$ N ar $30°$ uwchben y llorwedd ar arwyneb garw ($\mu = 0.4$). Darganfyddwch yr adwaith normal a'r cyflymiad (2 le degol).`, R`A $10$ kg box is pulled by a $50$ N force at $30°$ above the horizontal on a rough surface ($\mu = 0.4$). Find the normal reaction and the acceleration (2 decimal places).`],
@@ -493,18 +349,6 @@
       { m: 3, q: [R`Mae gronyn yn llithro i lawr llethr garw ar $30°$ gyda $\mu = 0.2$. Darganfyddwch ei gyflymiad (2 le degol).`, R`A particle slides down a rough slope at $30°$ with $\mu = 0.2$. Find its acceleration (2 decimal places).`], a: [["m s$^{-2}$", 3.2, 0.005]], h: [R`$a = g(\sin\theta - \mu\cos\theta)$`, R`$a = g(\sin\theta - \mu\cos\theta)$`], s: [R`$9.8(0.5 - 0.2 \times 0.866) = 9.8 \times 0.3268 = 3.20$ m s$^{-2}$`] },
       { m: 2, q: [R`Mae bloc ar fin llithro ar lethr garw ar $20°$. Darganfyddwch $\mu$ (3 lle degol).`, R`A block is about to slip on a rough slope at $20°$. Find $\mu$ (3 decimal places).`], a: [["$\\mu$", 0.364, 0.0005]], h: [R`$\mu = \tan\theta$`, R`$\mu = \tan\theta$`], s: [R`$mg\sin 20° = \mu mg\cos 20° \Rightarrow \mu = \tan 20° = 0.364$`] }
     ],
-    c: [
-      ["Cydrannau'r pwysau", "Components of weight", R`Ar hyd y llethr: $mg\sin\theta$. Ar draws: $mg\cos\theta$.`, R`Along the slope: $mg\sin\theta$. Across: $mg\cos\theta$.`],
-      ["Adwaith normal ar lethr", "Normal reaction on a slope", R`$R = mg\cos\theta$ (os nad oes grymoedd eraill ar draws).`, R`$R = mg\cos\theta$ (if no other forces act across).`],
-      ["Llethr llyfn", "Smooth slope", R`$a = g\sin\theta$ i lawr y llethr.`, R`$a = g\sin\theta$ down the slope.`],
-      ["Llithro i lawr llethr garw", "Sliding down a rough slope", R`$a = g(\sin\theta - \mu\cos\theta)$`, R`$a = g(\sin\theta - \mu\cos\theta)$`],
-      ["Symud i fyny llethr garw", "Moving up a rough slope", R`Mae'r pwysau a'r ffrithiant ill dau'n gweithredu i lawr: arafiad $g(\sin\theta + \mu\cos\theta)$.`, R`Weight and friction both act down: deceleration $g(\sin\theta + \mu\cos\theta)$.`],
-      ["Ar fin llithro", "About to slip", R`$\mu = \tan\theta$ (dim grymoedd eraill).`, R`$\mu = \tan\theta$ (no other forces).`],
-      ["Grym llorweddol ar lethr", "Horizontal force on a slope", R`Cydrannu: $P\cos\theta$ ar hyd, $P\sin\theta$ i mewn i'r llethr.`, R`Resolve: $P\cos\theta$ along, $P\sin\theta$ into the slope.`],
-      ["Pwli ar ben llethr", "Pulley at the top of a slope", R`$m_2 g - T = m_2 a$; $T - m_1 g\sin\theta = m_1 a$ (llyfn).`, R`$m_2 g - T = m_2 a$; $T - m_1 g\sin\theta = m_1 a$ (smooth).`],
-      ["Dewis echelinau", "Choosing axes", "Cydrannu ar hyd ac ar draws y llethr, nid yn llorweddol ac yn fertigol.", "Resolve along and across the slope, not horizontally and vertically."],
-      ["Cyfeiriad ffrithiant ar lethr", "Direction of friction on a slope", "I fyny'r llethr os yw'n tueddu i lithro i lawr, ac i'r gwrthwyneb.", "Up the slope if it tends to slide down, and vice versa."]
-    ],
     d: [
       { d: 2, m: 2, q: [R`Mae bloc $3$ kg yn llithro i lawr llethr garw $25°$ ($\mu = 0.3$). Darganfyddwch yr adwaith normal a'r cyflymiad (2 le degol).`, R`A $3$ kg block slides down a rough $25°$ slope ($\mu = 0.3$). Find the normal reaction and the acceleration (2 decimal places).`],
         g: incl(25, 4, (s) => { const m = mid(s.t, 4), c = Math.cos(s.t), n = Math.sin(s.t); return { lines: [arrow(m[0], m[1], m[0] - 1.6 * n, m[1] + 1.6 * c, 2), arrow(m[0], m[1], m[0], m[1] - 2, 1), arrow(m[0] + 0.6 * c, m[1] + 0.6 * n, m[0] + 2 * c, m[1] + 2 * n, 4)], txt: [[m[0] - 1.8 * n, m[1] + 1.8 * c, "R", 2], [m[0] + 0.2, m[1] - 1.9, "3g", 1, "start"], [m[0] + 2.1 * c, m[1] + 2.1 * n + 0.25, "F", 4], [1.3, 0.22, "25°", 3]] }; }),
@@ -531,18 +375,6 @@
     q: [
       { m: 1, q: [R`Darganfyddwch foment grym $12$ N sy'n gweithredu $0.5$ m o golyn, ar ongl sgwâr.`, R`Find the moment of a $12$ N force acting $0.5$ m from a pivot, at right angles.`], a: [["N m", 6, 0.01]], h: [R`Moment = grym × pellter perpendicwlar.`, R`Moment = force × perpendicular distance.`], s: [R`$12 \times 0.5 = 6$ N m`] },
       { m: 2, q: [R`Mae plentyn $30$ kg yn eistedd $2$ m o golyn si-so. Pa mor bell o'r colyn mae'n rhaid i blentyn $40$ kg eistedd i'w gydbwyso?`, R`A $30$ kg child sits $2$ m from the pivot of a see-saw. How far from the pivot must a $40$ kg child sit to balance it?`], a: [["m", 1.5, 0.01]], h: [R`$30g \times 2 = 40g \times d$`, R`$30g \times 2 = 40g \times d$`], s: [R`$d = \dfrac{60}{40} = 1.5$ m`] }
-    ],
-    c: [
-      ["Moment", "Moment", R`Grym × pellter perpendicwlar o'r pwynt: effaith troi.`, R`Force × perpendicular distance from the point: a turning effect.`],
-      ["Uned moment", "Unit of moment", "N m", "N m"],
-      ["Ecwilibriwm corff anhyblyg", "Equilibrium of a rigid body", "Grym cydeffaith sero **a** moment cydeffaith sero o gwmpas unrhyw bwynt.", "Zero resultant force **and** zero resultant moment about any point."],
-      ["Cymryd momentau", "Taking moments", "Clocwedd = gwrthglocwedd o gwmpas pwynt; dewis pwynt lle mae grym anhysbys yn gweithredu.", "Clockwise = anticlockwise about a point; choose a point where an unknown force acts."],
-      ["Gwialen unffurf", "Uniform rod", "Mae'r pwysau'n gweithredu yn y canol.", "The weight acts at the midpoint."],
-      ["Gwialen ysgafn", "Light rod", "Màs dibwys: dim pwysau i'w gynnwys.", "Negligible mass: no weight to include."],
-      ["Ar fin troi", "About to tip", "Mae'r adwaith yn y gynhalydd arall yn sero.", "The reaction at the other support is zero."],
-      ["Grym ar ongl", "Force at an angle", R`Moment $= F \times d \sin\theta$ (defnyddio'r gydran berpendicwlar).`, R`Moment $= F \times d \sin\theta$ (use the perpendicular component).`],
-      ["Cyplau", "Couples", "Dau rym hafal a dirgroes heb fod ar yr un llinell: moment heb rym cydeffaith.", "Two equal and opposite forces not on the same line: a moment with no resultant force."],
-      ["Canol màs", "Centre of mass", R`$\bar{x} = \dfrac{\sum m_i x_i}{\sum m_i}$`, R`$\bar{x} = \dfrac{\sum m_i x_i}{\sum m_i}$`]
     ],
     d: [
       { d: 2, m: 3, q: [R`Mae trawst unffurf $4$ m, $20$ kg, yn gorffwys ar gynalyddion yn A a B. Mae llwyth $10$ kg $1$ m o A. Darganfyddwch yr adweithiau.`, R`A uniform $4$ m beam of mass $20$ kg rests on supports at A and B. A $10$ kg load is $1$ m from A. Find the reactions.`],
@@ -571,18 +403,6 @@
     q: [
       { m: 1, q: [R`Darganfyddwch faint $2\mathbf{i} - 3\mathbf{j} + 6\mathbf{k}$.`, R`Find the magnitude of $2\mathbf{i} - 3\mathbf{j} + 6\mathbf{k}$.`], a: [["", 7, 0.01]], h: [R`$\sqrt{a^2 + b^2 + c^2}$`, R`$\sqrt{a^2 + b^2 + c^2}$`], s: [R`$\sqrt{4 + 9 + 36} = 7$`] },
       { m: 2, q: [R`Darganfyddwch y pellter rhwng $(1, 2, 3)$ a $(4, 6, 3)$.`, R`Find the distance between $(1, 2, 3)$ and $(4, 6, 3)$.`], a: [["", 5, 0.01]], h: [R`$\sqrt{3^2 + 4^2 + 0^2}$`, R`$\sqrt{3^2 + 4^2 + 0^2}$`], s: [R`$\sqrt{9 + 16} = 5$`] }
-    ],
-    c: [
-      ["Fectorau 3D", "3D vectors", R`$a\mathbf{i} + b\mathbf{j} + c\mathbf{k}$, neu $\begin{pmatrix} a \\ b \\ c \end{pmatrix}$.`, R`$a\mathbf{i} + b\mathbf{j} + c\mathbf{k}$, or $\begin{pmatrix} a \\ b \\ c \end{pmatrix}$.`],
-      ["Maint", "Magnitude", R`$\sqrt{a^2 + b^2 + c^2}$`, R`$\sqrt{a^2 + b^2 + c^2}$`],
-      ["Pellter rhwng pwyntiau", "Distance between points", R`$\sqrt{(x_2 - x_1)^2 + (y_2 - y_1)^2 + (z_2 - z_1)^2}$`, R`$\sqrt{(x_2 - x_1)^2 + (y_2 - y_1)^2 + (z_2 - z_1)^2}$`],
-      [R`Fector $\overrightarrow{AB}$`, R`Vector $\overrightarrow{AB}$`, R`$\mathbf{b} - \mathbf{a}$`, R`$\mathbf{b} - \mathbf{a}$`],
-      ["Fector uned", "Unit vector", R`$\hat{\mathbf{a}} = \dfrac{\mathbf{a}}{|\mathbf{a}|}$`, R`$\hat{\mathbf{a}} = \dfrac{\mathbf{a}}{|\mathbf{a}|}$`],
-      ["Canolbwynt", "Midpoint", R`$\tfrac{1}{2}(\mathbf{a} + \mathbf{b})$`, R`$\tfrac{1}{2}(\mathbf{a} + \mathbf{b})$`],
-      ["Fectorau paralel", "Parallel vectors", R`Mae un yn lluosrif sgalar o'r llall: $\mathbf{b} = k\mathbf{a}$.`, R`One is a scalar multiple of the other: $\mathbf{b} = k\mathbf{a}$.`],
-      ["Croeslin ciwboid", "Diagonal of a cuboid", R`$\sqrt{l^2 + w^2 + h^2}$`, R`$\sqrt{l^2 + w^2 + h^2}$`],
-      ["Echelinau 3D", "3D axes", R`$\mathbf{i}$, $\mathbf{j}$, $\mathbf{k}$ ar hyd $x$, $y$, $z$, ar ongl sgwâr i'w gilydd.`, R`$\mathbf{i}$, $\mathbf{j}$, $\mathbf{k}$ along $x$, $y$, $z$, at right angles to each other.`],
-      ["Pwyntiau cydlin", "Collinear points", R`$\overrightarrow{AB}$ ac $\overrightarrow{BC}$ yn baralel gyda phwynt cyffredin $B$.`, R`$\overrightarrow{AB}$ and $\overrightarrow{BC}$ are parallel with a common point $B$.`]
     ],
     d: [
       { d: 1, m: 1, q: [R`Mae gan y ciwboid ochrau $3$, $4$ a $12$ cm. Darganfyddwch hyd y groeslin goch.`, R`The cuboid has sides $3$, $4$ and $12$ cm. Find the length of the red diagonal.`],

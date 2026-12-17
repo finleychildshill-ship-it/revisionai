@@ -26,12 +26,6 @@ window.YN = [["Ydw / Ydyn / Oes", "Yes"], ["Nac ydw / Nac ydyn / Nac oes", "No"]
         { id: "q-samp-5", m: 1, q: [R`Beth sydd ei angen ar gyfer hapsampl syml?`, R`What is needed for a simple random sample?`],
           o: [["Ffrâm samplu: rhestr o'r boblogaeth gyfan", "A sampling frame: a list of the whole population"], ["Grwpiau o'r un maint", "Groups of equal size"], ["Holi pawb", "Asking everyone"]], k: 0,
           h: [R`Sut mae rhoi rhif i bob aelod?`, R`How do you give every member a number?`], s: [[R`Rydych chi'n rhifo pob aelod o'r ffrâm samplu, yna'n defnyddio haprifau.`], [R`You number every member of the sampling frame, then use random numbers.`]] }
-      ],
-      c: [
-        ["Ffrâm samplu", "Sampling frame", "Rhestr o holl aelodau'r boblogaeth", "A list of every member of the population"],
-        ["Samplu systematig", "Systematic sampling", R`Pob $k$fed aelod, $k = N/n$`, R`Every $k$th member, $k = N/n$`],
-        ["Samplu cyfle", "Opportunity sampling", "Pwy bynnag sydd ar gael: hawdd ond tueddol", "Whoever is available: easy but biased"],
-        ["Cyfrifiad", "Census", "Data gan bob aelod o'r boblogaeth", "Data from every member of the population"]
       ]
     },
     {
@@ -54,11 +48,6 @@ window.YN = [["Ydw / Ydyn / Oes", "Yes"], ["Nac ydw / Nac ydyn / Nac oes", "No"]
         { id: "q-avg-3", m: 1, q: [R`Mewn data am daldra disgyblion 16 oed (cm), mae un gwerth yn $1650$. Beth ddylech chi ei wneud?`, R`In data on the heights of 16-year-olds (cm), one value is $1650$. What should you do?`],
           o: [["Ei drin fel camgymeriad: ei gywiro neu ei ddileu", "Treat it as an error: correct or remove it"], ["Ei gadw: mae'n allanolyn go iawn", "Keep it: it is a genuine outlier"], ["Dyblu'r holl werthoedd eraill", "Double all the other values"]], k: 0,
           h: [R`A yw $1650$ cm yn bosibl?`, R`Is $1650$ cm possible?`], s: [[R`Nid oes neb yn $16.5$ m o daldra; mae'n debyg mai $165$ cm oedd e. Glanhewch y data.`], [R`Nobody is $16.5$ m tall; it was probably $165$ cm. Clean the data.`]] }
-      ],
-      c: [
-        ["Amrywiant", "Variance", R`$\dfrac{\sum x^2}{n} - \bar{x}^2$`, R`$\dfrac{\sum x^2}{n} - \bar{x}^2$`],
-        ["Allanolyn", "Outlier", R`Y tu allan i $Q_1 - 1.5\,\text{IQR}$ a $Q_3 + 1.5\,\text{IQR}$`, R`Outside $Q_1 - 1.5\,\text{IQR}$ and $Q_3 + 1.5\,\text{IQR}$`],
-        ["Amrediad rhyngchwartel", "Interquartile range", R`$Q_3 - Q_1$`, R`$Q_3 - Q_1$`]
       ]
     },
     {
@@ -78,11 +67,6 @@ window.YN = [["Ydw / Ydyn / Oes", "Yes"], ["Nac ydw / Nac ydyn / Nac oes", "No"]
           h: [R`Ble mae'r gynffon hir yn tynnu'r cymedr?`, R`Where does the long tail pull the mean?`], s: [[R`Cymedr > canolrif, felly mae'r gynffon i'r dde: sgiw positif.`], [R`Mean > median, so the tail is to the right: positive skew.`]] },
         { id: "q-diag-3", m: 2, q: [R`Mae diagram blwch yn dangos $Q_1 = 14$, canolrif $20$, $Q_3 = 30$. Darganfyddwch yr IQR a'r terfyn uchaf ar gyfer allanolion.`, R`A box plot shows $Q_1 = 14$, median $20$, $Q_3 = 30$. Find the IQR and the upper limit for outliers.`], a: [["IQR", 16], ["Terfyn uchaf|Upper limit", 54]],
           h: R`$Q_3 + 1.5 \times \text{IQR}$`, s: [R`IQR $= 30 - 14 = 16$`, R`$30 + 1.5 \times 16 = 54$`] }
-      ],
-      c: [
-        ["Dwysedd amledd", "Frequency density", "Amledd ÷ lled y dosbarth", "Frequency ÷ class width"],
-        ["Sgiw positif", "Positive skew", "Cynffon i'r dde; cymedr > canolrif", "Tail to the right; mean > median"],
-        ["Histogram", "Histogram", "Arwynebedd y bar = amledd", "Bar area = frequency"]
       ]
     },
     {
@@ -104,10 +88,6 @@ window.YN = [["Ydw / Ydyn / Oes", "Yes"], ["Nac ydw / Nac ydyn / Nac oes", "No"]
         { id: "q-cor-4", m: 1, q: [R`Pa werth sy'n dangos y cydberthyniad negatif cryfaf?`, R`Which value shows the strongest negative correlation?`],
           o: [[R`$-0.9$`, R`$-0.9$`], [R`$-0.2$`, R`$-0.2$`], [R`$0.5$`, R`$0.5$`], [R`$0.8$`, R`$0.8$`]], k: 0,
           h: [R`Agos at $-1$ = negatif cryf.`, R`Close to $-1$ = strong negative.`], s: [R`$-0.9$`] }
-      ],
-      c: [
-        ["Allosod", "Extrapolation", "Rhagfynegi y tu allan i'r data: annibynadwy", "Predicting outside the data: unreliable"],
-        ["Cydberthyniad", "Correlation", "Cysylltiad, nid achos", "Association, not causation"]
       ]
     },
     {
@@ -128,11 +108,6 @@ window.YN = [["Ydw / Ydyn / Oes", "Yes"], ["Nac ydw / Nac ydyn / Nac oes", "No"]
           h: R`$P(A \cap B) = 0$`, s: [R`$0.25 + 0.4 = 0.65$`, R`$1 - 0.65 = 0.35$`] },
         { id: "q-prob-5", m: 3, q: [R`Mewn dosbarth o $30$, mae $18$ yn chwarae pêl-droed, $12$ yn chwarae rygbi a $5$ yn chwarae'r ddau. Darganfyddwch y tebygolrwydd nad yw disgybl ar hap yn chwarae'r naill na'r llall (ffracsiwn neu ddegolyn).`, R`In a class of $30$, $18$ play football, $12$ play rugby and $5$ play both. Find the probability a random pupil plays neither (fraction or decimal).`], a: [["", 1 / 6, 0.002]],
           h: [R`Nifer sy'n chwarae o leiaf un $= 18 + 12 - 5$.`, R`Number playing at least one $= 18 + 12 - 5$.`], s: [R`$18 + 12 - 5 = 25$`, R`$\dfrac{30 - 25}{30} = \dfrac{1}{6}$`] }
-      ],
-      c: [
-        ["Annibynnol", "Independent", R`$P(A \cap B) = P(A)P(B)$`, R`$P(A \cap B) = P(A)P(B)$`],
-        ["Cydanghynhwysol", "Mutually exclusive", R`$P(A \cap B) = 0$`, R`$P(A \cap B) = 0$`],
-        ["Rheol adio", "Addition rule", R`$P(A) + P(B) - P(A \cap B)$`, R`$P(A) + P(B) - P(A \cap B)$`]
       ]
     },
     {
@@ -152,10 +127,6 @@ window.YN = [["Ydw / Ydyn / Oes", "Yes"], ["Nac ydw / Nac ydyn / Nac oes", "No"]
         { id: "q-bd-3", m: 1, q: [R`Pa sefyllfa **nad** yw'n addas ar gyfer model binomaidd?`, R`Which situation is **not** suitable for a binomial model?`],
           o: [["Tynnu cardiau o becyn heb eu rhoi'n ôl, nes cael ace", "Drawing cards from a pack without replacing them, until you get an ace"], ["Nifer y chwechau mewn 20 tafliad dis", "The number of sixes in 20 dice rolls"], ["Nifer y bylbiau diffygiol mewn bocs o 50, $p = 0.02$", "The number of faulty bulbs in a box of 50, $p = 0.02$"]], k: 0,
           h: [R`Gwiriwch: $n$ sefydlog? $p$ cyson?`, R`Check: fixed $n$? constant $p$?`], s: [[R`Nid yw nifer y treialon yn sefydlog, ac mae $p$ yn newid heb amnewid.`], [R`The number of trials isn't fixed, and $p$ changes without replacement.`]] }
-      ],
-      c: [
-        ["Amodau binomaidd", "Binomial conditions", R`$n$ sefydlog, annibynnol, dau ganlyniad, $p$ cyson`, R`Fixed $n$, independent, two outcomes, constant $p$`],
-        [R`$P(X \geq r)$`, R`$P(X \geq r)$`, R`$1 - P(X \leq r - 1)$`, R`$1 - P(X \leq r - 1)$`]
       ]
     },
     {
@@ -177,11 +148,6 @@ window.YN = [["Ydw / Ydyn / Oes", "Yes"], ["Nac ydw / Nac ydyn / Nac oes", "No"]
         { id: "q-po-4", m: 1, q: [R`Pryd **nad** yw model Poisson yn addas?`, R`When is a Poisson model **not** suitable?`],
           o: [["Pan fo digwyddiadau'n dod mewn clystyrau", "When events come in clusters"], ["Pan fo digwyddiadau ar hap", "When events are random"], ["Pan fo'r gyfradd yn gyson", "When the rate is constant"]], k: 0,
           h: [R`Rhaid i ddigwyddiadau fod yn annibynnol.`, R`Events must be independent.`], s: [[R`Mae clystyrau yn golygu nad yw'r digwyddiadau'n annibynnol.`], [R`Clusters mean the events are not independent.`]] }
-      ],
-      c: [
-        ["Amodau Poisson", "Poisson conditions", "Ar hap, yn annibynnol, ar gyfradd gyson", "Random, independent, constant rate"],
-        [R`$P(X = r)$, Poisson`, R`$P(X = r)$, Poisson`, R`$\dfrac{e^{-\lambda}\lambda^r}{r!}$`, R`$\dfrac{e^{-\lambda}\lambda^r}{r!}$`],
-        ["Unffurf arwahanol", "Discrete uniform", R`Pob canlyniad yn $\tfrac{1}{n}$`, R`Every outcome $\tfrac{1}{n}$`]
       ]
     },
     {
@@ -205,12 +171,6 @@ window.YN = [["Ydw / Ydyn / Oes", "Yes"], ["Nac ydw / Nac ydyn / Nac oes", "No"]
         { id: "q-hyp-5", m: 1, q: [R`Beth yw gwall Math II?`, R`What is a Type II error?`],
           o: [[R`Peidio â gwrthod $H_0$ pan mae'n anwir`, R`Not rejecting $H_0$ when it is false`], [R`Gwrthod $H_0$ pan mae'n wir`, R`Rejecting $H_0$ when it is true`], [R`Defnyddio'r lefel arwyddocâd anghywir`, R`Using the wrong significance level`]], k: 0,
           h: [R`Math I = gwrthod yn anghywir.`, R`Type I = wrongly rejecting.`], s: [[R`Math II = methu â gwrthod $H_0$ anwir.`], [R`Type II = failing to reject a false $H_0$.`]] }
-      ],
-      c: [
-        ["Gwall Math I", "Type I error", R`Gwrthod $H_0$ pan mae'n wir`, R`Rejecting $H_0$ when it is true`],
-        ["Gwall Math II", "Type II error", R`Peidio â gwrthod $H_0$ pan mae'n anwir`, R`Not rejecting $H_0$ when it is false`],
-        ["Gwerth-p", "p-value", R`$P$(canlyniad mor eithafol $\mid H_0$)`, R`$P$(result this extreme $\mid H_0$)`],
-        ["Prawf dwyochrog", "Two-tailed test", "Cymharu pob cynffon â hanner y lefel", "Compare each tail with half the level"]
       ]
     },
     // ---------------- Mecaneg / Mechanics ----------------
@@ -229,11 +189,6 @@ window.YN = [["Ydw / Ydyn / Oes", "Yes"], ["Nac ydw / Nac ydyn / Nac oes", "No"]
         { id: "q-unit-3", m: 1, q: [R`Beth yw'r newton mewn unedau sylfaenol SI?`, R`What is the newton in SI base units?`],
           o: [[R`kg m s$^{-2}$`, R`kg m s$^{-2}$`], [R`kg m s$^{-1}$`, R`kg m s$^{-1}$`], [R`kg s$^{-2}$`, R`kg s$^{-2}$`]], k: 0,
           h: R`$F = ma$`, s: [R`kg $\times$ m s$^{-2}$ = kg m s$^{-2}$`] }
-      ],
-      c: [
-        ["Pwysau", "Weight", R`$W = mg$ (N)`, R`$W = mg$ (N)`],
-        ["Uned cyflymiad", "Unit of acceleration", R`m s$^{-2}$`, R`m s$^{-2}$`],
-        ["Newton", "Newton", R`kg m s$^{-2}$`, R`kg m s$^{-2}$`]
       ]
     },
     {
@@ -252,11 +207,6 @@ window.YN = [["Ydw / Ydyn / Oes", "Yes"], ["Nac ydw / Nac ydyn / Nac oes", "No"]
         { id: "q-mg-3", m: 1, q: [R`Beth mae'r arwynebedd o dan graff cyflymder–amser yn ei roi?`, R`What does the area under a velocity–time graph give?`],
           o: [["Dadleoliad", "Displacement"], ["Cyflymiad", "Acceleration"], ["Grym", "Force"]], k: 0,
           h: [R`cyflymder × amser = ?`, R`velocity × time = ?`], s: [[R`Dadleoliad.`], [R`Displacement.`]] }
-      ],
-      c: [
-        ["Graddiant graff $s$–$t$", "Gradient of an $s$–$t$ graph", "Cyflymder", "Velocity"],
-        ["Graddiant graff $v$–$t$", "Gradient of a $v$–$t$ graph", "Cyflymiad", "Acceleration"],
-        ["Arwynebedd o dan graff $v$–$t$", "Area under a $v$–$t$ graph", "Dadleoliad", "Displacement"]
       ]
     },
     {
@@ -275,11 +225,6 @@ window.YN = [["Ydw / Ydyn / Oes", "Yes"], ["Nac ydw / Nac ydyn / Nac oes", "No"]
           h: [R`Ar y pwynt uchaf, $v = 0$.`, R`At the highest point, $v = 0$.`], s: [R`$0 = 14.7^2 - 2(9.8)s \Rightarrow s = 11.025$ m`, R`$0 = 14.7 - 9.8t \Rightarrow t = 1.5$ s`] },
         { id: "q-suv-2", m: 3, q: [R`Mae carreg yn cael ei gollwng o uchder $44.1$ m. Darganfyddwch yr amser i daro'r llawr a'r buanedd wrth daro.`, R`A stone is dropped from a height of $44.1$ m. Find the time to hit the ground and the speed on impact.`], a: [["$t =$", 3, 0.01], ["$v =$", 29.4, 0.01]],
           h: [R`Cymerwch i lawr yn bositif, $u = 0$.`, R`Take down as positive, $u = 0$.`], s: [R`$44.1 = \tfrac{1}{2}(9.8)t^2 \Rightarrow t^2 = 9 \Rightarrow t = 3$ s`, R`$v = 9.8 \times 3 = 29.4$ m s$^{-1}$`] }
-      ],
-      c: [
-        ["suvat heb $t$", "suvat without $t$", R`$v^2 = u^2 + 2as$`, R`$v^2 = u^2 + 2as$`],
-        ["suvat heb $v$", "suvat without $v$", R`$s = ut + \tfrac{1}{2}at^2$`, R`$s = ut + \tfrac{1}{2}at^2$`],
-        ["Pwynt uchaf", "Highest point", R`$v = 0$`, R`$v = 0$`]
       ]
     },
     {
@@ -296,11 +241,6 @@ window.YN = [["Ydw / Ydyn / Oes", "Yes"], ["Nac ydw / Nac ydyn / Nac oes", "No"]
           h: R`$v = \dfrac{ds}{dt} = 0$`, s: [R`$v = 3t^2 - 12t + 9 = 3(t - 1)(t - 3)$`, R`$t = 1, 3$`] },
         { id: "q-va-2", m: 3, q: [R`Mae $a = 6t$ ac mae $v = 2$ pan fo $t = 0$. Darganfyddwch $v$ pan fo $t = 2$.`, R`$a = 6t$ and $v = 2$ when $t = 0$. Find $v$ when $t = 2$.`], a: [["$v =$", 14]],
           h: R`$v = \displaystyle\int 6t\,dt = 3t^2 + c$`, s: [R`$v = 3t^2 + 2$`, R`$v(2) = 12 + 2 = 14$`] }
-      ],
-      c: [
-        [R`$v$ o $s$`, R`$v$ from $s$`, R`$v = \dfrac{ds}{dt}$`, R`$v = \dfrac{ds}{dt}$`],
-        [R`$v$ o $a$`, R`$v$ from $a$`, R`$v = \displaystyle\int a\,dt$`, R`$v = \displaystyle\int a\,dt$`],
-        ["Disymud ar unwaith", "Instantaneously at rest", R`$v = 0$`, R`$v = 0$`]
       ]
     },
     {
@@ -320,11 +260,6 @@ window.YN = [["Ydw / Ydyn / Oes", "Yes"], ["Nac ydw / Nac ydyn / Nac oes", "No"]
         { id: "q-nw-3", m: 1, q: [R`Mae llyfr yn gorffwys ar fwrdd. Beth yw pâr trydedd ddeddf Newton i bwysau'r llyfr?`, R`A book rests on a table. What is the Newton's third law pair of the book's weight?`],
           o: [["Tyniad disgyrchiant y llyfr ar y Ddaear", "The book's gravitational pull on the Earth"], ["Adwaith normal y bwrdd ar y llyfr", "The table's normal reaction on the book"], ["Pwysau'r bwrdd", "The table's weight"]], k: 0,
           h: [R`Mae parau'n gweithredu ar wrthrychau gwahanol, o'r un math.`, R`Pairs act on different objects and are the same type.`], s: [[R`Mae'r Ddaear yn tynnu'r llyfr, felly mae'r llyfr yn tynnu'r Ddaear. Nid yr adwaith yw'r pâr: mae hwnnw ar yr un gwrthrych.`], [R`The Earth pulls the book, so the book pulls the Earth. The reaction isn't the pair: it acts on the same object.`]] }
-      ],
-      c: [
-        ["Ail ddeddf Newton", "Newton's second law", R`$F = ma$`, R`$F = ma$`],
-        ["Trydedd ddeddf Newton", "Newton's third law", "Hafal a dirgroes, ar wrthrychau gwahanol", "Equal and opposite, on different objects"],
-        ["Lifft yn cyflymu i fyny", "Lift accelerating up", R`$R - mg = ma$`, R`$R - mg = ma$`]
       ]
     },
     {
@@ -341,10 +276,6 @@ window.YN = [["Ydw / Ydyn / Oes", "Yes"], ["Nac ydw / Nac ydyn / Nac oes", "No"]
           h: [R`Bloc: $T = 3a$. Gronyn: $2g - T = 2a$.`, R`Block: $T = 3a$. Particle: $2g - T = 2a$.`], s: [R`$2g = 5a \Rightarrow a = 3.92$ m s$^{-2}$`, R`$T = 3 \times 3.92 = 11.76$ N`] },
         { id: "q-con-2", m: 4, q: [R`Mae car $1000$ kg yn tynnu ôl-gerbyd $500$ kg gyda grym gyrru $2400$ N (dim gwrthiant). Darganfyddwch y cyflymiad a'r tyniant yn y bar tynnu.`, R`A $1000$ kg car tows a $500$ kg trailer with a driving force of $2400$ N (no resistance). Find the acceleration and the tension in the tow bar.`], a: [["$a =$", 1.6, 0.001], ["$T =$", 800, 0.5]],
           h: [R`System gyfan: $2400 = 1500a$.`, R`Whole system: $2400 = 1500a$.`], s: [R`$a = 1.6$ m s$^{-2}$`, R`$T = 500 \times 1.6 = 800$ N`] }
-      ],
-      c: [
-        ["Pwli llyfn", "Smooth pulley", "Yr un tyniant ar y ddwy ochr", "Same tension on both sides"],
-        ["Llinyn anestynadwy", "Inextensible string", "Yr un cyflymiad i'r ddau ronyn", "Same acceleration for both particles"]
       ]
     },
     {
@@ -361,10 +292,6 @@ window.YN = [["Ydw / Ydyn / Oes", "Yes"], ["Nac ydw / Nac ydyn / Nac oes", "No"]
           h: R`$\sqrt{4^2 + 6^2}$, $\tan^{-1}\tfrac{6}{4}$`, s: [R`$\sqrt{52} \approx 7.21$ N`, R`$\tan^{-1}(1.5) \approx 56.31°$`] },
         { id: "q-fv-2", m: 3, q: [R`Mae grymoedd $(2\mathbf{i} + 3\mathbf{j})$ N a $(4\mathbf{i} - 11\mathbf{j})$ N yn gweithredu ar ronyn $2$ kg. Darganfyddwch faint y grym cydeffaith a maint y cyflymiad.`, R`Forces $(2\mathbf{i} + 3\mathbf{j})$ N and $(4\mathbf{i} - 11\mathbf{j})$ N act on a $2$ kg particle. Find the magnitude of the resultant force and the magnitude of the acceleration.`], a: [["Maint $F$ / N|Size of $F$ / N", 10], ["Maint $a$ / m s$^{-2}$|Size of $a$ / m s$^{-2}$", 5]],
           h: R`$F = 6\mathbf{i} - 8\mathbf{j}$`, s: [R`$|F| = \sqrt{36 + 64} = 10$ N`, R`$|a| = \dfrac{10}{2} = 5$ m s$^{-2}$`] }
-      ],
-      c: [
-        ["Cydrannau grym", "Force components", R`$F\cos\theta$, $F\sin\theta$`, R`$F\cos\theta$, $F\sin\theta$`],
-        [R`Maint $a\mathbf{i} + b\mathbf{j}$`, R`Magnitude of $a\mathbf{i} + b\mathbf{j}$`, R`$\sqrt{a^2 + b^2}$`, R`$\sqrt{a^2 + b^2}$`]
       ]
     }
   ]

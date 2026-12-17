@@ -24,11 +24,6 @@
         { id: "q-proof-3", m: 3, q: [R`Profwch fod swm unrhyw dri chyfanrif olynol bob amser yn lluosrif o'r un rhif. Beth yw'r rhif mwyaf o'r fath?`, R`Prove that the sum of any three consecutive integers is always a multiple of the same number. What is the largest such number?`], a: [["", 3]],
           h: [R`Ysgrifennwch y tri chyfanrif fel $n$, $n + 1$, $n + 2$.`, R`Write the three integers as $n$, $n + 1$, $n + 2$.`],
           s: [[R`$n + (n+1) + (n+2) = 3n + 3 = 3(n + 1)$`, R`Felly mae'r swm bob amser yn lluosrif o $3$.`, R`Nid yw bob amser yn lluosrif o $6$ (e.e. $1+2+3 = 6$ ond $2+3+4 = 9$), felly $3$ yw'r ateb.`], [R`$n + (n+1) + (n+2) = 3n + 3 = 3(n + 1)$`, R`So the sum is always a multiple of $3$.`, R`It isn't always a multiple of $6$ (e.g. $1+2+3 = 6$ but $2+3+4 = 9$), so the answer is $3$.`]] }
-      ],
-      c: [
-        ["Gwrthenghraifft", "Counter-example", "Un enghraifft sy'n gwrthbrofi gosodiad", "One example that disproves a statement"],
-        ["Prawf drwy ddihysbyddu", "Proof by exhaustion", "Profi pob achos posibl", "Checking every possible case"],
-        ["Prawf drwy wrthddywediad", "Proof by contradiction", "Tybio'r gwrthwyneb a chael gwrthddywediad", "Assume the opposite and reach a contradiction"]
       ]
     },
     {
@@ -46,11 +41,6 @@
         { id: "q-surd-3", m: 3, q: [R`Ysgrifennwch $\dfrac{2}{\sqrt{5} - 1}$ yn y ffurf $\dfrac{a + \sqrt{5}}{b}$, lle mae $a$ a $b$ yn gyfanrifau.`, R`Write $\dfrac{2}{\sqrt{5} - 1}$ in the form $\dfrac{a + \sqrt{5}}{b}$, where $a$ and $b$ are integers.`], a: [["$a =$", 1], ["$b =$", 2]],
           h: [R`Lluoswch y top a'r gwaelod gyda $\sqrt{5} + 1$.`, R`Multiply top and bottom by $\sqrt{5} + 1$.`],
           s: [[R`$\dfrac{2(\sqrt{5} + 1)}{(\sqrt{5} - 1)(\sqrt{5} + 1)} = \dfrac{2(\sqrt{5} + 1)}{5 - 1}$`, R`$= \dfrac{2(\sqrt{5} + 1)}{4} = \dfrac{1 + \sqrt{5}}{2}$`], [R`$\dfrac{2(\sqrt{5} + 1)}{(\sqrt{5} - 1)(\sqrt{5} + 1)} = \dfrac{2(\sqrt{5} + 1)}{5 - 1}$`, R`$= \dfrac{2(\sqrt{5} + 1)}{4} = \dfrac{1 + \sqrt{5}}{2}$`]] }
-      ],
-      c: [
-        [R`$a^{-n}$`, R`$a^{-n}$`, R`$\dfrac{1}{a^n}$`, R`$\dfrac{1}{a^n}$`],
-        [R`$a^{1/n}$`, R`$a^{1/n}$`, R`$\sqrt[n]{a}$`, R`$\sqrt[n]{a}$`],
-        [R`$(\sqrt{a} - b)(\sqrt{a} + b)$`, R`$(\sqrt{a} - b)(\sqrt{a} + b)$`, R`$a - b^2$`, R`$a - b^2$`]
       ]
     },
     {
@@ -77,12 +67,6 @@
         { id: "q-quad-5", m: 3, q: [R`Datryswch $3x^2 - 2x - 4 = 0$. Rhowch eich atebion yn gywir i 2 le degol.`, R`Solve $3x^2 - 2x - 4 = 0$. Give your answers correct to 2 decimal places.`], a: [["$x =$", 1.54, 0.005], ["neu $x =$|or $x =$", -0.87, 0.005]], u: 1,
           h: [R`Defnyddiwch y fformiwla gydag $a = 3$, $b = -2$, $c = -4$.`, R`Use the formula with $a = 3$, $b = -2$, $c = -4$.`],
           s: [[R`$x = \dfrac{2 \pm \sqrt{4 + 48}}{6} = \dfrac{2 \pm \sqrt{52}}{6}$`, R`$x \approx 1.54$ neu $x \approx -0.87$`], [R`$x = \dfrac{2 \pm \sqrt{4 + 48}}{6} = \dfrac{2 \pm \sqrt{52}}{6}$`, R`$x \approx 1.54$ or $x \approx -0.87$`]] }
-      ],
-      c: [
-        ["Y fformiwla gwadratig", "The quadratic formula", R`$x = \dfrac{-b \pm \sqrt{b^2 - 4ac}}{2a}$`, R`$x = \dfrac{-b \pm \sqrt{b^2 - 4ac}}{2a}$`],
-        ["Y gwahanolyn", "The discriminant", R`$b^2 - 4ac$`, R`$b^2 - 4ac$`],
-        [R`$b^2 - 4ac < 0$`, R`$b^2 - 4ac < 0$`, "Dim gwreiddiau real", "No real roots"],
-        [R`$b^2 - 4ac = 0$`, R`$b^2 - 4ac = 0$`, "Un gwreiddyn ailadroddus", "One repeated root"]
       ]
     },
     {
@@ -102,11 +86,6 @@
         { id: "q-sim-3", m: 2, q: [R`Datryswch $5 - 2x > 11$.`, R`Solve $5 - 2x > 11$.`], a: [["$x <$", -3]],
           h: [R`Cofiwch droi'r arwydd wrth rannu â $-2$.`, R`Remember to reverse the sign when dividing by $-2$.`],
           s: [[R`$-2x > 6$`, R`$x < -3$`], [R`$-2x > 6$`, R`$x < -3$`]] }
-      ],
-      c: [
-        ["Rhannu anhafaledd â rhif negatif", "Dividing an inequality by a negative", "Trowch yr arwydd", "Reverse the sign"],
-        [R`$(x-a)(x-b) < 0$, $a < b$`, R`$(x-a)(x-b) < 0$, $a < b$`, R`$a < x < b$`, R`$a < x < b$`],
-        [R`$(x-a)(x-b) > 0$, $a < b$`, R`$(x-a)(x-b) > 0$, $a < b$`, R`$x < a$ neu $x > b$`, R`$x < a$ or $x > b$`]
       ]
     },
     {
@@ -125,10 +104,6 @@
         { id: "q-poly-3", m: 2, q: [R`Mae $(x + 1)$ yn ffactor o $x^3 + kx^2 - 4x - 4$. Darganfyddwch $k$.`, R`$(x + 1)$ is a factor of $x^3 + kx^2 - 4x - 4$. Find $k$.`], a: [["$k =$", 1]],
           h: [R`Gosodwch $f(-1) = 0$.`, R`Set $f(-1) = 0$.`],
           s: [[R`$f(-1) = -1 + k + 4 - 4 = k - 1$`, R`$k = 1$`], [R`$f(-1) = -1 + k + 4 - 4 = k - 1$`, R`$k = 1$`]] }
-      ],
-      c: [
-        ["Theorem y ffactor", "Factor theorem", R`$f(a) = 0 \iff (x - a)$ yn ffactor`, R`$f(a) = 0 \iff (x - a)$ is a factor`],
-        [R`Ffactor $(2x - 1)$: pa werth i'w brofi?`, R`Factor $(2x - 1)$: which value to test?`, R`$f\left(\tfrac{1}{2}\right) = 0$`, R`$f\left(\tfrac{1}{2}\right) = 0$`]
       ]
     },
     {
@@ -145,11 +120,6 @@
           h: [R`Mae $2f(x)$ yn dyblu pob gwerth $y$.`, R`$2f(x)$ doubles every $y$-value.`], s: [[R`Ymestyn yn fertigol â ffactor $2$: $(2, 10)$`], [R`Vertical stretch, factor $2$: $(2, 10)$`]] },
         { id: "q-graph-3", m: 2, q: [R`Darganfyddwch y pwynt macsimwm ar $y = f(2x)$.`, R`Find the maximum point on $y = f(2x)$.`], a: [["$x =$", 1], ["$y =$", 5]],
           h: [R`Mae $f(2x)$ yn haneru pob gwerth $x$.`, R`$f(2x)$ halves every $x$-value.`], s: [[R`Ymestyn yn llorweddol â ffactor $\tfrac{1}{2}$: $(1, 5)$`], [R`Horizontal stretch, factor $\tfrac{1}{2}$: $(1, 5)$`]] }
-      ],
-      c: [
-        [R`$y = f(x - a)$`, R`$y = f(x - a)$`, R`Symud $a$ i'r dde`, R`Move $a$ to the right`],
-        [R`$y = f(ax)$`, R`$y = f(ax)$`, R`Ymestyn llorweddol, ffactor $\tfrac{1}{a}$`, R`Horizontal stretch, factor $\tfrac{1}{a}$`],
-        [R`$y = -f(x)$`, R`$y = -f(x)$`, R`Adlewyrchu yn yr echelin-$x$`, R`Reflect in the $x$-axis`]
       ]
     },
     {
@@ -168,11 +138,6 @@
           s: [[R`$(x - 3)^2 - 9 + (y + 2)^2 - 4 - 12 = 0$`, R`$(x - 3)^2 + (y + 2)^2 = 25$`, R`Canol $(3, -2)$, radiws $5$`], [R`$(x - 3)^2 - 9 + (y + 2)^2 - 4 - 12 = 0$`, R`$(x - 3)^2 + (y + 2)^2 = 25$`, R`Centre $(3, -2)$, radius $5$`]] },
         { id: "q-coord-3", m: 2, q: [R`Darganfyddwch y pellter rhwng $(1, 2)$ a $(4, 6)$.`, R`Find the distance between $(1, 2)$ and $(4, 6)$.`], a: [["", 5]],
           h: [R`Defnyddiwch Pythagoras.`, R`Use Pythagoras.`], s: [[R`$\sqrt{3^2 + 4^2} = \sqrt{25} = 5$`], [R`$\sqrt{3^2 + 4^2} = \sqrt{25} = 5$`]] }
-      ],
-      c: [
-        ["Llinellau perpendicwlar", "Perpendicular lines", R`$m_1 m_2 = -1$`, R`$m_1 m_2 = -1$`],
-        ["Hafaliad cylch", "Equation of a circle", R`$(x - a)^2 + (y - b)^2 = r^2$`, R`$(x - a)^2 + (y - b)^2 = r^2$`],
-        ["Tangiad i gylch", "Tangent to a circle", "Perpendicwlar i'r radiws", "Perpendicular to the radius"]
       ]
     },
     {
@@ -189,10 +154,6 @@
           h: [R`Y term yw $\binom{6}{3}(2x)^3$.`, R`The term is $\binom{6}{3}(2x)^3$.`], s: [[R`$\binom{6}{3}(2x)^3 = 20 \times 8x^3 = 160x^3$`], [R`$\binom{6}{3}(2x)^3 = 20 \times 8x^3 = 160x^3$`]] },
         { id: "q-bin-3", m: 2, q: [R`Darganfyddwch gyfernod $x^2$ yn ehangiad $(2 + x)^5$.`, R`Find the coefficient of $x^2$ in the expansion of $(2 + x)^5$.`], a: [["", 80]],
           h: [R`Y term yw $\binom{5}{2} 2^3 x^2$.`, R`The term is $\binom{5}{2} 2^3 x^2$.`], s: [[R`$\binom{5}{2} \times 2^3 = 10 \times 8 = 80$`], [R`$\binom{5}{2} \times 2^3 = 10 \times 8 = 80$`]] }
-      ],
-      c: [
-        [R`$ {}^nC_r$`, R`$ {}^nC_r$`, R`$\dfrac{n!}{r!(n - r)!}$`, R`$\dfrac{n!}{r!(n - r)!}$`],
-        [R`Term $x^r$ yn $(1 + ax)^n$`, R`$x^r$ term in $(1 + ax)^n$`, R`$\binom{n}{r} a^r x^r$`, R`$\binom{n}{r} a^r x^r$`]
       ]
     },
     {
@@ -212,12 +173,6 @@
           h: [R`Arwynebedd $= \tfrac{1}{2}ab\sin C$.`, R`Area $= \tfrac{1}{2}ab\sin C$.`], s: [[R`$\tfrac{1}{2} \times 5 \times 7 \times \sin 30° = 8.75$ cm$^2$`], [R`$\tfrac{1}{2} \times 5 \times 7 \times \sin 30° = 8.75$ cm$^2$`]] },
         { id: "q-trig-4", m: 3, q: [R`Mae gan driongl ochrau $5$ cm a $7$ cm gydag ongl $60°$ rhyngddynt. Darganfyddwch hyd y drydedd ochr yn gywir i 2 le degol.`, R`A triangle has sides $5$ cm and $7$ cm with an angle of $60°$ between them. Find the length of the third side correct to 2 decimal places.`], a: [["", 6.24, 0.005]],
           h: [R`Defnyddiwch y rheol cosin.`, R`Use the cosine rule.`], s: [[R`$c^2 = 25 + 49 - 2(5)(7)\cos 60° = 39$`, R`$c = \sqrt{39} \approx 6.24$ cm`], [R`$c^2 = 25 + 49 - 2(5)(7)\cos 60° = 39$`, R`$c = \sqrt{39} \approx 6.24$ cm`]] }
-      ],
-      c: [
-        ["Rheol sin", "Sine rule", R`$\dfrac{a}{\sin A} = \dfrac{b}{\sin B} = \dfrac{c}{\sin C}$`, R`$\dfrac{a}{\sin A} = \dfrac{b}{\sin B} = \dfrac{c}{\sin C}$`],
-        ["Rheol cosin", "Cosine rule", R`$a^2 = b^2 + c^2 - 2bc\cos A$`, R`$a^2 = b^2 + c^2 - 2bc\cos A$`],
-        [R`$\sin 30°$, $\cos 60°$`, R`$\sin 30°$, $\cos 60°$`, R`$\tfrac{1}{2}$`, R`$\tfrac{1}{2}$`],
-        [R`$\tan 45°$`, R`$\tan 45°$`, R`$1$`, R`$1$`]
       ]
     },
     {
@@ -237,12 +192,6 @@
           h: [R`Cyfunwch y logiau: $\log_3 4x = 2$.`, R`Combine the logs: $\log_3 4x = 2$.`], s: [[R`$\log_3 4x = 2$`, R`$4x = 3^2 = 9$`, R`$x = \dfrac{9}{4} = 2.25$`], [R`$\log_3 4x = 2$`, R`$4x = 3^2 = 9$`, R`$x = \dfrac{9}{4} = 2.25$`]] },
         { id: "q-log-4", m: 2, q: [R`Mae poblogaeth bacteria yn $N = 200e^{0.3t}$ ar ôl $t$ awr. Darganfyddwch $N$ pan fo $t = 5$, i'r cyfanrif agosaf.`, R`A bacteria population is $N = 200e^{0.3t}$ after $t$ hours. Find $N$ when $t = 5$, to the nearest whole number.`], a: [["$N =$", 896, 0.5]],
           h: [R`Amnewidiwch $t = 5$: $200e^{1.5}$.`, R`Substitute $t = 5$: $200e^{1.5}$.`], s: [[R`$N = 200e^{1.5} \approx 896.3$`, R`$N \approx 896$`], [R`$N = 200e^{1.5} \approx 896.3$`, R`$N \approx 896$`]] }
-      ],
-      c: [
-        [R`$\log a + \log b$`, R`$\log a + \log b$`, R`$\log ab$`, R`$\log ab$`],
-        [R`$\log a^k$`, R`$\log a^k$`, R`$k\log a$`, R`$k\log a$`],
-        [R`$\ln e$`, R`$\ln e$`, R`$1$`, R`$1$`],
-        [R`Datrys $a^x = b$`, R`Solve $a^x = b$`, R`$x = \dfrac{\ln b}{\ln a}$`, R`$x = \dfrac{\ln b}{\ln a}$`]
       ]
     },
     {
@@ -269,12 +218,6 @@
         { id: "q-diff-5", m: 3, q: [R`O wybod bod $y = 6\sqrt{x}$, darganfyddwch werth $\dfrac{dy}{dx}$ pan fo $x = 9$.`, R`Given that $y = 6\sqrt{x}$, find the value of $\dfrac{dy}{dx}$ when $x = 9$.`], a: [[R`$\dfrac{dy}{dx} =$`, 1]],
           h: [R`Ysgrifennwch $6\sqrt{x}$ fel $6x^{1/2}$.`, R`Write $6\sqrt{x}$ as $6x^{1/2}$.`],
           s: [[R`$\dfrac{dy}{dx} = 3x^{-1/2} = \dfrac{3}{\sqrt{x}}$`, R`$\dfrac{3}{3} = 1$`], [R`$\dfrac{dy}{dx} = 3x^{-1/2} = \dfrac{3}{\sqrt{x}}$`, R`$\dfrac{3}{3} = 1$`]] }
-      ],
-      c: [
-        [R`Differwch $ax^n$`, R`Differentiate $ax^n$`, R`$nax^{n-1}$`, R`$nax^{n-1}$`],
-        ["Pwynt arhosol", "Stationary point", R`$\dfrac{dy}{dx} = 0$`, R`$\dfrac{dy}{dx} = 0$`],
-        [R`$\dfrac{d^2y}{dx^2} < 0$`, R`$\dfrac{d^2y}{dx^2} < 0$`, "Pwynt macsimwm", "Maximum point"],
-        ["Graddiant y normal", "Gradient of the normal", R`$-\dfrac{1}{m}$`, R`$-\dfrac{1}{m}$`]
       ]
     },
     {
@@ -300,11 +243,6 @@
         { id: "q-int-5", m: 3, q: [R`Enrhifwch $\displaystyle\int_0^2 (x^3 - 2x)\,dx$. Pam nad yw hyn yn rhoi'r arwynebedd?`, R`Evaluate $\displaystyle\int_0^2 (x^3 - 2x)\,dx$. Why doesn't this give the area?`], a: [["", 0]],
           h: [R`Ble mae'r gromlin o dan yr echelin-$x$ rhwng $0$ a $2$?`, R`Where is the curve below the $x$-axis between $0$ and $2$?`],
           s: [[R`$\left[\dfrac{x^4}{4} - x^2\right]_0^2 = 0$`, R`Mae'r gromlin o dan yr echelin ar gyfer $0 < x < \sqrt{2}$ ac uwch ei phen ar gyfer $\sqrt{2} < x < 2$, felly mae'r rhannau'n canslo.`], [R`$\left[\dfrac{x^4}{4} - x^2\right]_0^2 = 0$`, R`The curve is below the axis for $0 < x < \sqrt{2}$ and above it for $\sqrt{2} < x < 2$, so the parts cancel.`]] }
-      ],
-      c: [
-        [R`Integrwch $ax^n$`, R`Integrate $ax^n$`, R`$\dfrac{ax^{n+1}}{n+1} + c$`, R`$\dfrac{ax^{n+1}}{n+1} + c$`],
-        [R`$\displaystyle\int_a^b f(x)\,dx$`, R`$\displaystyle\int_a^b f(x)\,dx$`, R`$F(b) - F(a)$`, R`$F(b) - F(a)$`],
-        ["Arwynebedd o dan yr echelin-$x$", "Area below the $x$-axis", "Mae'r integryn yn negatif", "The integral is negative"]
       ]
     },
     {
@@ -322,10 +260,6 @@
         { id: "q-vec-3", m: 3, q: [R`Gan ddefnyddio'r un $A$ a $B$, mae $P$ yn rhannu $AB$ yn y gymhareb $1 : 3$. Darganfyddwch fector safle $P$ fel $p\mathbf{i} + q\mathbf{j}$.`, R`Using the same $A$ and $B$, $P$ divides $AB$ in the ratio $1 : 3$. Find the position vector of $P$ as $p\mathbf{i} + q\mathbf{j}$.`], a: [["$p =$", 2.5, 0.001], ["$q =$", 4]],
           h: [R`$P$ yw $\tfrac{1}{4}$ o'r ffordd o $A$ i $B$.`, R`$P$ is $\tfrac{1}{4}$ of the way from $A$ to $B$.`],
           s: [[R`$\mathbf{p} = (\mathbf{i} + 2\mathbf{j}) + \tfrac{1}{4}(6\mathbf{i} + 8\mathbf{j})$`, R`$= 2.5\mathbf{i} + 4\mathbf{j}$`], [R`$\mathbf{p} = (\mathbf{i} + 2\mathbf{j}) + \tfrac{1}{4}(6\mathbf{i} + 8\mathbf{j})$`, R`$= 2.5\mathbf{i} + 4\mathbf{j}$`]] }
-      ],
-      c: [
-        [R`Maint $a\mathbf{i} + b\mathbf{j}$`, R`Magnitude of $a\mathbf{i} + b\mathbf{j}$`, R`$\sqrt{a^2 + b^2}$`, R`$\sqrt{a^2 + b^2}$`],
-        [R`$\overrightarrow{AB}$`, R`$\overrightarrow{AB}$`, R`$\mathbf{b} - \mathbf{a}$`, R`$\mathbf{b} - \mathbf{a}$`]
       ]
     }
   ]

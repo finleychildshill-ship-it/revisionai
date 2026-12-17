@@ -21,11 +21,6 @@
           h: R`$P(D) = 0.3 \times 0.4 + 0.7 \times 0.1$`, s: [R`$P(D) = 0.12 + 0.07 = 0.19$`, R`$P(A \mid D) = \dfrac{0.12}{0.19} \approx 0.6316$`] },
         { id: "q-cp-2", m: 2, q: [R`O $60$ myfyriwr: Bl 12 gwryw $14$, benyw $16$; Bl 13 gwryw $18$, benyw $12$. Mae myfyriwr benyw yn cael ei ddewis. Darganfyddwch $P(\text{Bl }13 \mid \text{benyw})$ (4 lle degol).`, R`Of $60$ students: Y12 male $14$, female $16$; Y13 male $18$, female $12$. A female student is chosen. Find $P(\text{Y13} \mid \text{female})$ (4 decimal places).`], a: [["", 0.4286, 0.00005]],
           h: [R`Cyfanswm benywod $= 28$.`, R`Total females $= 28$.`], s: [R`$\dfrac{12}{28} \approx 0.4286$`] }
-      ],
-      c: [
-        [R`$P(A \mid B)$`, R`$P(A \mid B)$`, R`$\dfrac{P(A \cap B)}{P(B)}$`, R`$\dfrac{P(A \cap B)}{P(B)}$`],
-        ["Annibyniaeth (amodol)", "Independence (conditional)", R`$P(A \mid B) = P(A)$`, R`$P(A \mid B) = P(A)$`],
-        ["Diagram coeden", "Tree diagram", "Lluosi ar hyd, adio rhwng llwybrau", "Multiply along, add between routes"]
       ]
     },
     {
@@ -47,11 +42,6 @@
         { id: "q-nm-3", m: 1, q: [R`Ble mae pwyntiau ffurfdro cromlin $N(\mu, \sigma^2)$?`, R`Where are the points of inflection of an $N(\mu, \sigma^2)$ curve?`],
           o: [[R`$x = \mu \pm \sigma$`, R`$x = \mu \pm \sigma$`], [R`$x = \mu$`, R`$x = \mu$`], [R`$x = \mu \pm 2\sigma$`, R`$x = \mu \pm 2\sigma$`]], k: 0,
           h: [R`Lle mae'r gromlin yn newid o fod yn geugrwm i fod yn amgrwm.`, R`Where the curve changes from concave to convex.`], s: [R`$x = \mu \pm \sigma$`] }
-      ],
-      c: [
-        ["Safoni", "Standardise", R`$Z = \dfrac{X - \mu}{\sigma}$`, R`$Z = \dfrac{X - \mu}{\sigma}$`],
-        [R`$95\%$ o'r data`, R`$95\%$ of the data`, R`O fewn $\mu \pm 2\sigma$ (tua)`, R`Within $\mu \pm 2\sigma$ (approx.)`],
-        ["Pwyntiau ffurfdro", "Points of inflection", R`$\mu \pm \sigma$`, R`$\mu \pm \sigma$`]
       ]
     },
     {
@@ -73,11 +63,6 @@
         { id: "q-mod-3", m: 1, q: [R`Pryd mae $B(n, p)$ yn edrych fwyaf fel dosraniad Normal?`, R`When does $B(n, p)$ look most like a Normal distribution?`],
           o: [[R`$n$ mawr, $p$ yn agos at $0.5$`, R`Large $n$, $p$ close to $0.5$`], [R`$n$ bach, $p$ yn agos at $0$`, R`Small $n$, $p$ close to $0$`], [R`$n$ bach, $p = 1$`, R`Small $n$, $p = 1$`]], k: 0,
           h: [R`Pryd mae'r siâp yn gymesur?`, R`When is the shape symmetric?`], s: [[R`Mae $p \approx 0.5$ yn rhoi cymesuredd ac mae $n$ mawr yn rhoi siâp llyfn.`], [R`$p \approx 0.5$ gives symmetry and large $n$ gives a smooth shape.`]] }
-      ],
-      c: [
-        [R`Cymedr $U(a, b)$`, R`Mean of $U(a, b)$`, R`$\dfrac{a + b}{2}$`, R`$\dfrac{a + b}{2}$`],
-        [R`Amrywiant $U(a, b)$`, R`Variance of $U(a, b)$`, R`$\dfrac{(b - a)^2}{12}$`, R`$\dfrac{(b - a)^2}{12}$`],
-        ["Digwyddiadau mewn cyfnod", "Events in a period", "Poisson", "Poisson"]
       ]
     },
     {
@@ -96,10 +81,6 @@
           h: R`$0.0228 < 0.05$?`, s: [[R`$0.0228 < 0.05$: gwrthod $H_0$.`], [R`$0.0228 < 0.05$: reject $H_0$.`]] },
         { id: "q-nmu-3", m: 4, q: [R`Mae $X \sim N(\mu, 9)$. Mae sampl o $36$ yn rhoi $\bar{x} = 10.9$. Profwch $H_0: \mu = 10$ yn erbyn $H_1: \mu \neq 10$ ar lefel $5\%$. Darganfyddwch y gwerth-p **dwyochrog** (4 lle degol).`, R`$X \sim N(\mu, 9)$. A sample of $36$ gives $\bar{x} = 10.9$. Test $H_0: \mu = 10$ against $H_1: \mu \neq 10$ at the $5\%$ level. Find the **two-tailed** p-value (4 decimal places).`], a: [["", 0.0719, 0.00005]],
           h: R`$z = \dfrac{0.9}{3/6} = 1.8$`, s: [[R`$z = 1.8$`, R`$2 \times P(Z > 1.8) \approx 0.0719 > 0.05$`, R`Peidio â gwrthod $H_0$: dim tystiolaeth bod y cymedr wedi newid.`], [R`$z = 1.8$`, R`$2 \times P(Z > 1.8) \approx 0.0719 > 0.05$`, R`Do not reject $H_0$: no evidence the mean has changed.`]] }
-      ],
-      c: [
-        [R`Dosraniad $\bar{X}$`, R`Distribution of $\bar{X}$`, R`$N\left(\mu, \dfrac{\sigma^2}{n}\right)$`, R`$N\left(\mu, \dfrac{\sigma^2}{n}\right)$`],
-        ["Ystadegyn prawf $z$", "Test statistic $z$", R`$\dfrac{\bar{x} - \mu_0}{\sigma/\sqrt{n}}$`, R`$\dfrac{\bar{x} - \mu_0}{\sigma/\sqrt{n}}$`]
       ]
     },
     {
@@ -117,10 +98,6 @@
         { id: "q-ct-2", m: 1, q: [R`Mae ymchwilydd eisiau profi a yw oriau adolygu a marciau yn gydberthynol yn bositif. Beth yw'r rhagdybiaethau?`, R`A researcher wants to test whether revision hours and marks are positively correlated. What are the hypotheses?`],
           o: [[R`$H_0: \rho = 0$, $H_1: \rho > 0$`, R`$H_0: \rho = 0$, $H_1: \rho > 0$`], [R`$H_0: r = 0$, $H_1: r > 0$`, R`$H_0: r = 0$, $H_1: r > 0$`], [R`$H_0: \rho > 0$, $H_1: \rho = 0$`, R`$H_0: \rho > 0$, $H_1: \rho = 0$`]], k: 0,
           h: [R`Defnyddiwch baramedr y boblogaeth.`, R`Use the population parameter.`], s: [R`$H_0: \rho = 0$, $H_1: \rho > 0$`] }
-      ],
-      c: [
-        [R`$\rho$`, R`$\rho$`, "Cyfernod cydberthyniad y boblogaeth", "Population correlation coefficient"],
-        ["Prawf cydberthyniad", "Correlation test", R`$H_0: \rho = 0$`, R`$H_0: \rho = 0$`]
       ]
     },
     // ---------------- Hafaliadau differol / Differential equations ----------------
@@ -136,10 +113,6 @@
           h: R`$\sin(0.5t) = 1$ pan/when $0.5t = \tfrac{\pi}{2}$`, s: [R`$5 + 3 = 8$ m`, R`$0.5t = \tfrac{\pi}{2} \Rightarrow t = \pi \approx 3.14$`, R`$\dfrac{2\pi}{0.5} = 4\pi \approx 12.57$`] },
         { id: "q-tc-2", m: 2, q: [R`Mae grym $50$ N yn gweithredu ar $40°$ i'r llorwedd. Darganfyddwch y gydran lorweddol (2 le degol).`, R`A $50$ N force acts at $40°$ to the horizontal. Find the horizontal component (2 decimal places).`], a: [["N", 38.30, 0.005]],
           h: R`$50\cos 40°$`, s: [R`$50\cos 40° \approx 38.30$ N`] }
-      ],
-      c: [
-        [R`Cyfnod $\sin(\omega t)$`, R`Period of $\sin(\omega t)$`, R`$\dfrac{2\pi}{\omega}$`, R`$\dfrac{2\pi}{\omega}$`],
-        [R`Uchafswm $A + B\sin(\omega t)$`, R`Max of $A + B\sin(\omega t)$`, R`$A + B$`, R`$A + B$`]
       ]
     },
     {
@@ -158,10 +131,6 @@
           h: R`$\dfrac{dP}{dt} = k \times \ldots$`, s: [R`$\dfrac{dP}{dt} = k\sqrt{P}$`] },
         { id: "q-fd-3", m: 2, q: [R`Mae poblogaeth yn tyfu ar gyfradd mewn cyfrannedd â'i maint. Pan fo $N = 200$, mae'n tyfu $10$ yr awr. Darganfyddwch $k$.`, R`A population grows at a rate proportional to its size. When $N = 200$, it grows by $10$ per hour. Find $k$.`], a: [["$k =$", 0.05, 0.0001]],
           h: R`$10 = k \times 200$`, s: [R`$k = \dfrac{10}{200} = 0.05$`] }
-      ],
-      c: [
-        ["Mewn cyfrannedd â $N$", "Proportional to $N$", R`$\dfrac{dN}{dt} = kN$`, R`$\dfrac{dN}{dt} = kN$`],
-        ["Deddf oeri", "Cooling law", R`$\dfrac{dT}{dt} = -k(T - T_0)$`, R`$\dfrac{dT}{dt} = -k(T - T_0)$`]
       ]
     },
     {
@@ -178,10 +147,6 @@
           h: R`$v = 20e^{-0.2t}$`, s: [R`$v = 20e^{-1} \approx 7.36$`] },
         { id: "q-de-3", m: 5, q: [R`Mae $\dfrac{dT}{dt} = -0.1(T - 20)$ a $T = 90$ pan fo $t = 0$. Darganfyddwch $T$ pan fo $t = 10$ (2 le degol) a gwerth $T$ yn y tymor hir.`, R`$\dfrac{dT}{dt} = -0.1(T - 20)$ and $T = 90$ when $t = 0$. Find $T$ when $t = 10$ (2 decimal places) and the long-term value of $T$.`], a: [["$T(10)$", 45.75, 0.005], ["Tymor hir|Long term", 20]],
           h: R`$\displaystyle\int \frac{dT}{T - 20} = \int -0.1\,dt$`, s: [R`$\ln(T - 20) = -0.1t + c \Rightarrow T = 20 + Ae^{-0.1t}$`, R`$A = 70$`, R`$T(10) = 20 + 70e^{-1} \approx 45.75$`, R`$t \to \infty$: $T \to 20$`] }
-      ],
-      c: [
-        [R`$\dfrac{dN}{dt} = kN$`, R`$\dfrac{dN}{dt} = kN$`, R`$N = N_0e^{kt}$`, R`$N = N_0e^{kt}$`],
-        ["Datrysiad arbennig", "Particular solution", "Datrysiad gyda'r cysonyn wedi'i ddarganfod", "Solution with the constant found"]
       ]
     },
     // ---------------- Mecaneg / Mechanics ----------------
@@ -199,10 +164,6 @@
           h: R`$\mathbf{r} = \mathbf{r}_0 + \mathbf{u}t + \tfrac{1}{2}\mathbf{a}t^2$`, s: [R`$(2\mathbf{i} + \mathbf{j}) + (6\mathbf{i} - 4\mathbf{j}) + (2\mathbf{i} + 4\mathbf{j})$`, R`$= 10\mathbf{i} + \mathbf{j}$`] },
         { id: "q-vk-2", m: 3, q: [R`Mae $\mathbf{v} = 3t^2\mathbf{i} + (4 - 2t)\mathbf{j}$. Darganfyddwch faint y cyflymiad pan fo $t = 1$ (2 le degol).`, R`$\mathbf{v} = 3t^2\mathbf{i} + (4 - 2t)\mathbf{j}$. Find the magnitude of the acceleration when $t = 1$ (2 decimal places).`], a: [["", 6.32, 0.005]],
           h: R`$\mathbf{a} = 6t\,\mathbf{i} - 2\mathbf{j}$`, s: [R`$\mathbf{a} = 6\mathbf{i} - 2\mathbf{j}$`, R`$\sqrt{36 + 4} = \sqrt{40} \approx 6.32$`] }
-      ],
-      c: [
-        [R`$\mathbf{v}$ o $\mathbf{r}$`, R`$\mathbf{v}$ from $\mathbf{r}$`, "Differu pob cydran", "Differentiate each component"],
-        ["Buanedd", "Speed", R`$|\mathbf{v}|$`, R`$|\mathbf{v}|$`]
       ]
     },
     {
@@ -219,11 +180,6 @@
           h: [R`Fertigol: $u = 0$, $s = 19.6$.`, R`Vertical: $u = 0$, $s = 19.6$.`], s: [R`$19.6 = 4.9t^2 \Rightarrow t = 2$ s`, R`$15 \times 2 = 30$ m`, R`$v_y = 19.6$; $\sqrt{15^2 + 19.6^2} \approx 24.68$ m s$^{-1}$`] },
         { id: "q-pj-2", m: 2, q: [R`Darganfyddwch y pellter llorweddol mwyaf y gall taflegryn â buanedd $28$ m s$^{-1}$ ei deithio ar dir gwastad.`, R`Find the greatest horizontal distance a projectile with speed $28$ m s$^{-1}$ can travel on level ground.`], a: [["", 80, 0.01]],
           h: R`$\theta = 45°$: $\dfrac{u^2}{g}$`, s: [R`$\dfrac{28^2}{9.8} = 80$ m`] }
-      ],
-      c: [
-        ["Cydran lorweddol", "Horizontal component", R`$u\cos\theta$, cyson`, R`$u\cos\theta$, constant`],
-        ["Amser hedfan", "Time of flight", R`$\dfrac{2u\sin\theta}{g}$`, R`$\dfrac{2u\sin\theta}{g}$`],
-        ["Amrediad mwyaf", "Maximum range", R`$\dfrac{u^2}{g}$ ar $45°$`, R`$\dfrac{u^2}{g}$ at $45°$`]
       ]
     },
     {
@@ -237,10 +193,6 @@
           h: [R`Fertigol: $T\cos 30° = 5g$. Llorweddol: $T\sin 30° = P$.`, R`Vertical: $T\cos 30° = 5g$. Horizontal: $T\sin 30° = P$.`], s: [R`$T = \dfrac{49}{\cos 30°} \approx 56.58$ N`, R`$P = 56.58 \sin 30° \approx 28.29$ N`] },
         { id: "q-eq-2", m: 3, q: [R`Mae tri grym mewn cydbwysedd: $(3\mathbf{i} + 5\mathbf{j})$ N, $(-7\mathbf{i} + 2\mathbf{j})$ N ac $\mathbf{F}$. Darganfyddwch $\mathbf{F} = p\mathbf{i} + q\mathbf{j}$.`, R`Three forces are in equilibrium: $(3\mathbf{i} + 5\mathbf{j})$ N, $(-7\mathbf{i} + 2\mathbf{j})$ N and $\mathbf{F}$. Find $\mathbf{F} = p\mathbf{i} + q\mathbf{j}$.`], a: [["$p =$", 4], ["$q =$", -7]],
           h: R`$\mathbf{F} = -(\text{swm/sum})$`, s: [R`$(3 - 7)\mathbf{i} + (5 + 2)\mathbf{j} = -4\mathbf{i} + 7\mathbf{j}$`, R`$\mathbf{F} = 4\mathbf{i} - 7\mathbf{j}$`] }
-      ],
-      c: [
-        ["Cydbwysedd", "Equilibrium", "Grym cydeffaith sero", "Zero resultant force"],
-        ["Cydrannu", "Resolving", R`$F\cos\theta$ a $F\sin\theta$`, R`$F\cos\theta$ and $F\sin\theta$`]
       ]
     },
     {
@@ -257,10 +209,6 @@
           h: R`$\mu R = 0.4 \times 10g$`, s: [R`$0.4 \times 98 = 39.2$ N`] },
         { id: "q-fr-2", m: 2, q: [R`Mae bloc $8$ kg ar arwyneb garw llorweddol ($\mu = 0.5$) yn cael ei wthio gan $20$ N. Mae'n aros yn llonydd. Beth yw'r grym ffrithiant?`, R`An $8$ kg block on a rough horizontal surface ($\mu = 0.5$) is pushed with $20$ N. It stays at rest. What is the friction force?`], a: [["N", 20]],
           h: [R`Y ffrithiant mwyaf yw $39.2$ N, ond dim ond yr hyn sydd ei angen sy'n gweithredu.`, R`Max friction is $39.2$ N, but only what's needed acts.`], s: [[R`$20 < 39.2$, felly mae'n llonydd ac mae $F = 20$ N (cydbwysedd).`], [R`$20 < 39.2$, so it stays at rest and $F = 20$ N (equilibrium).`]] }
-      ],
-      c: [
-        ["Ffrithiant", "Friction", R`$F \leq \mu R$`, R`$F \leq \mu R$`],
-        ["Ffrithiant cyfyngol", "Limiting friction", R`$F = \mu R$ (symud neu ar fin symud)`, R`$F = \mu R$ (moving or about to move)`]
       ]
     },
     {
@@ -277,11 +225,6 @@
           h: [R`Ar y plân: $T - 4g\sin 30° = 4a$. Yn hongian: $6g - T = 6a$.`, R`On the plane: $T - 4g\sin 30° = 4a$. Hanging: $6g - T = 6a$.`], s: [R`$6g - 2g = 10a \Rightarrow a = 3.92$ m s$^{-2}$`, R`$T = 6(9.8 - 3.92) = 35.28$ N`] },
         { id: "q-inc-2", m: 2, q: [R`Mae bloc ar blân garw ar $20°$ ar fin llithro. Darganfyddwch $\mu$ (3 lle degol).`, R`A block on a rough plane at $20°$ is about to slip. Find $\mu$ (3 decimal places).`], a: [[R`$\mu =$`, 0.364, 0.0005]],
           h: R`$\mu = \tan\theta$`, s: [R`$mg\sin 20° = \mu\,mg\cos 20°$`, R`$\mu = \tan 20° \approx 0.364$`] }
-      ],
-      c: [
-        ["Adwaith ar blân ar oledd", "Reaction on an inclined plane", R`$mg\cos\theta$`, R`$mg\cos\theta$`],
-        ["Cydran i lawr y plân", "Component down the plane", R`$mg\sin\theta$`, R`$mg\sin\theta$`],
-        ["Ar fin llithro", "About to slip", R`$\mu = \tan\theta$`, R`$\mu = \tan\theta$`]
       ]
     },
     {
@@ -301,11 +244,6 @@
         { id: "q-mom-4", m: 1, q: [R`Beth yw uned moment?`, R`What is the unit of a moment?`],
           o: [["N m", "N m"], [R`N m$^{-1}$`, R`N m$^{-1}$`], ["kg m", "kg m"]], k: 0,
           h: [R`grym × pellter`, R`force × distance`], s: [R`N $\times$ m = N m`] }
-      ],
-      c: [
-        ["Moment", "Moment", "Grym × pellter perpendicwlar (N m)", "Force × perpendicular distance (N m)"],
-        ["Rhoden unffurf", "Uniform rod", "Pwysau yn y canol", "Weight at the centre"],
-        ["Ar fin troi", "About to tilt", "Adwaith y cynhalydd arall = 0", "Other support's reaction = 0"]
       ]
     },
     {
@@ -323,8 +261,7 @@
           h: R`$3\mathbf{i} - 3\mathbf{j} + 2\mathbf{k}$`, s: [R`$\sqrt{9 + 9 + 4} = \sqrt{22} \approx 4.69$ N`] },
         { id: "q-v3-4", m: 3, q: [R`Mae grym $(6\mathbf{i} + 3\mathbf{j} - 6\mathbf{k})$ N yn gweithredu ar ronyn $3$ kg. Darganfyddwch faint y cyflymiad.`, R`A force $(6\mathbf{i} + 3\mathbf{j} - 6\mathbf{k})$ N acts on a $3$ kg particle. Find the magnitude of the acceleration.`], a: [["", 3]],
           h: R`$|\mathbf{F}| = \sqrt{36 + 9 + 36}$`, s: [R`$|\mathbf{F}| = 9$ N`, R`$a = \dfrac{9}{3} = 3$ m s$^{-2}$`] }
-      ],
-      c: [[R`Maint $a\mathbf{i} + b\mathbf{j} + c\mathbf{k}$`, R`Magnitude of $a\mathbf{i} + b\mathbf{j} + c\mathbf{k}$`, R`$\sqrt{a^2 + b^2 + c^2}$`, R`$\sqrt{a^2 + b^2 + c^2}$`]]
+      ]
     }
   ]
 });

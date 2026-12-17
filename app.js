@@ -25,9 +25,9 @@
       landSub: "Gwersi byr sy'n esbonio'r cyfan, cwestiynau arddull arholiad gydag atebion wedi'u gweithio, a chynllun clir ar gyfer pob pwnc.",
       start: "Dechrau arni", cont: (c) => `Parhau â ${c}`, change: "Newid cwrs",
       howTitle: "Sut mae'n gweithio", howSub: "Mae pob pwnc yn dilyn yr un tri cham, felly rwyt ti bob amser yn gwybod beth i'w wneud nesaf.",
-      how: [["Dysgu", "Gwers fer gam wrth gam, gydag enghreifftiau wedi'u datrys a graffiau."], ["Ymarfer", "Cwestiynau arddull arholiad, o'r hawsaf i'r anoddaf, wedi'u marcio'n syth."], ["Gweld dy gynnydd", "Dy gryfderau a beth i weithio arno, o bob cwestiwn rwyt ti wedi'i ateb. Cardiau fflach i gadw'r diffiniadau a'r hafaliadau yn dy ben tan yr arholiad."]],
-      subjTitle: "Pynciau", subjSub: "Mathemateg a Ffiseg Safon Uwch sydd ar gael nawr. Mwy yn dod yn fuan.",
-      landTitle2: "Adolygu CBAC, yn Gymraeg yn gyntaf.", landSub2: "Gwersi clir, cwestiynau arddull arholiad a gwaith ymarferol ar gyfer Ffiseg a Mathemateg Safon Uwch, gydag adborth sy'n dangos beth i'w wella.",
+      how: [["Dysgu", "Gwersi byr, un syniad ar y tro, gydag enghreifftiau wedi'u datrys, graffiau a gwiriadau cyflym wrth fynd."], ["Ymarfer", "Cwestiynau arddull arholiad o'r hawdd i'r anodd, wedi'u marcio'n syth, gyda datrysiad llawn bob tro."], ["Gweld dy gynnydd", "Gweld pa bynciau sy'n gryf a pha rai sydd angen gwaith, o bob ateb rwyt ti'n ei roi."]],
+      subjTitle: "Beth gelli di ei adolygu nawr", subjSub: "Mae Ffiseg, Mathemateg a Mathemateg Bellach Safon Uwch yn barod. Mae mwy o bynciau ar y ffordd.", hhNote: "Am ddim, heb gyfrif: mae dy gynnydd yn aros ar y ddyfais hon.",
+      landTitle2: "Adolygu CBAC, yn Gymraeg yn gyntaf.", landSub2: "Gwersi clir a chwestiynau arddull arholiad ar gyfer Ffiseg, Mathemateg a Mathemateg Bellach Safon Uwch, wedi'u hysgrifennu yn Gymraeg yn gyntaf a'u marcio'n syth.",
       mk: { phys: "Ffiseg · Gwers", physT: "Graffiau mudiant", maths: "Mathemateg · Ymarfer", fb: "Cywir. Graddiant y graff $v$–$t$ yw'r cyflymiad.", prog: "Cryf", progT: "Cinemateg", weak: "I weithio arno", weakT: "Moment" },
       tabsHome: ["Ffiseg", "Mathemateg", "Mwy i ddod"],
       mockTag: "Gwers · Hafaliadau cwadratig", mockQ: "Mae gan x² − 5x + 6 = 0 ddau wreiddyn. Beth ydyn nhw?", mockOpts: ["x = 2 a x = 3", "x = −2 a x = −3", "x = 1 a x = 6"], mockQTag: "Ymarfer · 2 farc",
@@ -91,9 +91,9 @@
       landSub: "Short lessons that explain everything, exam-style questions with worked answers, and a clear plan for every topic.",
       start: "Get started", cont: (c) => `Continue ${c}`, change: "Change course",
       howTitle: "How it works", howSub: "Every topic follows the same three steps, so you always know what to do next.",
-      how: [["Learn", "A short step-by-step lesson, with worked examples and graphs."], ["Practise", "Exam-style questions, easiest first, marked instantly."], ["Track progress", "See your strengths and what to work on, with flashcards to keep the definitions and equations in your head."]],
-      subjTitle: "Subjects", subjSub: "A level Maths and Physics are available now. More coming soon.",
-      landTitle2: "WJEC revision, Welsh first.", landSub2: "Clear lessons, exam-style questions and practical work for A level Physics and Maths, with feedback that shows you what to improve.",
+      how: [["Learn", "Short lessons, one idea at a time, with worked examples, graphs and quick checks as you go."], ["Practise", "Exam-style questions from easy to hard, marked instantly, with a full worked solution every time."], ["Track progress", "See which topics are strong and which need work, worked out from every answer you give."]],
+      subjTitle: "What you can revise now", subjSub: "A level Physics, Maths and Further Maths are ready. More subjects are on the way.", hhNote: "Free, with no account: your progress stays on this device.",
+      landTitle2: "WJEC revision, Welsh first.", landSub2: "Clear lessons and exam-style questions for A level Physics, Maths and Further Maths, written in Welsh first and marked instantly.",
       mk: { phys: "Physics · Lesson", physT: "Motion graphs", maths: "Maths · Practise", fb: "Correct. The gradient of the $v$–$t$ graph is the acceleration.", prog: "Strong", progT: "Kinematics", weak: "Work on", weakT: "Moments" },
       tabsHome: ["Physics", "Maths", "More coming"],
       mockTag: "Lesson · Quadratic equations", mockQ: "x² − 5x + 6 = 0 has two roots. What are they?", mockOpts: ["x = 2 and x = 3", "x = −2 and x = −3", "x = 1 and x = 6"], mockQTag: "Practise · 2 marks",
@@ -155,14 +155,14 @@
     { id: 13, cy: ["Blwyddyn 13", "U2 · Safon Uwch", "Safon Uwch llawn (A level)"], en: ["Year 13", "A level", "Full A level (U2)"] }
   ];
   const SUBJECTS = [
-    { id: "maths", cy: ["Mathemateg", "Mathemateg"], en: ["Mathematics", "Mathematics"], m: "∑", c: "#4338ca", live: [12, 13] },
-    { id: "fmaths", cy: ["Mathemateg Bellach", "Mathemateg – Rhifedd"], en: ["Further Mathematics", "Mathematics – Numeracy"], m: "∫", c: "#6d28d9", live: [12, 13] },
-    { id: "physics", cy: ["Ffiseg", "Gwyddoniaeth: Ffiseg"], en: ["Physics", "Science: Physics"], m: "Ff", c: "#0369a1", live: [12, 13] },
-    { id: "chem", cy: ["Cemeg", "Gwyddoniaeth: Cemeg"], en: ["Chemistry", "Science: Chemistry"], m: "Ce", c: "#0f766e" },
-    { id: "bio", cy: ["Bioleg", "Gwyddoniaeth: Bioleg"], en: ["Biology", "Science: Biology"], m: "Bi", c: "#15803d" },
-    { id: "dt", cy: ["Dylunio a Thechnoleg", "Dylunio a Thechnoleg"], en: ["Design and Technology", "Design and Technology"], m: "DT", c: "#c2410c" },
-    { id: "cs", cy: ["Cyfrifiadureg", "Cyfrifiadureg"], en: ["Computer Science", "Computer Science"], m: "</>", c: "#334155" },
-    { id: "cym", cy: ["Cymraeg", "Cymraeg Iaith"], en: ["Welsh", "Welsh Language"], m: "Cy", c: "#b91c1c" },
+    { id: "maths", cy: ["Mathemateg", "Mathemateg"], en: ["Mathematics", "Mathematics"], m: "∑", c: "#2c5d8f", live: [12, 13] },
+    { id: "fmaths", cy: ["Mathemateg Bellach", "Mathemateg – Rhifedd"], en: ["Further Mathematics", "Mathematics – Numeracy"], m: "∫", c: "#6a4c93", live: [12, 13] },
+    { id: "physics", cy: ["Ffiseg", "Gwyddoniaeth: Ffiseg"], en: ["Physics", "Science: Physics"], m: "Ff", c: "#18737a", live: [12, 13] },
+    { id: "chem", cy: ["Cemeg", "Gwyddoniaeth: Cemeg"], en: ["Chemistry", "Science: Chemistry"], m: "Ce", c: "#8a6212" },
+    { id: "bio", cy: ["Bioleg", "Gwyddoniaeth: Bioleg"], en: ["Biology", "Science: Biology"], m: "Bi", c: "#4d7c2a" },
+    { id: "dt", cy: ["Dylunio a Thechnoleg", "Dylunio a Thechnoleg"], en: ["Design and Technology", "Design and Technology"], m: "DT", c: "#a8552a" },
+    { id: "cs", cy: ["Cyfrifiadureg", "Cyfrifiadureg"], en: ["Computer Science", "Computer Science"], m: "</>", c: "#3c4a55" },
+    { id: "cym", cy: ["Cymraeg", "Cymraeg Iaith"], en: ["Welsh", "Welsh Language"], m: "Cy", c: "#a3302f" },
     { id: "eng", cy: ["Saesneg Llenyddiaeth", "Saesneg Iaith"], en: ["English Literature", "English Language"], m: "En", c: "#be185d" },
     { id: "hist", cy: ["Hanes", "Hanes"], en: ["History", "History"], m: "Ha", c: "#92400e" },
     { id: "geog", cy: ["Daearyddiaeth", "Daearyddiaeth"], en: ["Geography", "Geography"], m: "Da", c: "#047857" },
@@ -185,6 +185,9 @@
   const onboarded = () => S.year >= 12 && SUBJECTS.some((x) => x.id === S.subject && x.live && x.live.includes(S.year));
 
   const ALL_UNITS = window.UNITS || [], LESSONS = window.LESSONS || {}, GRAPHS = window.GRAPHS || {};
+  ALL_UNITS.forEach((u) => u.topics.forEach((t) => { if (!t.c) t.c = []; })); // maths and Further Maths have no flashcards
+  // One calm palette for unit accents, in unit order within each subject.
+  { const UPAL = ["#13694d", "#2c5d8f", "#6a4c93", "#a8552a", "#18737a", "#8a6212"], seen = {}; ALL_UNITS.forEach((u) => { const k = u.subj || "maths"; seen[k] = (seen[k] || 0); u.colour = UPAL[seen[k]++ % UPAL.length]; }); }
   const ALL_TOPICS = [];
   ALL_UNITS.forEach((u) => { if (!u.subj) { u.subj = "maths"; if (u.id === "u1" || u.id === "u2") u.as = true; } u.topics.forEach((tp) => ALL_TOPICS.push(Object.assign(tp, { unit: u }))); });
   const unitsFor = (subj, year) => ALL_UNITS.filter((u) => u.subj === subj && (year === 13 || u.as));
@@ -452,7 +455,7 @@
     const boxOf = (x, y, tx, anc) => { const w = String(tx).length * 7.3 + 6, l = anc === "start" ? x - 2 : anc === "end" ? x - w + 2 : x - w / 2; return [l, y - 13, l + w, y + 4]; };
     const score = (b) => { let k = 0; for (const [px, py] of OB) if (px > b[0] - 2 && px < b[2] + 2 && py > b[1] - 2 && py < b[3] + 2) k++; for (const q of PB) if (b[0] < q[2] && b[2] > q[0] && b[1] < q[3] && b[3] > q[1]) k += 40; if (b[0] < 2 || b[2] > W - 2 || b[1] < 2 || b[3] > H - 2) k += 25; return k; };
     const place = (x, y, tx, cands) => { let best = null; cands.forEach(([dx, dy, anc], i) => { const b = boxOf(x + dx, y + dy, tx, anc), sc = score(b) + i * 0.4; if (!best || sc < best.sc) best = { sc, x: x + dx, y: y + dy, anc, b }; }); PB.push(best.b); return best; };
-    let s = `<svg class="plot${sp.scene ? " scene" : ""}${sp.dark ? " dark" : ""}" viewBox="0 0 ${W} ${H}" role="img" font-family="Inter, sans-serif"${sp.anim ? ` data-pid="${id}"` : ""}><defs>${defs}${sdefs}</defs>`;
+    let s = `<svg class="plot${sp.scene ? " scene" : ""}${sp.dark ? " dark" : ""}" viewBox="0 0 ${W} ${H}" role="img" font-family="Figtree, sans-serif"${sp.anim ? ` data-pid="${id}"` : ""}><defs>${defs}${sdefs}</defs>`;
     if (axes) {
       const xt = sp.xt || niceStep(x1 - x0), yt = sp.yt || niceStep(y1 - y0);
       const ax = y0 <= 0 && y1 >= 0 ? sy(0) : sy(y0), ay = !sp.yleft && x0 <= 0 && x1 >= 0 ? sx(0) : sx(x0);
@@ -550,55 +553,50 @@
   function landing() {
     const X = TX(), y = yearOf();
     const vt = { x: [0, 10], y: [0, 14], xt: 2, yt: 4, fns: [{ f: (t) => t < 4 ? 3 * t : t < 7 ? 12 : 12 - 4 * (t - 7), to: 10 }], txt: [[9.5, 1, "t", 3], [0.6, 13.2, "v", 3]], fixed: 1 };
+    const lg = S.lang === "cy" ? "cy" : "en", img = (n, alt) => `<img src="img/${lg}/${n}.webp" alt="${alt}" loading="lazy" width="800" onerror="this.closest('.floater, .hr-shot').remove()">`;
+    const floats = [["f1", "hero-graph"], ["f2", "hero-question"], ["f3", "hero-feedback"], ["f4", "hero-keywords"]].map(([c, n]) => `<div class="floater ${c}">${img(n, "")}</div>`).join("");
     app.innerHTML = `
-      <section class="hero">
-        <div class="hero-l">
-          <h1>${X.landTitle2}</h1>
-          <div class="cta-row">
-            ${onboarded()
-              ? `<a class="btn primary lg" href="#cwrs">${esc(t("cont", `${subjName(subjObj(), S.year)}`))} ${I.arrow}</a>`
-              : `<button class="btn primary lg" type="button" onclick="document.querySelector('.hcourses').scrollIntoView({behavior:'smooth',block:'start'})">${X.start} ${I.arrow}</button>`}
-          </div>
+      <section class="home-hero">
+        <div class="floaters" aria-hidden="true">${floats}</div>
+        <h1>${X.landTitle2}</h1>
+        <p class="hh-sub">${X.landSub2}</p>
+        <div class="cta-row">
+          ${onboarded()
+            ? `<a class="btn primary lg" href="#cwrs">${esc(t("cont", `${subjName(subjObj(), S.year)}`))}</a>`
+            : `<button class="btn primary lg" type="button" onclick="document.querySelector('.hcourses').scrollIntoView({behavior:'smooth',block:'start'})">${X.start}</button>`}
         </div>
-        <p class="hero-r">${X.landSub2}</p>
+        <p class="hh-note">${X.hhNote}</p>
+        <div class="hero-strip" aria-hidden="true">${floats}</div>
       </section>
       ${homeCourses()}
-      <section class="show" aria-hidden="true">
-        <div class="show-stage">
-          <div class="sc s1"><div class="tag">${X.mk.phys}</div><b>${X.mk.physT}</b>${plot(vt, "#0f766e")}</div>
-          <div class="sc s2"><div class="tag">${X.mk.maths}</div><div class="q">${esc(X.mockQ)}</div>
-            <div class="opts">${X.mockOpts.map((o, i) => `<div class="opt ${i === 0 ? "ok" : ""}"><span class="ot">${esc(o)}</span></div>`).join("")}</div></div>
-          <div class="sc s3"><span class="fbdot">${I.check}</span><span>${md(X.mk.fb)}</span></div>
-          <div class="sc s4"><div class="prline"><span class="lvl strong">${X.mk.prog}</span><b>${X.mk.progT}</b><span class="bar"><i style="width:86%"></i></span></div>
-            <div class="prline"><span class="lvl weak">${X.mk.weak}</span><b>${X.mk.weakT}</b><span class="bar"><i style="width:41%"></i></span></div></div>
-        </div>
-      </section>
-      <section class="section">
+      <section class="how">
         <h2>${X.howTitle}</h2><p>${X.howSub}</p>
-        <div class="steps3">${X.how.map(([h, p], i) => `<div class="step3"><div class="n">${i + 1}</div><h3>${h}</h3><p>${p}</p></div>`).join("")}</div>
+        ${X.how.map(([h, p], i) => `<div class="howrow"><div class="hr-text"><span class="hr-n">${i + 1}</span><h3>${h}</h3><p>${p}</p></div><div class="hr-shot">${img(["how-learn", "how-practise", "how-progress"][i], h)}</div></div>`).join("")}
       </section>
-      <section class="section">
+      <section class="subjects">
         <h2>${X.subjTitle}</h2><p>${X.subjSub}</p>
-        <div class="subj-strip">${SUBJECTS.map((s) => `<span class="sbadge${s.live ? " live" : ""}" style="--sc:${s.c}"><i>${esc(s.m)}</i>${esc((S.lang === "cy" ? s.cy : s.en)[0])}${s.live ? "" : ` <small>· ${X.soon}</small>`}</span>`).join("")}</div>
+        <div class="subj-strip">${SUBJECTS.map((s) => `<span class="sbadge${s.live ? " live" : ""}" style="--sc:${s.c}"><i>${esc(s.m)}</i>${esc((S.lang === "cy" ? s.cy : s.en)[0])}${s.live ? "" : ` <small>${X.soon}</small>`}</span>`).join("")}</div>
       </section>`;
     math(app);
   }
 
   // Courses on the home page: your own (with progress) or, before you have any, every live course one click away.
   function homeCourses() {
-    const X = TX(), yl = (y) => { const o = YEARS.find((v) => v.id === y); return L([o.cy[0], o.en[0]]) + " · " + L([o.cy[1], o.en[1]]); };
+    const X = TX(), yo = (y) => YEARS.find((v) => v.id === y), yl = (y) => L([yo(y).cy[0], yo(y).en[0]]), yk = (y) => L([yo(y).cy[1], yo(y).en[1]]).replace(" · ", ", ");
     const mine = S.courses.filter((c) => SUBJECTS.some((x) => x.id === c.s && x.live && x.live.includes(c.y)));
-    const opts = mine.length ? mine : SUBJECTS.filter((s) => s.live).flatMap((s) => s.live.map((y) => ({ s: s.id, y })));
-    const card = (c) => { const so = SUBJECTS.find((x) => x.id === c.s), pct = Math.round(coursePctFor(c.s, c.y) * 100), act = mine.length && c.s === S.subject && c.y === S.year;
+    const card = (c) => { const so = SUBJECTS.find((x) => x.id === c.s), pct = Math.round(coursePctFor(c.s, c.y) * 100), act = c.s === S.subject && c.y === S.year;
       return `<a class="hcourse${act ? " act" : ""}" href="#cwrs" data-hs="${c.s}" data-hy="${c.y}" style="--sc:${so.c}">
-        <span class="cicon">${esc(so.m)}</span><span class="hc-t"><b>${esc(subjName(so, c.y))}</b><small>${esc(yl(c.y))}</small></span>
-        ${mine.length ? `<span class="hc-p"><span class="bar"><i style="width:${pct}%"></i></span><em>${pct}%</em></span>` : ""}
-        <span class="hc-go">${mine.length ? X.open : X.hcStart} ${I.arrow}</span></a>`; };
+        <span class="cicon">${esc(so.m)}</span><span class="hc-t"><b>${esc(subjName(so, c.y))}</b><small>${esc(yl(c.y))}, ${esc(yk(c.y))}</small></span>
+        <span class="hc-p"><span class="bar"><i style="width:${pct}%"></i></span><em>${pct}%</em></span>
+        <span class="hc-go">${X.open} ${I.arrow}</span></a>`; };
+    // Before you have a course: one card per subject, with a button for each year.
+    const subj = (so) => `<div class="hsubj" style="--sc:${so.c}"><span class="cicon">${esc(so.m)}</span><b>${esc(subjName(so, 12))}</b>
+        <div class="hs-years">${so.live.map((y) => `<a class="hs-y" href="#cwrs" data-hs="${so.id}" data-hy="${y}"><span>${esc(yl(y))}</span><small>${esc(yk(y))}</small></a>`).join("")}</div></div>`;
     return `<section class="hcourses">
       <div class="hc-head"><div><span class="hc-step">${mine.length ? X.hcMineTag : X.hcPickTag}</span><h2>${mine.length ? X.myCourses : X.hcPick}</h2>
         <p class="muted">${mine.length ? X.hcMineSub : X.hcPickSub}</p></div>
         ${mine.length ? `<a class="btn plain" href="#blwyddyn">+ ${X.addCourse}</a>` : ""}</div>
-      <div class="hc-grid">${opts.map(card).join("")}</div></section>`;
+      <div class="hc-grid${mine.length ? "" : " subjects3"}">${mine.length ? mine.map(card).join("") : SUBJECTS.filter((s) => s.live).map(subj).join("")}</div></section>`;
   }
   document.addEventListener("click", (e) => { const a = e.target.closest && e.target.closest("a[data-hs]"); if (!a) return;
     const s = a.dataset.hs, y = +a.dataset.hy; S.subject = s; S.year = y; delete S.pickY;
@@ -680,7 +678,7 @@
     if (!tab) {
       // Subject hub: nothing but the four ways in.
       app.innerHTML = `<div class="hub">
-        <div class="hubhead"><span class="hubtag">${esc(L([y.cy[1], y.en[1]]))} · ${X.wjec} · ${esc(L([y.cy[0], y.en[0]]))}</span><h1>${esc(subjName(subjObj(), S.year))}</h1>
+        <div class="hubhead" style="--sc:${subjObj().c}"><span class="hubtags"><span class="hubtag">${esc(L([y.cy[0], y.en[0]]))}</span><span class="hubtag">${esc(L([y.cy[1], y.en[1]]).replace(" · ", ", "))}</span><span class="hubtag">${X.wjec}</span></span><h1>${esc(subjName(subjObj(), S.year))}</h1>
           <div class="hubbar"><span class="bar"><i style="width:${pct}%"></i></span><small>${X.pathDone(pct)}</small></div></div>
         ${pathCard(nt, ns, pct)}</div>`;
       return;
@@ -689,7 +687,7 @@
     app.innerHTML = `${subHead(...heads[tab])}<div id="cpane"></div>`;
     const pane = $("#cpane");
     if (tab === "banc") return bankTab(pane);
-    if (tab === "cardiau") return cardsArea(pane);
+    if (tab === "cardiau") { if (!allCards().length) { location.hash = "#cwrs"; return; } return cardsArea(pane); }
     let n = 0, h = `<a class="controw" href="#${tkey(nt)}/${ns}"><span><small>${X.contBtn}</small><b>${esc(L([nt.cy, nt.en]))}</b></span><span class="sp"></span><span class="go">${X.steps[ns]} ${I.arrow}</span></a>
       <div class="tools"><label class="search-wrap">${I.search}<input id="tsearch" placeholder="${X.searchPh}" autocomplete="off"></label></div>`;
     units().forEach((u) => {
@@ -815,7 +813,7 @@
         body = `<div class="lbody">${md(L(st.mc))}</div>${st.g ? figure(st.g, colour) : ""}<div class="opts">${order.map((i) => `<button class="opt" data-k="${i}"><span class="ot">${md(L(st.o[i]))}</span></button>`).join("")}</div><div class="why" hidden></div>`;
       } else body = stepBody(Object.assign({}, st, { _first: false }), colour);
       if (st._gs) body += st._gs.map((g) => figure(g, colour)).join("");
-      return `<section class="nsec ${st.mc ? "check" : ""}" data-k="${k}"><h3 class="nh"><span class="nn">${num}</span>${title ? `<span class="nd">—</span>${esc(title)}` : ""}</h3>${body}</section>`;
+      return `<section class="nsec ${st.mc ? "check" : ""}" data-k="${k}"><h3 class="nh"><span class="nn">${num}</span>${title ? `<span class="nt">${esc(title)}</span>` : ""}</h3>${body}</section>`;
     }
     function draw() {
       const p = parts[pi], last = pi === parts.length - 1;
@@ -874,7 +872,7 @@
       probe: "Click or drag on the diagram to measure the field at a point.", E: "Field strength", V: "Potential", dir: "The arrow shows the direction of the force on a positive charge.", mat: { metal: "Ductile metal", glass: "Glass (brittle)", rubber: "Rubber" } }
   };
   const ixT = () => IXT[S.lang === "en" ? "en" : "cy"];
-  const svgEl = (w, h, inner) => `<svg viewBox="0 0 ${w} ${h}" class="ixsvg" font-family="Inter, sans-serif">${inner}</svg>`;
+  const svgEl = (w, h, inner) => `<svg viewBox="0 0 ${w} ${h}" class="ixsvg" font-family="Figtree, sans-serif">${inner}</svg>`;
   const slider = (id, label, min, max, step, val, unit) => `<label class="ixs"><span>${md(label)}</span><input type="range" id="${id}" min="${min}" max="${max}" step="${step}" value="${val}"><output id="${id}o"></output><small>${unit || ""}</small></label>`;
   function ixTasks(box, tasks, getState) {
     const T = ixT(); let n = 0;

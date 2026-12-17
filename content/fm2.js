@@ -30,18 +30,6 @@
         { id: "q-fsrv-6", m: 2, q: [R`Mae $\text{Var}(X) = 2$. Mae $X_1$, $X_2$, $X_3$ yn arsylwadau annibynnol o $X$. Darganfyddwch $\text{Var}(X_1 + X_2 + X_3)$ a $\text{Var}(3X)$.`, R`$\text{Var}(X) = 2$. $X_1$, $X_2$, $X_3$ are independent observations of $X$. Find $\text{Var}(X_1 + X_2 + X_3)$ and $\text{Var}(3X)$.`], a: [["$\\text{Var}(X_1 + X_2 + X_3)$", 6], ["$\\text{Var}(3X)$", 18]],
           h: [R`Tri amrywiant yn adio, yn erbyn $3^2$ gwaith un.`, R`Three variances adding, against $3^2$ times one.`],
           s: [[R`$\text{Var}(X_1 + X_2 + X_3) = 2 + 2 + 2 = 6$`, R`$\text{Var}(3X) = 9 \times 2 = 18$`], [R`$\text{Var}(X_1 + X_2 + X_3) = 2 + 2 + 2 = 6$`, R`$\text{Var}(3X) = 9 \times 2 = 18$`]] }
-      ],
-      c: [
-        [R`Disgwyliad`, R`Expectation`, R`$E(X) = \sum xP(X = x)$: y cymedr hirdymor.`, R`$E(X) = \sum xP(X = x)$: the long-run mean.`],
-        [R`Amrywiant`, R`Variance`, R`$\text{Var}(X) = E(X^2) - [E(X)]^2$.`, R`$\text{Var}(X) = E(X^2) - [E(X)]^2$.`],
-        [R`Ffwythiant o $X$`, R`Function of $X$`, R`$E(g(X)) = \sum g(x)P(X = x)$.`, R`$E(g(X)) = \sum g(x)P(X = x)$.`],
-        [R`Trawsffurfiad llinol`, R`Linear transformation`, R`$E(aX + b) = aE(X) + b$; $\text{Var}(aX + b) = a^2\text{Var}(X)$.`, R`$E(aX + b) = aE(X) + b$; $\text{Var}(aX + b) = a^2\text{Var}(X)$.`],
-        [R`Swm disgwyliadau`, R`Sum of expectations`, R`$E(aX + bY) = aE(X) + bE(Y)$ (bob amser).`, R`$E(aX + bY) = aE(X) + bE(Y)$ (always).`],
-        [R`Swm amrywiannau`, R`Sum of variances`, R`Annibynnol: $\text{Var}(aX + bY) = a^2\text{Var}(X) + b^2\text{Var}(Y)$.`, R`Independent: $\text{Var}(aX + bY) = a^2\text{Var}(X) + b^2\text{Var}(Y)$.`],
-        [R`Amrywiant gwahaniaeth`, R`Variance of a difference`, R`$\text{Var}(X - Y) = \text{Var}(X) + \text{Var}(Y)$ (annibynnol).`, R`$\text{Var}(X - Y) = \text{Var}(X) + \text{Var}(Y)$ (independent).`],
-        [R`Lluoswm annibynnol`, R`Independent product`, R`$E(XY) = E(X)E(Y)$ os yw $X$ ac $Y$ yn annibynnol.`, R`$E(XY) = E(X)E(Y)$ if $X$ and $Y$ are independent.`],
-        [R`$X_1 + X_2$ yn erbyn $2X$`, R`$X_1 + X_2$ vs $2X$`, R`$\text{Var}(X_1 + X_2) = 2\text{Var}(X)$; $\text{Var}(2X) = 4\text{Var}(X)$.`, R`$\text{Var}(X_1 + X_2) = 2\text{Var}(X)$; $\text{Var}(2X) = 4\text{Var}(X)$.`],
-        [R`Gwyriad safonol`, R`Standard deviation`, R`$\sigma = \sqrt{\text{Var}(X)}$.`, R`$\sigma = \sqrt{\text{Var}(X)}$.`]
       ]
     },
     {
@@ -71,18 +59,6 @@
         { id: "q-fscrv-6", m: 3, q: [R`Mae gan $X$ ffdt $f(x) = \tfrac{1}{2}x$ ar gyfer $0 \le x \le 2$. Darganfyddwch $E(X)$ ac $E(3X + 1)$ (3 ff.y.).`, R`$X$ has pdf $f(x) = \tfrac{1}{2}x$ for $0 \le x \le 2$. Find $E(X)$ and $E(3X + 1)$ (3 s.f.).`], a: [["$E(X)$", 4 / 3], ["$E(3X + 1)$", 5]],
           h: [R`$E(3X + 1) = 3E(X) + 1$.`, R`$E(3X + 1) = 3E(X) + 1$.`],
           s: [[R`$E(X) = \displaystyle\int_0^2 \tfrac{1}{2}x^2\,dx = \tfrac{8}{6} = \tfrac{4}{3}$`, R`$E(3X + 1) = 3 \times \tfrac{4}{3} + 1 = 5$`], [R`$E(X) = \displaystyle\int_0^2 \tfrac{1}{2}x^2\,dx = \tfrac{8}{6} = \tfrac{4}{3}$`, R`$E(3X + 1) = 3 \times \tfrac{4}{3} + 1 = 5$`]] }
-      ],
-      c: [
-        [R`Ffwythiant dwysedd tebygolrwydd`, R`Probability density function`, R`$f(x) \ge 0$, cyfanswm arwynebedd $1$; tebygolrwydd = arwynebedd dan y gromlin.`, R`$f(x) \ge 0$, total area $1$; probability = area under the curve.`],
-        [R`Tebygolrwydd ystod`, R`Probability of a range`, R`$P(a < X < b) = \int_a^b f(x)\,dx$.`, R`$P(a < X < b) = \int_a^b f(x)\,dx$.`],
-        [R`Tebygolrwydd pwynt`, R`Probability of a point`, R`$P(X = a) = 0$ ar gyfer newidyn di-dor, felly mae $<$ a $\le$ yr un fath.`, R`$P(X = a) = 0$ for a continuous variable, so $<$ and $\le$ are the same.`],
-        [R`Ffwythiant dosraniad cronnus`, R`Cumulative distribution function`, R`$F(x) = P(X \le x)$; mae'n cynyddu o $0$ i $1$.`, R`$F(x) = P(X \le x)$; it increases from $0$ to $1$.`],
-        [R`O'r fdc i'r ffdt`, R`From cdf to pdf`, R`$f(x) = F'(x)$.`, R`$f(x) = F'(x)$.`],
-        [R`Canolrif`, R`Median`, R`Datrys $F(m) = 0.5$.`, R`Solve $F(m) = 0.5$.`],
-        [R`Chwartelau`, R`Quartiles`, R`$F(q_1) = 0.25$, $F(q_3) = 0.75$; amrediad rhyngchwartel $q_3 - q_1$.`, R`$F(q_1) = 0.25$, $F(q_3) = 0.75$; interquartile range $q_3 - q_1$.`],
-        [R`Modd`, R`Mode`, R`Gwerth $x$ lle mae $f(x)$ ar ei uchaf (gall fod ar ben yr amrediad).`, R`The value of $x$ where $f(x)$ is greatest (it can be at an end of the range).`],
-        [R`Disgwyliad di-dor`, R`Continuous expectation`, R`$E(X) = \int xf(x)\,dx$; $E(g(X)) = \int g(x)f(x)\,dx$.`, R`$E(X) = \int xf(x)\,dx$; $E(g(X)) = \int g(x)f(x)\,dx$.`],
-        [R`Amrywiant di-dor`, R`Continuous variance`, R`$\text{Var}(X) = \int x^2f(x)\,dx - [E(X)]^2$.`, R`$\text{Var}(X) = \int x^2f(x)\,dx - [E(X)]^2$.`]
       ]
     },
     {
@@ -112,18 +88,6 @@
         { id: "q-fspo-6", m: 3, q: [R`Mae gan amser esbonyddol $T$ gymedr $4$ munud. Darganfyddwch $\lambda$ a chanolrif $T$ (3 ff.y.).`, R`An exponential time $T$ has mean $4$ minutes. Find $\lambda$ and the median of $T$ (3 s.f.).`], a: [["$\\lambda$", 0.25], ["canolrif|median", 4 * Math.LN2]],
           h: [R`$E(T) = \dfrac{1}{\lambda}$; canolrif: $1 - e^{-\lambda m} = 0.5$.`, R`$E(T) = \dfrac{1}{\lambda}$; median: $1 - e^{-\lambda m} = 0.5$.`],
           s: [[R`$\lambda = \tfrac{1}{4} = 0.25$`, R`$e^{-0.25m} = 0.5 \Rightarrow m = 4\ln 2 = 2.77$`], [R`$\lambda = \tfrac{1}{4} = 0.25$`, R`$e^{-0.25m} = 0.5 \Rightarrow m = 4\ln 2 = 2.77$`]] }
-      ],
-      c: [
-        [R`Dosraniad Poisson`, R`Poisson distribution`, R`$P(X = r) = \dfrac{e^{-\lambda}\lambda^r}{r!}$ ar gyfer $r = 0, 1, 2, \ldots$`, R`$P(X = r) = \dfrac{e^{-\lambda}\lambda^r}{r!}$ for $r = 0, 1, 2, \ldots$`],
-        [R`Amodau Poisson`, R`Poisson conditions`, R`Digwyddiadau ar hap, yn annibynnol, fesul un, ar gyfradd gymedrig gyson.`, R`Events at random, independently, one at a time, at a constant mean rate.`],
-        [R`Cymedr ac amrywiant Poisson`, R`Poisson mean and variance`, R`$E(X) = \text{Var}(X) = \lambda$. Os yw cymedr sampl $\approx$ amrywiant, mae Poisson yn addas.`, R`$E(X) = \text{Var}(X) = \lambda$. If sample mean $\approx$ variance, Poisson is suitable.`],
-        [R`Swm Poisson`, R`Sum of Poissons`, R`$\text{Po}(\lambda) + \text{Po}(\mu) = \text{Po}(\lambda + \mu)$ (annibynnol).`, R`$\text{Po}(\lambda) + \text{Po}(\mu) = \text{Po}(\lambda + \mu)$ (independent).`],
-        [R`Graddio'r gyfradd`, R`Scaling the rate`, R`Os yw'r cyfwng $k$ gwaith yn hirach, mae $\lambda$ yn $k$ gwaith yn fwy.`, R`If the interval is $k$ times longer, $\lambda$ is $k$ times bigger.`],
-        [R`Brasamcan Poisson i'r binomial`, R`Poisson approximation to binomial`, R`$\text{B}(n, p) \approx \text{Po}(np)$ pan $n$ yn fawr a $p$ yn fach.`, R`$\text{B}(n, p) \approx \text{Po}(np)$ when $n$ is large and $p$ is small.`],
-        [R`Dosraniad esbonyddol`, R`Exponential distribution`, R`$f(t) = \lambda e^{-\lambda t}$ ar gyfer $t \ge 0$: yr amser rhwng digwyddiadau Poisson.`, R`$f(t) = \lambda e^{-\lambda t}$ for $t \ge 0$: the time between Poisson events.`],
-        [R`Fdc esbonyddol`, R`Exponential cdf`, R`$F(t) = 1 - e^{-\lambda t}$; $P(T > t) = e^{-\lambda t}$.`, R`$F(t) = 1 - e^{-\lambda t}$; $P(T > t) = e^{-\lambda t}$.`],
-        [R`Cymedr ac amrywiant esbonyddol`, R`Exponential mean and variance`, R`$E(T) = \dfrac{1}{\lambda}$, $\text{Var}(T) = \dfrac{1}{\lambda^2}$.`, R`$E(T) = \dfrac{1}{\lambda}$, $\text{Var}(T) = \dfrac{1}{\lambda^2}$.`],
-        [R`Canolrif esbonyddol`, R`Exponential median`, R`$m = \dfrac{\ln 2}{\lambda}$ (llai na'r cymedr).`, R`$m = \dfrac{\ln 2}{\lambda}$ (less than the mean).`]
       ]
     },
     {
@@ -155,18 +119,6 @@
           o: [["Spearman, gan ei fod yn mesur perthynas fonotonig", "Spearman, as it measures a monotonic relationship"], ["CCMP, gan ei fod yn fwy cywir", "PMCC, as it is more accurate"], ["CCMP, gan fod y data'n cynyddu", "PMCC, as the data increase"], ["Nid oes cyfernod addas", "No coefficient is suitable"]], k: 0,
           h: [R`Mae CCMP yn mesur perthynas **linol**.`, R`PMCC measures a **linear** relationship.`],
           s: [[R`Mae CCMP yn mesur cysylltiad llinol; mae Spearman yn mesur a yw'r rhestrau'n symud gyda'i gilydd (monotonig).`], [R`PMCC measures linear association; Spearman measures whether the ranks move together (monotonic).`]] }
-      ],
-      c: [
-        [R`CCMP`, R`PMCC`, R`$r = \dfrac{S_{xy}}{\sqrt{S_{xx}S_{yy}}}$: mesur o gydberthyniad **llinol**, $-1 \le r \le 1$.`, R`$r = \dfrac{S_{xy}}{\sqrt{S_{xx}S_{yy}}}$: a measure of **linear** correlation, $-1 \le r \le 1$.`],
-        [R`$S_{xy}$`, R`$S_{xy}$`, R`$\sum xy - \dfrac{\sum x \sum y}{n} = \sum(x - \bar{x})(y - \bar{y})$.`, R`$\sum xy - \dfrac{\sum x \sum y}{n} = \sum(x - \bar{x})(y - \bar{y})$.`],
-        [R`$S_{xx}$`, R`$S_{xx}$`, R`$\sum x^2 - \dfrac{(\sum x)^2}{n}$.`, R`$\sum x^2 - \dfrac{(\sum x)^2}{n}$.`],
-        [R`Rhagdybiaethau prawf CCMP`, R`PMCC test hypotheses`, R`$\text{H}_0$: $\rho = 0$; $\text{H}_1$: $\rho \ne 0$, $\rho > 0$ neu $\rho < 0$.`, R`$\text{H}_0$: $\rho = 0$; $\text{H}_1$: $\rho \ne 0$, $\rho > 0$ or $\rho < 0$.`],
-        [R`Rhagdybiaeth prawf CCMP`, R`PMCC test assumption`, R`Mae'r data o ddosraniad normal deunewidyn.`, R`The data come from a bivariate normal distribution.`],
-        [R`Cyfernod Spearman`, R`Spearman's coefficient`, R`$r_s = 1 - \dfrac{6\sum d^2}{n(n^2 - 1)}$, wedi'i gyfrifo o'r rhestrau.`, R`$r_s = 1 - \dfrac{6\sum d^2}{n(n^2 - 1)}$, calculated from the ranks.`],
-        [R`Pryd i ddefnyddio Spearman`, R`When to use Spearman`, R`Data wedi'u rhestru, perthynas fonotonig aflinol, neu ddata nad ydynt yn normal.`, R`Ranked data, a non-linear monotonic relationship, or data that aren't normal.`],
-        [R`Graddiant atchwel`, R`Regression gradient`, R`$b = \dfrac{S_{xy}}{S_{xx}}$.`, R`$b = \dfrac{S_{xy}}{S_{xx}}$.`],
-        [R`Rhyngdoriad atchwel`, R`Regression intercept`, R`$a = \bar{y} - b\bar{x}$: mae'r llinell yn mynd drwy $(\bar{x}, \bar{y})$.`, R`$a = \bar{y} - b\bar{x}$: the line passes through $(\bar{x}, \bar{y})$.`],
-        [R`Allosod`, R`Extrapolation`, R`Rhagfynegi y tu allan i ystod y data: annibynadwy.`, R`Predicting outside the range of the data: unreliable.`]
       ]
     },
     {
@@ -197,18 +149,6 @@
         { id: "q-fsch-6", m: 2, q: [R`Mewn prawf daioni ffit Poisson (paramedr yn hysbys) mae $6$ dosbarth, ond mae gan y ddau olaf amlderau disgwyliedig $3.1$ a $1.2$, felly maent yn cael eu cyfuno â'r dosbarth cyn hynny (disgwyliedig $6.0$). Faint o raddau rhyddid sydd?`, R`In a Poisson goodness-of-fit test (parameter known) there are $6$ classes, but the last two have expected frequencies $3.1$ and $1.2$, so they are combined with the class before (expected $6.0$). How many degrees of freedom are there?`], a: [["$\\nu$", 3]],
           h: [R`Ar ôl cyfuno, mae $4$ dosbarth.`, R`After combining, there are $4$ classes.`],
           s: [[R`$6.0 + 3.1 + 1.2 = 10.3$: mae tri dosbarth yn dod yn un, felly $4$ dosbarth`, R`$\nu = 4 - 1 = 3$`], [R`$6.0 + 3.1 + 1.2 = 10.3$: three classes become one, so $4$ classes`, R`$\nu = 4 - 1 = 3$`]] }
-      ],
-      c: [
-        [R`Ystadegyn chi-sgwâr`, R`Chi-squared statistic`, R`$X^2 = \sum \dfrac{(O - E)^2}{E}$.`, R`$X^2 = \sum \dfrac{(O - E)^2}{E}$.`],
-        [R`Fformiwla gyflym`, R`Quick formula`, R`$X^2 = \sum \dfrac{O^2}{E} - N$.`, R`$X^2 = \sum \dfrac{O^2}{E} - N$.`],
-        [R`Amlder disgwyliedig lleiaf`, R`Smallest expected frequency`, R`Rhaid i bob $E \ge 5$; cyfunwch ddosbarthiadau os oes angen.`, R`Every $E$ must be $\ge 5$; combine classes if needed.`],
-        [R`Graddau rhyddid daioni ffit`, R`Goodness-of-fit degrees of freedom`, R`$\nu = k - 1$ (paramedrau'n hysbys), $k$ = dosbarthiadau ar ôl cyfuno.`, R`$\nu = k - 1$ (parameters known), $k$ = classes after combining.`],
-        [R`Graddau rhyddid tabl`, R`Contingency degrees of freedom`, R`$\nu = (r - 1)(c - 1)$.`, R`$\nu = (r - 1)(c - 1)$.`],
-        [R`Amlder disgwyliedig tabl`, R`Contingency expected frequency`, R`$E = \dfrac{\text{cyfanswm rhes} \times \text{cyfanswm colofn}}{\text{cyfanswm mawr}}$.`, R`$E = \dfrac{\text{row total} \times \text{column total}}{\text{grand total}}$.`],
-        [R`Rhagdybiaeth nwl daioni ffit`, R`Goodness-of-fit null hypothesis`, R`$\text{H}_0$: mae'r data'n dilyn y dosraniad a nodwyd.`, R`$\text{H}_0$: the data follow the stated distribution.`],
-        [R`Rhagdybiaeth nwl tabl`, R`Contingency null hypothesis`, R`$\text{H}_0$: mae'r ddau newidyn yn annibynnol (dim cysylltiad).`, R`$\text{H}_0$: the two variables are independent (no association).`],
-        [R`Gwrthod $\text{H}_0$`, R`Rejecting $\text{H}_0$`, R`Os yw $X^2 >$ gwerth critigol: prawf cynffon uchaf.`, R`If $X^2 >$ the critical value: an upper-tail test.`],
-        [R`Cyfraniadau mawr`, R`Large contributions`, R`Mae'r celloedd â'r $\dfrac{(O - E)^2}{E}$ mwyaf yn dangos ble mae'r data'n gwyro fwyaf.`, R`The cells with the largest $\dfrac{(O - E)^2}{E}$ show where the data deviate most.`]
       ]
     }
   ]

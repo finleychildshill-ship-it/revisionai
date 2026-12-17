@@ -21,18 +21,6 @@
       { m: 2, q: [R`Mae Euler wedi sylwi bod $n^2 + n + 41$ yn gysefin ar gyfer $n = 0, 1, 2, \ldots$ Beth yw'r gwerth positif lleiaf o $n$ sy'n wrthenghraifft?`, R`Euler noticed that $n^2 + n + 41$ is prime for $n = 0, 1, 2, \ldots$ What is the smallest positive value of $n$ that is a counter-example?`], a: [["$n =$", 40, 0.01]],
         h: [R`Rhowch gynnig ar $n = 40$: ffactoriwch y canlyniad.`, R`Try $n = 40$: factorise the result.`], s: [R`$40^2 + 40 + 41 = 40(40 + 1) + 41 = 41 \times 41 = 1681$`, [R`Nid yw $1681 = 41^2$ yn gysefin. (Mae pob $n$ llai yn rhoi rhif cysefin.)`, R`$1681 = 41^2$ is not prime. (Every smaller $n$ gives a prime.)`]] }
     ],
-    c: [
-      ["Prawf drwy ddidyniad", "Proof by deduction", "Dechrau o ffeithiau neu ddiffiniadau hysbys a defnyddio camau rhesymegol i gyrraedd y casgliad.", "Start from known facts or definitions and use logical steps to reach the conclusion."],
-      ["Prawf drwy ddihysbyddu", "Proof by exhaustion", "Rhannu'r sefyllfa'n achosion sy'n cwmpasu pob posibilrwydd, a phrofi pob achos.", "Split the situation into cases that cover every possibility, and prove each case."],
-      ["Gwrthbrofi drwy wrthenghraifft", "Disproof by counter-example", "Un enghraifft lle mae'r gosodiad yn anwir yn ddigon i ddangos nad yw'n wir bob amser.", "One example where the statement is false is enough to show it is not always true."],
-      ["Ffurf gyffredinol eilrif ac odrif", "General form of even and odd numbers", R`Eilrif: $2n$. Odrif: $2n + 1$, lle $n$ yn gyfanrif.`, R`Even: $2n$. Odd: $2n + 1$, where $n$ is an integer.`],
-      ["Cyfanrifau olynol", "Consecutive integers", R`$n$, $n + 1$, $n + 2$, ...`, R`$n$, $n + 1$, $n + 2$, ...`],
-      ["Rhif cymarebol", "Rational number", R`Rhif y gellir ei ysgrifennu fel $\dfrac{a}{b}$, lle $a$ a $b$ yn gyfanrifau a $b \neq 0$.`, R`A number that can be written as $\dfrac{a}{b}$, where $a$ and $b$ are integers and $b \neq 0$.`],
-      [R`Y symbol $\Rightarrow$`, R`The symbol $\Rightarrow$`, R`"Yn arwain at": os yw'r cyntaf yn wir, mae'r ail yn wir.`, R`"Implies": if the first is true, the second is true.`],
-      [R`Y symbol $\Leftrightarrow$`, R`The symbol $\Leftrightarrow$`, R`"Os a dim ond os": mae'r ddau'n arwain at ei gilydd.`, R`"If and only if": each implies the other.`],
-      ["Sgwâr odrif", "Square of an odd number", R`$(2n + 1)^2 = 4n^2 + 4n + 1 = 2(2n^2 + 2n) + 1$, felly mae'n odrif.`, R`$(2n + 1)^2 = 4n^2 + 4n + 1 = 2(2n^2 + 2n) + 1$, so it is odd.`],
-      ["Gwirio rhai enghreifftiau", "Checking a few examples", "Nid yw'n brawf: mae'n dangos patrwm, ond gall gwrthenghraifft fod yn rhywle arall.", "It isn't a proof: it shows a pattern, but a counter-example could be somewhere else."]
-    ],
     d: [
       { d: 1, m: 1, q: [R`Mae'r tabl yn dangos $n^3 - n$ ar gyfer $n = 2$ i $6$. Beth yw'r cyfanrif mwyaf sy'n rhannu pob gwerth yn y tabl?`, R`The table shows $n^3 - n$ for $n = 2$ to $6$. What is the largest integer that divides every value in the table?`],
         tbl: { h: [R`$n$`, "2", "3", "4", "5", "6"], r: [[R`$n^3 - n$`, "6", "24", "60", "120", "210"]] }, a: [["", 6, 0.01]],
@@ -61,18 +49,6 @@
       { m: 3, q: [R`Ysgrifennwch $\dfrac{2 + \sqrt{3}}{2 - \sqrt{3}}$ yn y ffurf $a + b\sqrt{3}$.`, R`Write $\dfrac{2 + \sqrt{3}}{2 - \sqrt{3}}$ in the form $a + b\sqrt{3}$.`], a: [["$a =$", 7, 0.01], ["$b =$", 4, 0.01]],
         h: [R`Lluoswch y top a'r gwaelod â $2 + \sqrt{3}$.`, R`Multiply top and bottom by $2 + \sqrt{3}$.`], s: [R`Enwadur / denominator: $(2 - \sqrt{3})(2 + \sqrt{3}) = 4 - 3 = 1$`, R`Rhifiadur / numerator: $(2 + \sqrt{3})^2 = 4 + 4\sqrt{3} + 3 = 7 + 4\sqrt{3}$`] }
     ],
-    c: [
-      ["Lluosi pwerau", "Multiplying powers", R`$a^m \times a^n = a^{m + n}$`, R`$a^m \times a^n = a^{m + n}$`],
-      ["Rhannu pwerau", "Dividing powers", R`$a^m \div a^n = a^{m - n}$`, R`$a^m \div a^n = a^{m - n}$`],
-      ["Pŵer o bŵer", "Power of a power", R`$(a^m)^n = a^{mn}$`, R`$(a^m)^n = a^{mn}$`],
-      ["Indecs sero", "Zero index", R`$a^0 = 1$ (ar gyfer $a \neq 0$)`, R`$a^0 = 1$ (for $a \neq 0$)`],
-      ["Indecs negatif", "Negative index", R`$a^{-n} = \dfrac{1}{a^n}$`, R`$a^{-n} = \dfrac{1}{a^n}$`],
-      ["Indecs ffracsiynol", "Fractional index", R`$a^{\frac{1}{n}} = \sqrt[n]{a}$ ac $a^{\frac{m}{n}} = \left(\sqrt[n]{a}\right)^m$`, R`$a^{\frac{1}{n}} = \sqrt[n]{a}$ and $a^{\frac{m}{n}} = \left(\sqrt[n]{a}\right)^m$`],
-      ["Lluosi swrdiau", "Multiplying surds", R`$\sqrt{ab} = \sqrt{a}\sqrt{b}$, e.e. $\sqrt{12} = 2\sqrt{3}$`, R`$\sqrt{ab} = \sqrt{a}\sqrt{b}$, e.g. $\sqrt{12} = 2\sqrt{3}$`],
-      ["Rhesymoli $\\dfrac{1}{\\sqrt{a}}$", "Rationalising $\\dfrac{1}{\\sqrt{a}}$", R`Lluosi top a gwaelod â $\sqrt{a}$: $\dfrac{\sqrt{a}}{a}$`, R`Multiply top and bottom by $\sqrt{a}$: $\dfrac{\sqrt{a}}{a}$`],
-      ["Rhesymoli $\\dfrac{1}{a + \\sqrt{b}}$", "Rationalising $\\dfrac{1}{a + \\sqrt{b}}$", R`Lluosi top a gwaelod â'r cyfiau $a - \sqrt{b}$, gan fod $(a + \sqrt{b})(a - \sqrt{b}) = a^2 - b$.`, R`Multiply top and bottom by the conjugate $a - \sqrt{b}$, since $(a + \sqrt{b})(a - \sqrt{b}) = a^2 - b$.`],
-      ["Adio swrdiau", "Adding surds", R`Dim ond swrdiau tebyg: $3\sqrt{2} + 5\sqrt{2} = 8\sqrt{2}$. Nid yw $\sqrt{2} + \sqrt{3}$ yn symleiddio.`, R`Only like surds: $3\sqrt{2} + 5\sqrt{2} = 8\sqrt{2}$. $\sqrt{2} + \sqrt{3}$ doesn't simplify.`]
-    ],
     d: [
       { d: 1, m: 2, q: [R`Mae gan driongl ongl sgwâr ochrau byr $\sqrt{2}$ cm a $\sqrt{7}$ cm. Darganfyddwch hyd yr hypotenws.`, R`A right-angled triangle has shorter sides $\sqrt{2}$ cm and $\sqrt{7}$ cm. Find the length of the hypotenuse.`],
         g: { x: [-0.4, 3.6], y: [-0.5, 2.2], equal: 1, axes: 0, polys: [[[[0, 0], [2.65, 0], [0, 1.41]], 0, 0.15]], lines: [[0, 0.2, 0.2, 0.2, 9], [0.2, 0.2, 0.2, 0, 9]], txt: [[1.32, -0.3, "√7 cm", 9], [-0.15, 0.7, "√2 cm", 9, "end"], [1.6, 1.0, "?", 1]], fixed: 1 },
@@ -96,18 +72,6 @@
     q: [
       { m: 3, q: [R`Mae gan yr hafaliad $x^2 + kx + 9 = 0$ wreiddiau hafal, ac mae $k > 0$. Darganfyddwch $k$.`, R`The equation $x^2 + kx + 9 = 0$ has equal roots, and $k > 0$. Find $k$.`], a: [["$k =$", 6, 0.01]],
         h: [R`Gwreiddiau hafal: $b^2 - 4ac = 0$.`, R`Equal roots: $b^2 - 4ac = 0$.`], s: [R`$k^2 - 4(1)(9) = 0 \Rightarrow k^2 = 36$`, R`$k > 0 \Rightarrow k = 6$`] }
-    ],
-    c: [
-      ["Fformiwla'r cwadratig", "Quadratic formula", R`$x = \dfrac{-b \pm \sqrt{b^2 - 4ac}}{2a}$ ar gyfer $ax^2 + bx + c = 0$`, R`$x = \dfrac{-b \pm \sqrt{b^2 - 4ac}}{2a}$ for $ax^2 + bx + c = 0$`],
-      ["Y gwahanolyn", "The discriminant", R`$b^2 - 4ac$`, R`$b^2 - 4ac$`],
-      [R`$b^2 - 4ac > 0$`, R`$b^2 - 4ac > 0$`, "Dau wreiddyn real gwahanol (mae'r gromlin yn croesi'r echelin $x$ ddwywaith).", "Two distinct real roots (the curve crosses the $x$-axis twice)."],
-      [R`$b^2 - 4ac = 0$`, R`$b^2 - 4ac = 0$`, "Un gwreiddyn real dwbl (mae'r gromlin yn cyffwrdd â'r echelin $x$).", "One repeated real root (the curve touches the $x$-axis)."],
-      [R`$b^2 - 4ac < 0$`, R`$b^2 - 4ac < 0$`, "Dim gwreiddiau real (nid yw'r gromlin yn cwrdd â'r echelin $x$).", "No real roots (the curve doesn't meet the $x$-axis)."],
-      ["Cwblhau'r sgwâr", "Completing the square", R`$x^2 + bx = \left(x + \dfrac{b}{2}\right)^2 - \left(\dfrac{b}{2}\right)^2$`, R`$x^2 + bx = \left(x + \dfrac{b}{2}\right)^2 - \left(\dfrac{b}{2}\right)^2$`],
-      ["Fertig o'r ffurf sgwâr gyflawn", "Vertex from completed-square form", R`Mae gan $y = (x - p)^2 + q$ isafbwynt yn $(p, q)$.`, R`$y = (x - p)^2 + q$ has a minimum point at $(p, q)$.`],
-      ["Siâp $y = ax^2 + bx + c$", "Shape of $y = ax^2 + bx + c$", R`$a > 0$: siâp U (isafbwynt). $a < 0$: siâp ∩ (uchafbwynt).`, R`$a > 0$: U-shape (minimum). $a < 0$: ∩-shape (maximum).`],
-      ["Croestoriad $y$ cwadratig", "$y$-intercept of a quadratic", R`$(0, c)$: rhowch $x = 0$.`, R`$(0, c)$: put $x = 0$.`],
-      ["Gwreiddiau o'r ffurf ffactoriedig", "Roots from factorised form", R`Mae gan $(x - p)(x - q) = 0$ wreiddiau $x = p$ ac $x = q$.`, R`$(x - p)(x - q) = 0$ has roots $x = p$ and $x = q$.`]
     ],
     d: [
       { d: 1, m: 2, q: [R`Mae'r graff yn dangos $y = x^2 - 4x + 3$. Darllenwch wreiddiau $x^2 - 4x + 3 = 0$.`, R`The graph shows $y = x^2 - 4x + 3$. Read off the roots of $x^2 - 4x + 3 = 0$.`],
@@ -137,18 +101,6 @@
       { m: 4, q: [R`Datryswch $y = x + 1$ ac $x^2 + y^2 = 13$. Rhowch y ddau werth $x$.`, R`Solve $y = x + 1$ and $x^2 + y^2 = 13$. Give both values of $x$.`], a: [["$x =$", 2, 0.01], ["$x =$", -3, 0.01]], u: 1,
         h: [R`Amnewidiwch $y = x + 1$ i'r ail hafaliad.`, R`Substitute $y = x + 1$ into the second equation.`], s: [R`$x^2 + (x + 1)^2 = 13 \Rightarrow 2x^2 + 2x - 12 = 0$`, R`$x^2 + x - 6 = 0 \Rightarrow (x + 3)(x - 2) = 0$`, R`$x = 2, y = 3$ neu / or $x = -3, y = -2$`] }
     ],
-    c: [
-      ["Dull dileu", "Elimination method", "Lluosi'r hafaliadau fel bod gan un newidyn yr un cyfernod, yna adio neu dynnu i'w ddileu.", "Multiply the equations so one variable has the same coefficient, then add or subtract to remove it."],
-      ["Dull amnewid", "Substitution method", "Gwneud un newidyn yn destun un hafaliad a'i roi yn y llall.", "Make one variable the subject of one equation and put it into the other."],
-      ["Llinol a chwadratig", "Linear and quadratic", "Amnewid yr hafaliad llinol i'r un cwadratig; gall fod 0, 1 neu 2 ddatrysiad.", "Substitute the linear equation into the quadratic; there may be 0, 1 or 2 solutions."],
-      ["Ystyr graffigol datrysiad", "Graphical meaning of a solution", "Y pwyntiau croestorri rhwng y ddwy linell neu gromlin.", "The points where the two lines or curves intersect."],
-      ["Llinell yn dangiad i gromlin", "Line tangent to a curve", R`Ar ôl amnewid, mae gan y cwadratig wahanolyn $b^2 - 4ac = 0$.`, R`After substituting, the quadratic has discriminant $b^2 - 4ac = 0$.`],
-      ["Anhafaledd cwadratig", "Quadratic inequality", "Ffactorio, braslunio'r gromlin, a darllen ble mae uwchben neu o dan yr echelin $x$.", "Factorise, sketch the curve, and read off where it is above or below the $x$-axis."],
-      [R`$(x - a)(x - b) < 0$ gydag $a < b$`, R`$(x - a)(x - b) < 0$ with $a < b$`, R`$a < x < b$ (rhwng y gwreiddiau)`, R`$a < x < b$ (between the roots)`],
-      [R`$(x - a)(x - b) > 0$ gydag $a < b$`, R`$(x - a)(x - b) > 0$ with $a < b$`, R`$x < a$ neu $x > b$ (y tu allan i'r gwreiddiau)`, R`$x < a$ or $x > b$ (outside the roots)`],
-      ["Lluosi anhafaledd â rhif negatif", "Multiplying an inequality by a negative", "Mae'r arwydd yn troi: $-2x < 6 \\Rightarrow x > -3$.", "The sign reverses: $-2x < 6 \\Rightarrow x > -3$."],
-      ["Llinell doredig neu solet", "Dashed or solid line", R`Llinell doredig ar gyfer $<$ neu $>$; llinell solet ar gyfer $\le$ neu $\ge$.`, R`Dashed line for $<$ or $>$; solid line for $\le$ or $\ge$.`]
-    ],
     d: [
       { d: 1, m: 1, q: [R`Mae'r graff yn dangos $y = 2x - 1$ ac $y = 5 - x$. Defnyddiwch y graff i ddatrys yr hafaliadau cydamserol.`, R`The graph shows $y = 2x - 1$ and $y = 5 - x$. Use the graph to solve the simultaneous equations.`],
         g: GR({ x: [-1, 5], y: [-3, 7], xt: 1, yt: 1, fns: [{ f: (x) => 2 * x - 1, c: 0 }, { f: (x) => 5 - x, c: 1 }], pts: [[2, 3, "", 9]], txt: [[3.6, 6.6, "y = 2x − 1", 0], [0.2, 5.6, "y = 5 − x", 1, "start"]] }),
@@ -177,18 +129,6 @@
       { m: 4, q: [R`Ffactoriwch $x^3 - 7x + 6$ yn llawn a rhowch y tri gwreiddyn.`, R`Factorise $x^3 - 7x + 6$ fully and give the three roots.`], a: [["$x =$", 1, 0.01], ["$x =$", 2, 0.01], ["$x =$", -3, 0.01]], u: 1,
         h: [R`Rhowch gynnig ar $x = 1$: $1 - 7 + 6 = 0$.`, R`Try $x = 1$: $1 - 7 + 6 = 0$.`], s: [R`$x^3 - 7x + 6 = (x - 1)(x^2 + x - 6)$`, R`$= (x - 1)(x - 2)(x + 3)$`, R`$x = 1, 2, -3$`] }
     ],
-    c: [
-      ["Theorem y ffactor", "Factor theorem", R`Os yw $f(a) = 0$, yna mae $(x - a)$ yn ffactor o $f(x)$ (ac i'r gwrthwyneb).`, R`If $f(a) = 0$, then $(x - a)$ is a factor of $f(x)$ (and vice versa).`],
-      [R`Ffactor $(ax - b)$`, R`Factor $(ax - b)$`, R`Mae $(ax - b)$ yn ffactor os yw $f\left(\dfrac{b}{a}\right) = 0$.`, R`$(ax - b)$ is a factor if $f\left(\dfrac{b}{a}\right) = 0$.`],
-      ["Dod o hyd i ffactor cyntaf", "Finding a first factor", R`Rhowch gynnig ar ffactorau'r term cyson ($\pm 1, \pm 2, \ldots$).`, R`Try factors of the constant term ($\pm 1, \pm 2, \ldots$).`],
-      ["Rhannu polynomial", "Dividing a polynomial", "Ar ôl dod o hyd i un ffactor, rhannu (neu gymharu cyfernodau) i gael y cwadratig sy'n weddill.", "After finding one factor, divide (or compare coefficients) to get the remaining quadratic."],
-      ["Gradd polynomial", "Degree of a polynomial", R`Y pŵer uchaf o $x$. Ciwbig: gradd $3$.`, R`The highest power of $x$. Cubic: degree $3$.`],
-      ["Siâp ciwbig positif", "Shape of a positive cubic", R`$a > 0$: o'r gwaelod chwith i'r top dde. $a < 0$: o'r top chwith i'r gwaelod dde.`, R`$a > 0$: bottom-left to top-right. $a < 0$: top-left to bottom-right.`],
-      ["Gwreiddyn dwbl ar graff", "Repeated root on a graph", R`Mae $(x - a)^2$ yn golygu bod y gromlin yn cyffwrdd â'r echelin $x$ ar $x = a$ heb ei chroesi.`, R`$(x - a)^2$ means the curve touches the $x$-axis at $x = a$ without crossing it.`],
-      ["Croestoriad $y$ ciwbig", "$y$-intercept of a cubic", R`Y term cyson: rhowch $x = 0$.`, R`The constant term: put $x = 0$.`],
-      ["Braslunio ciwbig", "Sketching a cubic", "Gwreiddiau ar yr echelin $x$, croestoriad $y$, a'r siâp o arwydd y term $x^3$.", "Roots on the $x$-axis, the $y$-intercept, and the shape from the sign of the $x^3$ term."],
-      ["Uchafswm nifer y gwreiddiau", "Maximum number of roots", R`Mae gan bolynomial gradd $n$ hyd at $n$ gwreiddyn real.`, R`A polynomial of degree $n$ has at most $n$ real roots.`]
-    ],
     d: [
       { d: 1, m: 2, q: [R`Mae'r graff yn dangos ciwbig. Ysgrifennwch ei dri gwreiddyn.`, R`The graph shows a cubic. Write down its three roots.`], g: GR({ x: [-3, 4], y: [-12, 14], xt: 1, yt: 4, fns: [{ f: cubic(-2, 1, 3), from: -2.6, to: 3.8 }], pts: [[-2, 0, "", 1], [1, 0, "", 1], [3, 0, "", 1]] }),
         a: [["$x =$", -2, 0.01], ["$x =$", 1, 0.01], ["$x =$", 3, 0.01]], u: 1, h: [R`Ble mae'n croesi'r echelin $x$?`, R`Where does it cross the $x$-axis?`], s: [R`$y = (x + 2)(x - 1)(x - 3)$: $x = -2, 1, 3$`] },
@@ -213,18 +153,6 @@
         o: [[R`$y = f(x - 3)$`, R`$y = f(x - 3)$`], [R`$y = f(x + 3)$`, R`$y = f(x + 3)$`], [R`$y = f(x) + 3$`, R`$y = f(x) + 3$`], [R`$y = 3f(x)$`, R`$y = 3f(x)$`]], k: 0, h: [R`Symud i'r dde $3$: amnewidiwch $x - 3$ am $x$.`, R`Move right $3$: replace $x$ by $x - 3$.`], s: [[R`$y = f(x - 3)$ (y tu mewn i'r ffwythiant: i'r cyfeiriad dirgroes).`], [R`$y = f(x - 3)$ (inside the function: the opposite way to what you might expect).`]] },
       { m: 2, q: [R`Ysgrifennwch gyfesurynnau isafbwynt $y = (x - 2)^2 + 5$.`, R`Write down the coordinates of the minimum point of $y = (x - 2)^2 + 5$.`], a: [["$x$", 2, 0.01], ["$y$", 5, 0.01]], h: [R`Mae $y = x^2$ wedi'i drawsfudo.`, R`$y = x^2$ has been translated.`], s: [R`Trawsfudiad / translation $\begin{pmatrix} 2 \\ 5 \end{pmatrix}$: $(0, 0) \to (2, 5)$`] },
       { m: 2, q: [R`Mae'r pwynt $(4, -2)$ ar $y = f(x)$. Ble mae'n mynd ar $y = 3f(x)$?`, R`The point $(4, -2)$ is on $y = f(x)$. Where does it go on $y = 3f(x)$?`], a: [["$x$", 4, 0.01], ["$y$", -6, 0.01]], h: [R`Estyniad fertigol: lluoswch $y$ â $3$.`, R`Vertical stretch: multiply $y$ by $3$.`], s: [R`$(4, -2) \to (4, -6)$`] }
-    ],
-    c: [
-      [R`$y = f(x) + a$`, R`$y = f(x) + a$`, R`Trawsfudiad $\begin{pmatrix} 0 \\ a \end{pmatrix}$: i fyny $a$.`, R`Translation $\begin{pmatrix} 0 \\ a \end{pmatrix}$: up $a$.`],
-      [R`$y = f(x + a)$`, R`$y = f(x + a)$`, R`Trawsfudiad $\begin{pmatrix} -a \\ 0 \end{pmatrix}$: i'r chwith $a$.`, R`Translation $\begin{pmatrix} -a \\ 0 \end{pmatrix}$: left $a$.`],
-      [R`$y = af(x)$`, R`$y = af(x)$`, R`Estyniad fertigol, ffactor $a$ (mae $y$ yn cael ei luosi ag $a$).`, R`Vertical stretch, scale factor $a$ ($y$ is multiplied by $a$).`],
-      [R`$y = f(ax)$`, R`$y = f(ax)$`, R`Estyniad llorweddol, ffactor $\dfrac{1}{a}$ (mae $x$ yn cael ei rannu ag $a$).`, R`Horizontal stretch, scale factor $\dfrac{1}{a}$ ($x$ is divided by $a$).`],
-      [R`$y = -f(x)$`, R`$y = -f(x)$`, R`Adlewyrchiad yn yr echelin $x$.`, R`Reflection in the $x$-axis.`],
-      [R`$y = f(-x)$`, R`$y = f(-x)$`, R`Adlewyrchiad yn yr echelin $y$.`, R`Reflection in the $y$-axis.`],
-      [R`Graff $y = \dfrac{k}{x}$`, R`Graph of $y = \dfrac{k}{x}$`, R`Asymptotau: yr echelinau $x = 0$ ac $y = 0$. Dwy gangen.`, R`Asymptotes: the axes $x = 0$ and $y = 0$. Two branches.`],
-      ["Asymptot", "Asymptote", "Llinell mae cromlin yn agosáu ati heb ei chyrraedd.", "A line a curve gets closer and closer to without reaching."],
-      [R`Datrys $f(x) = g(x)$ yn graffigol`, R`Solving $f(x) = g(x)$ graphically`, R`Gwerthoedd $x$ y pwyntiau lle mae $y = f(x)$ ac $y = g(x)$ yn croestorri.`, R`The $x$-values of the points where $y = f(x)$ and $y = g(x)$ intersect.`],
-      ["Effaith ar bwynt $(p, q)$", "Effect on a point $(p, q)$", R`$f(x) + a$: $(p, q + a)$. $f(x + a)$: $(p - a, q)$. $af(x)$: $(p, aq)$. $f(ax)$: $\left(\dfrac{p}{a}, q\right)$.`, R`$f(x) + a$: $(p, q + a)$. $f(x + a)$: $(p - a, q)$. $af(x)$: $(p, aq)$. $f(ax)$: $\left(\dfrac{p}{a}, q\right)$.`]
     ],
     d: [
       mc(1, 1, [R`Mae'r graff yn dangos $y = x^2$ (glas) a chromlin arall (coch). Beth yw hafaliad y gromlin goch?`, R`The graph shows $y = x^2$ (blue) and another curve (red). What is the equation of the red curve?`],
@@ -251,18 +179,6 @@
       { m: 1, q: [R`Beth yw graddiant llinell sy'n berpendicwlar i $y = 2x + 1$?`, R`What is the gradient of a line perpendicular to $y = 2x + 1$?`], a: [["$m =$", -0.5, 0.005]], h: [R`$m_1 m_2 = -1$`, R`$m_1 m_2 = -1$`], s: [R`$m = -\dfrac{1}{2}$`] },
       { m: 3, q: [R`Darganfyddwch ganol a radiws y cylch $x^2 + y^2 - 6x + 4y - 12 = 0$.`, R`Find the centre and radius of the circle $x^2 + y^2 - 6x + 4y - 12 = 0$.`], a: [["$a$ (canol / centre)", 3, 0.01], ["$b$ (canol / centre)", -2, 0.01], ["$r$", 5, 0.01]],
         h: [R`Cwblhewch y sgwâr ar gyfer $x$ ac $y$.`, R`Complete the square for $x$ and $y$.`], s: [R`$(x - 3)^2 - 9 + (y + 2)^2 - 4 - 12 = 0$`, R`$(x - 3)^2 + (y + 2)^2 = 25$: canol / centre $(3, -2)$, $r = 5$`] }
-    ],
-    c: [
-      ["Graddiant", "Gradient", R`$m = \dfrac{y_2 - y_1}{x_2 - x_1}$`, R`$m = \dfrac{y_2 - y_1}{x_2 - x_1}$`],
-      ["Hafaliad llinell syth", "Equation of a straight line", R`$y - y_1 = m(x - x_1)$, neu $y = mx + c$`, R`$y - y_1 = m(x - x_1)$, or $y = mx + c$`],
-      ["Llinellau paralel", "Parallel lines", "Yr un graddiant.", "The same gradient."],
-      ["Llinellau perpendicwlar", "Perpendicular lines", R`$m_1 m_2 = -1$`, R`$m_1 m_2 = -1$`],
-      ["Canolbwynt", "Midpoint", R`$\left(\dfrac{x_1 + x_2}{2}, \dfrac{y_1 + y_2}{2}\right)$`, R`$\left(\dfrac{x_1 + x_2}{2}, \dfrac{y_1 + y_2}{2}\right)$`],
-      ["Pellter rhwng dau bwynt", "Distance between two points", R`$\sqrt{(x_2 - x_1)^2 + (y_2 - y_1)^2}$`, R`$\sqrt{(x_2 - x_1)^2 + (y_2 - y_1)^2}$`],
-      ["Hafaliad cylch", "Equation of a circle", R`$(x - a)^2 + (y - b)^2 = r^2$: canol $(a, b)$, radiws $r$.`, R`$(x - a)^2 + (y - b)^2 = r^2$: centre $(a, b)$, radius $r$.`],
-      ["Tangiad i gylch", "Tangent to a circle", "Mae'n berpendicwlar i'r radiws yn y pwynt cyffwrdd.", "It is perpendicular to the radius at the point of contact."],
-      ["Ongl mewn hanner cylch", "Angle in a semicircle", R`Mae'n $90°$.`, R`It is $90°$.`],
-      ["Hanerydd perpendicwlar cord", "Perpendicular bisector of a chord", "Mae'n mynd drwy ganol y cylch.", "It passes through the centre of the circle."]
     ],
     d: [
       { d: 1, m: 2, q: [R`Mae'r graff yn dangos llinell syth. Darganfyddwch ei hafaliad yn y ffurf $y = mx + c$.`, R`The graph shows a straight line. Find its equation in the form $y = mx + c$.`], g: GR({ x: [-1, 4], y: [-3, 7], xt: 1, yt: 1, fns: [{ f: (x) => 2 * x - 1 }], pts: [[0, -1, "(0, −1)", 1], [2, 3, "(2, 3)", 1]] }),
@@ -292,18 +208,6 @@
       { m: 1, q: [R`Cyfrifwch $\binom{7}{3}$.`, R`Calculate $\binom{7}{3}$.`], a: [["", 35, 0.01]], h: [R`$\binom{n}{r} = \dfrac{n!}{r!(n - r)!}$`, R`$\binom{n}{r} = \dfrac{n!}{r!(n - r)!}$`], s: [R`$\dfrac{7 \times 6 \times 5}{3 \times 2 \times 1} = 35$`] },
       { m: 3, q: [R`Darganfyddwch gyfernod $x^3$ yn ehangiad $(2 - x)^6$.`, R`Find the coefficient of $x^3$ in the expansion of $(2 - x)^6$.`], a: [["", -160, 0.01]], h: [R`Term $= \binom{6}{3} 2^3 (-x)^3$`, R`Term $= \binom{6}{3} 2^3 (-x)^3$`], s: [R`$20 \times 8 \times (-1) = -160$`] }
     ],
-    c: [
-      ["Ehangiad binomial", "Binomial expansion", R`$(a + b)^n = a^n + \binom{n}{1}a^{n-1}b + \binom{n}{2}a^{n-2}b^2 + \cdots + b^n$`, R`$(a + b)^n = a^n + \binom{n}{1}a^{n-1}b + \binom{n}{2}a^{n-2}b^2 + \cdots + b^n$`],
-      [R`$\binom{n}{r}$`, R`$\binom{n}{r}$`, R`$\dfrac{n!}{r!(n - r)!}$`, R`$\dfrac{n!}{r!(n - r)!}$`],
-      [R`$n!$`, R`$n!$`, R`$n \times (n - 1) \times \cdots \times 2 \times 1$, a $0! = 1$`, R`$n \times (n - 1) \times \cdots \times 2 \times 1$, and $0! = 1$`],
-      ["Triongl Pascal", "Pascal's triangle", "Mae pob rhif yn swm y ddau uwch ei ben. Rhes $n$ yn rhoi cyfernodau $(a + b)^n$.", "Each number is the sum of the two above it. Row $n$ gives the coefficients of $(a + b)^n$."],
-      ["Term cyffredinol", "General term", R`$\binom{n}{r}a^{n-r}b^r$`, R`$\binom{n}{r}a^{n-r}b^r$`],
-      ["Nifer y termau", "Number of terms", R`Mae gan $(a + b)^n$ $n + 1$ term.`, R`$(a + b)^n$ has $n + 1$ terms.`],
-      ["Cymesuredd", "Symmetry", R`$\binom{n}{r} = \binom{n}{n - r}$`, R`$\binom{n}{r} = \binom{n}{n - r}$`],
-      [R`Ehangu $(1 + x)^n$`, R`Expanding $(1 + x)^n$`, R`$1 + nx + \dfrac{n(n - 1)}{2}x^2 + \cdots$`, R`$1 + nx + \dfrac{n(n - 1)}{2}x^2 + \cdots$`],
-      ["Termau negatif", "Negative terms", R`Yn $(a - b)^n$, mae'r arwyddion yn newid: $+, -, +, -, \ldots$`, R`In $(a - b)^n$, the signs alternate: $+, -, +, -, \ldots$`],
-      ["Brasamcan", "Approximation", R`E.e. $1.02^5 = (1 + 0.02)^5 \approx 1 + 5(0.02) + 10(0.02)^2$`, R`E.g. $1.02^5 = (1 + 0.02)^5 \approx 1 + 5(0.02) + 10(0.02)^2$`]
-    ],
     d: [
       { d: 1, m: 1, q: [R`Mae'r tabl yn dangos rhesi $0$ i $5$ triongl Pascal. Beth yw cyfernod $x^3$ yn $(1 + x)^5$?`, R`The table shows rows $0$ to $5$ of Pascal's triangle. What is the coefficient of $x^3$ in $(1 + x)^5$?`], tbl: pascal, a: [["", 10, 0.01]],
         h: [R`Rhes $5$, y pedwerydd rhif (gan ddechrau o $r = 0$).`, R`Row $5$, the fourth number (starting from $r = 0$).`], s: [R`$\binom{5}{3} = 10$`] },
@@ -327,18 +231,6 @@
         h: [R`Rheol cosin.`, R`Cosine rule.`], s: [R`$c^2 = 49 + 64 - 2(7)(8)\cos 60° = 57$`, R`$c = \sqrt{57} = 7.55$ cm`] },
       { m: 3, q: [R`Datryswch $\sin x = 0.5$ ar gyfer $0° \le x \le 360°$.`, R`Solve $\sin x = 0.5$ for $0° \le x \le 360°$.`], a: [["$x$ / °", 30, 0.05], ["$x$ / °", 150, 0.05]], u: 1,
         h: [R`$\sin^{-1} 0.5 = 30°$; mae'r graff sin yn gymesur o gwmpas $90°$.`, R`$\sin^{-1} 0.5 = 30°$; the sine graph is symmetric about $90°$.`], s: [R`$x = 30°$ neu / or $180° - 30° = 150°$`] }
-    ],
-    c: [
-      ["Rheol sin", "Sine rule", R`$\dfrac{a}{\sin A} = \dfrac{b}{\sin B} = \dfrac{c}{\sin C}$`, R`$\dfrac{a}{\sin A} = \dfrac{b}{\sin B} = \dfrac{c}{\sin C}$`],
-      ["Rheol cosin", "Cosine rule", R`$a^2 = b^2 + c^2 - 2bc\cos A$`, R`$a^2 = b^2 + c^2 - 2bc\cos A$`],
-      ["Arwynebedd triongl", "Area of a triangle", R`$\tfrac{1}{2}ab\sin C$`, R`$\tfrac{1}{2}ab\sin C$`],
-      ["Unfathiant Pythagoreaidd", "Pythagorean identity", R`$\sin^2\theta + \cos^2\theta = 1$`, R`$\sin^2\theta + \cos^2\theta = 1$`],
-      [R`$\tan\theta$`, R`$\tan\theta$`, R`$\tan\theta = \dfrac{\sin\theta}{\cos\theta}$`, R`$\tan\theta = \dfrac{\sin\theta}{\cos\theta}$`],
-      ["Gwerthoedd union", "Exact values", R`$\sin 30° = \tfrac{1}{2}$, $\cos 30° = \tfrac{\sqrt{3}}{2}$, $\tan 45° = 1$, $\sin 60° = \tfrac{\sqrt{3}}{2}$`, R`$\sin 30° = \tfrac{1}{2}$, $\cos 30° = \tfrac{\sqrt{3}}{2}$, $\tan 45° = 1$, $\sin 60° = \tfrac{\sqrt{3}}{2}$`],
-      [R`Graff $y = \sin x$`, R`Graph of $y = \sin x$`, R`Cyfnod $360°$, rhwng $-1$ ac $1$, sero ar $0°, 180°, 360°$.`, R`Period $360°$, between $-1$ and $1$, zero at $0°, 180°, 360°$.`],
-      [R`Graff $y = \tan x$`, R`Graph of $y = \tan x$`, R`Cyfnod $180°$, asymptotau ar $x = 90°, 270°$.`, R`Period $180°$, asymptotes at $x = 90°, 270°$.`],
-      [R`Ail ddatrysiad $\sin x = k$`, R`Second solution of $\sin x = k$`, R`$180° - x$`, R`$180° - x$`],
-      [R`Ail ddatrysiad $\cos x = k$`, R`Second solution of $\cos x = k$`, R`$360° - x$`, R`$360° - x$`]
     ],
     d: [
       { d: 1, m: 2, q: [R`Darganfyddwch hyd yr ochr $c$ yn y triongl (2 le degol).`, R`Find the length of side $c$ in the triangle (2 decimal places).`],
@@ -364,18 +256,6 @@
       { m: 2, q: [R`Datryswch $3^x = 20$, gan roi'r ateb i 3 ffigur ystyrlon.`, R`Solve $3^x = 20$, giving the answer to 3 significant figures.`], a: [["$x =$", 2.73, 0.005]], h: [R`Cymerwch logau'r ddwy ochr.`, R`Take logs of both sides.`], s: [R`$x\log 3 = \log 20 \Rightarrow x = \dfrac{\log 20}{\log 3} = 2.73$`] },
       { m: 3, q: [R`Datryswch $\log_2 x + \log_2 (x - 2) = 3$.`, R`Solve $\log_2 x + \log_2 (x - 2) = 3$.`], a: [["$x =$", 4, 0.01]], h: [R`Cyfunwch y logau: $\log_2[x(x - 2)] = 3$.`, R`Combine the logs: $\log_2[x(x - 2)] = 3$.`], s: [R`$x(x - 2) = 2^3 = 8 \Rightarrow x^2 - 2x - 8 = 0$`, R`$(x - 4)(x + 2) = 0$; rhaid i / must have $x > 2$, felly / so $x = 4$`] }
     ],
-    c: [
-      ["Diffiniad logarithm", "Definition of a logarithm", R`$a^x = y \Leftrightarrow \log_a y = x$`, R`$a^x = y \Leftrightarrow \log_a y = x$`],
-      ["Deddf lluosi", "Multiplication law", R`$\log_a m + \log_a n = \log_a(mn)$`, R`$\log_a m + \log_a n = \log_a(mn)$`],
-      ["Deddf rhannu", "Division law", R`$\log_a m - \log_a n = \log_a\left(\dfrac{m}{n}\right)$`, R`$\log_a m - \log_a n = \log_a\left(\dfrac{m}{n}\right)$`],
-      ["Deddf pŵer", "Power law", R`$k\log_a m = \log_a(m^k)$`, R`$k\log_a m = \log_a(m^k)$`],
-      ["Gwerthoedd arbennig", "Special values", R`$\log_a a = 1$, $\log_a 1 = 0$`, R`$\log_a a = 1$, $\log_a 1 = 0$`],
-      [R`$e$ ac $\ln$`, R`$e$ and $\ln$`, R`$\ln x = \log_e x$, felly $e^{\ln x} = x$ ac $\ln(e^x) = x$.`, R`$\ln x = \log_e x$, so $e^{\ln x} = x$ and $\ln(e^x) = x$.`],
-      [R`Graddiant $y = e^{kx}$`, R`Gradient of $y = e^{kx}$`, R`$\dfrac{dy}{dx} = ke^{kx}$`, R`$\dfrac{dy}{dx} = ke^{kx}$`],
-      ["Model twf neu ddadfeiliad", "Growth or decay model", R`$y = Ae^{kt}$: $k > 0$ twf, $k < 0$ dadfeiliad. $A$ yw'r gwerth cychwynnol.`, R`$y = Ae^{kt}$: $k > 0$ growth, $k < 0$ decay. $A$ is the starting value.`],
-      [R`Llinellu $y = ax^n$`, R`Linearising $y = ax^n$`, R`$\log y = \log a + n\log x$: plotio $\log y$ yn erbyn $\log x$; graddiant $n$.`, R`$\log y = \log a + n\log x$: plot $\log y$ against $\log x$; gradient $n$.`],
-      [R`Llinellu $y = ab^x$`, R`Linearising $y = ab^x$`, R`$\log y = \log a + x\log b$: plotio $\log y$ yn erbyn $x$; graddiant $\log b$.`, R`$\log y = \log a + x\log b$: plot $\log y$ against $x$; gradient $\log b$.`]
-    ],
     d: [
       { d: 1, m: 1, q: [R`Mae'r graff yn dangos $y = 2^x$. Defnyddiwch logarithmau i ddarganfod $x$ pan mae $y = 5$ (2 le degol), a gwiriwch ar y graff.`, R`The graph shows $y = 2^x$. Use logarithms to find $x$ when $y = 5$ (2 decimal places), and check on the graph.`],
         g: GR({ x: [-1, 3.5], y: [0, 10], xt: 0.5, yt: 1, fns: [{ f: (x) => 2 ** x, c: 0 }, { f: () => 5, c: 1, dash: 1, to: 2.32 }], lines: [[2.32, 0, 2.32, 5, 1, "dash"]], pts: [[2.32, 5, "", 9]] }),
@@ -400,18 +280,6 @@
       { m: 4, q: [R`Darganfyddwch gyfesurynnau $x$ pwyntiau arhosol $y = x^3 - 6x^2 + 9x + 1$.`, R`Find the $x$-coordinates of the stationary points of $y = x^3 - 6x^2 + 9x + 1$.`], a: [["$x =$", 1, 0.01], ["$x =$", 3, 0.01]], u: 1,
         h: [R`Gosodwch $\dfrac{dy}{dx} = 0$.`, R`Set $\dfrac{dy}{dx} = 0$.`], s: [R`$\dfrac{dy}{dx} = 3x^2 - 12x + 9 = 3(x - 1)(x - 3)$`, R`$x = 1$ neu / or $x = 3$`] }
     ],
-    c: [
-      [R`Differu $x^n$`, R`Differentiating $x^n$`, R`$\dfrac{d}{dx}(x^n) = nx^{n - 1}$`, R`$\dfrac{d}{dx}(x^n) = nx^{n - 1}$`],
-      ["Deilliad cysonyn", "Derivative of a constant", "Sero.", "Zero."],
-      [R`Ystyr $\dfrac{dy}{dx}$`, R`Meaning of $\dfrac{dy}{dx}$`, "Graddiant y gromlin (y tangiad) mewn pwynt; cyfradd newid $y$ gyda $x$.", "The gradient of the curve (the tangent) at a point; the rate of change of $y$ with $x$."],
-      ["Differu o egwyddorion sylfaenol", "Differentiation from first principles", R`$f'(x) = \lim_{h \to 0} \dfrac{f(x + h) - f(x)}{h}$`, R`$f'(x) = \lim_{h \to 0} \dfrac{f(x + h) - f(x)}{h}$`],
-      ["Hafaliad tangiad", "Equation of a tangent", R`$y - y_1 = m(x - x_1)$ gydag $m = \dfrac{dy}{dx}$ yn y pwynt.`, R`$y - y_1 = m(x - x_1)$ with $m = \dfrac{dy}{dx}$ at the point.`],
-      ["Graddiant normal", "Gradient of a normal", R`$-\dfrac{1}{m}$, lle $m$ yw graddiant y tangiad.`, R`$-\dfrac{1}{m}$, where $m$ is the gradient of the tangent.`],
-      ["Pwyntiau arhosol", "Stationary points", R`Lle mae $\dfrac{dy}{dx} = 0$.`, R`Where $\dfrac{dy}{dx} = 0$.`],
-      ["Prawf yr ail ddeilliad", "Second derivative test", R`$\dfrac{d^2y}{dx^2} > 0$: isafbwynt. $\dfrac{d^2y}{dx^2} < 0$: uchafbwynt.`, R`$\dfrac{d^2y}{dx^2} > 0$: minimum. $\dfrac{d^2y}{dx^2} < 0$: maximum.`],
-      ["Ffwythiant cynyddol", "Increasing function", R`$f'(x) > 0$. Lleihaol: $f'(x) < 0$.`, R`$f'(x) > 0$. Decreasing: $f'(x) < 0$.`],
-      ["Differu term wrth derm", "Differentiating term by term", R`Ysgrifennwch bob term fel $ax^n$ yn gyntaf, e.e. $\dfrac{3}{x^2} = 3x^{-2}$, $\sqrt{x} = x^{\frac{1}{2}}$.`, R`Write each term as $ax^n$ first, e.g. $\dfrac{3}{x^2} = 3x^{-2}$, $\sqrt{x} = x^{\frac{1}{2}}$.`]
-    ],
     d: [
       { d: 1, m: 2, q: [R`Mae'r graff yn dangos $y = x^2$ a'i thangiad yn $(3, 9)$. Darganfyddwch hafaliad y tangiad yn y ffurf $y = mx + c$.`, R`The graph shows $y = x^2$ and its tangent at $(3, 9)$. Find the equation of the tangent in the form $y = mx + c$.`],
         g: GR({ x: [-1, 5], y: [-10, 20], xt: 1, yt: 5, fns: [{ f: (x) => x * x, c: 0 }, { f: (x) => 6 * x - 9, c: 1 }], pts: [[3, 9, "(3, 9)", 9]] }), a: [["$m =$", 6, 0.01], ["$c =$", -9, 0.01]],
@@ -435,18 +303,6 @@
   P("integration", {
     q: [
       { m: 3, q: [R`Cyfrifwch $\displaystyle\int_1^3 (3x^2 - 2x)\,dx$.`, R`Calculate $\displaystyle\int_1^3 (3x^2 - 2x)\,dx$.`], a: [["", 18, 0.01]], h: [R`Integrwch: $x^3 - x^2$.`, R`Integrate: $x^3 - x^2$.`], s: [R`$\left[x^3 - x^2\right]_1^3 = (27 - 9) - (1 - 1) = 18$`] }
-    ],
-    c: [
-      [R`Integru $x^n$`, R`Integrating $x^n$`, R`$\displaystyle\int x^n\,dx = \dfrac{x^{n + 1}}{n + 1} + c$, ar gyfer $n \neq -1$`, R`$\displaystyle\int x^n\,dx = \dfrac{x^{n + 1}}{n + 1} + c$, for $n \neq -1$`],
-      ["Cysonyn integru", "Constant of integration", R`$+ c$ ar bob integryn amhendant, gan fod deilliad cysonyn yn sero.`, R`$+ c$ on every indefinite integral, since the derivative of a constant is zero.`],
-      ["Integryn pendant", "Definite integral", R`$\displaystyle\int_a^b f(x)\,dx = F(b) - F(a)$`, R`$\displaystyle\int_a^b f(x)\,dx = F(b) - F(a)$`],
-      ["Arwynebedd o dan gromlin", "Area under a curve", R`$\displaystyle\int_a^b y\,dx$ (rhwng y gromlin a'r echelin $x$).`, R`$\displaystyle\int_a^b y\,dx$ (between the curve and the $x$-axis).`],
-      ["Arwynebedd o dan yr echelin", "Area below the axis", "Mae'r integryn yn negatif; cymerwch y maint. Integrwch bob rhan ar wahân os yw'r gromlin yn croesi'r echelin.", "The integral is negative; take its size. Integrate each part separately if the curve crosses the axis."],
-      ["Arwynebedd rhwng cromlin a llinell", "Area between a curve and a line", R`$\displaystyle\int_a^b (\text{uchaf} - \text{isaf})\,dx$`, R`$\displaystyle\int_a^b (\text{upper} - \text{lower})\,dx$`],
-      ["Darganfod cromlin o'i graddiant", "Finding a curve from its gradient", R`Integrwch $\dfrac{dy}{dx}$, yna defnyddiwch bwynt hysbys i ddarganfod $c$.`, R`Integrate $\dfrac{dy}{dx}$, then use a known point to find $c$.`],
-      ["Integru pwerau ffracsiynol", "Integrating fractional powers", R`E.e. $\displaystyle\int \sqrt{x}\,dx = \dfrac{x^{\frac{3}{2}}}{\frac{3}{2}} = \dfrac{2}{3}x^{\frac{3}{2}} + c$`, R`E.g. $\displaystyle\int \sqrt{x}\,dx = \dfrac{x^{\frac{3}{2}}}{\frac{3}{2}} = \dfrac{2}{3}x^{\frac{3}{2}} + c$`],
-      ["Integru cysonyn", "Integrating a constant", R`$\displaystyle\int k\,dx = kx + c$`, R`$\displaystyle\int k\,dx = kx + c$`],
-      ["Integru fel gwrthdro differu", "Integration as reverse differentiation", R`Os yw $\dfrac{dy}{dx} = f(x)$, yna $y = \displaystyle\int f(x)\,dx$.`, R`If $\dfrac{dy}{dx} = f(x)$, then $y = \displaystyle\int f(x)\,dx$.`]
     ],
     d: [
       { d: 1, m: 2, q: [R`Darganfyddwch yr arwynebedd wedi'i liwio o dan $y = x^2$ rhwng $x = 0$ ac $x = 3$.`, R`Find the shaded area under $y = x^2$ between $x = 0$ and $x = 3$.`],
@@ -476,18 +332,6 @@
         h: [R`$\overrightarrow{AB} = \mathbf{b} - \mathbf{a}$`, R`$\overrightarrow{AB} = \mathbf{b} - \mathbf{a}$`], s: [R`$(4 - 1)\mathbf{i} + (6 - 2)\mathbf{j} = 3\mathbf{i} + 4\mathbf{j}$`] },
       { m: 2, q: [R`Darganfyddwch y fector uned i gyfeiriad $6\mathbf{i} - 8\mathbf{j}$, yn y ffurf $p\mathbf{i} + q\mathbf{j}$.`, R`Find the unit vector in the direction of $6\mathbf{i} - 8\mathbf{j}$, in the form $p\mathbf{i} + q\mathbf{j}$.`], a: [["$p =$", 0.6, 0.005], ["$q =$", -0.8, 0.005]],
         h: [R`Rhannwch â'r maint.`, R`Divide by the magnitude.`], s: [R`$|6\mathbf{i} - 8\mathbf{j}| = 10$`, R`$0.6\mathbf{i} - 0.8\mathbf{j}$`] }
-    ],
-    c: [
-      ["Maint fector", "Magnitude of a vector", R`$|x\mathbf{i} + y\mathbf{j}| = \sqrt{x^2 + y^2}$`, R`$|x\mathbf{i} + y\mathbf{j}| = \sqrt{x^2 + y^2}$`],
-      ["Cyfeiriad fector", "Direction of a vector", R`Ongl gyda $\mathbf{i}$: $\tan\theta = \dfrac{y}{x}$ (gwiriwch y pedrant).`, R`Angle with $\mathbf{i}$: $\tan\theta = \dfrac{y}{x}$ (check the quadrant).`],
-      ["Fector safle", "Position vector", R`Fector o'r tarddbwynt $O$ i bwynt: $\overrightarrow{OA} = \mathbf{a}$.`, R`Vector from the origin $O$ to a point: $\overrightarrow{OA} = \mathbf{a}$.`],
-      [R`$\overrightarrow{AB}$`, R`$\overrightarrow{AB}$`, R`$\mathbf{b} - \mathbf{a}$`, R`$\mathbf{b} - \mathbf{a}$`],
-      ["Fector uned", "Unit vector", R`Fector â maint $1$: $\hat{\mathbf{a}} = \dfrac{\mathbf{a}}{|\mathbf{a}|}$.`, R`A vector of magnitude $1$: $\hat{\mathbf{a}} = \dfrac{\mathbf{a}}{|\mathbf{a}|}$.`],
-      ["Fectorau paralel", "Parallel vectors", R`Mae un yn lluosrif sgalar o'r llall: $\mathbf{b} = k\mathbf{a}$.`, R`One is a scalar multiple of the other: $\mathbf{b} = k\mathbf{a}$.`],
-      ["Adio fectorau", "Adding vectors", R`Adio'r cydrannau: $(a\mathbf{i} + b\mathbf{j}) + (c\mathbf{i} + d\mathbf{j}) = (a + c)\mathbf{i} + (b + d)\mathbf{j}$`, R`Add the components: $(a\mathbf{i} + b\mathbf{j}) + (c\mathbf{i} + d\mathbf{j}) = (a + c)\mathbf{i} + (b + d)\mathbf{j}$`],
-      ["Canolbwynt", "Midpoint", R`Fector safle canolbwynt $AB$: $\tfrac{1}{2}(\mathbf{a} + \mathbf{b})$.`, R`Position vector of the midpoint of $AB$: $\tfrac{1}{2}(\mathbf{a} + \mathbf{b})$.`],
-      ["Pellter rhwng dau bwynt", "Distance between two points", R`$|\mathbf{b} - \mathbf{a}|$`, R`$|\mathbf{b} - \mathbf{a}|$`],
-      ["Fectorau hafal", "Equal vectors", "Yr un maint a'r un cyfeiriad (gall fod mewn safleoedd gwahanol).", "The same magnitude and direction (they can be in different places)."]
     ],
     d: [
       { d: 1, m: 2, q: [R`Mae'r saeth ar y grid yn dangos fector $\overrightarrow{PQ}$. Ysgrifennwch ef yn y ffurf $p\mathbf{i} + q\mathbf{j}$ a darganfyddwch ei faint.`, R`The arrow on the grid shows vector $\overrightarrow{PQ}$. Write it in the form $p\mathbf{i} + q\mathbf{j}$ and find its magnitude.`],

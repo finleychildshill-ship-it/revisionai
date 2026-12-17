@@ -26,18 +26,6 @@
       { m: 2, q: [R`Mae gan ysgol $300$ o fechgyn a $200$ o ferched. Mae sampl haenedig o $50$ yn cael ei gymryd. Faint o fechgyn a faint o ferched?`, R`A school has $300$ boys and $200$ girls. A stratified sample of $50$ is taken. How many boys and how many girls?`], a: [["Bechgyn / boys", 30, 0.01], ["Merched / girls", 20, 0.01]],
         h: [R`Cyfrannol: $\dfrac{300}{500} \times 50$.`, R`Proportional: $\dfrac{300}{500} \times 50$.`], s: [R`$\dfrac{300}{500} \times 50 = 30$, $\dfrac{200}{500} \times 50 = 20$`] }
     ],
-    c: [
-      ["Poblogaeth", "Population", "Y grŵp cyfan sy'n cael ei astudio.", "The whole group being studied."],
-      ["Sampl", "Sample", "Rhan o'r boblogaeth sy'n cael ei dewis i gasglu data.", "Part of the population chosen to collect data from."],
-      ["Cyfrifiad", "Census", "Casglu data gan bob aelod o'r boblogaeth.", "Collecting data from every member of the population."],
-      ["Ffrâm samplu", "Sampling frame", "Rhestr o holl aelodau'r boblogaeth y gellir dewis ohoni.", "A list of all members of the population to choose from."],
-      ["Samplu hap syml", "Simple random sampling", "Rhifo pob aelod a defnyddio rhifau hap i ddewis; mae pob sampl yr un mor debygol.", "Number every member and use random numbers to choose; every sample is equally likely."],
-      ["Samplu systematig", "Systematic sampling", R`Dewis pob $k$fed aelod o restr, gyda $k = \dfrac{N}{n}$ a man cychwyn ar hap.`, R`Choose every $k$th member of a list, with $k = \dfrac{N}{n}$ and a random start.`],
-      ["Samplu haenedig", "Stratified sampling", "Rhannu'r boblogaeth yn grwpiau (haenau) a samplu pob un yn gyfrannol i'w maint.", "Split the population into groups (strata) and sample each in proportion to its size."],
-      ["Samplu cwota", "Quota sampling", "Dewis nifer penodol o bob grŵp, ond nid ar hap (e.e. y cyntaf i'w cyfarfod).", "Choose a set number from each group, but not at random (e.g. the first people met)."],
-      ["Samplu cyfle", "Opportunity sampling", "Defnyddio pwy bynnag sydd ar gael ar y pryd: hawdd, ond yn debygol o fod yn duedd.", "Use whoever is available at the time: easy, but likely to be biased."],
-      ["Tuedd", "Bias", "Pan nad yw'r sampl yn cynrychioli'r boblogaeth, felly mae'r canlyniadau'n cael eu gwyro'n gyson.", "When the sample doesn't represent the population, so the results are consistently skewed."]
-    ],
     d: [
       { d: 1, m: 2, q: [R`Mae'r tabl yn dangos nifer y myfyrwyr ym mlynyddoedd 12 a 13. Mae sampl haenedig o $40$ yn cael ei gymryd. Faint o bob blwyddyn?`, R`The table shows the number of students in years 12 and 13. A stratified sample of $40$ is taken. How many from each year?`],
         tbl: { h: [["Blwyddyn", "Year"], ["Nifer", "Number"]], r: [["12", "180"], ["13", "120"]] }, a: [["Bl. 12 / Y12", 24, 0.01], ["Bl. 13 / Y13", 16, 0.01]], h: [R`Cyfanswm $300$.`, R`Total $300$.`], s: [R`$\dfrac{180}{300} \times 40 = 24$`, R`$\dfrac{120}{300} \times 40 = 16$`] },
@@ -59,18 +47,6 @@
     q: [
       { m: 3, q: [R`Ar gyfer y data $3, 5, 7, 7, 8$, darganfyddwch y cymedr, y canolrif a'r amrediad.`, R`For the data $3, 5, 7, 7, 8$, find the mean, the median and the range.`], a: [["Cymedr / mean", 6, 0.01], ["Canolrif / median", 7, 0.01], ["Amrediad / range", 5, 0.01]],
         h: [R`Cymedr $= \dfrac{\sum x}{n}$; canolrif = y gwerth canol.`, R`Mean $= \dfrac{\sum x}{n}$; median = the middle value.`], s: [R`$\bar{x} = \dfrac{30}{5} = 6$`, R`Canolrif / median $= 7$`, R`Amrediad / range $= 8 - 3 = 5$`] }
-    ],
-    c: [
-      ["Cymedr", "Mean", R`$\bar{x} = \dfrac{\sum x}{n}$, neu $\dfrac{\sum fx}{\sum f}$ o dabl amlder.`, R`$\bar{x} = \dfrac{\sum x}{n}$, or $\dfrac{\sum fx}{\sum f}$ from a frequency table.`],
-      ["Canolrif", "Median", R`Y gwerth canol pan fydd y data mewn trefn: safle $\dfrac{n + 1}{2}$.`, R`The middle value when the data are in order: position $\dfrac{n + 1}{2}$.`],
-      ["Modd", "Mode", "Y gwerth mwyaf cyffredin.", "The most common value."],
-      ["Amrediad rhyngchwartel", "Interquartile range", R`$\text{IQR} = Q_3 - Q_1$: lledaeniad yr hanner canol.`, R`$\text{IQR} = Q_3 - Q_1$: the spread of the middle half.`],
-      ["Amrywiant", "Variance", R`$\sigma^2 = \dfrac{\sum x^2}{n} - \bar{x}^2$`, R`$\sigma^2 = \dfrac{\sum x^2}{n} - \bar{x}^2$`],
-      ["Gwyriad safonol", "Standard deviation", R`$\sigma = \sqrt{\text{amrywiant}}$: maint cyfartalog gwyriad o'r cymedr.`, R`$\sigma = \sqrt{\text{variance}}$: the typical size of a deviation from the mean.`],
-      ["Allanolion (rheol IQR)", "Outliers (IQR rule)", R`Islaw $Q_1 - 1.5 \times \text{IQR}$ neu uwchlaw $Q_3 + 1.5 \times \text{IQR}$.`, R`Below $Q_1 - 1.5 \times \text{IQR}$ or above $Q_3 + 1.5 \times \text{IQR}$.`],
-      ["Adio cysonyn at y data", "Adding a constant to the data", "Mae'r cymedr a'r canolrif yn symud; nid yw'r gwyriad safonol na'r IQR yn newid.", "The mean and median move; the standard deviation and IQR don't change."],
-      ["Lluosi'r data â chysonyn", "Multiplying the data by a constant", R`Mae'r cymedr a'r gwyriad safonol yn cael eu lluosi â'r cysonyn; mae'r amrywiant yn cael ei luosi â'i sgwâr.`, R`The mean and standard deviation are multiplied by the constant; the variance by its square.`],
-      ["Cymedr data wedi'u grwpio", "Mean of grouped data", "Amcangyfrif gan ddefnyddio canolbwynt pob dosbarth.", "An estimate, using the midpoint of each class."]
     ],
     d: [
       { d: 1, m: 2, q: [R`Defnyddiwch y tabl amlder i ddarganfod y cymedr a'r canolrif.`, R`Use the frequency table to find the mean and the median.`], tbl: { h: [R`$x$`, "1", "2", "3", "4", "5"], r: [[["Amlder", "Frequency"], "2", "5", "8", "4", "1"]] },
@@ -94,18 +70,6 @@
     q: [
       { m: 2, q: [R`Mewn histogram, mae gan y dosbarth $10 \le x < 15$ amlder $20$. Beth yw ei ddwysedd amlder?`, R`In a histogram, the class $10 \le x < 15$ has frequency $20$. What is its frequency density?`], a: [["", 4, 0.01]], h: [R`Dwysedd amlder = amlder ÷ lled y dosbarth.`, R`Frequency density = frequency ÷ class width.`], s: [R`$\dfrac{20}{5} = 4$`] },
       { m: 1, q: [R`Pa ddiagram sydd orau i ddangos a oes cydberthyniad rhwng dau newidyn?`, R`Which diagram is best for showing whether two variables are correlated?`], o: [["Diagram gwasgariad", "Scatter diagram"], ["Histogram", "Histogram"], ["Plot blwch", "Box plot"], ["Siart cylch", "Pie chart"]], k: 0, h: [R`Mae angen parau o ddata.`, R`You need pairs of data.`], s: [[R`Diagram gwasgariad: mae pob pâr yn bwynt.`], [R`Scatter diagram: each pair is a point.`]] }
-    ],
-    c: [
-      ["Histogram", "Histogram", "Mae arwynebedd pob bar mewn cyfrannedd ag amlder y dosbarth.", "The area of each bar is proportional to the class frequency."],
-      ["Dwysedd amlder", "Frequency density", R`$\dfrac{\text{amlder}}{\text{lled y dosbarth}}$`, R`$\dfrac{\text{frequency}}{\text{class width}}$`],
-      ["Cromlin amlder cronnus", "Cumulative frequency curve", "Plotio amlder cronnus yn erbyn ffin uchaf pob dosbarth; darllen y canolrif a'r chwartelau.", "Plot cumulative frequency against each class's upper boundary; read off the median and quartiles."],
-      ["Plot blwch", "Box plot", "Dangos y gwerth lleiaf, $Q_1$, y canolrif, $Q_3$ a'r gwerth mwyaf (allanolion ar wahân).", "Shows the minimum, $Q_1$, median, $Q_3$ and maximum (outliers separately)."],
-      ["Diagram coes a deilen", "Stem-and-leaf diagram", "Cadw'r data gwreiddiol mewn trefn; mae angen allwedd.", "Keeps the raw data in order; needs a key."],
-      ["Diagram gwasgariad", "Scatter diagram", "Plotio parau o ddata i weld perthynas (cydberthyniad).", "Plot pairs of data to see a relationship (correlation)."],
-      ["Gwyriad positif", "Positive skew", R`Cynffon hir i'r dde; mae'r canolrif yn nes at $Q_1$. Cymedr > canolrif.`, R`Long tail to the right; the median is closer to $Q_1$. Mean > median.`],
-      ["Gwyriad negatif", "Negative skew", R`Cynffon hir i'r chwith; mae'r canolrif yn nes at $Q_3$. Cymedr < canolrif.`, R`Long tail to the left; the median is closer to $Q_3$. Mean < median.`],
-      ["Cymharu dosraniadau", "Comparing distributions", "Cymharu mesur o gyfartaledd (e.e. canolrif) a mesur o ledaeniad (e.e. IQR), yng nghyd-destun y cwestiwn.", "Compare a measure of average (e.g. median) and a measure of spread (e.g. IQR), in the context of the question."],
-      ["Histogram a siart bar", "Histogram vs bar chart", "Histogram: data di-dor, dim bylchau, arwynebedd = amlder. Siart bar: data arwahanol, uchder = amlder.", "Histogram: continuous data, no gaps, area = frequency. Bar chart: discrete data, height = frequency."]
     ],
     d: [
       { d: 2, m: 2, q: [R`Defnyddiwch yr histogram i ddarganfod amlder y dosbarth $15 \le x < 20$ a chyfanswm yr amlder.`, R`Use the histogram to find the frequency of the class $15 \le x < 20$ and the total frequency.`],
@@ -134,18 +98,6 @@
         o: [["Cydberthyniad negatif cryf", "Strong negative correlation"], ["Cydberthyniad negatif gwan", "Weak negative correlation"], ["Dim cydberthyniad", "No correlation"], ["Mae $x$ yn achosi i $y$ leihau", "$x$ causes $y$ to decrease"]], k: 0,
         h: [R`Mae $r$ yn agos at $-1$.`, R`$r$ is close to $-1$.`], s: [[R`Cydberthyniad negatif cryf. Nid yw cydberthyniad yn profi achosiaeth.`], [R`Strong negative correlation. Correlation doesn't prove causation.`]] },
       { m: 2, q: [R`Llinell atchwel $y$ ar $x$ yw $y = 2.5 + 0.8x$. Rhagfynegwch $y$ pan $x = 10$.`, R`The regression line of $y$ on $x$ is $y = 2.5 + 0.8x$. Predict $y$ when $x = 10$.`], a: [["$y =$", 10.5, 0.01]], h: [R`Amnewidiwch $x = 10$.`, R`Substitute $x = 10$.`], s: [R`$y = 2.5 + 8 = 10.5$`] }
-    ],
-    c: [
-      ["Cydberthyniad", "Correlation", "Mesur o ba mor agos mae'r pwyntiau at linell syth.", "A measure of how closely the points lie to a straight line."],
-      ["Cydberthyniad positif", "Positive correlation", R`Wrth i $x$ gynyddu, mae $y$ yn tueddu i gynyddu.`, R`As $x$ increases, $y$ tends to increase.`],
-      ["Cydberthyniad negatif", "Negative correlation", R`Wrth i $x$ gynyddu, mae $y$ yn tueddu i leihau.`, R`As $x$ increases, $y$ tends to decrease.`],
-      ["PMCC $r$", "PMCC $r$", R`$-1 \le r \le 1$. $r = 1$: llinell syth berffaith gyda graddiant positif. $r = 0$: dim cydberthyniad llinol.`, R`$-1 \le r \le 1$. $r = 1$: a perfect straight line with positive gradient. $r = 0$: no linear correlation.`],
-      ["Cydberthyniad ac achosiaeth", "Correlation and causation", "Nid yw cydberthyniad yn profi bod un newidyn yn achosi'r llall (gall fod trydydd newidyn).", "Correlation doesn't prove one variable causes the other (there may be a third variable)."],
-      ["Llinell atchwel", "Regression line", R`$y = a + bx$: y llinell ffit orau ar gyfer rhagfynegi $y$ o $x$.`, R`$y = a + bx$: the best-fit line for predicting $y$ from $x$.`],
-      ["Newidyn esboniadol ac ymateb", "Explanatory and response variable", R`Esboniadol ($x$): yr un sy'n cael ei reoli neu'n effeithio. Ymateb ($y$): yr un sy'n cael ei fesur.`, R`Explanatory ($x$): the one controlled or affecting. Response ($y$): the one measured.`],
-      ["Ystyr y graddiant $b$", "Meaning of the gradient $b$", R`Y newid yn $y$ am bob cynnydd o $1$ yn $x$.`, R`The change in $y$ for each increase of $1$ in $x$.`],
-      ["Rhyngosod", "Interpolation", "Rhagfynegi o fewn amrediad y data: dibynadwy fel arfer.", "Predicting within the range of the data: usually reliable."],
-      ["Allosod", "Extrapolation", "Rhagfynegi y tu allan i amrediad y data: annibynadwy.", "Predicting outside the range of the data: unreliable."]
     ],
     d: [
       { d: 1, m: 1, q: [R`Mae'r diagram gwasgariad yn dangos data a'r llinell atchwel $y = 3 + 2x$. Rhagfynegwch $y$ pan $x = 4$.`, R`The scatter diagram shows data and the regression line $y = 3 + 2x$. Predict $y$ when $x = 4$.`],
@@ -179,18 +131,6 @@
       { m: 3, q: [R`Mae $A$ a $B$ yn annibynnol gyda $P(A) = 0.4$ a $P(B) = 0.5$. Darganfyddwch $P(A \cap B)$ a $P(A \cup B)$.`, R`$A$ and $B$ are independent with $P(A) = 0.4$ and $P(B) = 0.5$. Find $P(A \cap B)$ and $P(A \cup B)$.`], a: [["$P(A \\cap B)$", 0.2, 0.001], ["$P(A \\cup B)$", 0.7, 0.001]],
         h: [R`Annibynnol: $P(A \cap B) = P(A)P(B)$.`, R`Independent: $P(A \cap B) = P(A)P(B)$.`], s: [R`$P(A \cap B) = 0.4 \times 0.5 = 0.2$`, R`$P(A \cup B) = 0.4 + 0.5 - 0.2 = 0.7$`] }
     ],
-    c: [
-      ["Digwyddiad cyflenwol", "Complementary event", R`$P(A') = 1 - P(A)$`, R`$P(A') = 1 - P(A)$`],
-      ["Rheol adio", "Addition rule", R`$P(A \cup B) = P(A) + P(B) - P(A \cap B)$`, R`$P(A \cup B) = P(A) + P(B) - P(A \cap B)$`],
-      ["Cydanghyfarwydd", "Mutually exclusive", R`Ni allant ddigwydd gyda'i gilydd: $P(A \cap B) = 0$, felly $P(A \cup B) = P(A) + P(B)$.`, R`They can't happen together: $P(A \cap B) = 0$, so $P(A \cup B) = P(A) + P(B)$.`],
-      ["Annibynnol", "Independent", R`Nid yw un yn effeithio ar y llall: $P(A \cap B) = P(A) \times P(B)$.`, R`One doesn't affect the other: $P(A \cap B) = P(A) \times P(B)$.`],
-      ["Diagram Venn", "Venn diagram", "Y petryal yw'r gofod sampl; mae'r cylchoedd yn ddigwyddiadau; y gorgyffwrdd yw'r croestoriad.", "The rectangle is the sample space; circles are events; the overlap is the intersection."],
-      ["Diagram canghennog", "Tree diagram", "Lluosi ar hyd y canghennau; adio rhwng canlyniadau gwahanol.", "Multiply along the branches; add between different outcomes."],
-      ["Swm y tebygolrwyddau", "Sum of probabilities", "Mae tebygolrwyddau pob canlyniad posibl yn adio i 1.", "The probabilities of all possible outcomes add to 1."],
-      ["Amlder disgwyliedig", "Expected frequency", R`$n \times P(A)$`, R`$n \times P(A)$`],
-      ["Gofod sampl", "Sample space", "Rhestr neu grid o'r holl ganlyniadau posibl.", "A list or grid of all possible outcomes."],
-      ["Gwirio annibyniaeth", "Checking independence", R`Cymharu $P(A \cap B)$ ag $P(A) \times P(B)$: os ydynt yn hafal, mae'r digwyddiadau'n annibynnol.`, R`Compare $P(A \cap B)$ with $P(A) \times P(B)$: if equal, the events are independent.`]
-    ],
     d: [
       { d: 1, m: 2, q: [R`Mae'r diagram Venn yn dangos niferoedd $40$ o fyfyrwyr. Darganfyddwch $P(A)$ a $P(A \cup B)$.`, R`The Venn diagram shows the numbers of $40$ students. Find $P(A)$ and $P(A \cup B)$.`], g: venn(12, 8, 15, 5),
         a: [["$P(A)$", 0.5, 0.001], ["$P(A \\cup B)$", 0.875, 0.001]], h: [R`$A$: popeth y tu mewn i gylch $A$, gan gynnwys y gorgyffwrdd.`, R`$A$: everything inside circle $A$, including the overlap.`], s: [R`$P(A) = \dfrac{12 + 8}{40} = 0.5$`, R`$P(A \cup B) = \dfrac{12 + 8 + 15}{40} = 0.875$`] },
@@ -215,18 +155,6 @@
       { m: 2, q: [R`Mae $X \sim B(10, 0.3)$. Darganfyddwch $P(X = 2)$ (3 lle degol).`, R`$X \sim B(10, 0.3)$. Find $P(X = 2)$ (3 decimal places).`], a: [["", 0.233, 0.0005]], h: [R`$P(X = r) = \binom{n}{r}p^r(1 - p)^{n - r}$`, R`$P(X = r) = \binom{n}{r}p^r(1 - p)^{n - r}$`], s: [R`$\binom{10}{2}(0.3)^2(0.7)^8 = 45 \times 0.09 \times 0.0576 = 0.233$`] },
       { m: 1, q: [R`Beth yw cymedr $X \sim B(20, 0.25)$?`, R`What is the mean of $X \sim B(20, 0.25)$?`], a: [["", 5, 0.01]], h: [R`Cymedr $= np$.`, R`Mean $= np$.`], s: [R`$20 \times 0.25 = 5$`] }
     ],
-    c: [
-      ["Amodau'r dosraniad binomaidd", "Conditions for the binomial distribution", R`Nifer sefydlog $n$ o dreialon annibynnol, dau ganlyniad (llwyddo/methu), tebygolrwydd cyson $p$.`, R`A fixed number $n$ of independent trials, two outcomes (success/failure), constant probability $p$.`],
-      ["Nodiant", "Notation", R`$X \sim B(n, p)$`, R`$X \sim B(n, p)$`],
-      ["Fformiwla", "Formula", R`$P(X = r) = \binom{n}{r}p^r(1 - p)^{n - r}$`, R`$P(X = r) = \binom{n}{r}p^r(1 - p)^{n - r}$`],
-      ["Cymedr", "Mean", R`$E(X) = np$`, R`$E(X) = np$`],
-      ["Amrywiant", "Variance", R`$\text{Var}(X) = np(1 - p)$`, R`$\text{Var}(X) = np(1 - p)$`],
-      [R`$P(X \ge r)$`, R`$P(X \ge r)$`, R`$1 - P(X \le r - 1)$`, R`$1 - P(X \le r - 1)$`],
-      [R`$P(X < r)$`, R`$P(X < r)$`, R`$P(X \le r - 1)$ (mae $X$ yn gyfanrif)`, R`$P(X \le r - 1)$ ($X$ is an integer)`],
-      [R`$P(a \le X \le b)$`, R`$P(a \le X \le b)$`, R`$P(X \le b) - P(X \le a - 1)$`, R`$P(X \le b) - P(X \le a - 1)$`],
-      ["Siâp", "Shape", R`Cymesur pan $p = 0.5$; wedi'i wyro'n bositif pan $p < 0.5$.`, R`Symmetrical when $p = 0.5$; positively skewed when $p < 0.5$.`],
-      ["Tablau cronnus", "Cumulative tables", R`Mae'r tablau'n rhoi $P(X \le r)$.`, R`The tables give $P(X \le r)$.`]
-    ],
     d: [
       { d: 1, m: 1, q: [R`Mae'r siart bar yn dangos dosraniad $X \sim B(5, 0.5)$. Darganfyddwch $P(X = 2)$ (4 lle degol).`, R`The bar chart shows the distribution of $X \sim B(5, 0.5)$. Find $P(X = 2)$ (4 decimal places).`],
         g: GR({ yleft: 1, x: [-0.7, 5.7], y: [0, 0.4], xt: 1, yt: 0.1, xl: "r", yl: "P(X = r)", bars: binBars(5, 0.5) }), a: [["", 0.3125, 0.00005]], h: [R`$\binom{5}{2}(0.5)^5$`, R`$\binom{5}{2}(0.5)^5$`], s: [R`$10 \times \dfrac{1}{32} = 0.3125$`] },
@@ -246,18 +174,6 @@
   P("poisson", {
     q: [
       { m: 2, q: [R`Mae $X \sim \text{Po}(3)$. Darganfyddwch $P(X = 2)$ (4 lle degol).`, R`$X \sim \text{Po}(3)$. Find $P(X = 2)$ (4 decimal places).`], a: [["", 0.2240, 0.00005]], h: [R`$P(X = r) = \dfrac{e^{-\lambda}\lambda^r}{r!}$`, R`$P(X = r) = \dfrac{e^{-\lambda}\lambda^r}{r!}$`], s: [R`$\dfrac{e^{-3} \times 9}{2} = 0.2240$`] }
-    ],
-    c: [
-      ["Amodau Poisson", "Poisson conditions", "Digwyddiadau ar hap, yn annibynnol, ar gyfradd gyson, un ar y tro.", "Events occur at random, independently, at a constant rate, one at a time."],
-      ["Fformiwla Poisson", "Poisson formula", R`$P(X = r) = \dfrac{e^{-\lambda}\lambda^r}{r!}$`, R`$P(X = r) = \dfrac{e^{-\lambda}\lambda^r}{r!}$`],
-      ["Cymedr ac amrywiant Poisson", "Poisson mean and variance", R`Mae'r ddau'n hafal i $\lambda$.`, R`Both equal $\lambda$.`],
-      ["Newid y cyfwng", "Changing the interval", R`Graddio $\lambda$ yn gyfrannol, e.e. $6$ yr awr → $2$ mewn $20$ munud.`, R`Scale $\lambda$ in proportion, e.g. $6$ per hour → $2$ in $20$ minutes.`],
-      [R`$P(X \ge 1)$`, R`$P(X \ge 1)$`, R`$1 - P(X = 0) = 1 - e^{-\lambda}$`, R`$1 - P(X = 0) = 1 - e^{-\lambda}$`],
-      ["Swm Poissonau annibynnol", "Sum of independent Poissons", R`$X + Y \sim \text{Po}(\lambda + \mu)$`, R`$X + Y \sim \text{Po}(\lambda + \mu)$`],
-      ["Brasamcan Poisson i'r binomaidd", "Poisson approximation to the binomial", R`Pan mae $n$ yn fawr a $p$ yn fach: $\text{Po}(np)$.`, R`When $n$ is large and $p$ is small: $\text{Po}(np)$.`],
-      ["Dosraniad unffurf arwahanol", "Discrete uniform distribution", R`$n$ gwerth, pob un â thebygolrwydd $\dfrac{1}{n}$.`, R`$n$ values, each with probability $\dfrac{1}{n}$.`],
-      ["Cymedr unffurf arwahanol $1, \\ldots, n$", "Mean of discrete uniform $1, \\ldots, n$", R`$\dfrac{n + 1}{2}$`, R`$\dfrac{n + 1}{2}$`],
-      ["Gwirio addasrwydd Poisson o ddata", "Checking Poisson suits data", "Mae'r cymedr a'r amrywiant yn agos at ei gilydd.", "The mean and variance are close to each other."]
     ],
     d: [
       { d: 1, m: 2, q: [R`Mae'r siart bar yn dangos $X \sim \text{Po}(2)$. Darganfyddwch $P(X \le 1)$ (3 lle degol).`, R`The bar chart shows $X \sim \text{Po}(2)$. Find $P(X \le 1)$ (3 decimal places).`],
@@ -281,18 +197,6 @@
     q: [
       { m: 3, q: [R`Mae darn arian yn cael ei daflu $12$ gwaith ac yn rhoi $10$ pen. Profwch $H_0: p = 0.5$ yn erbyn $H_1: p > 0.5$. Cyfrifwch $P(X \ge 10)$ (4 lle degol) ar gyfer $X \sim B(12, 0.5)$.`, R`A coin is tossed $12$ times and gives $10$ heads. Test $H_0: p = 0.5$ against $H_1: p > 0.5$. Calculate $P(X \ge 10)$ (4 decimal places) for $X \sim B(12, 0.5)$.`], a: [["", 0.0193, 0.00005]],
         h: [R`$P(X = 10) + P(X = 11) + P(X = 12)$`, R`$P(X = 10) + P(X = 11) + P(X = 12)$`], s: [R`$\dfrac{66 + 12 + 1}{4096} = \dfrac{79}{4096} = 0.0193$`, [R`$0.0193 < 0.05$: gwrthod $H_0$ ar lefel $5\%$; mae tystiolaeth bod y darn arian yn tueddu at ben.`, R`$0.0193 < 0.05$: reject $H_0$ at the $5\%$ level; there is evidence the coin is biased towards heads.`]] }
-    ],
-    c: [
-      ["Rhagdybiaeth nwl $H_0$", "Null hypothesis $H_0$", R`Y gosodiad sy'n cael ei dybio'n wir, e.e. $H_0: p = 0.5$.`, R`The statement assumed true, e.g. $H_0: p = 0.5$.`],
-      ["Rhagdybiaeth arall $H_1$", "Alternative hypothesis $H_1$", R`Yr hyn rydym yn chwilio am dystiolaeth ar ei gyfer, e.e. $H_1: p > 0.5$.`, R`What we look for evidence of, e.g. $H_1: p > 0.5$.`],
-      ["Prawf un gynffon a dwy gynffon", "One-tailed and two-tailed test", R`Un gynffon: $p >$ neu $p <$. Dwy gynffon: $p \ne$, ac mae'r lefel arwyddocâd yn cael ei rhannu rhwng y ddwy gynffon.`, R`One-tailed: $p >$ or $p <$. Two-tailed: $p \ne$, and the significance level is split between the two tails.`],
-      ["Lefel arwyddocâd", "Significance level", R`Y tebygolrwydd sy'n penderfynu pryd i wrthod $H_0$ (e.e. $5\%$).`, R`The probability that decides when to reject $H_0$ (e.g. $5\%$).`],
-      ["Rhanbarth critigol", "Critical region", R`Y gwerthoedd sy'n arwain at wrthod $H_0$.`, R`The values that lead to rejecting $H_0$.`],
-      ["Gwerth critigol", "Critical value", "Y gwerth cyntaf yn y rhanbarth critigol.", "The first value in the critical region."],
-      ["Gwerth-$p$", "$p$-value", R`Y tebygolrwydd o gael canlyniad mor eithafol neu'n fwy eithafol, gan dybio bod $H_0$ yn wir.`, R`The probability of a result as extreme or more extreme, assuming $H_0$ is true.`],
-      ["Penderfyniad", "Decision", R`Gwrthod $H_0$ os yw'r gwerth-$p$ yn llai na'r lefel arwyddocâd.`, R`Reject $H_0$ if the $p$-value is less than the significance level.`],
-      ["Lefel arwyddocâd wirioneddol", "Actual significance level", R`Y tebygolrwydd o fod yn y rhanbarth critigol pan fo $H_0$ yn wir.`, R`The probability of being in the critical region when $H_0$ is true.`],
-      ["Casgliad mewn cyd-destun", "Conclusion in context", "Ysgrifennu'r casgliad yn nhermau'r sefyllfa, nid dim ond 'gwrthod $H_0$'.", "Write the conclusion in terms of the situation, not just 'reject $H_0$'."]
     ],
     d: [
       { d: 2, m: 2, q: [R`Mae'r siart bar yn dangos $X \sim B(10, 0.5)$ gyda'r rhanbarth critigol $X \ge 9$ wedi'i liwio. Cyfrifwch y lefel arwyddocâd wirioneddol (4 lle degol).`, R`The bar chart shows $X \sim B(10, 0.5)$ with the critical region $X \ge 9$ shaded. Calculate the actual significance level (4 decimal places).`],
@@ -321,18 +225,6 @@
       { m: 1, q: [R`Trowch ddwysedd o $2.7$ g cm$^{-3}$ yn kg m$^{-3}$.`, R`Convert a density of $2.7$ g cm$^{-3}$ to kg m$^{-3}$.`], a: [["kg m$^{-3}$", 2700, 0.5]], h: [R`$1$ g cm$^{-3} = 1000$ kg m$^{-3}$.`, R`$1$ g cm$^{-3} = 1000$ kg m$^{-3}$.`], s: [R`$2.7 \times 1000 = 2700$ kg m$^{-3}$`] },
       { m: 1, q: [R`Beth yw'r newton mewn unedau sylfaenol SI?`, R`What is the newton in SI base units?`], o: [[R`kg m s$^{-2}$`, R`kg m s$^{-2}$`], [R`kg m s$^{-1}$`, R`kg m s$^{-1}$`], [R`kg m$^2$ s$^{-2}$`, R`kg m$^2$ s$^{-2}$`], [R`kg s$^{-2}$`, R`kg s$^{-2}$`]], k: 0, h: [R`$F = ma$`, R`$F = ma$`], s: [[R`$F = ma$: kg × m s$^{-2}$.`], [R`$F = ma$: kg × m s$^{-2}$.`]] }
     ],
-    c: [
-      ["Unedau sylfaenol SI mewn mecaneg", "SI base units in mechanics", "kg (màs), m (hyd), s (amser).", "kg (mass), m (length), s (time)."],
-      ["Y newton", "The newton", R`$1$ N $= 1$ kg m s$^{-2}$: y grym sy'n rhoi cyflymiad o $1$ m s$^{-2}$ i $1$ kg.`, R`$1$ N $= 1$ kg m s$^{-2}$: the force that gives $1$ kg an acceleration of $1$ m s$^{-2}$.`],
-      ["Pwysau", "Weight", R`$W = mg$, gyda $g = 9.8$ m s$^{-2}$.`, R`$W = mg$, with $g = 9.8$ m s$^{-2}$.`],
-      ["Màs a phwysau", "Mass and weight", "Màs: maint o fater (kg). Pwysau: grym disgyrchiant arno (N).", "Mass: amount of matter (kg). Weight: the gravitational force on it (N)."],
-      ["km h⁻¹ i m s⁻¹", "km h⁻¹ to m s⁻¹", R`Rhannu â $3.6$.`, R`Divide by $3.6$.`],
-      ["Model gronyn", "Particle model", "Mae maint y gwrthrych yn cael ei anwybyddu; mae'r holl fàs mewn un pwynt (dim cylchdroi, dim gwrthiant aer).", "The object's size is ignored; all the mass is at one point (no rotation, no air resistance)."],
-      ["Llinyn ysgafn", "Light string", "Màs dibwys, felly mae'r tyniant yr un fath ar hyd y llinyn.", "Negligible mass, so the tension is the same all along the string."],
-      ["Llinyn anestynadwy", "Inextensible string", "Nid yw'n ymestyn, felly mae gan y gronynnau sydd wedi'u cysylltu yr un cyflymiad.", "It doesn't stretch, so the connected particles have the same acceleration."],
-      ["Arwyneb llyfn", "Smooth surface", "Dim ffrithiant.", "No friction."],
-      ["Gwialen anhyblyg", "Rigid rod", "Nid yw'n plygu; gall fod tyniant neu wthiad ynddi.", "It doesn't bend; there can be tension or thrust in it."]
-    ],
     d: [
       { d: 1, m: 1, q: [R`Mae'r tabl yn dangos buanedd tri cherbyd. Trowch fuanedd y lori yn m s$^{-1}$.`, R`The table shows the speeds of three vehicles. Convert the lorry's speed to m s$^{-1}$.`], tbl: { h: [["Cerbyd", "Vehicle"], ["Buanedd / km h⁻¹", "Speed / km h⁻¹"]], r: [[["Beic", "Bike"], "18"], [["Car", "Car"], "108"], [["Lori", "Lorry"], "90"]] },
         a: [["m s$^{-1}$", 25, 0.01]], h: [R`÷ $3.6$`, R`÷ $3.6$`], s: [R`$\dfrac{90}{3.6} = 25$ m s$^{-1}$`] },
@@ -359,18 +251,6 @@
       { m: 2, q: [R`Mae graff $v$–$t$ yn driongl gyda sail $10$ s ac uchder $8$ m s$^{-1}$. Pa mor bell mae'r gwrthrych yn teithio?`, R`A $v$–$t$ graph is a triangle with base $10$ s and height $8$ m s$^{-1}$. How far does the object travel?`], a: [["m", 40, 0.01]], h: [R`Arwynebedd o dan y graff.`, R`Area under the graph.`], s: [R`$\tfrac{1}{2} \times 10 \times 8 = 40$ m`] },
       { m: 1, q: [R`Mae rhan o graff dadleoliad–amser yn llorweddol. Beth mae'r gwrthrych yn ei wneud?`, R`Part of a displacement–time graph is horizontal. What is the object doing?`], o: [["Disymud", "At rest"], ["Symud ar gyflymder cyson", "Moving at constant velocity"], ["Cyflymu", "Accelerating"], ["Arafu", "Decelerating"]], k: 0, h: [R`Graddiant = cyflymder.`, R`Gradient = velocity.`], s: [[R`Graddiant sero: cyflymder sero, felly disymud.`], [R`Zero gradient: zero velocity, so at rest.`]] }
     ],
-    c: [
-      ["Graddiant graff dadleoliad–amser", "Gradient of a displacement–time graph", "Cyflymder.", "Velocity."],
-      ["Graddiant graff cyflymder–amser", "Gradient of a velocity–time graph", "Cyflymiad.", "Acceleration."],
-      ["Arwynebedd o dan graff cyflymder–amser", "Area under a velocity–time graph", "Dadleoliad.", "Displacement."],
-      ["Llinell lorweddol ar graff $s$–$t$", "Horizontal line on an $s$–$t$ graph", "Disymud.", "At rest."],
-      ["Llinell lorweddol ar graff $v$–$t$", "Horizontal line on a $v$–$t$ graph", "Cyflymder cyson (cyflymiad sero).", "Constant velocity (zero acceleration)."],
-      ["Arwynebedd o dan yr echelin $t$", "Area below the $t$-axis", "Dadleoliad negatif: symud yn ôl.", "Negative displacement: moving backwards."],
-      ["Pellter a dadleoliad o graff $v$–$t$", "Distance and displacement from a $v$–$t$ graph", "Pellter: adio pob arwynebedd fel rhifau positif. Dadleoliad: arwynebedd uwchben llai arwynebedd islaw.", "Distance: add every area as positive. Displacement: area above minus area below."],
-      ["Buanedd cyfartalog", "Average speed", R`$\dfrac{\text{cyfanswm y pellter}}{\text{cyfanswm yr amser}}$`, R`$\dfrac{\text{total distance}}{\text{total time}}$`],
-      ["Croesi'r echelin $t$ ar graff $v$–$t$", "Crossing the $t$-axis on a $v$–$t$ graph", "Mae'r gwrthrych yn newid cyfeiriad.", "The object changes direction."],
-      ["Llinell syth ar oleddf ar graff $v$–$t$", "Sloping straight line on a $v$–$t$ graph", "Cyflymiad cyson.", "Constant acceleration."]
-    ],
     d: [
       { d: 1, m: 3, q: [R`Mae'r graff $v$–$t$ yn dangos taith. Darganfyddwch gyfanswm y pellter a'r buanedd cyfartalog.`, R`The $v$–$t$ graph shows a journey. Find the total distance and the average speed.`],
         g: GR({ x: [0, 22], y: [0, 13], xt: 2, yt: 2, xl: "t / s", yl: "v / m s⁻¹", fns: [{ f: pw([[0, 0], [5, 10], [15, 10], [20, 0]]), to: 20 }], polys: [[[[0, 0], [5, 10], [15, 10], [20, 0]], 0, 0.15]] }),
@@ -395,18 +275,6 @@
         h: [R`$v = u + at$; $s = ut + \tfrac{1}{2}at^2$.`, R`$v = u + at$; $s = ut + \tfrac{1}{2}at^2$.`], s: [R`$v = 4 + 15 = 19$ m s$^{-1}$`, R`$s = 20 + 37.5 = 57.5$ m`] },
       { m: 3, q: [R`Mae carreg yn cael ei gollwng o $45$ m. Darganfyddwch yr amser i gyrraedd y llawr a'r buanedd bryd hynny ($g = 9.8$ m s$^{-2}$, 2 le degol).`, R`A stone is dropped from $45$ m. Find the time to reach the ground and the speed then ($g = 9.8$ m s$^{-2}$, 2 decimal places).`], a: [["$t$ / s", 3.03, 0.005], ["$v$ / m s$^{-1}$", 29.70, 0.01]],
         h: [R`$s = \tfrac{1}{2}gt^2$; $v^2 = 2gs$.`, R`$s = \tfrac{1}{2}gt^2$; $v^2 = 2gs$.`], s: [R`$t = \sqrt{\dfrac{90}{9.8}} = 3.03$ s`, R`$v = \sqrt{2 \times 9.8 \times 45} = 29.70$ m s$^{-1}$`] }
-    ],
-    c: [
-      ["Hafaliadau suvat", "suvat equations", R`$v = u + at$; $s = ut + \tfrac{1}{2}at^2$; $s = vt - \tfrac{1}{2}at^2$; $v^2 = u^2 + 2as$; $s = \tfrac{1}{2}(u + v)t$`, R`$v = u + at$; $s = ut + \tfrac{1}{2}at^2$; $s = vt - \tfrac{1}{2}at^2$; $v^2 = u^2 + 2as$; $s = \tfrac{1}{2}(u + v)t$`],
-      ["Pryd i ddefnyddio suvat", "When to use suvat", "Dim ond gyda chyflymiad cyson.", "Only with constant acceleration."],
-      ["Cwymp rhydd", "Free fall", R`Cyflymiad $g = 9.8$ m s$^{-2}$ i lawr (gan anwybyddu gwrthiant aer).`, R`Acceleration $g = 9.8$ m s$^{-2}$ downwards (ignoring air resistance).`],
-      ["Dewis cyfeiriad positif", "Choosing a positive direction", R`Dewis un cyfeiriad yn bositif; mae meintiau i'r cyfeiriad arall yn negatif (e.e. $a = -9.8$ os yw i fyny'n bositif).`, R`Choose one direction as positive; quantities the other way are negative (e.g. $a = -9.8$ if up is positive).`],
-      ["Uchder mwyaf", "Greatest height", R`Ar y pwynt uchaf, $v = 0$.`, R`At the highest point, $v = 0$.`],
-      ["Arafiad", "Deceleration", "Cyflymiad negatif (i'r cyfeiriad dirgroes i'r cyflymder).", "Negative acceleration (opposite to the velocity)."],
-      ["Disymud", "Starting from rest", R`$u = 0$.`, R`$u = 0$.`],
-      ["Rhestru suvat", "Listing suvat", "Ysgrifennu'r pum maint, ticio'r tri hysbys, a dewis yr hafaliad sy'n hepgor yr un nad oes ei angen.", "Write the five quantities, tick the three known, and choose the equation that leaves out the one not needed."],
-      ["Amser hedfan (taflu i fyny a dal)", "Time of flight (thrown up and caught)", R`Rhoi $s = 0$: $t = \dfrac{2u}{g}$.`, R`Put $s = 0$: $t = \dfrac{2u}{g}$.`],
-      ["Graff $v$–$t$ cwymp rhydd", "$v$–$t$ graph of free fall", R`Llinell syth â graddiant $-9.8$ (i fyny'n bositif).`, R`A straight line with gradient $-9.8$ (up positive).`]
     ],
     d: [
       { d: 1, m: 2, q: [R`Mae pêl yn cael ei thaflu'n fertigol i fyny ar $14.7$ m s$^{-1}$. Darganfyddwch yr uchder mwyaf (1 lle degol) a'r amser i'w gyrraedd.`, R`A ball is thrown vertically upwards at $14.7$ m s$^{-1}$. Find the greatest height (1 decimal place) and the time to reach it.`],
@@ -434,18 +302,6 @@
       { m: 2, q: [R`Mae $v = 3t^2 - 12t$. Darganfyddwch y cyflymiad pan $t = 3$.`, R`$v = 3t^2 - 12t$. Find the acceleration when $t = 3$.`], a: [["m s$^{-2}$", 6, 0.01]], h: [R`$a = \dfrac{dv}{dt}$`, R`$a = \dfrac{dv}{dt}$`], s: [R`$a = 6t - 12 = 6$ m s$^{-2}$`] },
       { m: 3, q: [R`Mae $a = 6t$ ac mae $v = 2$ pan $t = 0$. Darganfyddwch $v$ pan $t = 2$.`, R`$a = 6t$ and $v = 2$ when $t = 0$. Find $v$ when $t = 2$.`], a: [["m s$^{-1}$", 14, 0.01]], h: [R`Integrwch, yna defnyddiwch $v(0) = 2$.`, R`Integrate, then use $v(0) = 2$.`], s: [R`$v = 3t^2 + c$, $c = 2$`, R`$v(2) = 12 + 2 = 14$ m s$^{-1}$`] }
     ],
-    c: [
-      ["Cyflymder o ddadleoliad", "Velocity from displacement", R`$v = \dfrac{ds}{dt}$`, R`$v = \dfrac{ds}{dt}$`],
-      ["Cyflymiad o gyflymder", "Acceleration from velocity", R`$a = \dfrac{dv}{dt} = \dfrac{d^2s}{dt^2}$`, R`$a = \dfrac{dv}{dt} = \dfrac{d^2s}{dt^2}$`],
-      ["Dadleoliad o gyflymder", "Displacement from velocity", R`$s = \displaystyle\int v\,dt$`, R`$s = \displaystyle\int v\,dt$`],
-      ["Cyflymder o gyflymiad", "Velocity from acceleration", R`$v = \displaystyle\int a\,dt$`, R`$v = \displaystyle\int a\,dt$`],
-      ["Cysonyn integru", "Constant of integration", "Defnyddio'r amodau cychwynnol (e.e. disymud yn y tarddbwynt pan $t = 0$).", "Use the initial conditions (e.g. at rest at the origin when $t = 0$)."],
-      ["Disymud ar amrantiad", "Instantaneously at rest", R`$v = 0$.`, R`$v = 0$.`],
-      ["Dadleoliad mwyaf", "Greatest displacement", R`Pan mae $v = 0$ (ac mae'n newid arwydd).`, R`When $v = 0$ (and it changes sign).`],
-      ["Dadleoliad rhwng dau amser", "Displacement between two times", R`$\displaystyle\int_{t_1}^{t_2} v\,dt$`, R`$\displaystyle\int_{t_1}^{t_2} v\,dt$`],
-      ["Pellter pan mae'n newid cyfeiriad", "Distance when it changes direction", R`Rhannu'r integryn lle mae $v = 0$ ac adio maint pob rhan.`, R`Split the integral where $v = 0$ and add the size of each part.`],
-      ["Pryd nad yw suvat yn gweithio", "When suvat doesn't work", "Pan mae'r cyflymiad yn newid gydag amser: defnyddio calcwlws.", "When the acceleration changes with time: use calculus."]
-    ],
     d: [
       { d: 2, m: 2, q: [R`Mae'r graff yn dangos $v = 6t - t^2$. Darganfyddwch y dadleoliad o $t = 0$ i $t = 6$.`, R`The graph shows $v = 6t - t^2$. Find the displacement from $t = 0$ to $t = 6$.`],
         g: GR({ x: [0, 6.5], y: [0, 10.5], xt: 1, yt: 2, xl: "t / s", yl: "v / m s⁻¹", fns: [{ f: (t) => 6 * t - t * t, to: 6 }], shade: [{ f: (t) => 6 * t - t * t, from: 0, to: 6, c: 0 }] }), a: [["m", 36, 0.01]],
@@ -469,18 +325,6 @@
       { m: 1, q: [R`Mae grym cydeffaith o $10$ N yn gweithredu ar fàs $4$ kg. Beth yw'r cyflymiad?`, R`A resultant force of $10$ N acts on a $4$ kg mass. What is the acceleration?`], a: [["m s$^{-2}$", 2.5, 0.01]], h: [R`$F = ma$`, R`$F = ma$`], s: [R`$a = \dfrac{10}{4} = 2.5$ m s$^{-2}$`] },
       { m: 3, q: [R`Mae person $60$ kg mewn lifft sy'n cyflymu i fyny ar $2$ m s$^{-2}$. Darganfyddwch yr adwaith normal o'r llawr.`, R`A $60$ kg person is in a lift accelerating upwards at $2$ m s$^{-2}$. Find the normal reaction from the floor.`], a: [["N", 708, 0.5]],
         h: [R`$R - mg = ma$`, R`$R - mg = ma$`], s: [R`$R = 60(9.8 + 2) = 708$ N`] }
-    ],
-    c: [
-      ["Deddf gyntaf Newton", "Newton's first law", "Mae gronyn yn aros yn ddisymud neu'n symud â chyflymder cyson oni bai bod grym cydeffaith arno.", "A particle stays at rest or moves at constant velocity unless a resultant force acts."],
-      ["Ail ddeddf Newton", "Newton's second law", R`$F = ma$ (grym cydeffaith = màs × cyflymiad).`, R`$F = ma$ (resultant force = mass × acceleration).`],
-      ["Trydedd ddeddf Newton", "Newton's third law", "Mae grymoedd yn dod mewn parau hafal a dirgroes ar gyrff gwahanol.", "Forces come in equal and opposite pairs on different bodies."],
-      ["Pwysau", "Weight", R`$W = mg$, i lawr.`, R`$W = mg$, downwards.`],
-      ["Adwaith normal", "Normal reaction", "Y grym o arwyneb, ar ongl sgwâr i'r arwyneb.", "The force from a surface, at right angles to the surface."],
-      ["Tyniant", "Tension", "Y grym mewn llinyn neu raff, yn tynnu oddi wrth y gronyn ar hyd y llinyn.", "The force in a string or rope, pulling away from the particle along the string."],
-      ["Ecwilibriwm", "Equilibrium", "Grym cydeffaith sero: disymud neu gyflymder cyson.", "Zero resultant force: at rest or constant velocity."],
-      ["Lifft yn cyflymu i fyny", "Lift accelerating upwards", R`$R = m(g + a)$: mae'r adwaith yn fwy na'r pwysau.`, R`$R = m(g + a)$: the reaction is more than the weight.`],
-      ["Lifft yn cyflymu i lawr", "Lift accelerating downwards", R`$R = m(g - a)$`, R`$R = m(g - a)$`],
-      ["Diagram grym", "Force diagram", "Dangos pob grym ar y gronyn, gyda saethau, cyn ysgrifennu $F = ma$ i gyfeiriad y cyflymiad.", "Show every force on the particle, with arrows, before writing $F = ma$ in the direction of the acceleration."]
     ],
     d: [
       { d: 1, m: 1, q: [R`Mae'r diagram grym yn dangos blwch $5$ kg ar arwyneb llyfn. Darganfyddwch y cyflymiad.`, R`The force diagram shows a $5$ kg box on a smooth surface. Find the acceleration.`],
@@ -511,18 +355,6 @@
       { m: 1, q: [R`Mae dau ronyn wedi'u cysylltu gan linyn ysgafn **anestynadwy**. Beth mae "anestynadwy" yn ei olygu i'r model?`, R`Two particles are joined by a light **inextensible** string. What does "inextensible" mean for the model?`], o: [["Mae gan y ddau ronyn yr un maint cyflymiad", "Both particles have the same size of acceleration"], ["Mae'r tyniant yn sero", "The tension is zero"], ["Mae gan y llinyn fàs", "The string has mass"], ["Mae'r pwli'n llyfn", "The pulley is smooth"]], k: 0,
         h: [R`Nid yw'r llinyn yn ymestyn.`, R`The string doesn't stretch.`], s: [[R`Nid yw'r llinyn yn ymestyn, felly mae'r ddau ronyn yn symud gyda'i gilydd: yr un buanedd a'r un maint cyflymiad.`], [R`The string doesn't stretch, so both particles move together: the same speed and the same size of acceleration.`]] }
     ],
-    c: [
-      ["Llinyn ysgafn", "Light string", "Màs dibwys: mae'r tyniant yr un fath drwyddo.", "Negligible mass: the tension is the same throughout."],
-      ["Llinyn anestynadwy", "Inextensible string", "Mae gan y gronynnau sydd wedi'u cysylltu yr un maint cyflymiad.", "The connected particles have the same size of acceleration."],
-      ["Pwli llyfn", "Smooth pulley", "Dim ffrithiant: mae'r tyniant yr un fath ar y ddwy ochr.", "No friction: the tension is the same on both sides."],
-      ["Hafaliad ar gyfer pob gronyn", "An equation for each particle", R`Ysgrifennu $F = ma$ ar gyfer pob gronyn ar wahân, i gyfeiriad ei symudiad.`, R`Write $F = ma$ for each particle separately, in its direction of motion.`],
-      ["Y system gyfan", "The whole system", "Trin y gronynnau fel un: mae grymoedd mewnol (tyniant) yn canslo. Yn dda ar gyfer darganfod $a$.", "Treat the particles as one: internal forces (tension) cancel. Good for finding $a$."],
-      ["Dau fàs dros bwli", "Two masses over a pulley", R`$a = \dfrac{(m_1 - m_2)g}{m_1 + m_2}$ (ar gyfer $m_1 > m_2$).`, R`$a = \dfrac{(m_1 - m_2)g}{m_1 + m_2}$ (for $m_1 > m_2$).`],
-      ["Bar tynnu", "Tow bar", "Gall fod tyniant (tynnu) neu wthiad (pan mae'r car yn brecio).", "There can be tension (pulling) or thrust (when the car brakes)."],
-      ["Bwrdd a phwli", "Table and pulley", R`Gronyn ar fwrdd llyfn yn cael ei dynnu gan fàs sy'n hongian: $a = \dfrac{m_2 g}{m_1 + m_2}$.`, R`A particle on a smooth table pulled by a hanging mass: $a = \dfrac{m_2 g}{m_1 + m_2}$.`],
-      ["Pan mae'r llinyn yn torri", "When the string breaks", "Mae pob gronyn yn parhau o dan y grymoedd sy'n weddill yn unig (e.e. disgyn yn rhydd).", "Each particle continues under the remaining forces only (e.g. falls freely)."],
-      ["Grym cyswllt rhwng blociau", "Contact force between blocks", "Darganfod $a$ ar gyfer y system, yna defnyddio $F = ma$ ar un bloc yn unig.", "Find $a$ for the system, then use $F = ma$ on one block alone."]
-    ],
     d: [
       { d: 2, m: 3, q: [R`Mae masau $4$ kg a $6$ kg yn hongian dros bwli llyfn, fel yn y diagram. Darganfyddwch y cyflymiad a'r tyniant (2 le degol).`, R`Masses of $4$ kg and $6$ kg hang over a smooth pulley, as in the diagram. Find the acceleration and the tension (2 decimal places).`], g: pulley("4 kg", "6 kg"),
         a: [["m s$^{-2}$", 1.96, 0.005], ["$T$ / N", 47.04, 0.01]], h: [R`$6g - T = 6a$; $T - 4g = 4a$.`, R`$6g - T = 6a$; $T - 4g = 4a$.`], s: [R`$2g = 10a \Rightarrow a = 1.96$ m s$^{-2}$`, R`$T = 4(9.8 + 1.96) = 47.04$ N`] },
@@ -548,18 +380,6 @@
         h: [R`$\mathbf{a} = \dfrac{\mathbf{F}}{m}$`, R`$\mathbf{a} = \dfrac{\mathbf{F}}{m}$`], s: [R`$\mathbf{a} = 3\mathbf{i} + 4\mathbf{j}$, $|\mathbf{a}| = 5$ m s$^{-2}$`] },
       { m: 2, q: [R`Mae gronyn mewn ecwilibriwm o dan $\mathbf{F}_1 = (2\mathbf{i} - 3\mathbf{j})$ N, $\mathbf{F}_2 = (-5\mathbf{i} + \mathbf{j})$ N ac $\mathbf{F}_3$. Darganfyddwch $\mathbf{F}_3 = p\mathbf{i} + q\mathbf{j}$.`, R`A particle is in equilibrium under $\mathbf{F}_1 = (2\mathbf{i} - 3\mathbf{j})$ N, $\mathbf{F}_2 = (-5\mathbf{i} + \mathbf{j})$ N and $\mathbf{F}_3$. Find $\mathbf{F}_3 = p\mathbf{i} + q\mathbf{j}$.`], a: [["$p =$", 3, 0.01], ["$q =$", 2, 0.01]],
         h: [R`Mae'r cyfanswm yn sero.`, R`The total is zero.`], s: [R`$\mathbf{F}_1 + \mathbf{F}_2 = -3\mathbf{i} - 2\mathbf{j}$`, R`$\mathbf{F}_3 = 3\mathbf{i} + 2\mathbf{j}$`] }
-    ],
-    c: [
-      ["Grym cydeffaith", "Resultant force", R`Swm fectorol yr holl rymoedd: adio'r cydrannau $\mathbf{i}$ a'r cydrannau $\mathbf{j}$.`, R`The vector sum of all the forces: add the $\mathbf{i}$ components and the $\mathbf{j}$ components.`],
-      ["Maint grym", "Magnitude of a force", R`$|a\mathbf{i} + b\mathbf{j}| = \sqrt{a^2 + b^2}$`, R`$|a\mathbf{i} + b\mathbf{j}| = \sqrt{a^2 + b^2}$`],
-      ["Cyfeiriad grym", "Direction of a force", R`Ongl gyda $\mathbf{i}$: $\tan\theta = \dfrac{b}{a}$ (gwiriwch y pedrant).`, R`Angle with $\mathbf{i}$: $\tan\theta = \dfrac{b}{a}$ (check the quadrant).`],
-      ["Ecwilibriwm fectorol", "Vector equilibrium", R`$\sum \mathbf{F} = \mathbf{0}$: y ddwy gydran yn sero.`, R`$\sum \mathbf{F} = \mathbf{0}$: both components are zero.`],
-      ["Ail ddeddf Newton fel fector", "Newton's second law as a vector", R`$\mathbf{F} = m\mathbf{a}$`, R`$\mathbf{F} = m\mathbf{a}$`],
-      ["Cyfeiriad y cyflymiad", "Direction of the acceleration", "Yr un cyfeiriad â'r grym cydeffaith.", "The same direction as the resultant force."],
-      ["Cydrannu grym", "Resolving a force", R`$F$ ar ongl $\theta$ i'r llorwedd: $F\cos\theta\,\mathbf{i} + F\sin\theta\,\mathbf{j}$.`, R`$F$ at angle $\theta$ to the horizontal: $F\cos\theta\,\mathbf{i} + F\sin\theta\,\mathbf{j}$.`],
-      ["Grym coll", "Missing force", "Mewn ecwilibriwm, mae'r grym coll yn ddirgroes i swm y lleill.", "In equilibrium, the missing force is the negative of the sum of the others."],
-      ["Cyflymder fel fector", "Velocity as a vector", R`$\mathbf{v} = \mathbf{u} + \mathbf{a}t$ pan mae $\mathbf{a}$ yn gyson.`, R`$\mathbf{v} = \mathbf{u} + \mathbf{a}t$ when $\mathbf{a}$ is constant.`],
-      ["Buanedd o gyflymder", "Speed from velocity", R`Buanedd $= |\mathbf{v}|$.`, R`Speed $= |\mathbf{v}|$.`]
     ],
     d: [
       { d: 1, m: 2, q: [R`Mae'r diagram yn dangos dau rym, $\mathbf{F}_1$ ac $\mathbf{F}_2$ (unedau mewn N). Darganfyddwch y grym cydeffaith a'i faint (2 le degol).`, R`The diagram shows two forces, $\mathbf{F}_1$ and $\mathbf{F}_2$ (units in N). Find the resultant force and its magnitude (2 decimal places).`],

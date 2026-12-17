@@ -18,18 +18,6 @@
       { m: 2, q: [R`Mae $f(x) = \dfrac{x - 1}{3}$. Darganfyddwch $f^{-1}(x)$ a chyfrifwch $f^{-1}(4)$.`, R`$f(x) = \dfrac{x - 1}{3}$. Find $f^{-1}(x)$ and calculate $f^{-1}(4)$.`], a: [["$f^{-1}(4)$", 13, 0.01]], h: [R`Ysgrifennwch $y = \dfrac{x - 1}{3}$ a gwnewch $x$ yn destun.`, R`Write $y = \dfrac{x - 1}{3}$ and make $x$ the subject.`], s: [R`$x = 3y + 1$, felly / so $f^{-1}(x) = 3x + 1$`, R`$f^{-1}(4) = 13$`] },
       { m: 2, q: [R`Datryswch $|2x - 3| = 5$.`, R`Solve $|2x - 3| = 5$.`], a: [["$x =$", 4, 0.01], ["$x =$", -1, 0.01]], u: 1, h: [R`$2x - 3 = 5$ neu $2x - 3 = -5$.`, R`$2x - 3 = 5$ or $2x - 3 = -5$.`], s: [R`$x = 4$ neu / or $x = -1$`] }
     ],
-    c: [
-      ["Ffwythiant", "Function", "Rheol sy'n rhoi un allbwn yn union i bob mewnbwn yn y parth.", "A rule giving exactly one output for every input in the domain."],
-      ["Parth", "Domain", "Y set o fewnbynnau a ganiateir.", "The set of allowed inputs."],
-      ["Amrediad", "Range", "Y set o allbynnau posibl.", "The set of possible outputs."],
-      ["Ffwythiant cyfansawdd", "Composite function", R`$fg(x) = f(g(x))$: gwneud $g$ yn gyntaf, yna $f$.`, R`$fg(x) = f(g(x))$: do $g$ first, then $f$.`],
-      ["Ffwythiant gwrthdro", "Inverse function", R`$f^{-1}$ yn dadwneud $f$: $ff^{-1}(x) = x$. Dim ond ffwythiannau un-i-un sydd â gwrthdro.`, R`$f^{-1}$ undoes $f$: $ff^{-1}(x) = x$. Only one-to-one functions have an inverse.`],
-      ["Graff ffwythiant gwrthdro", "Graph of an inverse function", R`Adlewyrchiad $y = f(x)$ yn y llinell $y = x$.`, R`The reflection of $y = f(x)$ in the line $y = x$.`],
-      ["Parth ac amrediad y gwrthdro", "Domain and range of the inverse", R`Mae parth $f^{-1}$ = amrediad $f$, ac amrediad $f^{-1}$ = parth $f$.`, R`Domain of $f^{-1}$ = range of $f$, and range of $f^{-1}$ = domain of $f$.`],
-      ["Modwlws", "Modulus", R`$|x|$ = gwerth $x$ heb ei arwydd: $|-3| = 3$.`, R`$|x|$ = the value of $x$ without its sign: $|-3| = 3$.`],
-      [R`$y = |f(x)|$`, R`$y = |f(x)|$`, R`Adlewyrchu'r rhannau o dan yr echelin $x$ i fyny.`, R`Reflect the parts below the $x$-axis upwards.`],
-      [R`$y = f(|x|)$`, R`$y = f(|x|)$`, R`Cadw'r rhan ar gyfer $x \ge 0$ a'i hadlewyrchu yn yr echelin $y$.`, R`Keep the part for $x \ge 0$ and reflect it in the $y$-axis.`]
-    ],
     d: [
       { d: 1, m: 1, q: [R`Mae'r graff yn dangos $y = f(x)$ (glas), ei wrthdro (coch) a'r llinell $y = x$. Mae $(1, 3)$ ar $y = f(x)$. Pa bwynt sy'n cyfateb iddo ar $y = f^{-1}(x)$?`, R`The graph shows $y = f(x)$ (blue), its inverse (red) and the line $y = x$. $(1, 3)$ is on $y = f(x)$. Which point corresponds to it on $y = f^{-1}(x)$?`],
         g: GR({ x: [-1, 6], y: [-1, 6], xt: 1, yt: 1, equal: 1, fns: [{ f: (x) => 2 * x + 1, from: -1, to: 2.5, c: 0 }, { f: (x) => (x - 1) / 2, from: -1, to: 6, c: 1 }, { f: (x) => x, c: 3, dash: 1 }], pts: [[1, 3, "(1, 3)", 0], [3, 1, "?", 1]] }),
@@ -57,18 +45,6 @@
       { m: 2, q: [R`Pa gromlin sy'n cael ei disgrifio gan $x = 3\cos\theta$, $y = 3\sin\theta$?`, R`Which curve is described by $x = 3\cos\theta$, $y = 3\sin\theta$?`], o: [["Cylch, canol $(0, 0)$, radiws $3$", "A circle, centre $(0, 0)$, radius $3$"], ["Parabola", "A parabola"], ["Llinell syth", "A straight line"], ["Cylch, radiws $9$", "A circle, radius $9$"]], k: 0,
         h: [R`$\cos^2\theta + \sin^2\theta = 1$`, R`$\cos^2\theta + \sin^2\theta = 1$`], s: [[R`$x^2 + y^2 = 9(\cos^2\theta + \sin^2\theta) = 9$: cylch, radiws $3$.`], [R`$x^2 + y^2 = 9(\cos^2\theta + \sin^2\theta) = 9$: a circle, radius $3$.`]] },
       { m: 3, q: [R`Mae $x = t + 1$, $y = t^2 - 4$. Darganfyddwch werthoedd $x$ lle mae'r gromlin yn croesi'r echelin $x$.`, R`$x = t + 1$, $y = t^2 - 4$. Find the $x$-values where the curve crosses the $x$-axis.`], a: [["$x =$", 3, 0.01], ["$x =$", -1, 0.01]], u: 1, h: [R`Rhowch $y = 0$ i ddarganfod $t$.`, R`Put $y = 0$ to find $t$.`], s: [R`$t^2 = 4 \Rightarrow t = \pm 2$`, R`$x = 3$ neu / or $x = -1$`] }
-    ],
-    c: [
-      ["Hafaliadau parametrig", "Parametric equations", R`$x$ ac $y$ wedi'u rhoi yn nhermau trydydd newidyn (paramedr), e.e. $t$ neu $\theta$.`, R`$x$ and $y$ given in terms of a third variable (a parameter), e.g. $t$ or $\theta$.`],
-      ["Trosi i ffurf Gartesaidd", "Converting to Cartesian form", R`Dileu'r paramedr: gwneud $t$ yn destun un hafaliad a'i amnewid.`, R`Eliminate the parameter: make $t$ the subject of one equation and substitute.`],
-      ["Paramedrau trigonometrig", "Trigonometric parameters", R`Defnyddio $\sin^2\theta + \cos^2\theta = 1$ i ddileu $\theta$.`, R`Use $\sin^2\theta + \cos^2\theta = 1$ to eliminate $\theta$.`],
-      ["Differu parametrig", "Parametric differentiation", R`$\dfrac{dy}{dx} = \dfrac{dy/dt}{dx/dt}$`, R`$\dfrac{dy}{dx} = \dfrac{dy/dt}{dx/dt}$`],
-      ["Pwyntiau arhosol", "Stationary points", R`$\dfrac{dy}{dt} = 0$ (ac $\dfrac{dx}{dt} \ne 0$).`, R`$\dfrac{dy}{dt} = 0$ (and $\dfrac{dx}{dt} \ne 0$).`],
-      ["Tangiad fertigol", "Vertical tangent", R`$\dfrac{dx}{dt} = 0$.`, R`$\dfrac{dx}{dt} = 0$.`],
-      ["Cylch parametrig", "Parametric circle", R`$x = a + r\cos\theta$, $y = b + r\sin\theta$: canol $(a, b)$, radiws $r$.`, R`$x = a + r\cos\theta$, $y = b + r\sin\theta$: centre $(a, b)$, radius $r$.`],
-      ["Pwynt ar y gromlin", "A point on the curve", "Amnewid gwerth y paramedr yn y ddau hafaliad.", "Substitute the parameter value into both equations."],
-      ["Croestorri â llinell", "Intersection with a line", "Amnewid $x(t)$ ac $y(t)$ yn hafaliad y llinell a datrys am $t$.", "Substitute $x(t)$ and $y(t)$ into the line's equation and solve for $t$."],
-      ["Tangiad", "Tangent", R`Darganfod y pwynt a'r graddiant ar werth $t$, yna $y - y_1 = m(x - x_1)$.`, R`Find the point and gradient at the value of $t$, then $y - y_1 = m(x - x_1)$.`]
     ],
     d: [
       { d: 1, m: 1, q: [R`Mae'r graff yn dangos y gromlin $x = 2t$, $y = t^2$ gyda gwerthoedd $t$ wedi'u marcio. Ysgrifennwch gyfesurynnau'r pwynt lle $t = -1$.`, R`The graph shows the curve $x = 2t$, $y = t^2$ with values of $t$ marked. Write down the coordinates of the point where $t = -1$.`],
@@ -98,18 +74,6 @@
       { m: 3, q: [R`Mae gan ddilyniant geometrig $a = 8$ ac $r = 0.5$. Darganfyddwch swm y 5 term cyntaf a'r swm i anfeidredd.`, R`A geometric sequence has $a = 8$ and $r = 0.5$. Find the sum of the first 5 terms and the sum to infinity.`], a: [["$S_5$", 15.5, 0.01], ["$S_\\infty$", 16, 0.01]],
         h: [R`$S_n = \dfrac{a(1 - r^n)}{1 - r}$; $S_\infty = \dfrac{a}{1 - r}$.`, R`$S_n = \dfrac{a(1 - r^n)}{1 - r}$; $S_\infty = \dfrac{a}{1 - r}$.`], s: [R`$S_5 = \dfrac{8(1 - 0.03125)}{0.5} = 15.5$`, R`$S_\infty = \dfrac{8}{0.5} = 16$`] }
     ],
-    c: [
-      ["$n$fed term dilyniant rhifyddol", "$n$th term of an arithmetic sequence", R`$u_n = a + (n - 1)d$`, R`$u_n = a + (n - 1)d$`],
-      ["Swm cyfres rifyddol", "Sum of an arithmetic series", R`$S_n = \dfrac{n}{2}\left[2a + (n - 1)d\right] = \dfrac{n}{2}(a + l)$`, R`$S_n = \dfrac{n}{2}\left[2a + (n - 1)d\right] = \dfrac{n}{2}(a + l)$`],
-      ["$n$fed term dilyniant geometrig", "$n$th term of a geometric sequence", R`$u_n = ar^{n - 1}$`, R`$u_n = ar^{n - 1}$`],
-      ["Swm cyfres geometrig", "Sum of a geometric series", R`$S_n = \dfrac{a(1 - r^n)}{1 - r}$`, R`$S_n = \dfrac{a(1 - r^n)}{1 - r}$`],
-      ["Swm i anfeidredd", "Sum to infinity", R`$S_\infty = \dfrac{a}{1 - r}$, dim ond pan $|r| < 1$.`, R`$S_\infty = \dfrac{a}{1 - r}$, only when $|r| < 1$.`],
-      ["Nodiant sigma", "Sigma notation", R`$\displaystyle\sum_{r = 1}^{n} f(r)$: adio $f(1) + f(2) + \cdots + f(n)$.`, R`$\displaystyle\sum_{r = 1}^{n} f(r)$: add $f(1) + f(2) + \cdots + f(n)$.`],
-      ["Perthynas ailadrodd", "Recurrence relation", R`Diffinio pob term o'r un blaenorol, e.e. $u_{n + 1} = 2u_n - 1$, $u_1 = 3$.`, R`Define each term from the one before, e.g. $u_{n + 1} = 2u_n - 1$, $u_1 = 3$.`],
-      ["Dilyniant cyfnodol", "Periodic sequence", "Mae'r termau'n ailadrodd ar ôl cyfnod penodol.", "The terms repeat after a fixed period."],
-      ["Cydgyfeiriol", "Convergent", "Mae'r termau (neu'r swm) yn agosáu at derfan.", "The terms (or the sum) approach a limit."],
-      ["Ehangiad binomaidd cyffredinol", "General binomial expansion", R`$(1 + x)^n = 1 + nx + \dfrac{n(n - 1)}{2!}x^2 + \cdots$ ar gyfer unrhyw $n$, dilys pan $|x| < 1$.`, R`$(1 + x)^n = 1 + nx + \dfrac{n(n - 1)}{2!}x^2 + \cdots$ for any $n$, valid when $|x| < 1$.`]
-    ],
     d: [
       { d: 1, m: 2, q: [R`Mae'r siart bar yn dangos pum term cyntaf dilyniant rhifyddol. Darganfyddwch y gwahaniaeth cyffredin a'r 10fed term.`, R`The bar chart shows the first five terms of an arithmetic sequence. Find the common difference and the 10th term.`],
         g: GR({ x: [0.3, 5.7], y: [0, 22], xt: 1, yt: 4, xl: "n", yl: "uₙ", bars: termBars([3, 7, 11, 15, 19]), txt: [1, 2, 3, 4, 5].map((n, i) => [n, 3 + 4 * i + 1.2, String(3 + 4 * i), 9]) }), a: [["$d$", 4, 0.01], ["$u_{10}$", 39, 0.01]],
@@ -133,18 +97,6 @@
       { m: 2, q: [R`Darganfyddwch werthoedd union $\sec 60°$ a $\csc 30°$.`, R`Find the exact values of $\sec 60°$ and $\csc 30°$.`], a: [["$\\sec 60°$", 2, 0.01], ["$\\csc 30°$", 2, 0.01]], h: [R`$\sec x = \dfrac{1}{\cos x}$, $\csc x = \dfrac{1}{\sin x}$`, R`$\sec x = \dfrac{1}{\cos x}$, $\csc x = \dfrac{1}{\sin x}$`], s: [R`$\sec 60° = \dfrac{1}{1/2} = 2$`, R`$\csc 30° = \dfrac{1}{1/2} = 2$`] },
       { m: 4, q: [R`Datryswch $2\cos^2 x - \cos x - 1 = 0$ ar gyfer $0° < x < 360°$.`, R`Solve $2\cos^2 x - \cos x - 1 = 0$ for $0° < x < 360°$.`], a: [["$x$ / °", 120, 0.05], ["$x$ / °", 240, 0.05]], u: 1,
         h: [R`Ffactoriwch fel cwadratig yn $\cos x$.`, R`Factorise as a quadratic in $\cos x$.`], s: [R`$(2\cos x + 1)(\cos x - 1) = 0$`, R`$\cos x = 1 \Rightarrow x = 0°, 360°$ (y tu allan i'r amrediad / outside the range)`, R`$\cos x = -\tfrac{1}{2} \Rightarrow x = 120°, 240°$`] }
-    ],
-    c: [
-      ["Radianau", "Radians", R`$\pi$ rad $= 180°$. Graddau → radianau: × $\dfrac{\pi}{180}$.`, R`$\pi$ rad $= 180°$. Degrees → radians: × $\dfrac{\pi}{180}$.`],
-      ["Hyd arc", "Arc length", R`$s = r\theta$ ($\theta$ mewn radianau)`, R`$s = r\theta$ ($\theta$ in radians)`],
-      ["Arwynebedd sector", "Area of a sector", R`$A = \tfrac{1}{2}r^2\theta$`, R`$A = \tfrac{1}{2}r^2\theta$`],
-      ["sec, cosec, cot", "sec, cosec, cot", R`$\sec x = \dfrac{1}{\cos x}$, $\csc x = \dfrac{1}{\sin x}$, $\cot x = \dfrac{1}{\tan x}$`, R`$\sec x = \dfrac{1}{\cos x}$, $\csc x = \dfrac{1}{\sin x}$, $\cot x = \dfrac{1}{\tan x}$`],
-      ["Unfathiannau Pythagoreaidd", "Pythagorean identities", R`$1 + \tan^2 x = \sec^2 x$; $1 + \cot^2 x = \csc^2 x$`, R`$1 + \tan^2 x = \sec^2 x$; $1 + \cot^2 x = \csc^2 x$`],
-      ["Onglau cyfansawdd", "Compound angles", R`$\sin(A \pm B) = \sin A\cos B \pm \cos A\sin B$; $\cos(A \pm B) = \cos A\cos B \mp \sin A\sin B$`, R`$\sin(A \pm B) = \sin A\cos B \pm \cos A\sin B$; $\cos(A \pm B) = \cos A\cos B \mp \sin A\sin B$`],
-      ["Onglau dwbl", "Double angles", R`$\sin 2A = 2\sin A\cos A$; $\cos 2A = \cos^2 A - \sin^2 A = 1 - 2\sin^2 A = 2\cos^2 A - 1$`, R`$\sin 2A = 2\sin A\cos A$; $\cos 2A = \cos^2 A - \sin^2 A = 1 - 2\sin^2 A = 2\cos^2 A - 1$`],
-      [R`Ffurf $R\cos(\theta - \alpha)$`, R`$R\cos(\theta - \alpha)$ form`, R`$a\cos\theta + b\sin\theta = R\cos(\theta - \alpha)$, $R = \sqrt{a^2 + b^2}$, $\tan\alpha = \dfrac{b}{a}$`, R`$a\cos\theta + b\sin\theta = R\cos(\theta - \alpha)$, $R = \sqrt{a^2 + b^2}$, $\tan\alpha = \dfrac{b}{a}$`],
-      ["Brasamcanion ongl fach", "Small-angle approximations", R`$\sin\theta \approx \theta$, $\tan\theta \approx \theta$, $\cos\theta \approx 1 - \dfrac{\theta^2}{2}$ ($\theta$ mewn radianau)`, R`$\sin\theta \approx \theta$, $\tan\theta \approx \theta$, $\cos\theta \approx 1 - \dfrac{\theta^2}{2}$ ($\theta$ in radians)`],
-      ["Arwynebedd segment", "Area of a segment", R`$\tfrac{1}{2}r^2(\theta - \sin\theta)$`, R`$\tfrac{1}{2}r^2(\theta - \sin\theta)$`]
     ],
     d: [
       { d: 1, m: 2, q: [R`Mae gan y sector radiws $6$ cm ac ongl $1.2$ rad. Darganfyddwch hyd yr arc a'r arwynebedd.`, R`The sector has radius $6$ cm and angle $1.2$ rad. Find the arc length and the area.`],
@@ -171,18 +123,6 @@
       { m: 2, q: [R`Mae $y = (3x + 1)^4$. Darganfyddwch $\dfrac{dy}{dx}$ pan $x = 0$.`, R`$y = (3x + 1)^4$. Find $\dfrac{dy}{dx}$ when $x = 0$.`], a: [["", 12, 0.01]], h: [R`Rheol y gadwyn.`, R`Chain rule.`], s: [R`$\dfrac{dy}{dx} = 4(3x + 1)^3 \times 3 = 12(3x + 1)^3$`, R`$x = 0$: $12$`] },
       { m: 3, q: [R`Mae $y = xe^{2x}$. Darganfyddwch $\dfrac{dy}{dx}$ pan $x = 0$.`, R`$y = xe^{2x}$. Find $\dfrac{dy}{dx}$ when $x = 0$.`], a: [["", 1, 0.01]], h: [R`Rheol y lluoswm.`, R`Product rule.`], s: [R`$\dfrac{dy}{dx} = e^{2x} + 2xe^{2x} = e^{2x}(1 + 2x)$`, R`$x = 0$: $1$`] }
     ],
-    c: [
-      ["Rheol y gadwyn", "Chain rule", R`$\dfrac{dy}{dx} = \dfrac{dy}{du} \times \dfrac{du}{dx}$`, R`$\dfrac{dy}{dx} = \dfrac{dy}{du} \times \dfrac{du}{dx}$`],
-      ["Rheol y lluoswm", "Product rule", R`$\dfrac{d}{dx}(uv) = u\dfrac{dv}{dx} + v\dfrac{du}{dx}$`, R`$\dfrac{d}{dx}(uv) = u\dfrac{dv}{dx} + v\dfrac{du}{dx}$`],
-      ["Rheol y cyniferydd", "Quotient rule", R`$\dfrac{d}{dx}\left(\dfrac{u}{v}\right) = \dfrac{v\frac{du}{dx} - u\frac{dv}{dx}}{v^2}$`, R`$\dfrac{d}{dx}\left(\dfrac{u}{v}\right) = \dfrac{v\frac{du}{dx} - u\frac{dv}{dx}}{v^2}$`],
-      [R`Differu $e^{kx}$ ac $\ln x$`, R`Differentiating $e^{kx}$ and $\ln x$`, R`$\dfrac{d}{dx}e^{kx} = ke^{kx}$; $\dfrac{d}{dx}\ln x = \dfrac{1}{x}$`, R`$\dfrac{d}{dx}e^{kx} = ke^{kx}$; $\dfrac{d}{dx}\ln x = \dfrac{1}{x}$`],
-      ["Differu ffwythiannau trig", "Differentiating trig functions", R`$\sin x \to \cos x$; $\cos x \to -\sin x$; $\tan x \to \sec^2 x$ ($x$ mewn radianau)`, R`$\sin x \to \cos x$; $\cos x \to -\sin x$; $\tan x \to \sec^2 x$ ($x$ in radians)`],
-      ["Differu ymhlyg", "Implicit differentiation", R`Differu pob term o ran $x$; mae $y^n$ yn rhoi $ny^{n - 1}\dfrac{dy}{dx}$.`, R`Differentiate every term with respect to $x$; $y^n$ gives $ny^{n - 1}\dfrac{dy}{dx}$.`],
-      [R`$\dfrac{dy}{dx}$ ac $\dfrac{dx}{dy}$`, R`$\dfrac{dy}{dx}$ and $\dfrac{dx}{dy}$`, R`$\dfrac{dy}{dx} = \dfrac{1}{dx/dy}$`, R`$\dfrac{dy}{dx} = \dfrac{1}{dx/dy}$`],
-      ["Cyfraddau newid cysylltiedig", "Connected rates of change", R`E.e. $\dfrac{dV}{dt} = \dfrac{dV}{dr} \times \dfrac{dr}{dt}$`, R`E.g. $\dfrac{dV}{dt} = \dfrac{dV}{dr} \times \dfrac{dr}{dt}$`],
-      ["Pwynt ffurfdro", "Point of inflection", R`Lle mae $\dfrac{d^2y}{dx^2} = 0$ **ac** mae'n newid arwydd.`, R`Where $\dfrac{d^2y}{dx^2} = 0$ **and** it changes sign.`],
-      ["Amgrwm ac ceugrwm", "Convex and concave", R`Amgrwm: $f''(x) > 0$. Ceugrwm: $f''(x) < 0$.`, R`Convex: $f''(x) > 0$. Concave: $f''(x) < 0$.`]
-    ],
     d: [
       { d: 2, m: 2, q: [R`Mae'r graff yn dangos $y = x\ln x$ ar gyfer $x > 0$. Darganfyddwch gyfesuryn $x$ yr isafbwynt (3 lle degol).`, R`The graph shows $y = x\ln x$ for $x > 0$. Find the $x$-coordinate of the minimum point (3 decimal places).`],
         g: GR({ x: [0, 2.2], y: [-0.6, 1.6], xt: 0.5, yt: 0.5, fns: [{ f: (x) => x * Math.log(x), from: 0.01, to: 2.1 }], pts: [[1 / Math.E, -1 / Math.E, "", 1]] }), a: [["$x =$", 0.368, 0.0005]],
@@ -206,18 +146,6 @@
     q: [
       { m: 2, q: [R`Cyfrifwch $\displaystyle\int_0^{\pi/2} \cos x\,dx$.`, R`Calculate $\displaystyle\int_0^{\pi/2} \cos x\,dx$.`], a: [["", 1, 0.01]], h: [R`$\displaystyle\int \cos x\,dx = \sin x$`, R`$\displaystyle\int \cos x\,dx = \sin x$`], s: [R`$\left[\sin x\right]_0^{\pi/2} = 1 - 0 = 1$`] },
       { m: 3, q: [R`Cyfrifwch $\displaystyle\int_0^1 e^{2x}\,dx$ (2 le degol).`, R`Calculate $\displaystyle\int_0^1 e^{2x}\,dx$ (2 decimal places).`], a: [["", 3.19, 0.005]], h: [R`$\displaystyle\int e^{2x}\,dx = \tfrac{1}{2}e^{2x}$`, R`$\displaystyle\int e^{2x}\,dx = \tfrac{1}{2}e^{2x}$`], s: [R`$\tfrac{1}{2}(e^2 - 1) = 3.19$`] }
-    ],
-    c: [
-      [R`Integru $e^{kx}$`, R`Integrating $e^{kx}$`, R`$\displaystyle\int e^{kx}\,dx = \dfrac{1}{k}e^{kx} + c$`, R`$\displaystyle\int e^{kx}\,dx = \dfrac{1}{k}e^{kx} + c$`],
-      [R`Integru $\dfrac{1}{x}$`, R`Integrating $\dfrac{1}{x}$`, R`$\displaystyle\int \dfrac{1}{x}\,dx = \ln|x| + c$`, R`$\displaystyle\int \dfrac{1}{x}\,dx = \ln|x| + c$`],
-      ["Integru sin a cos", "Integrating sin and cos", R`$\displaystyle\int \sin x\,dx = -\cos x + c$; $\displaystyle\int \cos x\,dx = \sin x + c$`, R`$\displaystyle\int \sin x\,dx = -\cos x + c$; $\displaystyle\int \cos x\,dx = \sin x + c$`],
-      [R`Integru $(ax + b)^n$`, R`Integrating $(ax + b)^n$`, R`$\dfrac{(ax + b)^{n + 1}}{a(n + 1)} + c$`, R`$\dfrac{(ax + b)^{n + 1}}{a(n + 1)} + c$`],
-      [R`$\displaystyle\int \dfrac{f'(x)}{f(x)}\,dx$`, R`$\displaystyle\int \dfrac{f'(x)}{f(x)}\,dx$`, R`$\ln|f(x)| + c$`, R`$\ln|f(x)| + c$`],
-      ["Integru drwy amnewid", "Integration by substitution", R`Rhoi $u = g(x)$, newid $dx$ yn $\dfrac{du}{g'(x)}$, a newid y terfannau.`, R`Put $u = g(x)$, change $dx$ to $\dfrac{du}{g'(x)}$, and change the limits.`],
-      ["Integru fesul rhan", "Integration by parts", R`$\displaystyle\int u\dfrac{dv}{dx}\,dx = uv - \displaystyle\int v\dfrac{du}{dx}\,dx$`, R`$\displaystyle\int u\dfrac{dv}{dx}\,dx = uv - \displaystyle\int v\dfrac{du}{dx}\,dx$`],
-      ["Ffracsiynau rhannol", "Partial fractions", R`Rhannu ffracsiwn yn dermau symlach cyn integru, e.e. $\dfrac{1}{x(x + 1)} = \dfrac{1}{x} - \dfrac{1}{x + 1}$.`, R`Split a fraction into simpler terms before integrating, e.g. $\dfrac{1}{x(x + 1)} = \dfrac{1}{x} - \dfrac{1}{x + 1}$.`],
-      ["Dewis $u$ wrth integru fesul rhan", "Choosing $u$ for integration by parts", R`Dewis $u$ sy'n symlach wrth ei differu (e.e. $x$), ond $u = \ln x$ os oes $\ln x$.`, R`Choose $u$ that gets simpler when differentiated (e.g. $x$), but $u = \ln x$ if there is $\ln x$.`],
-      ["Arwynebedd rhwng dwy gromlin", "Area between two curves", R`$\displaystyle\int_a^b (y_{\text{uchaf}} - y_{\text{isaf}})\,dx$`, R`$\displaystyle\int_a^b (y_{\text{upper}} - y_{\text{lower}})\,dx$`]
     ],
     d: [
       { d: 1, m: 2, q: [R`Darganfyddwch yr arwynebedd wedi'i liwio o dan $y = \sin x$ rhwng $x = 0$ ac $x = \pi$.`, R`Find the shaded area under $y = \sin x$ between $x = 0$ and $x = \pi$.`],
@@ -246,18 +174,6 @@
         h: [R`$x_2 = \sqrt[3]{2.5}$`, R`$x_2 = \sqrt[3]{2.5}$`], s: [R`$x_2 = \sqrt[3]{2.5} = 1.3572$`, R`$x_3 = \sqrt[3]{2.3572} = 1.3309$`] },
       { m: 3, q: [R`Defnyddiwch Newton–Raphson ar $f(x) = x^2 - 2$ gydag $x_0 = 1.5$ i ddarganfod $x_1$ (5 lle degol).`, R`Use Newton–Raphson on $f(x) = x^2 - 2$ with $x_0 = 1.5$ to find $x_1$ (5 decimal places).`], a: [["$x_1$", 1.41667, 0.000005]],
         h: [R`$x_1 = x_0 - \dfrac{f(x_0)}{f'(x_0)}$`, R`$x_1 = x_0 - \dfrac{f(x_0)}{f'(x_0)}$`], s: [R`$x_1 = 1.5 - \dfrac{0.25}{3} = 1.41667$`] }
-    ],
-    c: [
-      ["Dull newid arwydd", "Change of sign method", R`Os yw $f$ yn ddi-dor ac mae $f(a)$ ac $f(b)$ â'r arwyddion dirgroes, mae gwreiddyn rhwng $a$ a $b$.`, R`If $f$ is continuous and $f(a)$ and $f(b)$ have opposite signs, there is a root between $a$ and $b$.`],
-      ["Pryd mae newid arwydd yn methu", "When sign change fails", "Gwreiddyn dwbl (dim newid arwydd), neu asymptot (newid arwydd heb wreiddyn).", "A repeated root (no sign change), or an asymptote (sign change with no root)."],
-      ["Iteru", "Iteration", R`Aildrefnu $f(x) = 0$ i $x = g(x)$ a defnyddio $x_{n + 1} = g(x_n)$.`, R`Rearrange $f(x) = 0$ into $x = g(x)$ and use $x_{n + 1} = g(x_n)$.`],
-      ["Cydgyfeirio iteru", "Convergence of iteration", R`Mae'n cydgyfeirio ger y gwreiddyn os yw $|g'(x)| < 1$.`, R`It converges near the root if $|g'(x)| < 1$.`],
-      ["Diagram grisiau a gwe pry cop", "Staircase and cobweb diagrams", R`Grisiau: $0 < g'(x) < 1$. Gwe pry cop: $-1 < g'(x) < 0$.`, R`Staircase: $0 < g'(x) < 1$. Cobweb: $-1 < g'(x) < 0$.`],
-      ["Newton–Raphson", "Newton–Raphson", R`$x_{n + 1} = x_n - \dfrac{f(x_n)}{f'(x_n)}$`, R`$x_{n + 1} = x_n - \dfrac{f(x_n)}{f'(x_n)}$`],
-      ["Pryd mae Newton–Raphson yn methu", "When Newton–Raphson fails", R`Pan mae $f'(x_n) = 0$ (tangiad llorweddol) neu'n agos at sero.`, R`When $f'(x_n) = 0$ (horizontal tangent) or close to zero.`],
-      ["Rheol trapesiwm", "Trapezium rule", R`$\displaystyle\int_a^b y\,dx \approx \dfrac{h}{2}\left[y_0 + 2(y_1 + \cdots + y_{n - 1}) + y_n\right]$, $h = \dfrac{b - a}{n}$`, R`$\displaystyle\int_a^b y\,dx \approx \dfrac{h}{2}\left[y_0 + 2(y_1 + \cdots + y_{n - 1}) + y_n\right]$, $h = \dfrac{b - a}{n}$`],
-      ["Gor- neu dan-amcangyfrif", "Over- or underestimate", "Rheol trapesiwm: goramcangyfrif os yw'r gromlin yn amgrwm, tanamcangyfrif os yw'n geugrwm.", "Trapezium rule: overestimate if the curve is convex, underestimate if it is concave."],
-      ["Gwirio gwreiddyn i 2 le degol", "Checking a root to 2 decimal places", R`Gwirio newid arwydd rhwng y ffiniau, e.e. $f(1.315)$ ac $f(1.325)$ ar gyfer $1.32$.`, R`Check for a sign change between the bounds, e.g. $f(1.315)$ and $f(1.325)$ for $1.32$.`]
     ],
     d: [
       { d: 1, m: 2, q: [R`Mae'r graff yn dangos $y = x^3 - x - 1$. Cyfrifwch $f(1.3)$ ac $f(1.4)$ (3 lle degol) i ddangos bod y gwreiddyn rhwng $1.3$ a $1.4$.`, R`The graph shows $y = x^3 - x - 1$. Calculate $f(1.3)$ and $f(1.4)$ (3 decimal places) to show the root is between $1.3$ and $1.4$.`],
