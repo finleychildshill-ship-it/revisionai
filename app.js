@@ -26,6 +26,9 @@
       start: "Dechrau arni", cont: (c) => `Parhau â ${c}`, change: "Newid cwrs",
       howTitle: "Sut mae'n gweithio", howSub: "Mae pob pwnc yn dilyn yr un tri cham, felly rwyt ti bob amser yn gwybod beth i'w wneud nesaf.",
       how: [["Dysgu", "Gwersi byr, un syniad ar y tro, gydag enghreifftiau wedi'u datrys, graffiau a gwiriadau cyflym wrth fynd."], ["Ymarfer", "Cwestiynau arddull arholiad o'r hawdd i'r anodd, wedi'u marcio'n syth, gyda datrysiad llawn bob tro."], ["Gweld dy gynnydd", "Gweld pa bynciau sy'n gryf a pha rai sydd angen gwaith, o bob ateb rwyt ti'n ei roi."]],
+      privacy: "Preifatrwydd", 
+      privTitle: "Preifatrwydd", privBody: [["Dim cyfrif", "Does dim angen cyfrif, e-bost na chyfrinair i ddefnyddio BRIG."], ["Ar dy ddyfais di", "Mae dy gynnydd, dy gyrsiau a'th enw (os wyt ti'n ei roi) yn cael eu cadw yn dy borwr ar y ddyfais hon yn unig. Dydyn ni byth yn eu derbyn nac yn eu gweld."], ["Dim tracio", "Does dim cwcis hysbysebu, dim tracio a dim proffiliau."], ["Gwasanaethau eraill", "Mae'r wefan yn cael ei chynnal ar GitHub Pages, ac mae'r fformiwlâu mathemateg yn cael eu dangos gan lyfrgell o cdnjs (Cloudflare). Fel unrhyw wefan, mae'r gwasanaethau hyn yn gweld cyfeiriad IP dy ddyfais er mwyn anfon y dudalen atat ti."], ["Dileu popeth", "I ddileu dy gynnydd, defnyddia \"Ailosod fy nghynnydd\" ar y dudalen Cynnydd, neu clira ddata'r porwr ar gyfer y wefan hon."]],
+      hi: "Croeso'n ôl.", hiName: (n) => `Croeso'n ôl, ${n}.`, backSub: "Dewis o ble i barhau.", leftOff: "Parhau o'r lle gadewaist ti", namePrompt: "Beth ddylen ni dy alw di?", nameHint: "Dim ond ar y ddyfais hon mae'n cael ei gadw.", namePh: "Dy enw", nameSave: "Cadw", noThanks: "Dim diolch", changeName: "Newid enw", addName: "Ychwanegu dy enw",
       subjTitle: "Beth gelli di ei adolygu nawr", subjSub: "Mae Ffiseg, Mathemateg a Mathemateg Bellach Safon Uwch yn barod. Mae mwy o bynciau ar y ffordd.", hhNote: "Am ddim, heb gyfrif: mae dy gynnydd yn aros ar y ddyfais hon.",
       landTitle2: "Cyrraedd y brig.", landSub2: "Gwersi, cwestiynau a marcio ar unwaith ar gyfer Ffiseg, Mathemateg a Mathemateg Bellach CBAC, i gyd yn Gymraeg.",
       mk: { phys: "Ffiseg · Gwers", physT: "Graffiau mudiant", maths: "Mathemateg · Ymarfer", fb: "Cywir. Graddiant y graff $v$–$t$ yw'r cyflymiad.", prog: "Cryf", progT: "Cinemateg", weak: "I weithio arno", weakT: "Moment" },
@@ -92,6 +95,9 @@
       start: "Get started", cont: (c) => `Continue ${c}`, change: "Change course",
       howTitle: "How it works", howSub: "Every topic follows the same three steps, so you always know what to do next.",
       how: [["Learn", "Short lessons, one idea at a time, with worked examples, graphs and quick checks as you go."], ["Practise", "Exam-style questions from easy to hard, marked instantly, with a full worked solution every time."], ["Track progress", "See which topics are strong and which need work, worked out from every answer you give."]],
+      privacy: "Privacy", 
+      privTitle: "Privacy", privBody: [["No account", "You don't need an account, email or password to use BRIG."], ["On your device", "Your progress, courses and name (if you give one) are saved in your browser on this device only. We never receive or see them."], ["No tracking", "There are no advertising cookies, no tracking and no profiles."], ["Other services", "The site is hosted on GitHub Pages, and maths formulas are displayed by a library from cdnjs (Cloudflare). Like any website, these services see your device's IP address in order to send you the page."], ["Delete everything", "To delete your progress, use \"Reset my progress\" on the Progress page, or clear your browser's data for this site."]],
+      hi: "Welcome back.", hiName: (n) => `Welcome back, ${n}.`, backSub: "Pick up where you left off.", leftOff: "Continue where you left off", namePrompt: "What should we call you?", nameHint: "It's only saved on this device.", namePh: "Your name", nameSave: "Save", noThanks: "No thanks", changeName: "Change name", addName: "Add your name",
       subjTitle: "What you can revise now", subjSub: "A level Physics, Maths and Further Maths are ready. More subjects are on the way.", hhNote: "Free, with no account: your progress stays on this device.",
       landTitle2: "Reach the top.", landSub2: "Lessons, questions and instant marking for WJEC Physics, Maths and Further Maths, all in Welsh and English.",
       mk: { phys: "Physics · Lesson", physT: "Motion graphs", maths: "Maths · Practise", fb: "Correct. The gradient of the $v$–$t$ graph is the acceleration.", prog: "Strong", progT: "Kinematics", weak: "Work on", weakT: "Moments" },
@@ -555,6 +561,7 @@
     const vt = { x: [0, 10], y: [0, 14], xt: 2, yt: 4, fns: [{ f: (t) => t < 4 ? 3 * t : t < 7 ? 12 : 12 - 4 * (t - 7), to: 10 }], txt: [[9.5, 1, "t", 3], [0.6, 13.2, "v", 3]], fixed: 1 };
     const lg = S.lang === "cy" ? "cy" : "en", img = (n, alt) => `<img src="img/${lg}/${n}.webp" alt="${alt}" loading="lazy" width="800" onerror="this.closest('.floater, .hr-shot').remove()">`;
     const floats = [["f1", "hero-graph"], ["f2", "hero-question"], ["f3", "hero-feedback"], ["f4", "hero-keywords"]].map(([c, n]) => `<div class="floater ${c}">${img(n, "")}</div>`).join("");
+    if (onboarded()) return homeBack();
     app.innerHTML = `
       <section class="home-hero">
         <div class="floaters" aria-hidden="true">${floats}</div>
@@ -577,6 +584,33 @@
         <h2>${X.subjTitle}</h2><p>${X.subjSub}</p>
         <div class="subj-strip">${SUBJECTS.map((s) => `<span class="sbadge${s.live ? " live" : ""}" style="--sc:${s.c}"><i>${esc(s.m)}</i>${esc((S.lang === "cy" ? s.cy : s.en)[0])}${s.live ? "" : ` <small>${X.soon}</small>`}</span>`).join("")}</div>
       </section>`;
+    math(app);
+  }
+
+  function privacyView() {
+    const X = TX();
+    app.innerHTML = `<section class="privacy"><h1>${X.privTitle}</h1>${X.privBody.map(([h, p]) => `<h2>${h}</h2><p>${esc(p)}</p>`).join("")}</section>`;
+  }
+
+  // Returning students: a personal welcome, the topic they were last on, then their courses. The name is optional and stays on this device.
+  function homeBack() {
+    const X = TX(), lt = S.lastTopic && findTopic(...S.lastTopic.split("/")), so = lt && SUBJECTS.find((x) => x.id === lt.unit.subj);
+    const ly = lt && ((S.courses.find((c) => c.s === lt.unit.subj) || {}).y || S.year);
+    const nameUI = S.name ? `<button class="hb-link" type="button" data-nm="edit">${X.changeName}</button>`
+      : S.noName ? `<button class="hb-link" type="button" data-nm="edit">${X.addName}</button>`
+      : `<form class="hb-name"><label for="hbName">${X.namePrompt}</label><div class="hb-row"><input id="hbName" maxlength="30" autocomplete="given-name" placeholder="${X.namePh}"><button class="btn primary" type="submit">${X.nameSave}</button><button class="btn plain" type="button" data-nm="skip">${X.noThanks}</button></div><small>${X.nameHint}</small></form>`;
+    app.innerHTML = `
+      <section class="home-back">
+        <h1>${esc(S.name ? X.hiName(S.name) : X.hi)}</h1>
+        ${lt ? `<a class="hb-cont" href="#${tkey(lt)}" style="--sc:${so ? so.c : "var(--brand)"}"><span class="cicon">${esc(so ? so.m : "")}</span>
+            <span class="hb-t"><small>${X.leftOff}</small><b>${esc(L([lt.cy, lt.en]))}</b><em>${esc(so ? subjName(so, ly) : "")}</em></span><span class="hb-go">${I.right}</span></a>`
+          : `<p class="hh-sub">${X.backSub}</p><div class="cta-row"><a class="btn primary lg" href="#cwrs">${esc(t("cont", `${subjName(subjObj(), S.year)}`))}</a></div>`}
+        ${nameUI}
+      </section>
+      ${homeCourses()}`;
+    const f = app.querySelector(".hb-name");
+    if (f) f.addEventListener("submit", (e) => { e.preventDefault(); const v = f.querySelector("input").value.replace(/\s+/g, " ").trim().slice(0, 30); if (!v) { f.querySelector("input").focus(); return; } S.name = v; delete S.noName; save(); homeBack(); });
+    app.querySelectorAll("[data-nm]").forEach((b) => b.addEventListener("click", () => { if (b.dataset.nm === "skip") S.noName = true; else { delete S.name; delete S.noName; } save(); homeBack(); if (b.dataset.nm === "edit") { const i = app.querySelector("#hbName"); if (i) i.focus(); } }));
     math(app);
   }
 
@@ -1653,6 +1687,7 @@
     window.scrollTo({ top: 0, behavior: "instant" });
     const [a, b, c, d] = h.split("/");
     if (h === "" || h === "croeso") { renderTop("home"); return landing(); }
+    if (h === "preifatrwydd") { renderTop(""); return privacyView(); }
     if (h === "blwyddyn") { renderTop("choose"); return yearView(); }
     if (h === "pwnc") { if (!S.pickY && !S.year) { location.hash = "#blwyddyn"; return; } renderTop("choose"); return subjectView(); }
     if (h === "cyrsiau" && S.courses.length) { renderTop("courses"); return coursesView(); }
