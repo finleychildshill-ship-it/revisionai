@@ -330,3 +330,7 @@ main { max-width: 1160px; }
 .hcont em { font-style: normal; color: var(--ink2); font-size: .85rem; }
 .hcont .bar { width: 100%; height: 6px; border-radius: 9px; background: var(--line); margin-top: 6px; overflow: hidden; }
 .hcont .bar i { display: block; height: 100%; background: var(--sc); }
+/* Bank: done questions get a clear green tick */
+.bst { width: 24px; height: 24px; border: 2px solid var(--line2); }
+.bst.ok { background: var(--brand); border-color: var(--brand); color: #fff; }
+.bst.ok .ic { width: 14px; height: 14px; stroke-width: 3.2; }

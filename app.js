@@ -1180,7 +1180,7 @@
   function bankTab(pane) {
     const X = TX(), F = (S.bf = S.bf || { unit: "all", topic: "all" });
     // Level, type and status are toggles that all start switched on: everything shows, and a click takes that group out.
-    const ALLF = { diff: [1, 2, 3], st: ["new", "wrong"] };
+    const ALLF = { diff: [1, 2, 3] };
     const resetToggles = () => Object.keys(ALLF).forEach((k) => F[k] = ALLF[k].slice());
     if (!bankSeen) { resetToggles(); bankSeen = true; }
     Object.keys(ALLF).forEach((k) => { if (!Array.isArray(F[k]) || !F[k].length) F[k] = ALLF[k].slice(); });
@@ -1188,9 +1188,7 @@
     const all = [];
     units().forEach((u) => u.topics.forEach((tp) => bankItems(tp.id).forEach((item) => all.push({ item, tp, u }))));
     const statusOfItem = (id) => { const r = S.bank[id]; return !r || !r.tries ? "new" : r.lastOk ? "ok" : "wrong"; };
-    const filtered = () => all.filter((e) => (F.unit === "all" || e.u.id === F.unit) && (F.topic === "all" || e.tp.id === F.topic) && F.diff.includes(e.item.d || 2) && stOk(statusOfItem(e.item.id)));
-    // Questions you got right show only when every status is switched on.
-    const stOk = (s) => s === "ok" ? ALLF.st.every((v) => F.st.includes(v)) : F.st.includes(s);
+    const filtered = () => all.filter((e) => (F.unit === "all" || e.u.id === F.unit) && (F.topic === "all" || e.tp.id === F.topic) && F.diff.includes(e.item.d || 2));
     let shown = 30;
     const unitOpts = `<option value="all">${X.bankAllUnits}</option>` + units().map((u) => `<option value="${u.id}"${F.unit === u.id ? " selected" : ""}>${esc(L([u.cy, u.en]).replace(/:.*/, ""))}</option>`).join("");
     const topicOpts = () => `<option value="all">${X.bankAllTopics}</option>` + units().filter((u) => F.unit === "all" || u.id === F.unit).flatMap((u) => u.topics).filter((tp) => bankItems(tp.id).length).map((tp) => `<option value="${tp.id}"${F.topic === tp.id ? " selected" : ""}>${esc(L([tp.cy, tp.en]))}</option>`).join("");
@@ -1202,7 +1200,6 @@
         <label><span>${X.bankUnit}</span><select id="fU">${unitOpts}</select></label>
         <label><span>${X.bankTopic}</span><select id="fT">${topicOpts()}</select></label>
         ${tg("diff", X.bankDiff, (d) => L(DIFF[d]))}
-        ${tg("st", X.bankStatus, (k) => X.bankSt[k])}
         <p class="fhint">${X.bankHint} <button type="button" class="linkbtn" id="fReset">${X.bankReset}</button></p>
       </div>
       <div class="bbar"><span id="bcount" class="muted"></span><span class="sp"></span><button class="btn" id="bRand">${I.retry} ${X.bankRandom}</button><button class="btn primary" id="bStart">${X.bankStart} ${I.arrow}</button></div>
