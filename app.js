@@ -213,7 +213,7 @@
   // Course % = learning (lessons + guided practice). Strengths/weaknesses use every answer, including the bank (see topicStats).
   const corePct = (tp) => ((S.les[tkey(tp)] ? 1 : 0) + tp.q.filter(qDone).length) / (1 + tp.q.length);
   const topicPct = corePct;
-  const unitPct = (u) => u.topics.reduce((s, tp) => s + topicPct(tp), 0) / u.topics.length;
+  const unitPct = (u) => u.topics.length ? u.topics.reduce((s, tp) => s + topicPct(tp), 0) / u.topics.length : 0;
   const coursePctFor = (subj, year) => { const ts = unitsFor(subj, year).flatMap((u) => u.topics); return ts.length ? ts.reduce((a, tp) => a + topicPct(tp), 0) / ts.length : 0; };
   const coursePct = () => coursePctFor(S.subject, S.year);
   const stepDone = (tp, k) => k === "dysgu" ? !!S.les[tkey(tp)] : tp.q.every(qDone);
@@ -1152,8 +1152,8 @@
     const tot = tried.reduce((a, x) => a + x.tries, 0), cor = tried.reduce((a, x) => a + x.correct, 0);
     const strong = tried.filter((x) => x.level === "strong").sort((a, b) => b.acc - a.acc).slice(0, 4);
     const weak = tried.filter((x) => x.level !== "strong").sort((a, b) => a.acc - b.acc).slice(0, 4);
-    const chip = (x) => `<a class="prchip ${x.level}" href="#${tkey(x.tp)}/ymarfer"><b>${esc(L([x.tp.cy, x.tp.en]))}</b><span>${Math.round(x.acc * 100)}%</span></a>`;
-    const bar = (v) => `<span class="bar"><i style="width:${Math.round(v * 100)}%"></i></span>`;
+    const chip = (x) => `<a class="prchip ${x.level}" href="#${tkey(x.tp)}/ymarfer"><b>${esc(L([x.tp.cy, x.tp.en]))}</b><span>${x.acc == null ? "–" : Math.round(x.acc * 100) + "%"}</span></a>`;
+    const bar = (v) => `<span class="bar"><i style="width:${Math.round((Number.isFinite(v) ? v : 0) * 100)}%"></i></span>`;
     app.innerHTML = `<div class="shead slim"><a class="back" href="#cwrs">${I.left} ${esc(subjName(subjObj(), S.year))}</a></div>
       <h1 style="font-size:clamp(1.9rem,4vw,2.5rem);margin:6px 0 4px">${X.prTitle}</h1><p class="muted" style="margin:0 0 20px">${X.prSub}</p>
       <div class="prcards"><div class="prcard"><small>${X.prOverall}</small><b>${Math.round(coursePct() * 100)}%</b>${bar(coursePct())}</div>
@@ -1163,7 +1163,7 @@
         <section><h3>${X.prWeak}</h3>${weak.length ? weak.map(chip).join("") : `<p class="muted">${X.prNone}</p>`}</section></div>
       ${units().map((u) => `<div class="prunit" style="--uc:${u.colour}"><h2>${esc(L([u.cy, u.en]))}</h2><div class="prtable">
         <div class="prrow head"><span>${X.prTopic}</span><span>${X.prLearn}</span><span>${X.prPractice}</span><span>${X.prAcc}</span><span></span></div>
-        ${u.topics.map((tp) => { const x = topicStats(tp), pr = tp.q.filter(qDone).length / tp.q.length;
+        ${u.topics.map((tp) => { const x = topicStats(tp), pr = tp.q.length ? tp.q.filter(qDone).length / tp.q.length : 0;
           return `<div class="prrow"><a href="#${tkey(tp)}">${esc(L([tp.cy, tp.en]))}</a><span>${S.les[tkey(tp)] ? I.check : "–"}</span><span>${bar(pr)}</span><span class="lvl ${x.level}">${x.tries ? Math.round(x.acc * 100) + "%" : ""} ${X.prLevel[x.level]}</span><a class="btn plain" href="#${tkey(tp)}/ymarfer">${X.prGo} ${I.arrow}</a></div>`; }).join("")}
       </div></div>`).join("")}
       <div class="resetwrap"><p>${X.prResetSub}</p><button type="button" class="btn danger" id="prReset">${X.prReset}</button></div>`;
