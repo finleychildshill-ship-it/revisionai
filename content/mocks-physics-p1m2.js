@@ -3,7 +3,7 @@
 // Like a real paper: questions mix topics and don't follow unit order, and not every topic gets its own question.
 // Plan (80 marks): Q1 (9) equilibrium of a hanging sign · Q2 (11) a red giant star · Q3 (15) a lift: kinematics,
 // Newton's laws, power and efficiency · Q4 (14) Young modulus, with the QER · Q5 (18) a skateboarder: momentum,
-// energy, projectile · Q6 (13) particles. Written: Q1–Q3; continue from Q4.
+// energy, projectile · Q6 (13) particles. Written: Q1–Q4; continue from Q5.
 (() => {
   (window.MOCKS = window.MOCKS || []).push({
     id: "p1-m2", subj: "physics", unit: "p1", as: true, mins: 90, kit: ["pen", "paper", "calc", "data"],
@@ -108,8 +108,47 @@
             q: [R`Pŵer mewnbwn trydanol y modur yn ystod y cam hwn yw $26.0$ kW. Cyfrifwch effeithlonrwydd y modur.`, R`The electrical input power of the motor during this stage is $26.0$ kW. Calculate the efficiency of the motor.`],
             a: [["effeithlonrwydd|efficiency", 77, 1, "%"]],
             ms: [[R`Effeithlonrwydd $= \dfrac{20.0}{26.0} \times 100\% = 77\%$ (dilyn gwall o (f))`, R`Efficiency $= \dfrac{20.0}{26.0} \times 100\% = 77\%$ (follow through from (f))`, 1]] }
-        ] }
-      // ===== Q4–Q6 to be written =====
+        ] },
+      // ===================== Q4 (14) Young modulus of copper, with the QER =====================
+      { topic: "p-solids",
+        q: [R`Mae myfyriwr eisiau darganfod modwlws Young copr gan ddefnyddio gwifren gopr hir sy'n hongian yn fertigol o glamp, gyda llwythi'n cael eu hychwanegu at ei phen isaf.`,
+          R`A student wants to determine the Young modulus of copper using a long copper wire hanging vertically from a clamp, with loads added to its lower end.`],
+        g: { x: [-30, 30], y: [-58, 6], axes: 0, fixed: 1, H: 300,
+          polys: [[[[-24, 0], [24, 0], [24, 5], [-24, 5]], 3, 0.6], [[[-5, -52], [5, -52], [5, -42], [-5, -42]], 0, 0.55], [[[10, -46], [13, -46], [13, -20], [10, -20]], 1, 0.35]],
+          lines: [[0, 0, 0, -38, 9], [0, -38, 0, -42, 3], [-2, -34, 2, -34, 3]],
+          txt: [[16, -33, ["graddfa", "scale"], 1, "start"], [-3, -34, ["marciwr", "marker"], 3, "end"], [0, -56, ["llwythi", "loads"], 3], [-3, -16, ["gwifren gopr", "copper wire"], 9, "end"]],
+          cap: [R`Nid yw'r diagram wrth raddfa.`, R`The diagram is not to scale.`] },
+        p: [
+          { l: "(a)", ty: "qer", m: 6,
+            q: [R`Disgrifiwch sut gallai'r myfyriwr ddefnyddio'r cyfarpar hwn i ddarganfod gwerth cywir ar gyfer modwlws Young copr. Dylech gynnwys y mesuriadau sydd eu hangen a'r offer mesur, sut i leihau ansicrwydd, a sut i ddadansoddi'r canlyniadau.`, R`Describe how the student could use this apparatus to obtain an accurate value for the Young modulus of copper. You should include the measurements needed and the measuring instruments, how to reduce uncertainty, and how to analyse the results.`],
+            ind: [[R`Mesur hyd gwreiddiol y wifren (o'r clamp i'r marciwr) gyda riwl fetr neu dâp mesur`, R`Measure the original length of the wire (from the clamp to the marker) with a metre rule or tape measure`],
+              [R`Mesur diamedr y wifren gyda micromedr mewn sawl lle a sawl cyfeiriad, a chymryd y cymedr; cyfrifo $A = \tfrac{\pi d^2}{4}$`, R`Measure the wire's diameter with a micrometer at several places and orientations, and take the mean; calculate $A = \tfrac{\pi d^2}{4}$`],
+              [R`Ychwanegu llwythi fesul cam a mesur yr estyniad bob tro gyda'r marciwr a'r raddfa (neu fernier)`, R`Add loads in steps and measure the extension each time with the marker and scale (or a vernier)`],
+              [R`Defnyddio gwifren hir (estyniadau mwy, llai o ansicrwydd canrannol); osgoi parallacs drwy edrych ar y raddfa ar lefel y llygad`, R`Use a long wire (larger extensions, smaller percentage uncertainty); avoid parallax by reading the scale at eye level`],
+              [R`Tynnu'r llwythi i wirio bod y wifren yn dychwelyd i'w hyd gwreiddiol (aros o fewn y terfyn elastig); ailadrodd`, R`Remove the loads to check the wire returns to its original length (stays within the elastic limit); repeat`],
+              [R`Plotio graff o rym yn erbyn estyniad (neu straen yn erbyn diriant); graddiant y rhan llinol $= \tfrac{EA}{l}$, felly $E = \tfrac{\text{graddiant} \times l}{A}$`, R`Plot a graph of force against extension (or stress against strain); gradient of the linear part $= \tfrac{EA}{l}$, so $E = \tfrac{\text{gradient} \times l}{A}$`],
+              [R`Diogelwch: gwisgo sbectol ddiogelwch a rhoi rhywbeth meddal o dan y llwythi rhag ofn i'r wifren dorri`, R`Safety: wear safety glasses and put something soft under the loads in case the wire snaps`]],
+            lv: [[R`**Lefel 3 (5–6 marc):** dull cyflawn gyda'r holl fesuriadau a'r offer cywir, **o leiaf dau** ffordd o leihau ansicrwydd, a'r dadansoddiad drwy raddiant graff. Esboniad clir, wedi'i drefnu'n rhesymegol.`, R`**Level 3 (5–6 marks):** a complete method with all the measurements and correct instruments, **at least two** ways of reducing uncertainty, and the analysis using a graph gradient. A clear, logically organised account.`],
+              [R`**Lefel 2 (3–4 marc):** y prif fesuriadau gydag offer addas, un ffordd o leihau ansicrwydd, a rhyw ddull o gyfrifo $E$. Rhywfaint o strwythur.`, R`**Level 2 (3–4 marks):** the main measurements with suitable instruments, one way of reducing uncertainty, and some way of calculating $E$. Some structure.`],
+              [R`**Lefel 1 (1–2 marc):** rhai mesuriadau perthnasol, heb ddull clir o gyfrifo $E$. Ychydig o strwythur.`, R`**Level 1 (1–2 marks):** some relevant measurements, without a clear way of calculating $E$. Little structure.`],
+              [R`**0 marc:** dim byd sy'n haeddu marc.`, R`**0 marks:** nothing worthy of credit.`]] },
+          { l: "(b)(i)", ty: "num", m: 3,
+            q: [R`Mewn un mesuriad, mae gwifren o hyd $2.50$ m a diamedr $0.40$ mm yn ymestyn $3.3$ mm o dan lwyth o $20.0$ N. Cyfrifwch fodwlws Young copr.`, R`In one measurement, a wire of length $2.50$ m and diameter $0.40$ mm extends by $3.3$ mm under a load of $20.0$ N. Calculate the Young modulus of copper.`],
+            a: [["modwlws Young|Young modulus", 1.21e11, 0.03e11, "Pa"]],
+            ms: [[R`$A = \pi (0.20 \times 10^{-3})^2 = 1.26 \times 10^{-7}$ m$^2$`, R`$A = \pi (0.20 \times 10^{-3})^2 = 1.26 \times 10^{-7}$ m$^2$`, 1],
+              [R`$E = \dfrac{Fl}{Ax} = \dfrac{20.0 \times 2.50}{1.26 \times 10^{-7} \times 3.3 \times 10^{-3}}$`, R`$E = \dfrac{Fl}{Ax} = \dfrac{20.0 \times 2.50}{1.26 \times 10^{-7} \times 3.3 \times 10^{-3}}$`, 1],
+              [R`$E = 1.2 \times 10^{11}$ Pa`, R`$E = 1.2 \times 10^{11}$ Pa`, 1]] },
+          { l: "(b)(ii)", ty: "num", m: 2,
+            q: [R`Cyfrifwch yr egni sy'n cael ei storio yn y wifren o dan y llwyth hwn.`, R`Calculate the energy stored in the wire under this load.`],
+            a: [["egni|energy", 0.033, 0.001, "J"]],
+            ms: [[R`$E = \tfrac12 Fx = \tfrac12 \times 20.0 \times 3.3 \times 10^{-3}$`, R`$E = \tfrac12 Fx = \tfrac12 \times 20.0 \times 3.3 \times 10^{-3}$`, 1], [R`$0.033$ J`, R`$0.033$ J`, 1]] },
+          { l: "(c)", ty: "text", m: 3,
+            q: [R`Mae llwythi mwy yn cael eu hychwanegu nes bod y wifren yn mynd heibio i'w therfyn elastig. Esboniwch, yn nhermau dadleoliadau, pam mae'r copr yn anffurfio'n blastig, a pham nad yw'n dychwelyd i'w hyd gwreiddiol pan fydd y llwyth yn cael ei dynnu.`, R`Larger loads are added until the wire goes past its elastic limit. Explain, in terms of dislocations, why the copper deforms plastically and why it does not return to its original length when the load is removed.`],
+            ms: [[R`Mae copr yn fetel grisialog sy'n cynnwys dadleoliadau (rhesi anghyflawn o atomau / ïonau)`, R`Copper is a crystalline metal containing dislocations (incomplete rows of atoms / ions)`, 1],
+              [R`Uwchlaw'r terfyn elastig, mae'r dadleoliadau'n symud drwy'r grisial, gan ganiatáu i blanau o atomau lithro un rhes ar y tro, gyda grym cymharol fach`, R`Above the elastic limit, the dislocations move through the crystal, letting planes of atoms slip one row at a time, with a relatively small force`, 1],
+              [R`Mae'r atomau'n setlo mewn safleoedd ecwilibriwm newydd, felly mae'r newid siâp yn barhaol`, R`The atoms settle into new equilibrium positions, so the change of shape is permanent`, 1]] }
+        ] },
+      // ===== Q5–Q6 to be written =====
     ]
   });
 })();
