@@ -97,9 +97,9 @@
       // ===== Q8 (10) Connected particles =====
       { topic: "connected", q: [R`Mae bloc $A$, â màs $4$ kg, yn gorwedd ar fwrdd llorweddol llyfn. Mae wedi'i gysylltu â llinyn ysgafn anestynadwy sy'n mynd dros bwli llyfn ar ymyl y bwrdd i floc $B$, â màs $3$ kg, sy'n hongian yn rhydd $0.8$ m uwchben y llawr. Mae'r system yn cael ei rhyddhau o orffwys.`, R`Block $A$, of mass $4$ kg, lies on a smooth horizontal table. It is attached to a light inextensible string that passes over a smooth pulley at the edge of the table to block $B$, of mass $3$ kg, which hangs freely $0.8$ m above the floor. The system is released from rest.`],
         g: { x: [-2, 60], y: [-38, 14], axes: 0, fixed: 1, H: 250,
-          polys: [[[[0, 0], [44, 0], [44, 3], [0, 3]], 3, 0.4], [[[8, 3], [20, 3], [20, 11], [8, 11]], 0, 0.6], [[[45, -22], [53, -22], [53, -14], [45, -14]], 1, 0.6], [[[30, -37], [60, -37], [60, -35], [30, -35]], 3, 0.4]],
-          lines: [[20, 7, 47, 7, 3], [49, 5, 49, -14, 3], [49, -22, 49, -35, 1, "dash"]],
-          txt: [[14, 7, "A", 3], [49, -18, "B", 3], [50.5, -28.5, "0.8 m", 1, "start"]] },
+          polys: [[[[0, 0], [44, 0], [44, 3], [0, 3]], 3, 0.4], [[[8, 3], [20, 3], [20, 11], [8, 11]], 0, 0.6], [[[44, -22], [52, -22], [52, -14], [44, -14]], 1, 0.6], [[[30, -37], [60, -37], [60, -35], [30, -35]], 3, 0.4], [Array.from({ length: 16 }, (_, i) => [46 + 2 * Math.cos(i * Math.PI / 8), 5 + 2 * Math.sin(i * Math.PI / 8)]), 3, 0.8]],
+          lines: [[20, 7, 46, 7, 3], [48, 5, 48, -14, 3], [44, 3, 46, 5, 3], [48, -22, 48, -35, 1, "dash"]],
+          txt: [[14, 7, "A", 3], [48, -18, "B", 3], [49.5, -28.5, "0.8 m", 1, "start"]] },
         p: [
           { l: "(a)", ty: "num", m: 5, q: [R`Darganfyddwch gyflymiad y system a'r tyniant yn y llinyn.`, R`Find the acceleration of the system and the tension in the string.`],
             a: [["cyflymiad|acceleration", 4.2, 0.01, "m s⁻²"], ["tyniant|tension", 16.8, 0.05, "N"]],
