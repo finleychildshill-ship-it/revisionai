@@ -1,9 +1,9 @@
-// DRAFT, not loaded yet: Mock exam 2, AS Physics Unit 1. Same format as mocks-physics.js (see the notes at its top).
+// Ready to check, not loaded yet: Mock exam 2, AS Physics Unit 1. Same format as mocks-physics.js (see the notes at its top).
 // Original questions in WJEC style; scenarios chosen not to repeat the question bank or mock 1.
 // Like a real paper: questions mix topics and don't follow unit order, and not every topic gets its own question.
 // Plan (80 marks): Q1 (9) equilibrium of a hanging sign · Q2 (11) a red giant star · Q3 (15) a lift: kinematics,
 // Newton's laws, power and efficiency · Q4 (14) Young modulus, with the QER · Q5 (18) a skateboarder: momentum,
-// energy, projectile · Q6 (13) particles. Written: Q1–Q5; continue from Q6.
+// energy, projectile · Q6 (13) particles. Complete: 80 marks. Load it in index.html once checked.
 (() => {
   (window.MOCKS = window.MOCKS || []).push({
     id: "p1-m2", subj: "physics", unit: "p1", as: true, mins: 90, kit: ["pen", "paper", "calc", "data"],
@@ -184,7 +184,36 @@
             q: [R`Esboniwch pam mae cydran lorweddol cyflymder Q yn aros yn gyson tra mae yn yr aer.`, R`Explain why the horizontal component of Q's velocity stays constant while Q is in the air.`],
             ms: [[R`Dim grym llorweddol (gan anwybyddu gwrthiant aer); mae'r pwysau'n gweithredu'n fertigol yn unig`, R`No horizontal force (ignoring air resistance); the weight acts only vertically`, 1], [R`Felly, yn ôl deddf gyntaf Newton, dim cyflymiad llorweddol`, R`So, by Newton's first law, there is no horizontal acceleration`, 1]] }
         ] },
-      // ===== Q6 to be written =====
+      // ===================== Q6 (13) Particles =====================
+      { topic: "p-particles",
+        q: [R`Mae'r cwestiwn hwn yn ymwneud â gronynnau a'u rhyngweithiadau.`, R`This question is about particles and their interactions.`],
+        p: [
+          { l: "(a)", ty: "pick", m: 2,
+            q: [R`Ticiwch **bob** hadron yn y rhestr.`, R`Tick **every** hadron in the list.`],
+            o: [["proton", "proton"], ["electron", "electron"], ["niwtron", "neutron"], ["pion ($\\pi^+$)", "pion ($\\pi^+$)"], ["niwtrino electron", "electron neutrino"]], c: [0, 2, 3],
+            ms: [[R`Proton, niwtron a phion yn unig (colli $1$ marc am bob gwall)`, R`Proton, neutron and pion only (lose $1$ mark per error)`, 2]] },
+          { l: "(b)", ty: "text", m: 2,
+            q: [R`Meson yw'r pion $\pi^+$, wedi'i wneud o gwarciau cenhedlaeth gyntaf. Rhowch ei gyfansoddiad cwarc a dangoswch fod hyn yn rhoi'r wefr gywir.`, R`The $\pi^+$ pion is a meson made of first-generation quarks. Give its quark composition and show that this gives the correct charge.`],
+            ms: [[R`$u\bar{d}$ (cwarc a gwrthgwarc)`, R`$u\bar{d}$ (a quark and an antiquark)`, 1], [R`Gwefr $= +\tfrac23 + \tfrac13 = +1$ ($e$)`, R`Charge $= +\tfrac23 + \tfrac13 = +1$ ($e$)`, 1]] },
+          { l: "(c)", ty: "text", m: 3,
+            q: [R`Mewn rhai niwclysau, mae proton yn cipio electron:
+$$p + e^- \to n + \nu_e$$
+Enwch y rhyngweithiad sy'n gyfrifol, gan roi rheswm, a dangoswch fod gwefr a rhif lepton yn cael eu cadw.`, R`In some nuclei, a proton captures an electron:
+$$p + e^- \to n + \nu_e$$
+Name the interaction responsible, giving a reason, and show that charge and lepton number are conserved.`],
+            ms: [[R`Y rhyngweithiad gwan: mae niwtrino yn cymryd rhan / mae blas cwarc yn newid ($u \to d$)`, R`The weak interaction: a neutrino is involved / a quark changes flavour ($u \to d$)`, 1],
+              [R`Gwefr: $+1 - 1 = 0 + 0$`, R`Charge: $+1 - 1 = 0 + 0$`, 1], [R`Rhif lepton: $0 + 1 = 0 + 1$`, R`Lepton number: $0 + 1 = 0 + 1$`, 1]] },
+          { l: "(d)", ty: "text", m: 2,
+            q: [R`Mae myfyriwr yn awgrymu y gall niwtron rhydd ddadfeilio fel hyn: $n \to p + e^-$. Esboniwch pam nad yw hyn yn bosibl, a nodwch beth sydd ar goll.`, R`A student suggests a free neutron can decay like this: $n \to p + e^-$. Explain why this is not possible, and state what is missing.`],
+            ms: [[R`Nid yw rhif lepton wedi'i gadw: $0 \to 0 + 1$`, R`Lepton number is not conserved: $0 \to 0 + 1$`, 1], [R`Mae gwrthniwtrino electron ($\bar{\nu}_e$) ar goll o'r ochr dde`, R`An electron antineutrino ($\bar{\nu}_e$) is missing from the right-hand side`, 1]] },
+          { l: "(e)", ty: "text", m: 2,
+            q: [R`Mae'r pion niwtral yn dadfeilio'n ddau ffoton: $\pi^0 \to \gamma + \gamma$. Enwch y rhyngweithiad sy'n gyfrifol, ac esboniwch eich ateb.`, R`The neutral pion decays into two photons: $\pi^0 \to \gamma + \gamma$. Name the interaction responsible, and explain your answer.`],
+            ms: [[R`Y rhyngweithiad electromagnetig`, R`The electromagnetic interaction`, 1], [R`Mae ffotonau'n cael eu cynhyrchu, a does dim newid blas cwarc na niwtrinos`, R`Photons are produced, and there is no quark flavour change and no neutrinos`, 1]] },
+          { l: "(f)", ty: "text", m: 2,
+            q: [R`Nodwch **ddau** wahaniaeth rhwng y niwtrino electron a'r electron.`, R`State **two** differences between the electron neutrino and the electron.`],
+            ms: [[R`Gwefr: niwtrino $0$, electron $-1$ (felly dim ond yr electron sy'n teimlo'r rhyngweithiad electromagnetig)`, R`Charge: neutrino $0$, electron $-1$ (so only the electron feels the electromagnetic interaction)`, 1],
+              [R`Màs: mae màs y niwtrino yn fach iawn o'i gymharu â'r electron (neu: dim ond y rhyngweithiad gwan mae'r niwtrino yn ei deimlo)`, R`Mass: the neutrino's mass is tiny compared with the electron's (or: the neutrino only feels the weak interaction)`, 1]] }
+        ] }
     ]
   });
 })();
