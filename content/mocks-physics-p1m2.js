@@ -1,12 +1,13 @@
 // DRAFT, not loaded yet: Mock exam 2, AS Physics Unit 1. Same format as mocks-physics.js (see the notes at its top).
 // Original questions in WJEC style; scenarios chosen not to repeat the question bank or mock 1.
-// Plan (80 marks): Q1 (9) basic physics: equilibrium of a hanging sign · Q2 (12) kinematics: lift v-t graph ·
-// Q3 (10) energy and power · Q4 (14) Young modulus practical · Q5 (13) Newton's laws and momentum ·
-// Q6 (11) stars, with the QER · Q7 (11) particles. Q1–Q2 written; continue from Q3.
+// Like a real paper: questions mix topics and don't follow unit order, and not every topic gets its own question.
+// Plan (80 marks): Q1 (9) equilibrium of a hanging sign · Q2 (11) a red giant star · Q3 (15) a lift: kinematics,
+// Newton's laws, power and efficiency · Q4 (14) Young modulus, with the QER · Q5 (18) a skateboarder: momentum,
+// energy, projectile · Q6 (13) particles. Written: Q1–Q3; continue from Q4.
 (() => {
   (window.MOCKS = window.MOCKS || []).push({
     id: "p1-m2", subj: "physics", unit: "p1", as: true, mins: 90, kit: ["pen", "paper", "calc", "data"],
-    gb: { A: 53, B: 45, C: 37, D: 30, E: 23 }, gbYears: "2016–2019, 2023–2025", total: 80, qerAt: "6(b)",
+    gb: { A: 53, B: 45, C: 37, D: 30, E: 23 }, gbYears: "2016–2019, 2023–2025", total: 80, qerAt: "4(a)",
     t: ["Arholiad ffug 2: UG Uned 1, Mudiant, Egni a Mater", "Mock exam 2: AS Unit 1, Motion, Energy and Matter"],
     qs: [
       // ===================== Q1 (9) Basic physics: a sign hanging from two cables =====================
@@ -38,8 +39,36 @@
             q: [R`Ar wahân i'r grym cydeffaith fod yn sero, nodwch yr amod arall sy'n angenrheidiol er mwyn i gorff fod mewn ecwilibriwm.`, R`Apart from the resultant force being zero, state the other condition needed for a body to be in equilibrium.`],
             ms: [[R`Mae'r moment cydeffaith o gwmpas unrhyw bwynt yn sero`, R`The resultant moment about any point is zero`, 1]] }
         ] },
+      // ===================== Q2 (11) Stars: a red giant =====================
+      { topic: "p-stars",
+        q: [R`Mae gwyddonwyr yn astudio seren goch enfawr, Seren X. Mae ei sbectrwm yn cael ei fodelu fel sbectrwm pelydriad corff du, gyda brig ar donfedd $\lambda_{\text{max}} = 828$ nm. Goleuedd Seren X yw $4.5 \times 10^{31}$ W.`,
+          R`Scientists are studying a red giant star, Star X. Its spectrum is modelled as a black-body spectrum, with a peak at a wavelength $\lambda_{\text{max}} = 828$ nm. The luminosity of Star X is $4.5 \times 10^{31}$ W.`],
+        p: [
+          { l: "(a)", ty: "text", m: 2,
+            q: [R`Esboniwch beth yw ystyr **corff du**.`, R`Explain what is meant by a **black body**.`],
+            ms: [[R`Corff sy'n amsugno'r holl belydriad electromagnetig sy'n disgyn arno (dim adlewyrchu na thrawsyrru)`, R`A body that absorbs all the electromagnetic radiation falling on it (no reflection or transmission)`, 1],
+              [R`Mae hefyd yn allyrru'r pelydriad mwyaf posibl ar bob tonfedd ar gyfer ei dymheredd (sbectrwm di-dor sy'n dibynnu ar y tymheredd yn unig)`, R`It also emits the maximum possible radiation at every wavelength for its temperature (a continuous spectrum that depends only on temperature)`, 1]] },
+          { l: "(b)", ty: "num", m: 2,
+            q: [R`Cyfrifwch dymheredd arwyneb Seren X.`, R`Calculate the surface temperature of Star X.`],
+            a: [["tymheredd|temperature", 3500, 15, "K"]],
+            ms: [[R`Deddf dadleoliad Wien: $T = \dfrac{2.90 \times 10^{-3}}{828 \times 10^{-9}}$`, R`Wien's displacement law: $T = \dfrac{2.90 \times 10^{-3}}{828 \times 10^{-9}}$`, 1], [R`$T = 3500$ K`, R`$T = 3500$ K`, 1]] },
+          { l: "(c)", ty: "num", m: 3,
+            q: [R`Cyfrifwch radiws Seren X.`, R`Calculate the radius of Star X.`],
+            a: [["radiws|radius", 6.48e11, 0.06e11, "m"]],
+            ms: [[R`Deddf Stefan: $L = 4\pi r^2 \sigma T^4$`, R`Stefan's law: $L = 4\pi r^2 \sigma T^4$`, 1],
+              [R`$r^2 = \dfrac{4.5 \times 10^{31}}{4\pi \times 5.67 \times 10^{-8} \times 3500^4}$`, R`$r^2 = \dfrac{4.5 \times 10^{31}}{4\pi \times 5.67 \times 10^{-8} \times 3500^4}$`, 1],
+              [R`$r = 6.5 \times 10^{11}$ m (dilyn gwall o (b))`, R`$r = 6.5 \times 10^{11}$ m (follow through from (b))`, 1]] },
+          { l: "(d)", ty: "num", m: 2,
+            q: [R`Mae Seren X $6.0 \times 10^{18}$ m o'r Ddaear. Cyfrifwch arddwysedd ei phelydriad wrth y Ddaear.`, R`Star X is $6.0 \times 10^{18}$ m from the Earth. Calculate the intensity of its radiation at the Earth.`],
+            a: [["arddwysedd|intensity", 9.95e-8, 0.06e-8, "W m⁻²"]],
+            ms: [[R`$I = \dfrac{L}{4\pi d^2} = \dfrac{4.5 \times 10^{31}}{4\pi (6.0 \times 10^{18})^2}$`, R`$I = \dfrac{L}{4\pi d^2} = \dfrac{4.5 \times 10^{31}}{4\pi (6.0 \times 10^{18})^2}$`, 1], [R`$I = 9.9 \times 10^{-8}$ W m$^{-2}$`, R`$I = 9.9 \times 10^{-8}$ W m$^{-2}$`, 1]] },
+          { l: "(e)", ty: "text", m: 2,
+            q: [R`Mae tonfedd brig Seren X yn yr isgoch agos, ond mae'r seren yn edrych yn goch. Esboniwch pam.`, R`The peak wavelength of Star X is in the near infrared, yet the star looks red. Explain why.`],
+            ms: [[R`Mae'r sbectrwm yn ddi-dor, felly mae'r seren hefyd yn allyrru golau gweladwy`, R`The spectrum is continuous, so the star also emits visible light`, 1],
+              [R`Yn y rhan weladwy, mae'r arddwysedd yn fwyaf ar ben coch y sbectrwm (tonfeddi hir) ac yn lleihau tuag at y glas`, R`Within the visible part, the intensity is greatest at the red end (long wavelengths) and falls towards the blue`, 1]] }
+        ] },
 
-      // ===================== Q2 (12) Kinematics: a lift =====================
+      // ===================== Q3 (15) A lift: kinematics, Newton's laws, power =====================
       { topic: "p-kin",
         q: [R`Mae'r graff yn dangos sut mae cyflymder lifft yn newid wrth iddo symud i fyny rhwng dau lawr mewn adeilad.`,
           R`The graph shows how the velocity of a lift changes as it moves upwards between two floors of a building.`],
@@ -70,9 +99,17 @@
           { l: "(e)", ty: "num", m: 2,
             q: [R`Cyfrifwch fuanedd cyfartalog y lifft ar gyfer y daith gyfan.`, R`Calculate the average speed of the lift for the whole journey.`],
             a: [["buanedd cyfartalog|average speed", 1.84, 0.02, "m s⁻¹"]],
-            ms: [[R`Buanedd cyfartalog $= \dfrac{27.6}{15.0}$`, R`Average speed $= \dfrac{27.6}{15.0}$`, 1], [R`$1.84$ m s$^{-1}$ (dilyn gwall o (b))`, R`$1.84$ m s$^{-1}$ (follow through from (b))`, 1]] }
+            ms: [[R`Buanedd cyfartalog $= \dfrac{27.6}{15.0}$`, R`Average speed $= \dfrac{27.6}{15.0}$`, 1], [R`$1.84$ m s$^{-1}$ (dilyn gwall o (b))`, R`$1.84$ m s$^{-1}$ (follow through from (b))`, 1]] },
+          { l: "(f)", ty: "num", m: 2,
+            q: [R`Cyfanswm màs y lifft a'i deithwyr yw $850$ kg. Cyfrifwch y pŵer allbwn defnyddiol sydd ei angen gan fodur y lifft tra mae'r lifft yn symud ar gyflymder cyson.`, R`The total mass of the lift and its passengers is $850$ kg. Calculate the useful output power needed from the lift motor while the lift moves at constant velocity.`],
+            a: [["pŵer|power", 20.0, 0.2, "kW"]],
+            ms: [[R`Cyflymder cyson, felly grym $=$ pwysau: $P = Fv = 850 \times 9.81 \times 2.4$`, R`Constant velocity, so force $=$ weight: $P = Fv = 850 \times 9.81 \times 2.4$`, 1], [R`$P = 2.0 \times 10^4$ W ($20.0$ kW)`, R`$P = 2.0 \times 10^4$ W ($20.0$ kW)`, 1]] },
+          { l: "(g)", ty: "num", m: 1,
+            q: [R`Pŵer mewnbwn trydanol y modur yn ystod y cam hwn yw $26.0$ kW. Cyfrifwch effeithlonrwydd y modur.`, R`The electrical input power of the motor during this stage is $26.0$ kW. Calculate the efficiency of the motor.`],
+            a: [["effeithlonrwydd|efficiency", 77, 1, "%"]],
+            ms: [[R`Effeithlonrwydd $= \dfrac{20.0}{26.0} \times 100\% = 77\%$ (dilyn gwall o (f))`, R`Efficiency $= \dfrac{20.0}{26.0} \times 100\% = 77\%$ (follow through from (f))`, 1]] }
         ] }
-      // ===== Q3–Q7 to be written =====
+      // ===== Q4–Q6 to be written =====
     ]
   });
 })();
