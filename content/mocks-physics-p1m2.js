@@ -3,7 +3,7 @@
 // Like a real paper: questions mix topics and don't follow unit order, and not every topic gets its own question.
 // Plan (80 marks): Q1 (9) equilibrium of a hanging sign · Q2 (11) a red giant star · Q3 (15) a lift: kinematics,
 // Newton's laws, power and efficiency · Q4 (14) Young modulus, with the QER · Q5 (18) a skateboarder: momentum,
-// energy, projectile · Q6 (13) particles. Written: Q1–Q4; continue from Q5.
+// energy, projectile · Q6 (13) particles. Written: Q1–Q5; continue from Q6.
 (() => {
   (window.MOCKS = window.MOCKS || []).push({
     id: "p1-m2", subj: "physics", unit: "p1", as: true, mins: 90, kit: ["pen", "paper", "calc", "data"],
@@ -148,7 +148,43 @@
               [R`Uwchlaw'r terfyn elastig, mae'r dadleoliadau'n symud drwy'r grisial, gan ganiatáu i blanau o atomau lithro un rhes ar y tro, gyda grym cymharol fach`, R`Above the elastic limit, the dislocations move through the crystal, letting planes of atoms slip one row at a time, with a relatively small force`, 1],
               [R`Mae'r atomau'n setlo mewn safleoedd ecwilibriwm newydd, felly mae'r newid siâp yn barhaol`, R`The atoms settle into new equilibrium positions, so the change of shape is permanent`, 1]] }
         ] },
-      // ===== Q5–Q6 to be written =====
+      // ===================== Q5 (18) Skateboarders: momentum, energy, projectile =====================
+      { topic: "p-dyn",
+        q: [R`Mae sglefrfyrddiwr P, â màs (gan gynnwys y bwrdd) o $60.0$ kg, yn symud ar $4.5$ m s$^{-1}$ ar hyd llawr llorweddol. Mae'n gafael yn sglefrfyrddiwr Q, â màs $40.0$ kg, sy'n llonydd, ac maen nhw'n symud i ffwrdd gyda'i gilydd.`,
+          R`Skateboarder P, of mass (including the board) $60.0$ kg, is moving at $4.5$ m s$^{-1}$ along a horizontal floor. P grabs skateboarder Q, of mass $40.0$ kg, who is at rest, and they move off together.`],
+        p: [
+          { l: "(a)", ty: "text", m: 2,
+            q: [R`Nodwch egwyddor cadwraeth momentwm.`, R`State the principle of conservation of momentum.`],
+            ms: [[R`Mae cyfanswm momentwm system yn aros yn gyson`, R`The total momentum of a system remains constant`, 1], [R`os nad oes grym allanol (cydeffaith) yn gweithredu arni`, R`provided no external (resultant) force acts on it`, 1]] },
+          { l: "(b)", ty: "num", m: 3,
+            q: [R`Cyfrifwch gyflymder P a Q yn syth ar ôl i P afael yn Q.`, R`Calculate the velocity of P and Q immediately after P grabs Q.`],
+            a: [["cyflymder|velocity", 2.70, 0.02, "m s⁻¹"]],
+            ms: [[R`Momentwm cyn $= 60.0 \times 4.5 = 270$ kg m s$^{-1}$`, R`Momentum before $= 60.0 \times 4.5 = 270$ kg m s$^{-1}$`, 1],
+              [R`$270 = 100.0\,v$`, R`$270 = 100.0\,v$`, 1], [R`$v = 2.70$ m s$^{-1}$`, R`$v = 2.70$ m s$^{-1}$`, 1]] },
+          { l: "(c)", ty: "num", m: 2,
+            q: [R`Cyfrifwch yr egni cinetig sy'n cael ei golli yn y rhyngweithiad.`, R`Calculate the kinetic energy lost in the interaction.`],
+            a: [["egni a gollwyd|energy lost", 243, 2, "J"]],
+            ms: [[R`$\tfrac12 (60.0)(4.5)^2 - \tfrac12 (100.0)(2.70)^2 = 607.5 - 364.5$`, R`$\tfrac12 (60.0)(4.5)^2 - \tfrac12 (100.0)(2.70)^2 = 607.5 - 364.5$`, 1], [R`$243$ J (dilyn gwall o (b))`, R`$243$ J (follow through from (b))`, 1]] },
+          { l: "(d)", ty: "text", m: 2,
+            q: [R`Nodwch a yw'r rhyngweithiad yn elastig neu'n anelastig, ac awgrymwch beth sy'n digwydd i'r egni cinetig a gollwyd.`, R`State whether the interaction is elastic or inelastic, and suggest what happens to the kinetic energy that is lost.`],
+            ms: [[R`Anelastig, gan nad yw egni cinetig wedi'i gadw`, R`Inelastic, since kinetic energy is not conserved`, 1], [R`Mae'n cael ei drosglwyddo i egni thermol (gwres) a sain, ac i waith yn anffurfio cyhyrau/breichiau`, R`It is transferred to thermal energy (heat) and sound, and to work deforming muscles/arms`, 1]] },
+          { l: "(e)", ty: "num", m: 2,
+            q: [R`Mae P a Q yn rholio i fyny ramp. Gan anwybyddu ffrithiant, cyfrifwch yr uchder fertigol mwyaf maen nhw'n ei gyrraedd.`, R`P and Q roll up a ramp. Ignoring friction, calculate the maximum vertical height they reach.`],
+            a: [["uchder|height", 0.372, 0.005, "m"]],
+            ms: [[R`$\tfrac12 mv^2 = mgh$, felly $h = \dfrac{v^2}{2g} = \dfrac{2.70^2}{2 \times 9.81}$`, R`$\tfrac12 mv^2 = mgh$, so $h = \dfrac{v^2}{2g} = \dfrac{2.70^2}{2 \times 9.81}$`, 1], [R`$h = 0.372$ m (dilyn gwall o (b))`, R`$h = 0.372$ m (follow through from (b))`, 1]] },
+          { l: "(f)", ty: "num", m: 3,
+            q: [R`Yn ddiweddarach, mae Q yn rholio oddi ar ymyl wal lorweddol $1.20$ m o uchder ar $3.0$ m s$^{-1}$. Gan anwybyddu gwrthiant aer, cyfrifwch y pellter llorweddol mae Q yn ei deithio cyn glanio.`, R`Later, Q rolls off the edge of a horizontal wall $1.20$ m high at $3.0$ m s$^{-1}$. Ignoring air resistance, calculate the horizontal distance Q travels before landing.`],
+            a: [["pellter|distance", 1.48, 0.02, "m"]],
+            ms: [[R`Fertigol: $1.20 = \tfrac12 (9.81) t^2$`, R`Vertical: $1.20 = \tfrac12 (9.81) t^2$`, 1], [R`$t = 0.495$ s`, R`$t = 0.495$ s`, 1], [R`Llorweddol: $x = 3.0 \times 0.495 = 1.48$ m`, R`Horizontal: $x = 3.0 \times 0.495 = 1.48$ m`, 1]] },
+          { l: "(g)", ty: "num", m: 2,
+            q: [R`Cyfrifwch fuanedd Q yn union cyn glanio.`, R`Calculate the speed of Q just before landing.`],
+            a: [["buanedd|speed", 5.71, 0.05, "m s⁻¹"]],
+            ms: [[R`$v_y = 9.81 \times 0.495 = 4.85$ m s$^{-1}$ (neu $v_y^2 = 2gh$)`, R`$v_y = 9.81 \times 0.495 = 4.85$ m s$^{-1}$ (or $v_y^2 = 2gh$)`, 1], [R`$v = \sqrt{3.0^2 + 4.85^2} = 5.7$ m s$^{-1}$`, R`$v = \sqrt{3.0^2 + 4.85^2} = 5.7$ m s$^{-1}$`, 1]] },
+          { l: "(h)", ty: "text", m: 2,
+            q: [R`Esboniwch pam mae cydran lorweddol cyflymder Q yn aros yn gyson tra mae yn yr aer.`, R`Explain why the horizontal component of Q's velocity stays constant while Q is in the air.`],
+            ms: [[R`Dim grym llorweddol (gan anwybyddu gwrthiant aer); mae'r pwysau'n gweithredu'n fertigol yn unig`, R`No horizontal force (ignoring air resistance); the weight acts only vertically`, 1], [R`Felly, yn ôl deddf gyntaf Newton, dim cyflymiad llorweddol`, R`So, by Newton's first law, there is no horizontal acceleration`, 1]] }
+        ] },
+      // ===== Q6 to be written =====
     ]
   });
 })();
