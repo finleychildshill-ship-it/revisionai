@@ -751,7 +751,7 @@
         </div>
         <aside class="guide"><h3>${X.inTopic}</h3><div id="gsteps">${guide()}</div>
           ${tp.c.length ? `<a class="gbank" href="#cwrs/cardiau" id="gcards">${I.cards} <span><b>${X.tabs.cardiau}</b><small>${X.fcLinkSub(fcKnown(tp), tp.c.length)}</small></span></a>` : ""}
-          ${bankItems(tp.id).length ? `<a class="gbank" href="#cwrs/banc" id="gbank">${I.list} <span><b>${X.bankLink}</b><small>${X.bankLinkSub(bankItems(tp.id).length, (() => { let t = 0, c = 0; bankItems(tp.id).forEach((it) => { const r = S.bank[it.id]; if (r) { t += r.tries; c += r.correct; } }); return t ? Math.round(c / t * 100) : null; })())}</small></span></a>` : ""}
+          ${bankItems(tp.id).length ? `<a class="gbank" href="#cwrs/banc" id="gbank">${I.list} <span><b>${X.bankLink}</b><small>${X.bankLinkSub(bankItems(tp.id).length, (() => { let t = 0, c = 0; bankItems(tp.id).forEach((it) => { const r = S.bank[it.id]; if (r) { const n = +r.tries || 0; t += n; c += Math.min(+r.correct || 0, n); }}); return t ? Math.round(c / t * 100) : null; })())}</small></span></a>` : ""}
           <div class="gnav">${prev ? `<a class="btn" href="#${tkey(prev)}">${I.left} ${X.prevT}</a>` : ""}${next ? `<a class="btn" href="#${tkey(next)}">${X.nextT} ${I.right}</a>` : ""}</div></aside>
       </div></div>`;
     const gb = $("#gbank"); if (gb) gb.onclick = () => toBank(tp);
@@ -1141,8 +1141,10 @@
   // ---------- Progress ----------
   function topicStats(tp) {
     let tries = 0, correct = 0;
-    tp.q.forEach((q) => { const r = S.q[q.id]; if (r) { tries += r.tries; correct += r.correct; } });
-    bankItems(tp.id).forEach((it) => { const r = S.bank[it.id]; if (r) { tries += r.tries; correct += r.correct; } });
+    // Saved records can be old or damaged, so read counts defensively: a missing field counts as 0, never NaN.
+    const add = (r) => { if (!r) return; const t = +r.tries || 0; tries += t; correct += Math.min(+r.correct || 0, t); };
+    tp.q.forEach((q) => add(S.q[q.id]));
+    bankItems(tp.id).forEach((it) => add(S.bank[it.id]));
     const acc = tries ? correct / tries : null;
     const level = !tries ? "none" : acc >= 0.8 && tries >= 4 ? "strong" : acc >= 0.55 ? "ok" : "weak";
     return { tries, correct, acc, level };
