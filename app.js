@@ -28,15 +28,15 @@
       how: [["Dysgu", "Gwersi byr, un syniad ar y tro, gydag enghreifftiau wedi'u datrys, graffiau a gwiriadau cyflym wrth fynd."], ["Ymarfer", "Cwestiynau arddull arholiad o'r hawdd i'r anodd, wedi'u marcio'n syth, gyda datrysiad llawn bob tro."], ["Gweld dy gynnydd", "Gweld pa bynciau sy'n gryf a pha rai sydd angen gwaith, o bob ateb rwyt ti'n ei roi."]],
       privacy: "Preifatrwydd", leftOff: "Parhau o'r lle gadewaist ti", 
       privTitle: "Preifatrwydd", privBody: [["Dim cyfrif", "Does dim angen cyfrif, e-bost na chyfrinair i ddefnyddio BRIG."], ["Ar dy ddyfais di", "Mae dy gynnydd a dy gyrsiau yn cael eu cadw yn dy borwr ar y ddyfais hon yn unig. Dydyn ni byth yn eu derbyn nac yn eu gweld."], ["Dim cwcis", "Does dim cwcis, dim hysbysebion a dim proffiliau. Dydyn ni ddim yn dy ddilyn di i wefannau eraill."], ["Cyfrif ymwelwyr", "Rydyn ni'n defnyddio GoatCounter i gyfrif faint o ymweliadau sydd â phob tudalen. Dydy e ddim yn defnyddio cwcis nac yn cadw dim sy'n dy adnabod di. Dim ond cyfansymiau rydyn ni'n eu gweld, fel nifer yr ymweliadau, y math o borwr a'r wlad."], ["Gwasanaethau eraill", "Mae'r wefan yn cael ei chynnal ar GitHub Pages, ac mae'r fformiwlâu mathemateg yn cael eu dangos gan lyfrgell o cdnjs (Cloudflare), ac mae'r cyfrif ymwelwyr yn dod o GoatCounter. Fel unrhyw wefan, mae'r gwasanaethau hyn yn gweld cyfeiriad IP dy ddyfais er mwyn anfon y dudalen atat ti."], ["Dileu popeth", "I ddileu dy gynnydd, defnyddia \"Ailosod fy nghynnydd\" ar y dudalen Cynnydd, neu clira ddata'r porwr ar gyfer y wefan hon."]],
-      subjTitle: "Beth gelli di ei adolygu nawr", subjSub: "Mae Ffiseg, Mathemateg a Mathemateg Bellach Safon Uwch yn barod. Mae mwy o bynciau ar y ffordd.", hhNote: "Am ddim, heb gyfrif: mae dy gynnydd yn aros ar y ddyfais hon.",
-      landTitle2: "Cyrraedd y brig.", landSub2: "Gwersi, cwestiynau a marcio ar unwaith ar gyfer Ffiseg, Mathemateg a Mathemateg Bellach CBAC, i gyd yn Gymraeg.",
+      subjTitle: "Beth gelli di ei adolygu nawr", subjSub: "Mae Ffiseg, Mathemateg a Mathemateg Bellach Safon Uwch, a Mathemateg a Rhifedd TGAU, yn barod. Mae mwy o bynciau ar y ffordd.", hhNote: "Am ddim, heb gyfrif: mae dy gynnydd yn aros ar y ddyfais hon.", builtBy: "Wedi'i greu gan ddisgybl Safon Uwch CBAC Cymraeg ei iaith",
+      landTitle2: "Cyrraedd y brig.", landSub2: "Gwersi, cwestiynau a marcio ar unwaith ar gyfer Ffiseg, Mathemateg a Mathemateg Bellach Safon Uwch a Mathemateg a Rhifedd TGAU CBAC, i gyd yn Gymraeg.",
       mk: { phys: "Ffiseg · Gwers", physT: "Graffiau mudiant", maths: "Mathemateg · Ymarfer", fb: "Cywir. Graddiant y graff $v$–$t$ yw'r cyflymiad.", prog: "Cryf", progT: "Cinemateg", weak: "I weithio arno", weakT: "Moment" },
       tabsHome: ["Ffiseg", "Mathemateg", "Mwy i ddod"],
       mockTag: "Gwers · Hafaliadau cwadratig", mockQ: "Mae gan x² − 5x + 6 = 0 ddau wreiddyn. Beth ydyn nhw?", mockOpts: ["x = 2 a x = 3", "x = −2 a x = −3", "x = 1 a x = 6"], mockQTag: "Ymarfer · 2 farc",
       back: "Yn ôl", step: (i) => `Cam ${i} o 2`, whichYear: "Ym mha flwyddyn wyt ti?", whichSubject: "Pa bwnc wyt ti eisiau ei adolygu?", changeYear: "Newid blwyddyn",
-      soon: "Yn fuan", noneYet: "Does dim pynciau ar gael ar gyfer y flwyddyn hon eto. Mae Mathemateg a Ffiseg Safon Uwch ar gael ym mlynyddoedd 12 a 13.",
+      soon: "Yn fuan", noneYet: "Does dim pynciau ar gael ar gyfer y flwyddyn hon eto. Mae Mathemateg a Rhifedd TGAU ar gael ym mlynyddoedd 10 ac 11, a Mathemateg, Mathemateg Bellach a Ffiseg Safon Uwch ym mlynyddoedd 12 a 13.",
       sfNote: "Ffurf safonol: teipiwch 3.2e-4 neu 3.2×10^-4.",
-      banner: "Fersiwn prawf: Ffiseg, Mathemateg a Mathemateg Bellach Safon Uwch CBAC.",
+      banner: "Fersiwn prawf: Ffiseg, Mathemateg a Mathemateg Bellach Safon Uwch, a Mathemateg a Rhifedd TGAU CBAC.",
       learnSub: "Pob pwnc yn y cwrs, uned wrth uned. Dewiswch bwnc i ddysgu ac yna ymarfer.", pathLearn: "Dysgu", pathLearnSub: "Deall cysyniadau, hafaliadau ac egwyddorion ffisegol.", pathLearnSubM: "Deall dulliau, profion ac enghreifftiau wedi'u datrys gam wrth gam.", pathPrac: "Banc cwestiynau", pathPracSub: "Cwestiynau arddull arholiad ar bob pwnc, gan gynnwys data a diagramau.", pathProg: "Fy nghynnydd", pathProgSub: "Gweld eich dealltwriaeth, perfformiad fesul pwnc a meysydd i'w gwella.", pathExp: "Ffiseg ymarferol", pathExpSub: "Senarios arbrofol: cyfarpar, data, ansicrwydd a gwerthuso.", pathNext: (t) => `Nesaf: ${t}`, pathBank: (n) => `${n} cwestiwn yn y banc`, pathDone: (p) => `${p}% o'r cwrs wedi'i gwblhau`,
       pracTitle: "Ffiseg ymarferol", pracSub: "Senarios arbrofol yn arddull ymarferion penodol CBAC: darllenwch y dull a'r data, yna atebwch gwestiynau ar ddadansoddi, ansicrwydd a gwerthuso.", pracAim: "Nod", pracApp: "Cyfarpar", pracMethod: "Dull", pracData: "Canlyniadau", pracStart: "Dadansoddi'r canlyniadau", pracQs: (n) => `${n} cwestiwn`, pracDone: "Wedi'i gwblhau", pracBack: "Pob arbrawf", pracNote: "Dyma senarios gwreiddiol, nid papurau CBAC. Nid yw'r rhestr yn cwmpasu pob ymarferiad penodol eto.",
       bankKind: "Math o gwestiwn", wPh: "Ysgrifennwch eich ateb mewn brawddegau llawn…", wNote: "Ateb ysgrifenedig: byddwch chi'n ei farcio eich hun yn erbyn y cynllun marcio.", msH: "Cynllun marcio", msSub: (n) => `Ticiwch bob pwynt sydd yn eich ateb chi. Mae angen ${n} i gael marciau llawn.`, msDone: "Marcio fy ateb", msScore: (n, t) => `Rydych chi wedi cynnwys ${n} o ${t} pwynt.`, msMark: (a, b) => `Eich marc: ${a}/${b}.`, model: "Ateb enghreifftiol",
@@ -57,7 +57,7 @@
       fcRes: (a, b, c) => `${a} yn gwybod · ${b} bron · ${c} ddim eto`, fcNoNote: "Bydd y cardiau na wyddoch yn dod yn ôl ar ddiwedd y sesiwn.", fcUnitAll: "Adolygu'r uned i gyd", prReset: "Ailosod fy nghynnydd", prResetSure: "Cliciwch eto i ddileu popeth", prResetSub: "Mae hyn yn dileu pob ateb, gwers a cherdyn fflach sydd wedi'u cadw ar y ddyfais hon. Ni ellir ei ddadwneud.",
       stepDesc: { dysgu: (n) => n > 1 ? `${n} nodyn` : "Un nodyn", ymarfer: (a, b) => `${a}/${b} wedi'u meistroli`, cardiau: (a, b) => `${a}/${b} cerdyn yn hyderus`, crynodeb: () => "Y pethau i'w cofio" },
       inTopic: "Yn y pwnc hwn", prevT: "Blaenorol", nextT: "Nesaf",
-      sec: { stats: "Ystadegaeth · Statistics", mech: "Mecaneg · Mechanics", de: "Hafaliadau differol · Differential equations", opt: "Opsiynau: dewis un · Options: choose one" },
+      sec: { stats: "Ystadegaeth · Statistics", mech: "Mecaneg · Mechanics", de: "Hafaliadau differol · Differential equations", opt: "Opsiynau: dewis un · Options: choose one", gnum: "Rhif · Number", gfin: "Cyllid personol · Personal finance", ginfo: "Gwybodaeth a graffiau · Information and graphs", galg: "Algebra · Algebra", ggeo: "Geometreg · Geometry", gprob: "Tebygolrwydd · Probability", gmeas: "Mesurau · Measures", gstat: "Ystadegaeth · Statistics" },
       note: (i, n) => `Nodyn ${i} o ${n}`, secEx: "Enghraifft wedi'i gweithio", secCheck: "Gwiriad cyflym", secConcept: "Deall y cysyniad", secRel: "Y berthynas fathemategol", secKey: "Syniad allweddol", solution: "Datrysiad", showAll: "Dangos y cyfan", finishLesson: "Gorffen y wers", answerChecks: "Atebwch y gwiriad cyflym i barhau",
       lessonOf: (i, n) => `Cam ${i} o ${n}`, keepGoing: "Parhau", nextStep: "Dangos y cam nesaf", worked: "Enghraifft wedi'i datrys", quick: "Gwiriad cyflym",
       tryAgain: "Ddim cweit. Rho gynnig arall arni.", right: "Cywir.", lessonDone: "Gwers wedi'i chwblhau", lessonDoneSub: "Nawr rho gynnig ar y cwestiynau ymarfer tra mae'n ffres.",
@@ -96,15 +96,15 @@
       how: [["Learn", "Short lessons, one idea at a time, with worked examples, graphs and quick checks as you go."], ["Practise", "Exam-style questions from easy to hard, marked instantly, with a full worked solution every time."], ["Track progress", "See which topics are strong and which need work, worked out from every answer you give."]],
       privacy: "Privacy", leftOff: "Continue where you left off", 
       privTitle: "Privacy", privBody: [["No account", "You don't need an account, email or password to use BRIG."], ["On your device", "Your progress and courses are saved in your browser on this device only. We never receive or see them."], ["No cookies", "There are no cookies, no adverts and no profiles. We don't follow you to other websites."], ["Visitor counts", "We use GoatCounter to count how many visits each page gets. It uses no cookies and stores nothing that identifies you. We only see totals, such as the number of visits, the type of browser and the country."], ["Other services", "The site is hosted on GitHub Pages, and maths formulas are displayed by a library from cdnjs (Cloudflare), and visitor counts come from GoatCounter. Like any website, these services see your device's IP address in order to send you the page."], ["Delete everything", "To delete your progress, use \"Reset my progress\" on the Progress page, or clear your browser's data for this site."]],
-      subjTitle: "What you can revise now", subjSub: "A level Physics, Maths and Further Maths are ready. More subjects are on the way.", hhNote: "Free, with no account: your progress stays on this device.",
-      landTitle2: "Reach the top.", landSub2: "Lessons, questions and instant marking for WJEC Physics, Maths and Further Maths, all in Welsh and English.",
+      subjTitle: "What you can revise now", subjSub: "A level Physics, Maths and Further Maths, and GCSE Maths and Numeracy, are ready. More subjects are on the way.", hhNote: "Free, with no account: your progress stays on this device.", builtBy: "Built by a Welsh-speaking WJEC A level student",
+      landTitle2: "Reach the top.", landSub2: "Lessons, questions and instant marking for WJEC A level Physics, Maths and Further Maths, and GCSE Maths and Numeracy, all in Welsh and English.",
       mk: { phys: "Physics · Lesson", physT: "Motion graphs", maths: "Maths · Practise", fb: "Correct. The gradient of the $v$–$t$ graph is the acceleration.", prog: "Strong", progT: "Kinematics", weak: "Work on", weakT: "Moments" },
       tabsHome: ["Physics", "Maths", "More coming"],
       mockTag: "Lesson · Quadratic equations", mockQ: "x² − 5x + 6 = 0 has two roots. What are they?", mockOpts: ["x = 2 and x = 3", "x = −2 and x = −3", "x = 1 and x = 6"], mockQTag: "Practise · 2 marks",
       back: "Back", step: (i) => `Step ${i} of 2`, whichYear: "What year are you in?", whichSubject: "Which subject do you want to revise?", changeYear: "Change year",
-      soon: "Coming soon", noneYet: "There are no subjects for this year yet. A level Maths and Physics are available in Years 12 and 13.",
+      soon: "Coming soon", noneYet: "There are no subjects for this year yet. GCSE Maths and Numeracy is available in Years 10 and 11, and A level Maths, Further Maths and Physics in Years 12 and 13.",
       sfNote: "Standard form: type 3.2e-4 or 3.2×10^-4.",
-      banner: "Test version: WJEC A level Physics, Maths and Further Maths.",
+      banner: "Test version: WJEC A level Physics, Maths and Further Maths, and GCSE Maths and Numeracy.",
       learnSub: "Every topic in the course, unit by unit. Pick a topic to learn it, then practise it.", pathLearn: "Learn", pathLearnSub: "Understand concepts, equations and physical principles.", pathLearnSubM: "Understand methods, proofs and worked examples step by step.", pathPrac: "Question bank", pathPracSub: "Exam-style questions on every topic, including data and diagrams.", pathProg: "My progress", pathProgSub: "See your understanding, topic performance and areas to improve.", pathExp: "Practical physics", pathExpSub: "Experimental scenarios: apparatus, data, uncertainties and evaluation.", pathNext: (t) => `Next: ${t}`, pathBank: (n) => `${n} questions in the bank`, pathDone: (p) => `${p}% of the course complete`,
       pracTitle: "Practical physics", pracSub: "Experimental scenarios in the style of WJEC specified practicals: read the method and the data, then answer questions on analysis, uncertainties and evaluation.", pracAim: "Aim", pracApp: "Apparatus", pracMethod: "Method", pracData: "Results", pracStart: "Analyse the results", pracQs: (n) => `${n} questions`, pracDone: "Completed", pracBack: "All experiments", pracNote: "These are original scenarios, not WJEC papers. The list does not yet cover every specified practical.",
       bankKind: "Question type", wPh: "Write your answer in full sentences…", wNote: "Written answer: you will mark it yourself against the mark scheme.", msH: "Mark scheme", msSub: (n) => `Tick each point that is in your answer. You need ${n} for full marks.`, msDone: "Mark my answer", msScore: (n, t) => `You included ${n} of ${t} points.`, msMark: (a, b) => `Your mark: ${a}/${b}.`, model: "Model answer",
@@ -125,7 +125,7 @@
       fcRes: (a, b, c) => `${a} known · ${b} nearly · ${c} not yet`, fcNoNote: "Cards you don't know come back at the end of the session.", fcUnitAll: "Review the whole unit", prReset: "Reset my progress", prResetSure: "Click again to delete everything", prResetSub: "This deletes every answer, lesson and flashcard saved on this device. It can't be undone.",
       stepDesc: { dysgu: (n) => n > 1 ? `${n} notes` : "One note", ymarfer: (a, b) => `${a}/${b} mastered`, cardiau: (a, b) => `${a}/${b} cards confident`, crynodeb: () => "The things to remember" },
       inTopic: "In this topic", prevT: "Previous", nextT: "Next",
-      sec: { stats: "Ystadegaeth · Statistics", mech: "Mecaneg · Mechanics", de: "Hafaliadau differol · Differential equations", opt: "Opsiynau: dewis un · Options: choose one" },
+      sec: { stats: "Ystadegaeth · Statistics", mech: "Mecaneg · Mechanics", de: "Hafaliadau differol · Differential equations", opt: "Opsiynau: dewis un · Options: choose one", gnum: "Rhif · Number", gfin: "Cyllid personol · Personal finance", ginfo: "Gwybodaeth a graffiau · Information and graphs", galg: "Algebra · Algebra", ggeo: "Geometreg · Geometry", gprob: "Tebygolrwydd · Probability", gmeas: "Mesurau · Measures", gstat: "Ystadegaeth · Statistics" },
       note: (i, n) => `Note ${i} of ${n}`, secEx: "Worked example", secCheck: "Quick check", secConcept: "Understanding the concept", secRel: "The mathematical relationship", secKey: "Key idea", solution: "Solution", showAll: "Show all", finishLesson: "Finish lesson", answerChecks: "Answer the quick check to continue",
       lessonOf: (i, n) => `Step ${i} of ${n}`, keepGoing: "Continue", nextStep: "Show the next step", worked: "Worked example", quick: "Quick check",
       tryAgain: "Not quite. Have another go.", right: "Correct.", lessonDone: "Lesson complete", lessonDoneSub: "Now try the practice questions while it's fresh.",
@@ -159,7 +159,7 @@
     { id: 13, cy: ["Blwyddyn 13", "U2 · Safon Uwch", "Safon Uwch llawn (A level)"], en: ["Year 13", "A level", "Full A level (U2)"] }
   ];
   const SUBJECTS = [
-    { id: "maths", cy: ["Mathemateg", "Mathemateg"], en: ["Mathematics", "Mathematics"], m: "∑", c: "#2c5d8f", live: [12, 13] },
+    { id: "maths", cy: ["Mathemateg", "Mathemateg a Rhifedd"], en: ["Mathematics", "Mathematics and Numeracy"], m: "∑", c: "#2c5d8f", live: [10, 11, 12, 13] },
     { id: "fmaths", cy: ["Mathemateg Bellach", "Mathemateg – Rhifedd"], en: ["Further Mathematics", "Mathematics – Numeracy"], m: "∫", c: "#6a4c93", live: [12, 13] },
     { id: "physics", cy: ["Ffiseg", "Gwyddoniaeth: Ffiseg"], en: ["Physics", "Science: Physics"], m: "Ff", c: "#18737a", live: [12, 13] },
     { id: "chem", cy: ["Cemeg", "Gwyddoniaeth: Cemeg"], en: ["Chemistry", "Science: Chemistry"], m: "Ce", c: "#8a6212" },
@@ -186,7 +186,7 @@
   const subjName = (s, y) => (S.lang === "cy" ? s.cy : s.en)[y >= 12 ? 0 : 1];
   const yearOf = () => YEARS.find((y) => y.id === S.year);
   const subjObj = () => SUBJECTS.find((x) => x.id === S.subject) || SUBJECTS[0];
-  const onboarded = () => S.year >= 12 && SUBJECTS.some((x) => x.id === S.subject && x.live && x.live.includes(S.year));
+  const onboarded = () => S.year >= 10 && SUBJECTS.some((x) => x.id === S.subject && x.live && x.live.includes(S.year));
 
   const ALL_UNITS = window.UNITS || [], LESSONS = window.LESSONS || {}, GRAPHS = window.GRAPHS || {};
   ALL_UNITS.forEach((u) => u.topics.forEach((t) => { if (!t.c) t.c = []; })); // maths and Further Maths have no flashcards
@@ -194,7 +194,10 @@
   { const UPAL = ["#13694d", "#2c5d8f", "#6a4c93", "#a8552a", "#18737a", "#8a6212"], seen = {}; ALL_UNITS.forEach((u) => { const k = u.subj || "maths"; seen[k] = (seen[k] || 0); u.colour = UPAL[seen[k]++ % UPAL.length]; }); }
   const ALL_TOPICS = [];
   ALL_UNITS.forEach((u) => { if (!u.subj) { u.subj = "maths"; if (u.id === "u1" || u.id === "u2") u.as = true; } u.topics.forEach((tp) => ALL_TOPICS.push(Object.assign(tp, { unit: u }))); });
-  const unitsFor = (subj, year) => ALL_UNITS.filter((u) => u.subj === subj && (year === 13 || u.as));
+  // GCSE units (gcse: true) show in Years 10 and 11; A level units in Years 12 and 13 (AS units only in Year 12).
+  // A subject only shows as live for GCSE years once GCSE units for it have loaded (and likewise for A level).
+  SUBJECTS.forEach((sj) => { if (sj.live) sj.live = sj.live.filter((y) => ALL_UNITS.some((u) => u.subj === sj.id && (y < 12 ? !!u.gcse : !u.gcse))); });
+  const unitsFor = (subj, year) => ALL_UNITS.filter((u) => u.subj === subj && (year < 12 ? !!u.gcse : !u.gcse && (year === 13 || u.as)));
   const units = () => unitsFor(S.subject, S.year);
   const topics = () => ALL_TOPICS.filter((tp) => units().includes(tp.unit));
   const findTopic = (uid, tid) => ALL_TOPICS.find((x) => x.unit.id === uid && x.id === tid);
@@ -562,6 +565,7 @@
     app.innerHTML = `
       <section class="home-hero">
         <div class="floaters" aria-hidden="true">${floats}</div>
+        <p class="hh-built"><span class="hb-dot" aria-hidden="true"></span>${X.builtBy}</p>
         <h1>${X.landTitle2}</h1>
         <p class="hh-sub">${X.landSub2}</p>
         <div class="cta-row">
@@ -1044,7 +1048,9 @@
   // ("+2e", "9.8 m/s", "45°"), decimal commas, fractions, superscripts and every common standard-form spelling.
   const CORE = /^([+-]?(?:\d+(?:\.\d+)?|\.\d+))(?:(?:[eE]([+-]?\d+))|(?:(?:[x×*·]|\\times)10\^?\{?([+-]?\d+)\}?))?(?:\/([+-]?(?:\d+(?:\.\d+)?|\.\d+)))?(.*)$/;
   function parseAns(s) {
-    s = String(s).trim().replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹⁻⁺]/g, (c) => SUP[c] ?? "+").replace(/[−–—]/g, "-").replace(/\s+/g, "").replace(/^[^=]*=/, "");
+    s = String(s).trim().replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹⁻⁺]/g, (c) => SUP[c] ?? "+").replace(/[−–—]/g, "-").replace(/\s+/g, "").replace(/^[^=]*=/, "").replace(/^([+-]?)[£$€]/, "$1");
+    // "10,020" and "1,250.50" are thousands separators; otherwise a comma is a decimal comma ("3,5").
+    if (/^[+-]?\d{1,3}(,\d{3})+(\.\d+)?(?![\d,])/.test(s)) s = s.replace(/,(?=\d{3})/g, "");
     if (/^[+-]?\d+,\d+/.test(s) || /^[+-]?,\d/.test(s)) s = s.replace(",", ".");
     const m = s.match(CORE); if (!m) return null;
     const rest = m[5];
@@ -1058,21 +1064,22 @@
     return { v, sf: sf || 1 };
   }
   function num(s) { const r = parseAns(s); return r ? r.v : NaN; }
-  const matches = (inp, a) => {
+  // strict: the answer must be given to the accuracy asked (rounding questions), so a rougher answer doesn't count.
+  const matches = (inp, a, strict) => {
     const r = typeof inp === "object" ? inp : { v: inp, sf: 0 }; if (!r || !isFinite(r.v)) return false;
     const opts = a[1] && a[1].any ? a[1].any : [a[1]];
     return opts.some((o) => {
       const tol = (a[2] || 0) + 1e-9 * Math.max(1, Math.abs(o));
       if (Math.abs(r.v - o) <= tol) return true;
       // Rounded to fewer significant figures (2 s.f. or more) is fine, as in the exam.
-      if (!(Number.isInteger(o) && Math.abs(o) < 100) && r.sf >= 2 && o && Math.abs(r.v - o) <= 0.5 * 10 ** (Math.floor(Math.log10(Math.abs(o))) - r.sf + 1) * 1.0001) return true;
+      if (!strict && !(Number.isInteger(o) && Math.abs(o) < 100) && r.sf >= 2 && o && Math.abs(r.v - o) <= 0.5 * 10 ** (Math.floor(Math.log10(Math.abs(o))) - r.sf + 1) * 1.0001) return true;
       return false;
     });
   };
   function mark(q, inputs) {
     const vals = inputs.map((i) => parseAns(i.value) || { v: NaN, sf: 0 }), res = vals.map(() => false);
-    if (q.u) { const left = q.a.slice(); vals.forEach((v, i) => { const k = left.findIndex((a) => matches(v, a)); if (k >= 0) { res[i] = true; left.splice(k, 1); } }); }
-    else vals.forEach((v, i) => { res[i] = matches(v, q.a[i]); });
+    if (q.u) { const left = q.a.slice(); vals.forEach((v, i) => { const k = left.findIndex((a) => matches(v, a, q.strict)); if (k >= 0) { res[i] = true; left.splice(k, 1); } }); }
+    else vals.forEach((v, i) => { res[i] = matches(v, q.a[i], q.strict); });
     return res;
   }
   const solutionSteps = (q) => (q._bank ? q.s || [] : Array.isArray(q.s[0]) && q.s.length === 2 && Array.isArray(q.s[1]) ? L(q.s) : q.s).map(L);
@@ -1458,7 +1465,7 @@
   // Original papers in WJEC style (content/mocks-*.js). Typed numbers and tick-box parts are marked automatically;
   // written answers and the 6-mark QER are self-marked against the mark scheme. Progress lives in S.mocks[id].
   const MOCKS = window.MOCKS || [];
-  const mocksFor = (subj, kind = "mock") => MOCKS.filter((p) => p.subj === subj && (p.kind || "mock") === kind && (S.year === 13 || p.as));
+  const mocksFor = (subj, kind = "mock") => MOCKS.filter((p) => p.subj === subj && (p.kind || "mock") === kind && (S.year < 12 ? !!p.gcse : !p.gcse && (S.year === 13 || p.as)));
   const mockBase = (p) => (p && p.kind === "six" ? "#cwrs/6marc" : "#cwrs/ffug");
   const MX = () => L([{
     sixIntro: "Ticiwch bob pwynt o'r cynllun marcio sydd yn eich ateb. Mae eich marc yn ymddangos ar y gwaelod.", perPoint: (m) => `Ticiwch bob pwynt sydd yn eich ateb (1 marc yr un, hyd at ${m}):`, yourMark: "Eich marc", sixTitle: "Cwestiynau 6 marc", sixSub: "Cwestiynau ymateb estynedig (AYE) fel y rhai yn yr arholiad. Ysgrifennwch eich ateb, yna marciwch ef yn erbyn y cynnwys dangosol a'r lefelau.", sixRow: "Ymarfer y cwestiynau ysgrifennu hir", qs: (n) => `${n} cwestiwn`,
@@ -1496,7 +1503,7 @@
   function partMark(p, st, key) {
     const ans = st.ans[key], aw = st.aw[key];
     if (p.ty === "num") {
-      const ok = (ans || []).length === p.a.length && p.a.every((a, i) => matches(parseAns((ans || [])[i] || "") || { v: NaN, sf: 0 }, a));
+      const ok = (ans || []).length === p.a.length && p.a.every((a, i) => matches(parseAns((ans || [])[i] || "") || { v: NaN, sf: 0 }, a, p.strict));
       if (ok) return p.m;
       return Array.isArray(aw) ? Math.min(p.m, aw.reduce((n, k) => n + p.ms[k][2], 0)) : null;
     }
@@ -1658,7 +1665,9 @@
   // index.html loads lessons, banks and cards for the active subject only; switching subject reloads to fetch the other.
   function needSubject() {
     const got = window.__SUBJ_LOADED;
-    if (!got || !S.subject || got.includes(S.subject)) return false;
+    // Maths content is split by level: "gcse" for Years 10-11, "maths" (A level) for Years 12-13.
+    const need = S.subject === "maths" && S.year && S.year < 12 ? "gcse" : S.subject;
+    if (!got || !S.subject || got.includes(need)) return false;
     save(); location.reload(); return true;
   }
   function route() {

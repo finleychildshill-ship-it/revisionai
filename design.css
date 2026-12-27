@@ -277,7 +277,7 @@ main { max-width: 1160px; }
 .floater.f2 { --w: 320px; --rot: 3deg; right: -50px; top: 70px; }
 .floater.f3 { --w: 270px; --rot: 3deg; left: -10px; bottom: 30px; }
 .floater.f4 { --w: 300px; --rot: -3deg; right: -20px; bottom: 10px; }
-.home-hero > h1, .home-hero > .hh-sub, .home-hero > .cta-row, .home-hero > .hh-note { position: relative; z-index: 1; }
+.home-hero > .hh-built, .home-hero > h1, .home-hero > .hh-sub, .home-hero > .cta-row, .home-hero > .hh-note { position: relative; z-index: 1; }
 .hcourses { margin-top: 10px; }
 .hc-grid.subjects3 { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
 .hsubj { display: flex; flex-direction: column; gap: 14px; padding: 20px; border-radius: 18px; border: 1px solid var(--line); background: var(--paper); }
@@ -334,3 +334,8 @@ main { max-width: 1160px; }
 .bst { width: 24px; height: 24px; border: 2px solid var(--line2); }
 .bst.ok { background: var(--brand); border-color: var(--brand); color: #fff; }
 .bst.ok .ic { width: 14px; height: 14px; stroke-width: 3.2; }
+
+/* "Built by a student" badge above the homepage headline */
+.home-hero .hh-built { display: inline-flex; align-items: center; gap: 8px; margin: 0 auto 18px; padding: 6px 14px; border-radius: 999px; background: var(--brand-soft, #e2f0e8); color: var(--brand, #13694d); font-size: .88rem; font-weight: 650; align-self: center; }
+.home-hero .hh-built .hb-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--brand, #13694d); }
+@media (max-width: 640px) { .home-hero .hh-built { align-self: flex-start; margin-left: 0; } }
