@@ -125,7 +125,7 @@ main { max-width: 1160px; }
 }
 @media (prefers-reduced-motion: no-preference) {
   .floater { animation: drift 9s ease-in-out infinite alternate; }
-  .floater.f2 { animation-delay: -3s; } .floater.f3 { animation-delay: -5s; } .floater.f4 { animation-delay: -7s; }
+  .floater.f2 { animation-delay: -3s; } .floater.f3 { animation-delay: -5s; } .floater.f4 { animation-delay: -7s; } .floater.f5 { animation-delay: -2s; } .floater.f6 { animation-delay: -6s; }
   @keyframes drift { from { translate: 0 0; } to { translate: 0 -10px; } }
 }
 
@@ -277,6 +277,9 @@ main { max-width: 1160px; }
 .floater.f2 { --w: 320px; --rot: 3deg; right: -50px; top: 70px; }
 .floater.f3 { --w: 270px; --rot: 3deg; left: -10px; bottom: 30px; }
 .floater.f4 { --w: 300px; --rot: -3deg; right: -20px; bottom: 10px; }
+.floater.f5 { --w: 240px; --rot: 5deg; left: -170px; top: 34%; }
+.floater.f6 { --w: 240px; --rot: -5deg; right: -170px; top: 36%; }
+.floater.f7, .floater.f8 { display: none; }
 .home-hero > .hh-built, .home-hero > h1, .home-hero > .hh-sub, .home-hero > .cta-row, .home-hero > .hh-note { position: relative; z-index: 1; }
 .hcourses { margin-top: 10px; }
 .hc-grid.subjects3 { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
@@ -365,9 +368,40 @@ main { max-width: 1160px; }
 @media (max-width: 1080px) {
   .hero-strip { display: none; }
   .home-hero .floaters { display: block; position: fixed; inset: 0; z-index: 0; overflow: hidden; opacity: .42; }
-  .floater.f1 { --w: 46vw; --rot: -6deg; left: -14vw; top: 16vh; }
-  .floater.f2 { --w: 48vw; --rot: 5deg; right: -16vw; top: 10vh; }
-  .floater.f3 { --w: 44vw; --rot: 4deg; left: -10vw; bottom: 6vh; top: auto; }
-  .floater.f4 { --w: 46vw; --rot: -4deg; right: -12vw; bottom: 2vh; top: auto; }
+  /* Two pictures down the middle, faded further so text on top stays easy to read; six round the edges. */
+  .floater.f1 { --w: 44vw; --rot: -6deg; left: -12vw; top: 9vh; }
+  .floater.f2 { --w: 46vw; --rot: 5deg; right: -14vw; top: 5vh; }
+  .floater.f6 { --w: 42vw; --rot: 4deg; left: -16vw; top: 43vh; }
+  .floater.f8 { --w: 44vw; --rot: -5deg; right: -18vw; top: 47vh; }
+  .floater.f3 { --w: 44vw; --rot: 4deg; left: -10vw; bottom: 4vh; top: auto; }
+  .floater.f4 { --w: 46vw; --rot: -4deg; right: -12vw; bottom: 1vh; top: auto; }
+  .floater.f5 { --w: 62vw; --rot: -2deg; left: 19vw; top: 24vh; opacity: .6; }
+  .floater.f7 { --w: 58vw; --rot: 2deg; left: 21vw; top: 62vh; opacity: .6; }
   .hcourses, .how, .subjects { position: relative; z-index: 1; }
+  .floater.f7, .floater.f8 { display: block; }
 }
+
+/* ---------- Code (Computer Science) ---------- */
+pre.code { margin: 10px 0; padding: 12px 14px; border-radius: 12px; background: #17242b; color: #e6eef0; font: 500 .86rem/1.55 ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace; overflow-x: auto; white-space: pre; tab-size: 4; }
+pre.code code { font: inherit; color: inherit; background: none; }
+code.ic { padding: 1px 5px; border-radius: 6px; background: color-mix(in srgb, var(--brand) 9%, white); font: 500 .9em ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace; white-space: pre-wrap; }
+.opt pre.code { margin: 2px 0; font-size: .8rem; }
+
+/* ---------- Home course picker: level, then year, then subject ---------- */
+.hc-steps { display: grid; gap: 8px; }
+.hc-steps.two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.hc-big { display: flex; flex-direction: column; gap: 4px; padding: 18px 18px; border-radius: 16px; border: 1.5px solid var(--line2); background: var(--paper); color: var(--ink); text-decoration: none; text-align: left; font: inherit; cursor: pointer; transition: border-color .15s, background .15s; }
+.hc-big b { font-family: var(--serif); font-size: 1.35rem; font-weight: 650; letter-spacing: -.015em; }
+.hc-big small { color: var(--muted); font-size: .88rem; }
+.hc-big:hover, .hc-big:focus-visible { border-color: var(--brand); background: color-mix(in srgb, var(--brand) 6%, white); }
+.hc-q { margin: 18px 0 10px; font-weight: 650; }
+.hc-back { display: inline-flex; align-items: center; gap: 6px; margin: 14px 0 0; padding: 6px 10px 6px 6px; border: 0; border-radius: 999px; background: none; color: var(--muted); font: inherit; font-size: .9rem; cursor: pointer; }
+.hc-back:hover { color: var(--ink); background: var(--paper); }
+.hc-crumb { display: inline-block; margin: 14px 0 0 6px; padding: 3px 10px; border-radius: 999px; background: var(--brand-soft); color: var(--brand-dark); font-size: .82rem; font-weight: 650; }
+.hsrow { display: flex; align-items: center; gap: 10px; padding: 9px 12px 9px 9px; border-radius: 12px; border: 1px solid var(--line); background: var(--paper); color: var(--ink); text-decoration: none; }
+.hsrow .cicon { flex: none; width: 34px; height: 34px; border-radius: 10px; display: grid; place-items: center; background: var(--sc); color: #fff; font: 700 .85rem var(--serif); }
+.hsrow b { flex: 1; min-width: 0; font-weight: 650; line-height: 1.25; }
+.hsrow .hc-go { color: var(--muted); display: inline-flex; }
+.hsrow:hover { border-color: var(--sc); background: color-mix(in srgb, var(--sc) 6%, white); }
+.hc-steps.list { grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); }
+@media (max-width: 640px) { .hc-steps.list { grid-template-columns: minmax(0, 1fr); gap: 6px; } .hc-big { padding: 14px; } .hc-big b { font-size: 1.15rem; } }

@@ -37,7 +37,7 @@
       soon: "Yn fuan", noneYet: "Does dim pynciau ar gael ar gyfer y flwyddyn hon eto.",
       sfNote: "Ffurf safonol: teipiwch 3.2e-4 neu 3.2×10^-4.",
       banner: "Fersiwn prawf: TGAU a Safon Uwch CBAC.",
-      learnSub: "Pob pwnc yn y cwrs, uned wrth uned. Dewiswch bwnc i ddysgu ac yna ymarfer.", pathLearn: "Dysgu", pathLearnSub: "Deall cysyniadau, hafaliadau ac egwyddorion ffisegol.", pathLearnSubM: "Deall dulliau, profion ac enghreifftiau wedi'u datrys gam wrth gam.", pathLearnSubS: "Deall syniadau, prosesau ac arbrofion gam wrth gam.", pathPrac: "Banc cwestiynau", pathPracSub: "Cwestiynau arddull arholiad ar bob pwnc, gan gynnwys data a diagramau.", pathProg: "Fy nghynnydd", pathProgSub: "Gweld eich dealltwriaeth, perfformiad fesul pwnc a meysydd i'w gwella.", pathExp: "Ffiseg ymarferol", pathExpSub: "Senarios arbrofol: cyfarpar, data, ansicrwydd a gwerthuso.", pathNext: (t) => `Nesaf: ${t}`, pathBank: (n) => `${n} cwestiwn yn y banc`, pathDone: (p) => `${p}% o'r cwrs wedi'i gwblhau`,
+      learnSub: "Pob pwnc yn y cwrs, uned wrth uned. Dewiswch bwnc i ddysgu ac yna ymarfer.", pathLearn: "Dysgu", pathLearnSub: "Deall cysyniadau, hafaliadau ac egwyddorion ffisegol.", pathLearnSubM: "Deall dulliau, profion ac enghreifftiau wedi'u datrys gam wrth gam.", pathLearnSubS: "Deall syniadau, prosesau ac arbrofion gam wrth gam.", pathLearnSubC: "Deall syniadau, algorithmau a chod gam wrth gam.", pathPrac: "Banc cwestiynau", pathPracSub: "Cwestiynau arddull arholiad ar bob pwnc, gan gynnwys data a diagramau.", pathProg: "Fy nghynnydd", pathProgSub: "Gweld eich dealltwriaeth, perfformiad fesul pwnc a meysydd i'w gwella.", pathExp: "Ffiseg ymarferol", pathExpSub: "Senarios arbrofol: cyfarpar, data, ansicrwydd a gwerthuso.", pathNext: (t) => `Nesaf: ${t}`, pathBank: (n) => `${n} cwestiwn yn y banc`, pathDone: (p) => `${p}% o'r cwrs wedi'i gwblhau`,
       pracTitle: "Ffiseg ymarferol", pracSub: "Senarios arbrofol yn arddull ymarferion penodol CBAC: darllenwch y dull a'r data, yna atebwch gwestiynau ar ddadansoddi, ansicrwydd a gwerthuso.", pracAim: "Nod", pracApp: "Cyfarpar", pracMethod: "Dull", pracData: "Canlyniadau", pracStart: "Dadansoddi'r canlyniadau", pracQs: (n) => `${n} cwestiwn`, pracDone: "Wedi'i gwblhau", pracBack: "Pob arbrawf", pracNote: "Dyma senarios gwreiddiol, nid papurau CBAC. Nid yw'r rhestr yn cwmpasu pob ymarferiad penodol eto.",
       bankKind: "Math o gwestiwn", wPh: "Ysgrifennwch eich ateb mewn brawddegau llawn…", wNote: "Ateb ysgrifenedig: byddwch chi'n ei farcio eich hun yn erbyn y cynllun marcio.", msH: "Cynllun marcio", msSub: (n) => `Ticiwch bob pwynt sydd yn eich ateb chi. Mae angen ${n} i gael marciau llawn.`, msDone: "Marcio fy ateb", msScore: (n, t) => `Rydych chi wedi cynnwys ${n} o ${t} pwynt.`, msMark: (a, b) => `Eich marc: ${a}/${b}.`, model: "Ateb enghreifftiol",
       courseName: "Mathemateg", wjec: "CBAC", tabs: { gwersi: "Gwersi", banc: "Banc cwestiynau", ymarferol: "Ffiseg ymarferol", cwis: "Cwis", cardiau: "Cardiau fflach", papurau: "Papurau ymarfer" },
@@ -54,7 +54,7 @@
       fcSt: { new: "Newydd", no: "Ddim yn gwybod", close: "Bron", know: "Gwybod" }, fcStatus: "Statws", fcTotal: "cerdyn", fcDueN: "i'w hadolygu heddiw", fcKnownN: "yn gwybod",
       fcCount: (n) => `${n} cerdyn yn cyfateb`, fcStart: (n) => `Dechrau (${n})`, fcAllBtn: "Pob un", fcNone: "Dim cardiau'n cyfateb i'r hidlwyr hyn.", fcHint: "Mae pob statws ymlaen: cliciwch un i'w dynnu allan.",
       fcFlip: "Tapiwch i droi'r cerdyn", fcQ: "Sut aeth hi?", fcNo: "Ddim yn gwybod", fcClose: "Bron", fcKnow: "Gwybod", fcOf: (i, n) => `Cerdyn ${i} o ${n}`, fcDone: "Sesiwn wedi'i gorffen", fcBack: "Yn ôl i'r cardiau", fcAgain: "Sesiwn arall",
-      fcRes: (a, b, c) => `${a} yn gwybod · ${b} bron · ${c} ddim eto`, fcNoNote: "Bydd y cardiau na wyddoch yn dod yn ôl ar ddiwedd y sesiwn.", fcUnitAll: "Adolygu'r uned i gyd", prReset: "Ailosod fy nghynnydd", prResetSure: "Cliciwch eto i ddileu popeth", prResetDone: "Mae dy gynnydd wedi'i ddileu", yLegend: "Y rhifau yw'r flwyddyn ysgol: 10 ac 11 ar gyfer TGAU, 12 a 13 ar gyfer Safon Uwch.", prResetSub: "Mae hyn yn dileu pob ateb, gwers, cerdyn fflach a ffug-arholiad sydd wedi'u cadw ar y ddyfais hon. Ni ellir ei ddadwneud.",
+      fcRes: (a, b, c) => `${a} yn gwybod · ${b} bron · ${c} ddim eto`, fcNoNote: "Bydd y cardiau na wyddoch yn dod yn ôl ar ddiwedd y sesiwn.", fcUnitAll: "Adolygu'r uned i gyd", prReset: "Ailosod fy nghynnydd", prResetSure: "Cliciwch eto i ddileu popeth", prResetDone: "Mae dy gynnydd wedi'i ddileu", hcLvQ: "Wyt ti'n astudio TGAU neu Safon Uwch?", lvG: "TGAU", lvA: "Safon Uwch", lvGsub: "Blynyddoedd 10 ac 11", lvAsub: "Blynyddoedd 12 a 13", prResetSub: "Mae hyn yn dileu pob ateb, gwers, cerdyn fflach a ffug-arholiad sydd wedi'u cadw ar y ddyfais hon. Ni ellir ei ddadwneud.",
       stepDesc: { dysgu: (n) => n > 1 ? `${n} nodyn` : "Un nodyn", ymarfer: (a, b) => `${a}/${b} wedi'u meistroli`, cardiau: (a, b) => `${a}/${b} cerdyn yn hyderus`, crynodeb: () => "Y pethau i'w cofio" },
       inTopic: "Yn y pwnc hwn", prevT: "Blaenorol", nextT: "Nesaf",
       sec: { stats: "Ystadegaeth", mech: "Mecaneg", de: "Hafaliadau differol", opt: "Opsiynau: dewis un", gnum: "Rhif", gfin: "Cyllid personol", ginfo: "Gwybodaeth a graffiau", galg: "Algebra", ggeo: "Geometreg", gprob: "Tebygolrwydd", gmeas: "Mesurau", gstat: "Ystadegaeth" },
@@ -105,7 +105,7 @@
       soon: "Coming soon", noneYet: "There are no subjects for this year yet.",
       sfNote: "Standard form: type 3.2e-4 or 3.2×10^-4.",
       banner: "Test version: WJEC GCSE and A level.",
-      learnSub: "Every topic in the course, unit by unit. Pick a topic to learn it, then practise it.", pathLearn: "Learn", pathLearnSub: "Understand concepts, equations and physical principles.", pathLearnSubM: "Understand methods, proofs and worked examples step by step.", pathLearnSubS: "Understand ideas, processes and experiments step by step.", pathPrac: "Question bank", pathPracSub: "Exam-style questions on every topic, including data and diagrams.", pathProg: "My progress", pathProgSub: "See your understanding, topic performance and areas to improve.", pathExp: "Practical physics", pathExpSub: "Experimental scenarios: apparatus, data, uncertainties and evaluation.", pathNext: (t) => `Next: ${t}`, pathBank: (n) => `${n} questions in the bank`, pathDone: (p) => `${p}% of the course complete`,
+      learnSub: "Every topic in the course, unit by unit. Pick a topic to learn it, then practise it.", pathLearn: "Learn", pathLearnSub: "Understand concepts, equations and physical principles.", pathLearnSubM: "Understand methods, proofs and worked examples step by step.", pathLearnSubS: "Understand ideas, processes and experiments step by step.", pathLearnSubC: "Understand ideas, algorithms and code step by step.", pathPrac: "Question bank", pathPracSub: "Exam-style questions on every topic, including data and diagrams.", pathProg: "My progress", pathProgSub: "See your understanding, topic performance and areas to improve.", pathExp: "Practical physics", pathExpSub: "Experimental scenarios: apparatus, data, uncertainties and evaluation.", pathNext: (t) => `Next: ${t}`, pathBank: (n) => `${n} questions in the bank`, pathDone: (p) => `${p}% of the course complete`,
       pracTitle: "Practical physics", pracSub: "Experimental scenarios in the style of WJEC specified practicals: read the method and the data, then answer questions on analysis, uncertainties and evaluation.", pracAim: "Aim", pracApp: "Apparatus", pracMethod: "Method", pracData: "Results", pracStart: "Analyse the results", pracQs: (n) => `${n} questions`, pracDone: "Completed", pracBack: "All experiments", pracNote: "These are original scenarios, not WJEC papers. The list does not yet cover every specified practical.",
       bankKind: "Question type", wPh: "Write your answer in full sentences…", wNote: "Written answer: you will mark it yourself against the mark scheme.", msH: "Mark scheme", msSub: (n) => `Tick each point that is in your answer. You need ${n} for full marks.`, msDone: "Mark my answer", msScore: (n, t) => `You included ${n} of ${t} points.`, msMark: (a, b) => `Your mark: ${a}/${b}.`, model: "Model answer",
       courseName: "Mathematics", wjec: "WJEC", tabs: { gwersi: "Lessons", banc: "Question bank", ymarferol: "Practical physics", cwis: "Quiz", cardiau: "Flashcards", papurau: "Practice papers" },
@@ -122,7 +122,7 @@
       fcSt: { new: "New", no: "Don't know", close: "Nearly", know: "Know" }, fcStatus: "Status", fcTotal: "cards", fcDueN: "due today", fcKnownN: "known",
       fcCount: (n) => `${n} matching cards`, fcStart: (n) => `Start (${n})`, fcAllBtn: "All of them", fcNone: "No cards match these filters.", fcHint: "Every status is on: click one to take it out.",
       fcFlip: "Tap to flip the card", fcQ: "How did it go?", fcNo: "Don't know", fcClose: "Nearly", fcKnow: "Know", fcOf: (i, n) => `Card ${i} of ${n}`, fcDone: "Session finished", fcBack: "Back to the cards", fcAgain: "Another session",
-      fcRes: (a, b, c) => `${a} known · ${b} nearly · ${c} not yet`, fcNoNote: "Cards you don't know come back at the end of the session.", fcUnitAll: "Review the whole unit", prReset: "Reset my progress", prResetSure: "Click again to delete everything", prResetDone: "Your progress has been deleted", yLegend: "The numbers are school years: 10 and 11 for GCSE, 12 and 13 for A level.", prResetSub: "This deletes every answer, lesson, flashcard and mock saved on this device. It can't be undone.",
+      fcRes: (a, b, c) => `${a} known · ${b} nearly · ${c} not yet`, fcNoNote: "Cards you don't know come back at the end of the session.", fcUnitAll: "Review the whole unit", prReset: "Reset my progress", prResetSure: "Click again to delete everything", prResetDone: "Your progress has been deleted", hcLvQ: "Are you taking GCSE or A level?", lvG: "GCSE", lvA: "A level", lvGsub: "Years 10 and 11", lvAsub: "Years 12 and 13", prResetSub: "This deletes every answer, lesson, flashcard and mock saved on this device. It can't be undone.",
       stepDesc: { dysgu: (n) => n > 1 ? `${n} notes` : "One note", ymarfer: (a, b) => `${a}/${b} mastered`, cardiau: (a, b) => `${a}/${b} cards confident`, crynodeb: () => "The things to remember" },
       inTopic: "In this topic", prevT: "Previous", nextT: "Next",
       sec: { stats: "Statistics", mech: "Mechanics", de: "Differential equations", opt: "Options: choose one", gnum: "Number", gfin: "Personal finance", ginfo: "Information and graphs", galg: "Algebra", ggeo: "Geometry", gprob: "Probability", gmeas: "Measures", gstat: "Statistics" },
@@ -169,7 +169,7 @@
     { id: "scibio", cy: ["Y Gwyddorau (Dwyradd): Bioleg", "Y Gwyddorau (Dwyradd): Bioleg"], en: ["The Sciences (Double Award): Biology", "The Sciences (Double Award): Biology"], m: "Gw", c: "#4d7c2a", live: [10, 11] },
     { id: "scichem", cy: ["Y Gwyddorau (Dwyradd): Cemeg", "Y Gwyddorau (Dwyradd): Cemeg"], en: ["The Sciences (Double Award): Chemistry", "The Sciences (Double Award): Chemistry"], m: "Gw", c: "#8a6212", live: [10, 11] },
     { id: "dt", cy: ["Dylunio a Thechnoleg", "Dylunio a Thechnoleg"], en: ["Design and Technology", "Design and Technology"], m: "DT", c: "#a8552a" },
-    { id: "cs", cy: ["Cyfrifiadureg", "Cyfrifiadureg"], en: ["Computer Science", "Computer Science"], m: "</>", c: "#3c4a55" },
+    { id: "cs", cy: ["Cyfrifiadureg", "Cyfrifiadureg"], en: ["Computer Science", "Computer Science"], m: "</>", c: "#3c4a55", live: [10, 11, 12, 13] },
     { id: "cym", cy: ["Cymraeg", "Cymraeg Iaith"], en: ["Welsh", "Welsh Language"], m: "Cy", c: "#a3302f" },
     { id: "eng", cy: ["Saesneg Llenyddiaeth", "Saesneg Iaith"], en: ["English Literature", "English Language"], m: "En", c: "#be185d" },
     { id: "hist", cy: ["Hanes", "Hanes"], en: ["History", "History"], m: "Ha", c: "#92400e" },
@@ -234,7 +234,11 @@
   // Markdown tables: consecutive lines starting and ending with "|"; the first row is the header.
   const mdTable = (block) => { const rows = block.trim().split("\n").map((l) => l.trim()).filter((l) => !/^\|[\s:|-]+\|$/.test(l)).map((l) => l.replace(/^\||\|$/g, "").split("|").map((c) => c.trim()));
     return `<div class="mdtabw"><table class="mdtab"><thead><tr>${rows[0].map((c) => `<th>${c}</th>`).join("")}</tr></thead><tbody>${rows.slice(1).map((r) => `<tr>${r.map((c) => `<td>${c}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`; };
-  const md = (s) => esc(s).replace(/(^|\n)((?:[ \t]*\|[^\n]*\|[ \t]*(?:\n|$))+)/g, (m, pre, block) => pre + mdTable(block) + "\n").replace(/\*\*(.+?)\*\*/g, "<b>$1</b>")
+  // Code: a block between lines of ~~~, or inline between ⟦ and ⟧. Kept out of the other markdown rules and out of KaTeX.
+  const md = (s) => { const C = []; s = String(s).replace(/~~~\n?([\s\S]*?)\n?~~~/g, (m, c) => (C.push(`<pre class="code"><code>${esc(c)}</code></pre>`), `\u0001${C.length - 1}\u0001`))
+      .replace(/⟦([^⟧]*)⟧/g, (m, c) => (C.push(`<code class="ic">${esc(c)}</code>`), `\u0001${C.length - 1}\u0001`));
+    return md0(s).replace(/(?:<br>)?\u0001(\d+)\u0001(?:<br>)?/g, (m, i) => C[+i].startsWith("<pre") ? C[+i] : m.replace(/\u0001\d+\u0001/, C[+i])); };
+  const md0 = (s) => esc(s).replace(/(^|\n)((?:[ \t]*\|[^\n]*\|[ \t]*(?:\n|$))+)/g, (m, pre, block) => pre + mdTable(block) + "\n").replace(/\*\*(.+?)\*\*/g, "<b>$1</b>")
     .replace(/(^|\n)[ \t]*- (.+)/g, '$1<span class="li">$2</span>').replace(/(^|\n)[ \t]*(\d)\. (.+)/g, '$1<span class="li n" data-n="$2">$3</span>')
     .replace(/\s*\n\s*\n\s*/g, '<span class="pg"></span>').replace(/\n/g, "<br>").replace(/<br>(?=<span class="li)/g, "").replace(/(<span class="li[^>]*>[^<]*(?:<(?!\/span>)[^<]*)*<\/span>)<br>/g, "$1");
   function math(el) { if (window.renderMathInElement) { renderMathInElement(el, { delimiters: [{ left: "$$", right: "$$", display: true }, { left: "$", right: "$", display: false }], throwOnError: false }); fitMath(el); } }
@@ -565,7 +569,7 @@
     const X = TX(), y = yearOf();
     const vt = { x: [0, 10], y: [0, 14], xt: 2, yt: 4, fns: [{ f: (t) => t < 4 ? 3 * t : t < 7 ? 12 : 12 - 4 * (t - 7), to: 10 }], txt: [[9.5, 1, "t", 3], [0.6, 13.2, "v", 3]], fixed: 1 };
     const lg = S.lang === "cy" ? "cy" : "en", img = (n, alt) => `<img src="img/${lg}/${n}.webp" alt="${alt}" loading="lazy" width="800" onerror="this.closest('.floater, .hr-shot').remove()">`;
-    const floats = [["f1", "hero-graph"], ["f2", "hero-question"], ["f3", "hero-feedback"], ["f4", "hero-keywords"]].map(([c, n]) => `<div class="floater ${c}">${img(n, "")}</div>`).join("");
+    const floats = [["f1", "hero-graph"], ["f2", "hero-question"], ["f3", "hero-feedback"], ["f4", "hero-keywords"], ["f5", "hero-chem"], ["f6", "hero-bio"], ["f7", "hero-mock"], ["f8", "hero-addmaths"]].map(([c, n]) => `<div class="floater ${c}">${img(n, "")}</div>`).join("");
     app.innerHTML = `
       <section class="home-hero">
         <div class="floaters" aria-hidden="true">${floats}</div>
@@ -606,9 +610,6 @@
         <span class="cicon">${esc(so.m)}</span><span class="hc-t"><b>${esc(subjName(so, c.y))}</b><small>${esc(yl(c.y))}, ${esc(yk(c.y))}</small></span>
         <span class="hc-p"><span class="bar"><i style="width:${pct}%"></i></span><em>${pct}%</em></span>
         <span class="hc-go">${X.open} ${I.arrow}</span></a>`; };
-    // Before you have a course: one card per subject, with a button for each year.
-    const subj = (so) => `<div class="hsubj" style="--sc:${so.c}"><span class="cicon">${esc(so.m)}</span><b>${esc(subjName(so, 12))}</b>
-        <div class="hs-years">${so.live.map((y) => `<a class="hs-y" href="#cwrs" data-hs="${so.id}" data-hy="${y}" aria-label="${esc(yl(y))}, ${esc(yk(y))}"><span class="yl">${esc(yl(y))}</span><span class="ys">${y}</span><small>${esc(yk(y))}</small></a>`).join("")}</div></div>`;
     // The topic you were last on, as a square at the start of your courses.
     const lt = mine.length && S.lastTopic && findTopic(...S.lastTopic.split("/")), lso = lt && SUBJECTS.find((x) => x.id === lt.unit.subj);
     const cont = lt && lso ? (() => { const ly = (S.courses.find((c) => c.s === lt.unit.subj) || {}).y || S.year, pct = lt.q.length ? Math.round(lt.q.filter(qDone).length / lt.q.length * 100) : 0;
@@ -616,10 +617,26 @@
         <small>${X.leftOff}</small><b>${esc(L([lt.cy, lt.en]))}</b><em>${esc(subjName(lso, ly))}, ${esc(yl(ly))}</em><span class="bar"><i style="width:${pct}%"></i></span></a>`; })() : "";
     return `<section class="hcourses">
       <div class="hc-head"><div><span class="hc-step">${mine.length ? X.hcMineTag : X.hcPickTag}</span><h2>${mine.length ? X.myCourses : X.hcPick}</h2>
-        <p class="muted">${mine.length ? X.hcMineSub : X.hcPickSub}</p>${mine.length ? "" : `<p class="hc-ylegend">${X.yLegend}</p>`}</div>
+        <p class="muted">${mine.length ? X.hcMineSub : X.hcPickSub}</p></div>
         ${mine.length ? `<a class="btn plain" href="#blwyddyn">+ ${X.addCourse}</a>` : ""}</div>
-      <div class="hc-grid${mine.length ? "" : " subjects3"}">${mine.length ? cont + mine.map(card).join("") : SUBJECTS.filter((s) => s.live).map(subj).join("")}</div></section>`;
+      ${mine.length ? `<div class="hc-grid">${cont + mine.map(card).join("")}</div>` : pickSteps()}</section>`;
   }
+  // Before you have a course: GCSE or A level, then the year, then the subjects for that year.
+  const hcPick = { lv: null, y: null };
+  function pickSteps() {
+    const X = TX(), yo = (y) => YEARS.find((v) => v.id === y), yl = (y) => L([yo(y).cy[0], yo(y).en[0]]);
+    const lvName = (lv) => lv === "g" ? X.lvG : X.lvA, back = `<button type="button" class="hc-back" data-hback="1">${I.left} ${X.back}</button>`;
+    if (!hcPick.lv) return `<p class="hc-q">${X.hcLvQ}</p><div class="hc-steps two">${["g", "a"].map((lv) => `<button type="button" class="hc-big" data-hlv="${lv}"><b>${lvName(lv)}</b><small>${lv === "g" ? X.lvGsub : X.lvAsub}</small></button>`).join("")}</div>`;
+    const ys = hcPick.lv === "g" ? [10, 11] : [12, 13];
+    if (!hcPick.y) return `${back}<span class="hc-crumb">${lvName(hcPick.lv)}</span><p class="hc-q">${X.whichYear}</p><div class="hc-steps two">${ys.map((y) => `<button type="button" class="hc-big" data-hyr="${y}"><b>${esc(yl(y))}</b><small>${esc(L([yo(y).cy[2], yo(y).en[2]]))}</small></button>`).join("")}</div>`;
+    const list = SUBJECTS.filter((so) => so.live && so.live.includes(hcPick.y));
+    return `${back}<span class="hc-crumb">${lvName(hcPick.lv)}, ${esc(yl(hcPick.y))}</span><p class="hc-q">${X.whichSubject}</p><div class="hc-steps list">${list.map((so) => `<a class="hsrow" href="#cwrs" data-hs="${so.id}" data-hy="${hcPick.y}" style="--sc:${so.c}"><span class="cicon">${esc(so.m)}</span><b>${esc(subjName(so, hcPick.y))}</b><span class="hc-go">${I.right}</span></a>`).join("")}</div>`;
+  }
+  document.addEventListener("click", (e) => { const b = e.target.closest && e.target.closest("[data-hlv], [data-hyr], [data-hback]"); if (!b) return;
+    if (b.dataset.hlv) hcPick.lv = b.dataset.hlv; else if (b.dataset.hyr) hcPick.y = +b.dataset.hyr; else if (hcPick.y) hcPick.y = null; else hcPick.lv = null;
+    const sec = $(".hcourses"); if (!sec) return; const top = sec.getBoundingClientRect().top;
+    sec.outerHTML = homeCourses(); const n = $(".hcourses"); if (n && top < 0) n.scrollIntoView({ block: "start" });
+    const f = n && n.querySelector(".hc-big, .hsrow"); if (f) f.focus({ preventScroll: true }); });
   document.addEventListener("click", (e) => { const a = e.target.closest && e.target.closest("a[data-hs]"); if (!a) return;
     const s = a.dataset.hs, y = +a.dataset.hy; S.subject = s; S.year = y; delete S.pickY;
     if (!S.courses.some((c) => c.s === s && c.y === y)) { const ex = S.courses.find((c) => c.s === s); if (ex) ex.y = y; else S.courses.push({ s, y }); }
@@ -690,7 +707,7 @@
     const X = TX(), nBank = units().reduce((n, u) => n + u.topics.reduce((m, tp) => m + bankItems(tp.id).length, 0), 0);
     const fcAll = allCards(), nCards = fcAll.length, nDue = fcAll.filter((e) => fcDue(e.key)).length;
     const row = (href, ic, t, sub, meta) => `<a href="${href}"><span class="ci">${ic}</span><span><b>${t}</b><small>${sub}</small>${meta ? `<span class="meta">${meta}</span>` : ""}</span><span class="go">${I.right}</span></a>`;
-    return `<div class="cpath">${row("#cwrs/gwersi", I.book, X.pathLearn, (S.subject === "physics" || S.subject === "sciphys") ? X.pathLearnSub : /bio|chem/.test(S.subject) ? X.pathLearnSubS : X.pathLearnSubM, X.pathNext(esc(L([nt.cy, nt.en]))))}${row("#cwrs/banc", I.pen, X.pathPrac, X.pathPracSub, X.pathBank(nBank))}${nCards ? row("#cwrs/cardiau", I.cards, X.tabs.cardiau, X.fcPathSub, X.fcPathMeta(nCards, nDue)) : ""}${mocksFor(S.subject).length ? row("#cwrs/ffug", I.list, MX().title, MX().row, (() => { const ms = mocksFor(S.subject), done = ms.filter((p) => ((S.mocks || {})[p.id] || {}).res && S.mocks[p.id].res.length).length; return MX().papers(ms.length, done); })()) : ""}${mocksFor(S.subject, "six").length ? row("#cwrs/6marc", I.pen, MX().sixTitle, MX().sixRow, MX().qs(mocksFor(S.subject, "six").length)) : ""}${row("#cynnydd", I.chart, X.pathProg, X.pathProgSub, X.pathDone(pct))}</div>`;
+    return `<div class="cpath">${row("#cwrs/gwersi", I.book, X.pathLearn, (S.subject === "physics" || S.subject === "sciphys") ? X.pathLearnSub : /bio|chem/.test(S.subject) ? X.pathLearnSubS : S.subject === "cs" ? X.pathLearnSubC : X.pathLearnSubM, X.pathNext(esc(L([nt.cy, nt.en]))))}${row("#cwrs/banc", I.pen, X.pathPrac, X.pathPracSub, X.pathBank(nBank))}${nCards ? row("#cwrs/cardiau", I.cards, X.tabs.cardiau, X.fcPathSub, X.fcPathMeta(nCards, nDue)) : ""}${mocksFor(S.subject).length ? row("#cwrs/ffug", I.list, MX().title, MX().row, (() => { const ms = mocksFor(S.subject), done = ms.filter((p) => ((S.mocks || {})[p.id] || {}).res && S.mocks[p.id].res.length).length; return MX().papers(ms.length, done); })()) : ""}${mocksFor(S.subject, "six").length ? row("#cwrs/6marc", I.pen, MX().sixTitle, MX().sixRow, MX().qs(mocksFor(S.subject, "six").length)) : ""}${row("#cynnydd", I.chart, X.pathProg, X.pathProgSub, X.pathDone(pct))}</div>`;
   }
   function subHead(title, sub, back = "#cwrs", backLabel) {
     return `<div class="shead"><a class="back" href="${back}">${I.left} ${esc(backLabel || subjName(subjObj(), S.year))}</a><h1>${title}</h1>${sub ? `<p>${sub}</p>` : ""}</div>`;
@@ -1069,9 +1086,14 @@
   }
   function num(s) { const r = parseAns(s); return r ? r.v : NaN; }
   // strict: the answer must be given to the accuracy asked (rounding questions), so a rougher answer doesn't count.
+  // Text answers (binary, hex, a keyword): case and spaces don't matter, and binary or hex may drop leading zeros.
+  const isTxt = (a) => { const v = a[1] && a[1].any ? a[1].any[0] : a[1]; return typeof v === "string"; };
+  const normTxt = (x) => { let t = String(x).toUpperCase().replace(/\s+/g, "").replace(/^0[BX](?=[0-9A-F])/, ""); if (/^[0-9A-F]+$/.test(t)) t = t.replace(/^0+(?=.)/, ""); return t; };
   const matches = (inp, a, strict) => {
-    const r = typeof inp === "object" ? inp : { v: inp, sf: 0 }; if (!r || !isFinite(r.v)) return false;
+    const r = typeof inp === "object" ? inp : { v: inp, sf: 0 };
     const opts = a[1] && a[1].any ? a[1].any : [a[1]];
+    if (opts.some((o) => typeof o === "string")) return opts.some((o) => typeof o === "string" && r && r.raw != null && normTxt(r.raw) === normTxt(o));
+    if (!r || !isFinite(r.v)) return false;
     return opts.some((o) => {
       const tol = (a[2] || 0) + 1e-9 * Math.max(1, Math.abs(o));
       if (Math.abs(r.v - o) <= tol) return true;
@@ -1081,7 +1103,7 @@
     });
   };
   function mark(q, inputs) {
-    const vals = inputs.map((i) => parseAns(i.value) || { v: NaN, sf: 0 }), res = vals.map(() => false);
+    const vals = inputs.map((i) => Object.assign({ v: NaN, sf: 0 }, parseAns(i.value), { raw: i.value })), res = vals.map(() => false);
     if (q.u) { const left = q.a.slice(); vals.forEach((v, i) => { const k = left.findIndex((a) => matches(v, a, q.strict)); if (k >= 0) { res[i] = true; left.splice(k, 1); } }); }
     else vals.forEach((v, i) => { res[i] = matches(v, q.a[i], q.strict); });
     return res;
@@ -1291,7 +1313,7 @@
       const body = q.w ? `<div class="wans"><textarea id="wtext" rows="5" placeholder="${esc(X.wPh)}"></textarea><small class="muted">${X.wNote}</small></div>` : q.o
         ? `<div class="opts" role="radiogroup">${shuffle(q.o.map((_, k) => k)).map((k) => `<button class="opt" role="radio" aria-checked="false" data-k="${k}"><span class="ot">${md(L(q.o[k]))}</span></button>`).join("")}</div>`
         : `<div class="fields">${q.a.map((a, k) => { const [ql, un] = splitUnit(label(a[0])), pick = un && usesUnitPicker(q);
-            return `<div class="field${pick ? " hasunit" : ""}"><label for="f${k}">${md((pick ? ql : label(a[0])) || X.answer)}</label><input id="f${k}" inputmode="decimal" autocomplete="off" spellcheck="false"${pick ? ` data-unit="${esc(un)}"` : ""}>${pick ? `<div class="unitpick" role="radiogroup" aria-label="${X.unitWord}">${unitChoices(un, (q._seed || 7) + k * 13 + q.id.length).map((u) => `<button type="button" role="radio" aria-checked="false" data-u="${esc(u)}">${md(u)}</button>`).join("")}</div>` : ""}</div>`; }).join("")}</div>`;
+            return `<div class="field${pick ? " hasunit" : ""}"><label for="f${k}">${md((pick ? ql : label(a[0])) || X.answer)}</label><input id="f${k}" inputmode="${isTxt(a) ? "text" : "decimal"}" autocapitalize="off" autocomplete="off" spellcheck="false"${pick ? ` data-unit="${esc(un)}"` : ""}>${pick ? `<div class="unitpick" role="radiogroup" aria-label="${X.unitWord}">${unitChoices(un, (q._seed || 7) + k * 13 + q.id.length).map((u) => `<button type="button" role="radio" aria-checked="false" data-u="${esc(u)}">${md(u)}</button>`).join("")}</div>` : ""}</div>`; }).join("")}</div>`;
       qno++; window.__curQ = q;
       qhost.innerHTML = `<div class="qcard">
         <div class="qhead"><span class="qnum">${X.qWord} ${qno}</span>${q._topic ? `<span class="qtopic">${esc(L([q._topic.cy, q._topic.en]))}</span>` : ""}${mode === "clean" && !exam ? `<span class="prove">${X.noHintNow}</span>` : ""}${q.d ? `<span class="qdiff d${q.d}">${L(DIFF[q.d])}</span>` : ""}${q.ty ? `<span class="qkind k-${q.ty}">${L(KIND[q.ty])}</span>` : ""}${q._bank && q.gen !== undefined ? "" : ""}<span class="qmarks">[${q.m}]</span></div>
@@ -1456,7 +1478,7 @@
 
   // ---------- Glossary ----------
   function glossary() {
-    const X = TX(), G = (S.subject === "physics" || S.subject === "sciphys" ? window.GLOSSARY_P : S.subject === "chemistry" || S.subject === "scichem" ? window.GLOSSARY_C : S.subject === "biology" || S.subject === "scibio" ? window.GLOSSARY_B : window.GLOSSARY) || [];
+    const X = TX(), G = (S.subject === "physics" || S.subject === "sciphys" ? window.GLOSSARY_P : S.subject === "chemistry" || S.subject === "scichem" ? window.GLOSSARY_C : S.subject === "biology" || S.subject === "scibio" ? window.GLOSSARY_B : S.subject === "cs" ? window.GLOSSARY_CS : window.GLOSSARY) || [];
     app.innerHTML = `<div class="shead"><h1>${X.gloss}</h1></div><p class="muted">${X.glossSub}</p>
       <input class="search" id="q" placeholder="${X.searchWord}" autocomplete="off"><div class="gloss" id="g"></div>`;
     const draw = (f = "") => { f = f.toLowerCase(); $("#g").innerHTML = G.filter((r) => !f || r[0].toLowerCase().includes(f) || r[1].toLowerCase().includes(f)).map((r) => `<div class="term"><b>${esc(S.lang === "cy" ? r[0] : r[1])}</b><span>${esc(S.lang === "cy" ? r[1] : r[0])}</span></div>`).join(""); };
@@ -1511,7 +1533,7 @@
   function partMark(p, st, key) {
     const ans = st.ans[key], aw = st.aw[key];
     if (p.ty === "num") {
-      const ok = (ans || []).length === p.a.length && p.a.every((a, i) => matches(parseAns((ans || [])[i] || "") || { v: NaN, sf: 0 }, a, p.strict));
+      const ok = (ans || []).length === p.a.length && p.a.every((a, i) => matches(Object.assign({ v: NaN, sf: 0 }, parseAns((ans || [])[i] || ""), { raw: (ans || [])[i] || "" }), a, p.strict));
       if (ok) return p.m;
       return Array.isArray(aw) ? Math.min(p.m, aw.reduce((n, k) => n + p.ms[k][2], 0)) : null;
     }
@@ -1586,7 +1608,7 @@
     };
     const field = (p, key) => {
       const a = st.ans[key];
-      if (p.ty === "num") return `<div class="m-num">${p.a.map((x, i) => `<label><span>${esc(lab(x[0]))} =</span><input inputmode="decimal" autocomplete="off" data-k="${key}" data-i="${i}" value="${esc((a || [])[i] || "")}"><em>${esc(x[3] || "")}</em></label>`).join("")}</div>`;
+      if (p.ty === "num") return `<div class="m-num">${p.a.map((x, i) => `<label><span>${esc(lab(x[0]))} =</span><input inputmode="${isTxt(x) ? "text" : "decimal"}" autocapitalize="off" autocomplete="off" data-k="${key}" data-i="${i}" value="${esc((a || [])[i] || "")}"><em>${esc(x[3] || "")}</em></label>`).join("")}</div>`;
       if (p.ty === "pick") return `<div class="m-picks"><small>${X.pickAll}</small>${p.o.map((o, i) => `<label class="mpk ${(a || []).includes(i) ? "on" : ""}"><input type="checkbox" data-k="${key}" data-i="${i}" ${(a || []).includes(i) ? "checked" : ""}>${md(L(o))}</label>`).join("")}</div>`;
       return `<textarea class="m-text ${p.ty === "qer" ? "big" : ""}" data-k="${key}" placeholder="${X.typeHere}" rows="${p.ty === "qer" ? 9 : Math.max(2, p.m + 1)}">${esc(a || "")}</textarea>`;
     };
@@ -1668,13 +1690,13 @@
       draw(); mockTick = setInterval(draw, 1000);
     }
   }
-  const fmtAns = (v) => { const t = Number(v).toPrecision(3); if (!/e/.test(t) && Math.abs(v) < 1e4) return `$${t}$`; const [m, e] = Number(v).toExponential(2).split("e"); return `$${m} \\times 10^{${+e}}$`; };
+  const fmtAns = (v) => { if (v && v.any) v = v.any[0]; if (typeof v === "string") return "⟦" + v + "⟧"; const t = Number(v).toPrecision(3); if (!/e/.test(t) && Math.abs(v) < 1e4) return `$${t}$`; const [m, e] = Number(v).toExponential(2).split("e"); return `$${m} \\times 10^{${+e}}$`; };
 
   // index.html loads lessons, banks and cards for the active subject only; switching subject reloads to fetch the other.
   function needSubject() {
     const got = window.__SUBJ_LOADED;
     // Maths content is split by level: "gcse" for Years 10-11, "maths" (A level) for Years 12-13.
-    const low = S.year && S.year < 12, need = low && S.subject === "maths" ? "gcse" : low && S.subject === "physics" ? "gcsep" : low && S.subject === "biology" ? "gcseb" : low && S.subject === "chemistry" ? "gcsec" : S.subject;
+    const low = S.year && S.year < 12, need = low && S.subject === "maths" ? "gcse" : low && S.subject === "physics" ? "gcsep" : low && S.subject === "biology" ? "gcseb" : low && S.subject === "chemistry" ? "gcsec" : low && S.subject === "cs" ? "gcsecs" : S.subject;
     if (!got || !S.subject || got.includes(need)) return false;
     save(); location.reload(); return true;
   }
