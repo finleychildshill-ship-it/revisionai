@@ -3,7 +3,7 @@
 window.YN = [["Ydw / Ydyn / Oes", "Yes"], ["Nac ydw / Nac ydyn / Nac oes", "No"]];
 (window.UNITS = window.UNITS || []).push({
   id: "u2", cy: "UG Uned 2: Mathemateg Gymhwysol A", en: "AS Unit 2: Applied Mathematics A",
-  sub: "Ystadegaeth / Statistics · Mecaneg / Mechanics", short: { cy: "Uned 2", en: "Unit 2" }, colour: "#00b894",
+  sub: ["Ystadegaeth · Mecaneg", "Statistics · Mechanics"], short: { cy: "Uned 2", en: "Unit 2" }, colour: "#00b894",
   topics: [
     // ---------------- Ystadegaeth / Statistics ----------------
     {

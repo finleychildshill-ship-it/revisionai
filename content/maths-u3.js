@@ -15,8 +15,8 @@
   P("functions", {
     q: [
       { m: 2, q: [R`Mae $f(x) = 2x + 3$ a $g(x) = x^2$. Darganfyddwch $fg(2)$ a $gf(2)$.`, R`$f(x) = 2x + 3$ and $g(x) = x^2$. Find $fg(2)$ and $gf(2)$.`], a: [["$fg(2)$", 11, 0.01], ["$gf(2)$", 49, 0.01]], h: [R`$fg(2) = f(g(2))$: gwnewch $g$ yn gyntaf.`, R`$fg(2) = f(g(2))$: do $g$ first.`], s: [R`$fg(2) = f(4) = 11$`, R`$gf(2) = g(7) = 49$`] },
-      { m: 2, q: [R`Mae $f(x) = \dfrac{x - 1}{3}$. Darganfyddwch $f^{-1}(x)$ a chyfrifwch $f^{-1}(4)$.`, R`$f(x) = \dfrac{x - 1}{3}$. Find $f^{-1}(x)$ and calculate $f^{-1}(4)$.`], a: [["$f^{-1}(4)$", 13, 0.01]], h: [R`Ysgrifennwch $y = \dfrac{x - 1}{3}$ a gwnewch $x$ yn destun.`, R`Write $y = \dfrac{x - 1}{3}$ and make $x$ the subject.`], s: [R`$x = 3y + 1$, felly / so $f^{-1}(x) = 3x + 1$`, R`$f^{-1}(4) = 13$`] },
-      { m: 2, q: [R`Datryswch $|2x - 3| = 5$.`, R`Solve $|2x - 3| = 5$.`], a: [["$x =$", 4, 0.01], ["$x =$", -1, 0.01]], u: 1, h: [R`$2x - 3 = 5$ neu $2x - 3 = -5$.`, R`$2x - 3 = 5$ or $2x - 3 = -5$.`], s: [R`$x = 4$ neu / or $x = -1$`] }
+      { m: 2, q: [R`Mae $f(x) = \dfrac{x - 1}{3}$. Darganfyddwch $f^{-1}(x)$ a chyfrifwch $f^{-1}(4)$.`, R`$f(x) = \dfrac{x - 1}{3}$. Find $f^{-1}(x)$ and calculate $f^{-1}(4)$.`], a: [["$f^{-1}(4)$", 13, 0.01]], h: [R`Ysgrifennwch $y = \dfrac{x - 1}{3}$ a gwnewch $x$ yn destun.`, R`Write $y = \dfrac{x - 1}{3}$ and make $x$ the subject.`], s: [[R`$x = 3y + 1$, felly $f^{-1}(x) = 3x + 1$`, R`$x = 3y + 1$, so $f^{-1}(x) = 3x + 1$`], R`$f^{-1}(4) = 13$`] },
+      { m: 2, q: [R`Datryswch $|2x - 3| = 5$.`, R`Solve $|2x - 3| = 5$.`], a: [["$x =$", 4, 0.01], ["$x =$", -1, 0.01]], u: 1, h: [R`$2x - 3 = 5$ neu $2x - 3 = -5$.`, R`$2x - 3 = 5$ or $2x - 3 = -5$.`], s: [[R`$x = 4$ neu $x = -1$`, R`$x = 4$ or $x = -1$`]] }
     ],
     d: [
       { d: 1, m: 1, q: [R`Mae'r graff yn dangos $y = f(x)$ (glas), ei wrthdro (coch) a'r llinell $y = x$. Mae $(1, 3)$ ar $y = f(x)$. Pa bwynt sy'n cyfateb iddo ar $y = f^{-1}(x)$?`, R`The graph shows $y = f(x)$ (blue), its inverse (red) and the line $y = x$. $(1, 3)$ is on $y = f(x)$. Which point corresponds to it on $y = f^{-1}(x)$?`],
@@ -31,7 +31,7 @@
         { g: GR({ x: [-1, 3], y: [-1, 8], xt: 1, yt: 1, fns: [{ f: (x) => x * x + 1, from: 0, to: 2.6 }], pts: [[0, 1, "(0, 1)", 1]] }) }),
       { d: 2, m: 2, q: [R`Mae'r graff yn dangos $y = |x - 1|$ ac $y = 3$. Darganfyddwch y ddau ddatrysiad o $|x - 1| = 3$.`, R`The graph shows $y = |x - 1|$ and $y = 3$. Find the two solutions of $|x - 1| = 3$.`],
         g: GR({ x: [-3, 5], y: [-1, 5], xt: 1, yt: 1, fns: [{ f: (x) => Math.abs(x - 1), c: 0 }, { f: () => 3, c: 1, dash: 1 }], pts: [[-2, 3, "", 9], [4, 3, "", 9]] }),
-        a: [["$x =$", -2, 0.01], ["$x =$", 4, 0.01]], u: 1, h: [R`$x - 1 = \pm 3$`, R`$x - 1 = \pm 3$`], s: [R`$x = 4$ neu / or $x = -2$`] },
+        a: [["$x =$", -2, 0.01], ["$x =$", 4, 0.01]], u: 1, h: [R`$x - 1 = \pm 3$`, R`$x - 1 = \pm 3$`], s: [[R`$x = 4$ neu $x = -2$`, R`$x = 4$ or $x = -2$`]] },
       { d: 2, m: 2, q: [R`Mae'r tablau'n diffinio dau ffwythiant ar $\{1, 2, 3\}$. Darganfyddwch $fg(2)$ a $gf(2)$.`, R`The tables define two functions on $\{1, 2, 3\}$. Find $fg(2)$ and $gf(2)$.`],
         tbl: { h: [R`$x$`, "1", "2", "3"], r: [[R`$f(x)$`, "3", "1", "2"], [R`$g(x)$`, "1", "3", "2"]] }, a: [["$fg(2)$", 2, 0.01], ["$gf(2)$", 1, 0.01]],
         h: [R`$fg(2) = f(g(2))$`, R`$fg(2) = f(g(2))$`], s: [R`$fg(2) = f(3) = 2$`, R`$gf(2) = g(1) = 1$`, [R`Sylwch: nid yw $fg$ a $gf$ yr un fath fel arfer.`, R`Note: $fg$ and $gf$ are not usually the same.`]] }
@@ -44,7 +44,7 @@
       { m: 2, q: [R`Mae $x = t^2$, $y = 2t$. Darganfyddwch $\dfrac{dy}{dx}$ pan $t = 2$.`, R`$x = t^2$, $y = 2t$. Find $\dfrac{dy}{dx}$ when $t = 2$.`], a: [["", 0.5, 0.005]], h: [R`$\dfrac{dy}{dx} = \dfrac{dy/dt}{dx/dt}$`, R`$\dfrac{dy}{dx} = \dfrac{dy/dt}{dx/dt}$`], s: [R`$\dfrac{2}{2t} = \dfrac{1}{t} = \dfrac{1}{2}$`] },
       { m: 2, q: [R`Pa gromlin sy'n cael ei disgrifio gan $x = 3\cos\theta$, $y = 3\sin\theta$?`, R`Which curve is described by $x = 3\cos\theta$, $y = 3\sin\theta$?`], o: [["Cylch, canol $(0, 0)$, radiws $3$", "A circle, centre $(0, 0)$, radius $3$"], ["Parabola", "A parabola"], ["Llinell syth", "A straight line"], ["Cylch, radiws $9$", "A circle, radius $9$"]], k: 0,
         h: [R`$\cos^2\theta + \sin^2\theta = 1$`, R`$\cos^2\theta + \sin^2\theta = 1$`], s: [[R`$x^2 + y^2 = 9(\cos^2\theta + \sin^2\theta) = 9$: cylch, radiws $3$.`], [R`$x^2 + y^2 = 9(\cos^2\theta + \sin^2\theta) = 9$: a circle, radius $3$.`]] },
-      { m: 3, q: [R`Mae $x = t + 1$, $y = t^2 - 4$. Darganfyddwch werthoedd $x$ lle mae'r gromlin yn croesi'r echelin $x$.`, R`$x = t + 1$, $y = t^2 - 4$. Find the $x$-values where the curve crosses the $x$-axis.`], a: [["$x =$", 3, 0.01], ["$x =$", -1, 0.01]], u: 1, h: [R`Rhowch $y = 0$ i ddarganfod $t$.`, R`Put $y = 0$ to find $t$.`], s: [R`$t^2 = 4 \Rightarrow t = \pm 2$`, R`$x = 3$ neu / or $x = -1$`] }
+      { m: 3, q: [R`Mae $x = t + 1$, $y = t^2 - 4$. Darganfyddwch werthoedd $x$ lle mae'r gromlin yn croesi'r echelin $x$.`, R`$x = t + 1$, $y = t^2 - 4$. Find the $x$-values where the curve crosses the $x$-axis.`], a: [["$x =$", 3, 0.01], ["$x =$", -1, 0.01]], u: 1, h: [R`Rhowch $y = 0$ i ddarganfod $t$.`, R`Put $y = 0$ to find $t$.`], s: [R`$t^2 = 4 \Rightarrow t = \pm 2$`, [R`$x = 3$ neu $x = -1$`, R`$x = 3$ or $x = -1$`]] }
     ],
     d: [
       { d: 1, m: 1, q: [R`Mae'r graff yn dangos y gromlin $x = 2t$, $y = t^2$ gyda gwerthoedd $t$ wedi'u marcio. Ysgrifennwch gyfesurynnau'r pwynt lle $t = -1$.`, R`The graph shows the curve $x = 2t$, $y = t^2$ with values of $t$ marked. Write down the coordinates of the point where $t = -1$.`],
@@ -59,10 +59,10 @@
         a: [["$m =$", 1, 0.01], ["$c =$", 1, 0.01]], h: [R`$\dfrac{dy}{dx} = \dfrac{2}{2t}$; pwynt $(1, 2)$.`, R`$\dfrac{dy}{dx} = \dfrac{2}{2t}$; point $(1, 2)$.`], s: [R`$m = \dfrac{1}{1} = 1$`, R`$y - 2 = x - 1 \Rightarrow y = x + 1$`] },
       { d: 2, m: 2, q: [R`Mae'r graff yn dangos $x = t - 1$, $y = t^2$ a'r llinell $y = 4$. Darganfyddwch werthoedd $x$ y pwyntiau croestorri.`, R`The graph shows $x = t - 1$, $y = t^2$ and the line $y = 4$. Find the $x$-values of the intersection points.`],
         g: GR({ x: [-4.5, 2.5], y: [-1, 6], xt: 1, yt: 1, par: [{ p: (t) => [t - 1, t * t], t: [-2.4, 2.4], c: 0 }], fns: [{ f: () => 4, c: 1, dash: 1 }], pts: [[1, 4, "", 9], [-3, 4, "", 9]] }),
-        a: [["$x =$", 1, 0.01], ["$x =$", -3, 0.01]], u: 1, h: [R`$t^2 = 4$`, R`$t^2 = 4$`], s: [R`$t = \pm 2$`, R`$x = 2 - 1 = 1$ neu / or $x = -2 - 1 = -3$`] },
+        a: [["$x =$", 1, 0.01], ["$x =$", -3, 0.01]], u: 1, h: [R`$t^2 = 4$`, R`$t^2 = 4$`], s: [R`$t = \pm 2$`, [R`$x = 2 - 1 = 1$ neu $x = -2 - 1 = -3$`, R`$x = 2 - 1 = 1$ or $x = -2 - 1 = -3$`]] },
       { d: 3, m: 2, q: [R`Mae'r tabl yn dangos pwyntiau ar $x = t^2$, $y = t^3 - 3t$. Darganfyddwch gyfesuryn $x$ positif y pwynt lle mae'r gromlin yn croesi'r echelin $x$.`, R`The table shows points on $x = t^2$, $y = t^3 - 3t$. Find the positive $x$-coordinate of the point where the curve crosses the $x$-axis.`],
         tbl: { h: [R`$t$`, "−2", "−1", "0", "1", "2"], r: [[R`$x$`, "4", "1", "0", "1", "4"], [R`$y$`, "−2", "2", "0", "−2", "2"]] }, a: [["$x =$", 3, 0.01]],
-        h: [R`$y = t(t^2 - 3) = 0$`, R`$y = t(t^2 - 3) = 0$`], s: [R`$t = 0$ neu / or $t = \pm\sqrt{3}$`, R`$x = (\pm\sqrt{3})^2 = 3$ (mae'r gromlin yn croesi ei hun yno / the curve crosses itself there)`] }
+        h: [R`$y = t(t^2 - 3) = 0$`, R`$y = t(t^2 - 3) = 0$`], s: [[R`$t = 0$ neu $t = \pm\sqrt{3}$`, R`$t = 0$ or $t = \pm\sqrt{3}$`], [R`$x = (\pm\sqrt{3})^2 = 3$ (mae'r gromlin yn croesi ei hun yno)`, R`$x = (\pm\sqrt{3})^2 = 3$ (the curve crosses itself there)`]] }
     ]
   });
 
@@ -96,7 +96,7 @@
       { m: 1, q: [R`Trowch $150°$ yn radianau (3 lle degol).`, R`Convert $150°$ to radians (3 decimal places).`], a: [["rad", 2.618, 0.0005]], h: [R`Lluoswch â $\dfrac{\pi}{180}$.`, R`Multiply by $\dfrac{\pi}{180}$.`], s: [R`$150 \times \dfrac{\pi}{180} = \dfrac{5\pi}{6} = 2.618$`] },
       { m: 2, q: [R`Darganfyddwch werthoedd union $\sec 60°$ a $\csc 30°$.`, R`Find the exact values of $\sec 60°$ and $\csc 30°$.`], a: [["$\\sec 60°$", 2, 0.01], ["$\\csc 30°$", 2, 0.01]], h: [R`$\sec x = \dfrac{1}{\cos x}$, $\csc x = \dfrac{1}{\sin x}$`, R`$\sec x = \dfrac{1}{\cos x}$, $\csc x = \dfrac{1}{\sin x}$`], s: [R`$\sec 60° = \dfrac{1}{1/2} = 2$`, R`$\csc 30° = \dfrac{1}{1/2} = 2$`] },
       { m: 4, q: [R`Datryswch $2\cos^2 x - \cos x - 1 = 0$ ar gyfer $0° < x < 360°$.`, R`Solve $2\cos^2 x - \cos x - 1 = 0$ for $0° < x < 360°$.`], a: [["$x$ / °", 120, 0.05], ["$x$ / °", 240, 0.05]], u: 1,
-        h: [R`Ffactoriwch fel cwadratig yn $\cos x$.`, R`Factorise as a quadratic in $\cos x$.`], s: [R`$(2\cos x + 1)(\cos x - 1) = 0$`, R`$\cos x = 1 \Rightarrow x = 0°, 360°$ (y tu allan i'r amrediad / outside the range)`, R`$\cos x = -\tfrac{1}{2} \Rightarrow x = 120°, 240°$`] }
+        h: [R`Ffactoriwch fel cwadratig yn $\cos x$.`, R`Factorise as a quadratic in $\cos x$.`], s: [R`$(2\cos x + 1)(\cos x - 1) = 0$`, [R`$\cos x = 1 \Rightarrow x = 0°, 360°$ (y tu allan i'r amrediad)`, R`$\cos x = 1 \Rightarrow x = 0°, 360°$ (outside the range)`], R`$\cos x = -\tfrac{1}{2} \Rightarrow x = 120°, 240°$`] }
     ],
     d: [
       { d: 1, m: 2, q: [R`Mae gan y sector radiws $6$ cm ac ongl $1.2$ rad. Darganfyddwch hyd yr arc a'r arwynebedd.`, R`The sector has radius $6$ cm and angle $1.2$ rad. Find the arc length and the area.`],
@@ -108,7 +108,7 @@
         { g: GR({ x: [0, 370], y: [-5, 5], xt: 90, yt: 1, xl: "x / °", fns: [{ f: (x) => { const c = Math.cos(x * deg); return Math.abs(c) < 0.03 ? NaN : 1 / c; }, to: 360 }], lines: [[90, -5, 90, 5, 1, "dash"], [270, -5, 270, 5, 1, "dash"]] }) }),
       { d: 3, m: 3, q: [R`Mae'r graff yn dangos $y = 3\cos\theta + 4\sin\theta$. Ysgrifennwch ef yn y ffurf $R\cos(\theta - \alpha)$ a defnyddiwch y graff i wirio'r gwerth mwyaf a ble mae'n digwydd.`, R`The graph shows $y = 3\cos\theta + 4\sin\theta$. Write it in the form $R\cos(\theta - \alpha)$ and use the graph to check the greatest value and where it occurs.`],
         g: GR({ x: [0, 370], y: [-6, 6], xt: 90, yt: 1, xl: "θ / °", fns: [{ f: (x) => 3 * Math.cos(x * deg) + 4 * Math.sin(x * deg), to: 360 }], pts: [[53.13, 5, "(53.1°, 5)", 1]] }),
-        a: [["$R$", 5, 0.01], ["$\\alpha$ / °", 53.1, 0.05]], h: [R`$R = \sqrt{3^2 + 4^2}$, $\tan\alpha = \dfrac{4}{3}$.`, R`$R = \sqrt{3^2 + 4^2}$, $\tan\alpha = \dfrac{4}{3}$.`], s: [R`$R = 5$, $\alpha = \tan^{-1}\dfrac{4}{3} = 53.1°$`, R`Mwyaf / greatest $= 5$ pan / when $\theta = 53.1°$`] },
+        a: [["$R$", 5, 0.01], ["$\\alpha$ / °", 53.1, 0.05]], h: [R`$R = \sqrt{3^2 + 4^2}$, $\tan\alpha = \dfrac{4}{3}$.`, R`$R = \sqrt{3^2 + 4^2}$, $\tan\alpha = \dfrac{4}{3}$.`], s: [R`$R = 5$, $\alpha = \tan^{-1}\dfrac{4}{3} = 53.1°$`, [R`Mwyaf $= 5$ pan $\theta = 53.1°$`, R`Greatest $= 5$ when $\theta = 53.1°$`]] },
       { d: 3, m: 3, q: [R`Darganfyddwch arwynebedd y segment wedi'i liwio, lle $r = 10$ cm a $\theta = \dfrac{\pi}{3}$ (2 le degol).`, R`Find the area of the shaded segment, where $r = 10$ cm and $\theta = \dfrac{\pi}{3}$ (2 decimal places).`],
         g: { x: [-1, 11], y: [-1.5, 10], equal: 1, axes: 0, fixed: 1, polys: [[[...Array(31)].map((_, i) => [10 * Math.cos(PI / 3 * i / 30), 10 * Math.sin(PI / 3 * i / 30)]), 1, 0.3]], lines: [[0, 0, 10, 0, 9], [0, 0, 5, 8.66, 9]], txt: [[5, -0.5, "10 cm", 9], [1.3, 0.5, "π/3", 3, "start"]] },
         a: [["cm²", 9.06, 0.005]], h: [R`Sector llai triongl: $\tfrac{1}{2}r^2(\theta - \sin\theta)$.`, R`Sector minus triangle: $\tfrac{1}{2}r^2(\theta - \sin\theta)$.`], s: [R`$\tfrac{1}{2}(100)\left(\dfrac{\pi}{3} - \sin\dfrac{\pi}{3}\right) = 50(1.0472 - 0.8660) = 9.06$ cm$^2$`] },

@@ -174,9 +174,9 @@ So in series, the current is the same everywhere; in parallel, the current split
 Felly mewn cyfres, mae p.d. y cyflenwad yn rhannu rhwng y cydrannau; mewn paralel, mae gan bob cangen yr un p.d.`, R`**Around any closed loop, the sum of the e.m.f.s equals the sum of the p.d.s.** This comes from **conservation of energy**: each coulomb going all the way round a loop gains as much energy as it gives out.
 
 So in series, the supply p.d. is shared between the components; in parallel, every branch has the same p.d.`]),
-      T(["Gwrthyddion mewn cyfres a pharalel", "Resistors in series and parallel"], [R`$$\text{Cyfres / series: } R = R_1 + R_2 + \dots \qquad \text{Paralel / parallel: } \dfrac{1}{R} = \dfrac{1}{R_1} + \dfrac{1}{R_2} + \dots$$
+      T(["Gwrthyddion mewn cyfres a pharalel", "Resistors in series and parallel"], [R`$$\text{Cyfres: } R = R_1 + R_2 + \dots \qquad \text{Paralel: } \dfrac{1}{R} = \dfrac{1}{R_1} + \dfrac{1}{R_2} + \dots$$
 
-Mewn paralel, mae'r cyfanswm bob amser **yn llai na'r gwrthydd lleiaf**. Ar gyfer dau wrthydd, gallwch ddefnyddio $R = \dfrac{R_1R_2}{R_1 + R_2}$.`, R`$$\text{Cyfres / series: } R = R_1 + R_2 + \dots \qquad \text{Paralel / parallel: } \dfrac{1}{R} = \dfrac{1}{R_1} + \dfrac{1}{R_2} + \dots$$
+Mewn paralel, mae'r cyfanswm bob amser **yn llai na'r gwrthydd lleiaf**. Ar gyfer dau wrthydd, gallwch ddefnyddio $R = \dfrac{R_1R_2}{R_1 + R_2}$.`, R`$$\text{Series: } R = R_1 + R_2 + \dots \qquad \text{Parallel: } \dfrac{1}{R} = \dfrac{1}{R_1} + \dfrac{1}{R_2} + \dots$$
 
 In parallel, the total is always **less than the smallest resistor**. For two resistors, you can use $R = \dfrac{R_1R_2}{R_1 + R_2}$.`]),
       EX([R`Mae gwrthydd $4.0\ \Omega$ mewn cyfres â chyfuniad paralel o $6.0\ \Omega$ a $12\ \Omega$, ar draws cyflenwad $12$ V (dim gwrthiant mewnol). Cyfrifwch y cerrynt o'r cyflenwad a'r cerrynt drwy'r gwrthydd $6.0\ \Omega$.`, R`A $4.0\ \Omega$ resistor is in series with a parallel combination of $6.0\ \Omega$ and $12\ \Omega$, across a $12$ V supply (no internal resistance). Calculate the current from the supply and the current through the $6.0\ \Omega$ resistor.`],
@@ -187,11 +187,11 @@ In parallel, the total is always **less than the smallest resistor**. For two re
     { t: ["Rhanwyr potensial", "Potential dividers"], steps: [
       T(["Deall y cysyniad", "Understanding the concept"], [R`Mae dau wrthydd mewn cyfres ar draws cyflenwad yn **rhannu'r p.d.** yn ôl cymhareb eu gwrthiannau: mae'r gwrthydd mwyaf yn cael y gyfran fwyaf.
 
-$$V_{\text{allan / out}} = V_{\text{mewn / in}} \times \dfrac{R_2}{R_1 + R_2}$$
+$$V_{\text{allan}} = V_{\text{mewn}} \times \dfrac{R_2}{R_1 + R_2}$$
 
-lle mae $V_{\text{out}}$ ar draws $R_2$.`, R`Two resistors in series across a supply **share the p.d.** in the ratio of their resistances: the bigger resistor gets the bigger share.
+lle mae $V_{\text{allan}}$ ar draws $R_2$.`, R`Two resistors in series across a supply **share the p.d.** in the ratio of their resistances: the bigger resistor gets the bigger share.
 
-$$V_{\text{allan / out}} = V_{\text{mewn / in}} \times \dfrac{R_2}{R_1 + R_2}$$
+$$V_{\text{out}} = V_{\text{in}} \times \dfrac{R_2}{R_1 + R_2}$$
 
 where $V_{\text{out}}$ is across $R_2$.`]),
       T(["Synwyryddion", "Sensors"], [R`Rhowch **thermistor** neu **LDR** yn lle un o'r gwrthyddion i wneud synhwyrydd:
@@ -217,11 +217,11 @@ To get an output that **rises** with temperature, take the output across the **f
 Y p.d. ar draws terfynellau'r batri yw'r **p.d. terfynol** $V$. Y gwahaniaeth yw'r **"foltiau coll"** $Ir$.`, R`The **e.m.f.** ($\mathcal{E}$) is the energy transferred **into** electrical energy per coulomb by the source. But every real battery has an **internal resistance** $r$: some of the energy is transferred inside the battery itself (it warms up).
 
 The p.d. across the battery's terminals is the **terminal p.d.** $V$. The difference is the **"lost volts"** $Ir$.`], { g: GR("p-dc") }),
-      T(["Y berthynas fathemategol", "The mathematical relationship"], [R`$$\mathcal{E} = V + Ir \qquad \text{felly / so} \qquad V = \mathcal{E} - Ir$$
+      T(["Y berthynas fathemategol", "The mathematical relationship"], [R`$$\mathcal{E} = V + Ir \qquad \text{felly} \qquad V = \mathcal{E} - Ir$$
 
 ac oherwydd bod $V = IR$ ar gyfer y gwrthiant allanol: $\mathcal{E} = I(R + r)$.
 
-**Graff:** plotiwch $V$ yn erbyn $I$. Mae'n llinell syth: **rhyngdoriad** $= \mathcal{E}$, **graddiant** $= -r$.`, R`$$\mathcal{E} = V + Ir \qquad \text{felly / so} \qquad V = \mathcal{E} - Ir$$
+**Graff:** plotiwch $V$ yn erbyn $I$. Mae'n llinell syth: **rhyngdoriad** $= \mathcal{E}$, **graddiant** $= -r$.`, R`$$\mathcal{E} = V + Ir \qquad \text{so} \qquad V = \mathcal{E} - Ir$$
 
 and because $V = IR$ for the external resistance: $\mathcal{E} = I(R + r)$.
 
@@ -356,7 +356,7 @@ This equation works when $D \gg a$. To reduce the uncertainty, measure across **
 - Longer $\lambda$ (red instead of blue) → fringes **further** apart.`],
         { sym: [[R`$a$`, "gwahaniad yr holltau", "slit separation", "m"], [R`$y$`, "bwlch rhwng ymylon", "fringe spacing", "m"], [R`$D$`, "pellter holltau–sgrin", "slit–screen distance", "m"], [R`$\lambda$`, "tonfedd", "wavelength", "m"]] }),
       EX([R`Mae $10$ bwlch ymyl yn mesur $24$ mm ar sgrin $2.5$ m o holltau $0.50$ mm ar wahân. Cyfrifwch donfedd y golau.`, R`$10$ fringe spacings measure $24$ mm on a screen $2.5$ m from slits $0.50$ mm apart. Calculate the wavelength of the light.`],
-        [[R`$y = \dfrac{24}{10} = 2.4$ mm $= 2.4 \times 10^{-3}$ m`, R`$\lambda = \dfrac{ay}{D} = \dfrac{0.50 \times 10^{-3} \times 2.4 \times 10^{-3}}{2.5}$`, R`$\lambda = 4.8 \times 10^{-7}$ m $= 480$ nm (glas / blue)`], [R`$y = \dfrac{24}{10} = 2.4$ mm $= 2.4 \times 10^{-3}$ m`, R`$\lambda = \dfrac{ay}{D} = \dfrac{0.50 \times 10^{-3} \times 2.4 \times 10^{-3}}{2.5}$`, R`$\lambda = 4.8 \times 10^{-7}$ m $= 480$ nm (blue)`]]),
+        [[R`$y = \dfrac{24}{10} = 2.4$ mm $= 2.4 \times 10^{-3}$ m`, R`$\lambda = \dfrac{ay}{D} = \dfrac{0.50 \times 10^{-3} \times 2.4 \times 10^{-3}}{2.5}$`, [R`$\lambda = 4.8 \times 10^{-7}$ m $= 480$ nm (glas)`, R`$\lambda = 4.8 \times 10^{-7}$ m $= 480$ nm (blue)`]], [R`$y = \dfrac{24}{10} = 2.4$ mm $= 2.4 \times 10^{-3}$ m`, R`$\lambda = \dfrac{ay}{D} = \dfrac{0.50 \times 10^{-3} \times 2.4 \times 10^{-3}}{2.5}$`, R`$\lambda = 4.8 \times 10^{-7}$ m $= 480$ nm (blue)`]]),
       MC([R`Mae'r sgrin yn cael ei symud ddwywaith mor bell o'r holltau. Beth sy'n digwydd i'r bwlch rhwng ymylon?`, R`The screen is moved twice as far from the slits. What happens to the fringe spacing?`], [["Mae'n dyblu", "It doubles"], ["Mae'n haneru", "It halves"], ["Dim newid", "No change"]], [R`$y = \dfrac{\lambda D}{a}$, felly $y \propto D$.`, R`$y = \dfrac{\lambda D}{a}$, so $y \propto D$.`])
     ] },
     { t: ["Gratin diffreithiant", "The diffraction grating"], steps: [
@@ -517,7 +517,7 @@ $$E = hf = \dfrac{hc}{\lambda}$$
 $$E_{k\max} = hf - \phi$$
 
 Threshold: $hf_0 = \phi$. Brighter light = more photons, so more electrons.`],
-        { sym: [[R`$h$`, "cysonyn Planck", "Planck constant", R`$6.63 \times 10^{-34}$ J s`], [R`$f$`, "amledd y golau", "frequency of the light", "Hz"], [R`$\phi$`, "ffwythiant gwaith", "work function", "J (neu / or eV)"], [R`$E_{k\max}$`, "egni cinetig mwyaf yr electronau", "maximum kinetic energy of the electrons", "J"]] }),
+        { sym: [[R`$h$`, "cysonyn Planck", "Planck constant", R`$6.63 \times 10^{-34}$ J s`], [R`$f$`, "amledd y golau", "frequency of the light", "Hz"], [R`$\phi$`, "ffwythiant gwaith", "work function", ["J (neu eV)", "J (or eV)"]], [R`$E_{k\max}$`, "egni cinetig mwyaf yr electronau", "maximum kinetic energy of the electrons", "J"]] }),
       EX([R`Mae golau $250$ nm yn disgleirio ar fetel â ffwythiant gwaith $3.2$ eV. Cyfrifwch egni cinetig mwyaf y ffotoelectronau mewn eV a'r potensial atal.`, R`$250$ nm light shines on a metal with work function $3.2$ eV. Calculate the maximum kinetic energy of the photoelectrons in eV and the stopping potential.`],
         [[R`Egni ffoton: $E = \dfrac{hc}{\lambda} = \dfrac{6.63 \times 10^{-34} \times 3.00 \times 10^8}{250 \times 10^{-9}} = 7.96 \times 10^{-19}$ J`, R`Mewn eV: $\dfrac{7.96 \times 10^{-19}}{1.60 \times 10^{-19}} = 4.97$ eV`, R`$E_{k\max} = 4.97 - 3.2 = 1.77$ eV`, R`Potensial atal: $eV_s = E_{k\max}$, felly $V_s = 1.77$ V`], [R`Photon energy: $E = \dfrac{hc}{\lambda} = \dfrac{6.63 \times 10^{-34} \times 3.00 \times 10^8}{250 \times 10^{-9}} = 7.96 \times 10^{-19}$ J`, R`In eV: $\dfrac{7.96 \times 10^{-19}}{1.60 \times 10^{-19}} = 4.97$ eV`, R`$E_{k\max} = 4.97 - 3.2 = 1.77$ eV`, R`Stopping potential: $eV_s = E_{k\max}$, so $V_s = 1.77$ V`]]),
       T(["Graff $E_{k\max}$–$f$", "The $E_{k\max}$–$f$ graph"], [R`Mae $E_{k\max} = hf - \phi$ ar ffurf $y = mx + c$:
@@ -546,7 +546,7 @@ $$hf = E_1 - E_2$$`, R`Electrons in an atom can only have **specific (discrete) 
 - **De-excitation**: it drops back and emits a photon with exactly the gap energy:
 
 $$hf = E_1 - E_2$$`],
-        { g: { x: [0, 10], y: [-14.5, 1], axes: 0, lines: [[1, -13.6, 7, -13.6, 9, "thick"], [1, -3.4, 7, -3.4, 9, "thick"], [1, -1.51, 7, -1.51, 9, "thick"], [1, 0, 7, 0, 3, "dash"], AR(3, -3.4, 3, -13.3, 1), AR(5, -1.51, 5, -3.1, 2)], txt: [[7.3, -13.6, "−13.6 eV", 9, "start"], [7.3, -3.4, "−3.4 eV", 9, "start"], [7.3, -1.51, "−1.51 eV", 9, "start"], [7.3, 0.2, "0 (ïoneiddio / ionised)", 3, "start"], [2.6, -8.5, "10.2 eV", 1, "end"], [5.3, -2.3, "1.89 eV", 2, "start"]], cap: [R`Lefelau egni hydrogen: mae pob disgyniad yn rhoi ffoton ag egni penodol, felly llinell benodol.`, R`Hydrogen energy levels: each drop gives a photon with a particular energy, so a particular line.`] } }),
+        { g: { x: [0, 10], y: [-14.5, 1], axes: 0, lines: [[1, -13.6, 7, -13.6, 9, "thick"], [1, -3.4, 7, -3.4, 9, "thick"], [1, -1.51, 7, -1.51, 9, "thick"], [1, 0, 7, 0, 3, "dash"], AR(3, -3.4, 3, -13.3, 1), AR(5, -1.51, 5, -3.1, 2)], txt: [[7.3, -13.6, "−13.6 eV", 9, "start"], [7.3, -3.4, "−3.4 eV", 9, "start"], [7.3, -1.51, "−1.51 eV", 9, "start"], [7.3, 0.2, ["0 (ïoneiddio)", "0 (ionised)"], 3, "start"], [2.6, -8.5, "10.2 eV", 1, "end"], [5.3, -2.3, "1.89 eV", 2, "start"]], cap: [R`Lefelau egni hydrogen: mae pob disgyniad yn rhoi ffoton ag egni penodol, felly llinell benodol.`, R`Hydrogen energy levels: each drop gives a photon with a particular energy, so a particular line.`] } }),
       T(["Sbectra llinell", "Line spectra"], [R`- **Sbectrwm allyrru**: llinellau lliw llachar ar gefndir tywyll, o nwy poeth. Mae pob llinell yn un disgyniad.
 - **Sbectrwm amsugno**: llinellau tywyll mewn sbectrwm di-dor, pan fydd golau gwyn yn mynd drwy nwy oerach. Mae'r atomau'n amsugno'r un egnïon ag y byddent yn eu hallyrru, felly mae'r llinellau ar yr **un tonfeddi**.
 
@@ -610,7 +610,7 @@ Felly mae **ychydig iawn** o electronau yn y lefel fetasefydlog yn ddigon i roi 
 So **very few** electrons in the metastable level are enough for a population inversion: much more efficient.`],
         { g: { x: [0, 10], y: [-0.5, 5], axes: 0, lines: [[0.5, 0, 5.5, 0, 9, "thick"], [0.5, 1, 5.5, 1, 9, "thick"], [0.5, 3, 5.5, 3, 9, "thick"], [0.5, 4.4, 5.5, 4.4, 9, "thick"], AR(1.3, 0.1, 1.3, 4.3, 2), AR(2.5, 4.3, 2.5, 3.1, 3), AR(3.7, 2.9, 3.7, 1.1, 1), AR(4.9, 0.9, 4.9, 0.1, 3)], txt: [[5.8, 0, ["cyflwr sylfaenol", "ground state"], 9, "start"], [5.8, 1, ["lefel isaf (gwagio'n gyflym)", "lower level (empties fast)"], 9, "start"], [5.8, 3, ["metasefydlog", "metastable"], 9, "start"], [5.8, 4.4, ["lefel bwmpio", "pump level"], 9, "start"], [1.1, 2.2, ["pwmpio", "pump"], 2, "end"], [3.9, 2, "laser", 1, "start"]], cap: [R`System pedair lefel: mae'r lefel isaf bron bob amser yn wag, felly mae gwrthdroad yn hawdd.`, R`Four-level system: the lower laser level is almost always empty, so inversion is easy.`] } }),
       EX([R`Mewn laser, mae'r trawsnewid laser rhwng lefelau ar $2.11$ eV a $0.15$ eV (uwchben y cyflwr sylfaenol). Cyfrifwch donfedd y golau.`, R`In a laser, the laser transition is between levels at $2.11$ eV and $0.15$ eV (above the ground state). Calculate the wavelength of the light.`],
-        [[R`$\Delta E = 2.11 - 0.15 = 1.96$ eV $= 3.14 \times 10^{-19}$ J`, R`$\lambda = \dfrac{hc}{\Delta E} = \dfrac{6.63 \times 10^{-34} \times 3.00 \times 10^8}{3.14 \times 10^{-19}}$`, R`$\lambda = 6.34 \times 10^{-7}$ m $= 634$ nm (coch / red)`], [R`$\Delta E = 2.11 - 0.15 = 1.96$ eV $= 3.14 \times 10^{-19}$ J`, R`$\lambda = \dfrac{hc}{\Delta E} = \dfrac{6.63 \times 10^{-34} \times 3.00 \times 10^8}{3.14 \times 10^{-19}}$`, R`$\lambda = 6.34 \times 10^{-7}$ m $= 634$ nm (red)`]]),
+        [[R`$\Delta E = 2.11 - 0.15 = 1.96$ eV $= 3.14 \times 10^{-19}$ J`, R`$\lambda = \dfrac{hc}{\Delta E} = \dfrac{6.63 \times 10^{-34} \times 3.00 \times 10^8}{3.14 \times 10^{-19}}$`, [R`$\lambda = 6.34 \times 10^{-7}$ m $= 634$ nm (coch)`, R`$\lambda = 6.34 \times 10^{-7}$ m $= 634$ nm (red)`]], [R`$\Delta E = 2.11 - 0.15 = 1.96$ eV $= 3.14 \times 10^{-19}$ J`, R`$\lambda = \dfrac{hc}{\Delta E} = \dfrac{6.63 \times 10^{-34} \times 3.00 \times 10^8}{3.14 \times 10^{-19}}$`, R`$\lambda = 6.34 \times 10^{-7}$ m $= 634$ nm (red)`]]),
       MC([R`Mewn system pedair lefel, pam mae'n rhaid i'r lefel laser isaf wagio'n gyflym?`, R`In a four-level system, why must the lower laser level empty quickly?`], [["Fel ei bod yn aros bron yn wag, felly mae gwrthdroad poblogaeth yn hawdd ei gynnal", "So it stays almost empty, so a population inversion is easy to keep"], ["I allyrru'r golau laser", "To emit the laser light"], ["I oeri'r laser", "To cool the laser"]], [R`Gwrthdroad = mwy yn y lefel uchaf na'r isaf. Lefel isaf wag → gwrthdroad gydag ychydig o electronau'n unig.`, R`Inversion = more in the upper level than the lower. Empty lower level → inversion with only a few electrons.`])
     ] },
     { t: ["Strwythur a defnyddiau", "Structure and uses"], steps: [

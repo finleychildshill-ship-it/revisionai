@@ -45,13 +45,13 @@ That is Kepler's third law, and it lets us **measure the mass** of a star or pla
     { t: ["Egni mewn orbit", "Energy in orbit"], steps: [
       T(["Y berthynas fathemategol", "The mathematical relationship"], [R`Ar gyfer lloeren mewn orbit cylchol:
 
-$$E_k = \dfrac{GMm}{2r} \qquad E_p = -\dfrac{GMm}{r} \qquad E_{\text{cyfan / total}} = -\dfrac{GMm}{2r}$$
+$$E_k = \dfrac{GMm}{2r} \qquad E_p = -\dfrac{GMm}{r} \qquad E_{\text{cyfan}} = -\dfrac{GMm}{2r}$$
 
 Mae'r egni cyfan yn **negatif**: mae'r lloeren wedi'i chlymu. I symud i orbit uwch, rhaid **ychwanegu** egni (mae $E$ yn mynd yn llai negatif), ond mae'r egni **cinetig yn lleihau**: mae lloerennau uchel yn arafach.
 
 **Cyflymder dianc** o arwyneb: $\tfrac{1}{2}mv^2 = \dfrac{GMm}{R}$, felly $v_{\text{dianc}} = \sqrt{\dfrac{2GM}{R}}$.`, R`For a satellite in a circular orbit:
 
-$$E_k = \dfrac{GMm}{2r} \qquad E_p = -\dfrac{GMm}{r} \qquad E_{\text{cyfan / total}} = -\dfrac{GMm}{2r}$$
+$$E_k = \dfrac{GMm}{2r} \qquad E_p = -\dfrac{GMm}{r} \qquad E_{\text{total}} = -\dfrac{GMm}{2r}$$
 
 The total energy is **negative**: the satellite is bound. To move to a higher orbit, energy must be **added** ($E$ becomes less negative), but the **kinetic energy decreases**: high satellites are slower.
 
@@ -223,7 +223,7 @@ $$\Phi = BA\cos\theta$$
 where $\theta$ is the angle between the field and the **normal** to the surface. Unit: the weber, $1$ Wb $= 1$ T m$^2$.
 
 For a coil of $N$ turns, the flux passes through every turn: the **flux linkage** is $N\Phi$.`],
-        { sym: [[R`$\Phi$`, "fflwcs magnetig", "magnetic flux", "Wb"], [R`$N\Phi$`, "cysylltedd fflwcs", "flux linkage", "Wb (tro / turns)"], [R`$A$`, "arwynebedd", "area", R`m$^2$`], [R`$\theta$`, "ongl rhwng y maes a'r normal", "angle between field and normal", "°"]] }),
+        { sym: [[R`$\Phi$`, "fflwcs magnetig", "magnetic flux", "Wb"], [R`$N\Phi$`, "cysylltedd fflwcs", "flux linkage", ["Wb (tro)", "Turns)"]], [R`$A$`, "arwynebedd", "area", R`m$^2$`], [R`$\theta$`, "ongl rhwng y maes a'r normal", "angle between field and normal", "°"]] }),
       EX([R`Mae coil ag $50$ tro, arwynebedd $4.0 \times 10^{-3}$ m$^2$, mewn maes $0.20$ T. Cyfrifwch y cysylltedd fflwcs pan fo'r normal i'r coil (a) yn baralel i'r maes a (b) ar $60°$ i'r maes.`, R`A coil of $50$ turns, area $4.0 \times 10^{-3}$ m$^2$, is in a $0.20$ T field. Calculate the flux linkage when the normal to the coil is (a) parallel to the field and (b) at $60°$ to the field.`],
         [[R`(a) $N\Phi = NBA = 50 \times 0.20 \times 4.0 \times 10^{-3} = 0.040$ Wb`, R`(b) $N\Phi = NBA\cos 60° = 0.040 \times 0.5 = 0.020$ Wb`, R`Pan fo'r normal ar $90°$ (plân y coil yn baralel i'r maes), mae'r cysylltedd fflwcs yn sero.`], [R`(a) $N\Phi = NBA = 50 \times 0.20 \times 4.0 \times 10^{-3} = 0.040$ Wb`, R`(b) $N\Phi = NBA\cos 60° = 0.040 \times 0.5 = 0.020$ Wb`, R`When the normal is at $90°$ (plane of the coil parallel to the field), the flux linkage is zero.`]]),
       MC([R`Mae dolen mewn maes magnetig. Pryd mae'r fflwcs drwyddi ar ei fwyaf?`, R`A loop is in a magnetic field. When is the flux through it greatest?`], [["Pan fo plân y ddolen ar ongl sgwâr i'r maes", "When the plane of the loop is at right angles to the field"], ["Pan fo plân y ddolen yn baralel i'r maes", "When the plane of the loop is parallel to the field"], ["Mae bob amser yr un fath", "It is always the same"]], [R`Plân ar ongl sgwâr = normal yn baralel i'r maes, $\theta = 0$, $\cos\theta = 1$.`, R`Plane at right angles = normal parallel to the field, $\theta = 0$, $\cos\theta = 1$.`])
@@ -275,11 +275,11 @@ The e.m.f. is **greatest** when the flux linkage is **zero** (plane of the coil 
         { g: { x: [0, 6.3], y: [-1.4, 1.4], xt: 1.5708, yt: 1, xfmt: "pi", fns: [{ f: (t) => Math.cos(t), c: 3, dash: 1 }, { f: (t) => Math.sin(t) }], txt: [[0.5, 1.2, "NΦ", 3], [1.9, 1.15, "ℰ", 0], [6.1, -0.25, "ωt", 3]], cap: [R`Mae'r e.m.f. (lliw) yn raddiant y cysylltedd fflwcs (llwyd): $90°$ allan o wedd.`, R`The e.m.f. (colour) is the gradient of the flux linkage (grey): $90°$ out of phase.`] } }),
       T(["Trawsnewidyddion", "Transformers"], [R`Mae cerrynt **a.c.** yn y coil cynradd yn creu fflwcs sy'n **newid** yn y craidd haearn, sy'n anwytho e.m.f. yn y coil eilaidd. (Nid yw'n gweithio gyda d.c. cyson: dim newid fflwcs.)
 
-$$\dfrac{V_s}{V_p} = \dfrac{N_s}{N_p} \qquad \text{delfrydol / ideal: } V_pI_p = V_sI_s$$
+$$\dfrac{V_s}{V_p} = \dfrac{N_s}{N_p} \qquad \text{delfrydol: } V_pI_p = V_sI_s$$
 
 Colledion a sut i'w lleihau: **ceryntau trolif** yn y craidd (craidd wedi'i lamineiddio), **gwresogi** yn y coiliau (gwifren gopr drwchus), **gollyngiad fflwcs** (dirwyn y ddau coil ar yr un craidd).`, R`An **a.c.** current in the primary coil creates a **changing** flux in the iron core, which induces an e.m.f. in the secondary coil. (It doesn't work with steady d.c.: no change of flux.)
 
-$$\dfrac{V_s}{V_p} = \dfrac{N_s}{N_p} \qquad \text{delfrydol / ideal: } V_pI_p = V_sI_s$$
+$$\dfrac{V_s}{V_p} = \dfrac{N_s}{N_p} \qquad \text{ideal: } V_pI_p = V_sI_s$$
 
 Losses and how to reduce them: **eddy currents** in the core (laminated core), **heating** in the coils (thick copper wire), **flux leakage** (wind both coils on the same core).`]),
       EX([R`Mae generadur ag $150$ tro, arwynebedd $0.020$ m$^2$, yn cylchdroi ar $50$ Hz mewn maes $0.12$ T. Cyfrifwch yr e.m.f. brig ac rms.`, R`A generator with $150$ turns, area $0.020$ m$^2$, rotates at $50$ Hz in a $0.12$ T field. Calculate the peak and rms e.m.f.`],

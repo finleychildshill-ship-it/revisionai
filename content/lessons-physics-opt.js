@@ -62,7 +62,7 @@ $$V = \sqrt{V_R^2 + (V_L - V_C)^2} \qquad Z = \sqrt{R^2 + (X_L - X_C)^2}$$
 The phase angle between the current and the supply: $\tan\phi = \dfrac{X_L - X_C}{R}$.`],
         { g: { x: [-0.5, 6], y: [-0.8, 3.5], equal: 1, axes: 0, lines: [AR(0, 0, 4, 0, 0), AR(4, 0, 4, 3, 1), AR(0, 0, 4, 3, 2)], txt: [[2, -0.35, "V (R)", 0], [4.35, 1.5, "V (L) − V (C)", 1, "start"], [1.6, 1.85, "V", 2], [0.8, 0.25, "φ", 3]], cap: [R`Diagram ffasor ar gyfer cylched LCR gyfres pan fo $V_L > V_C$.`, R`Phasor diagram for a series LCR circuit when $V_L > V_C$.`] } }),
       EX([R`Mae gwrthydd $60\ \Omega$ mewn cyfres ag anwythydd $0.25$ H ar draws cyflenwad $12$ V rms, $50$ Hz. Cyfrifwch y rhwystriant, y cerrynt a'r ongl wedd.`, R`A $60\ \Omega$ resistor is in series with a $0.25$ H inductor across a $12$ V rms, $50$ Hz supply. Calculate the impedance, the current and the phase angle.`],
-        [[R`$X_L = 2\pi \times 50 \times 0.25 = 78.5\ \Omega$`, R`$Z = \sqrt{60^2 + 78.5^2} = 98.8\ \Omega$`, R`$I = \dfrac{12}{98.8} = 0.121$ A`, R`$\tan\phi = \dfrac{78.5}{60}$, $\phi = 52.6°$ (p.d. yn arwain / p.d. leads)`], [R`$X_L = 2\pi \times 50 \times 0.25 = 78.5\ \Omega$`, R`$Z = \sqrt{60^2 + 78.5^2} = 98.8\ \Omega$`, R`$I = \dfrac{12}{98.8} = 0.121$ A`, R`$\tan\phi = \dfrac{78.5}{60}$, $\phi = 52.6°$ (p.d. leads)`]]),
+        [[R`$X_L = 2\pi \times 50 \times 0.25 = 78.5\ \Omega$`, R`$Z = \sqrt{60^2 + 78.5^2} = 98.8\ \Omega$`, R`$I = \dfrac{12}{98.8} = 0.121$ A`, [R`$\tan\phi = \dfrac{78.5}{60}$, $\phi = 52.6°$ (p.d. yn arwain)`, R`$\tan\phi = \dfrac{78.5}{60}$, $\phi = 52.6°$ (p.d. leads)`]], [R`$X_L = 2\pi \times 50 \times 0.25 = 78.5\ \Omega$`, R`$Z = \sqrt{60^2 + 78.5^2} = 98.8\ \Omega$`, R`$I = \dfrac{12}{98.8} = 0.121$ A`, R`$\tan\phi = \dfrac{78.5}{60}$, $\phi = 52.6°$ (p.d. leads)`]]),
       MC([R`Mewn cylched RC gyfres, mae $V_R = 6.0$ V a $V_C = 8.0$ V (rms). Beth yw p.d. y cyflenwad?`, R`In a series RC circuit, $V_R = 6.0$ V and $V_C = 8.0$ V (rms). What is the supply p.d.?`], [["$10$ V", "$10$ V"], ["$14$ V", "$14$ V"], ["$2.0$ V", "$2.0$ V"]], [R`Maent $90°$ allan o wedd: $\sqrt{6.0^2 + 8.0^2} = 10$ V.`, R`They are $90°$ out of phase: $\sqrt{6.0^2 + 8.0^2} = 10$ V.`])
     ] },
     { t: ["Cyseiniant", "Resonance"], steps: [
@@ -77,11 +77,11 @@ $$f_0 = \dfrac{1}{2\pi\sqrt{LC}}$$
 At resonance, the current and p.d. are **in phase**, and $V_L$ and $V_C$ can be **much larger** than the supply (they cancel each other).`]),
       T(["Ffactor $Q$ a thiwnio", "$Q$ factor and tuning"], [R`Mae miniogrwydd y gromlin gyseiniant yn cael ei fesur gan y **ffactor $Q$**:
 
-$$Q = \dfrac{2\pi f_0L}{R} = \dfrac{1}{R}\sqrt{\dfrac{L}{C}} \qquad \text{lled band / bandwidth} = \dfrac{f_0}{Q}$$
+$$Q = \dfrac{2\pi f_0L}{R} = \dfrac{1}{R}\sqrt{\dfrac{L}{C}} \qquad \text{lled band} = \dfrac{f_0}{Q}$$
 
 $R$ llai → $Q$ uwch → cyseiniant mwy miniog. Mewn **radio**, mae cynhwysydd newidiol yn newid $f_0$ i gyd-fynd ag un orsaf; mae $Q$ uchel yn gwrthod gorsafoedd cyfagos.`, R`The sharpness of the resonance curve is measured by the **$Q$ factor**:
 
-$$Q = \dfrac{2\pi f_0L}{R} = \dfrac{1}{R}\sqrt{\dfrac{L}{C}} \qquad \text{lled band / bandwidth} = \dfrac{f_0}{Q}$$
+$$Q = \dfrac{2\pi f_0L}{R} = \dfrac{1}{R}\sqrt{\dfrac{L}{C}} \qquad \text{bandwidth} = \dfrac{f_0}{Q}$$
 
 Smaller $R$ → higher $Q$ → a sharper resonance. In a **radio**, a variable capacitor changes $f_0$ to match one station; a high $Q$ rejects nearby stations.`],
         { g: { x: [0, 400], y: [0, 1.1], xt: 100, yt: 0.25, fns: [{ f: (f) => 1 / Math.sqrt(1 + 25 * (f / 200 - 200 / f) ** 2), from: 5 }, { f: (f) => 1 / Math.sqrt(1 + 2 * (f / 200 - 200 / f) ** 2), from: 5, c: 3, dash: 1 }], txt: [[200, 1.05, "f₀", 0], [300, 0.72, ["R mwy (Q is)", "larger R (low Q)"], 3], [380, 0.08, "f", 3]], cap: [R`Mae gwrthiant llai yn rhoi brig mwy miniog (ffactor $Q$ uwch).`, R`A smaller resistance gives a sharper peak (higher $Q$ factor).`] } }),
@@ -116,7 +116,7 @@ $$I = I_0e^{-\mu x} \qquad x_{1/2} = \dfrac{\ln 2}{\mu}$$
 $\mu$ (the attenuation coefficient) is larger for **dense** materials with a **high atomic number**, such as bone. That's why bones look white: they absorb more, so less reaches the detector.
 
 **CT scan**: the tube rotates around the patient, taking many images; a computer builds **3D slices**. More detail, but a **higher dose**.`],
-        { sym: [[R`$\mu$`, "cyfernod gwanhad", "attenuation coefficient", R`m$^{-1}$ (neu / or cm$^{-1}$)`], [R`$x$`, "trwch", "thickness", "m"], [R`$x_{1/2}$`, "trwch hanner gwerth", "half-value thickness", "m"]] }),
+        { sym: [[R`$\mu$`, "cyfernod gwanhad", "attenuation coefficient", [R`m$^{-1}$ (neu cm$^{-1}$)`, R`m$^{-1}$ (or cm$^{-1}$)`]], [R`$x$`, "trwch", "thickness", "m"], [R`$x_{1/2}$`, "trwch hanner gwerth", "half-value thickness", "m"]] }),
       EX([R`Mae pelydr X yn mynd drwy $3.0$ cm o gyhyr ($\mu = 0.18$ cm$^{-1}$). Pa ffracsiwn o'r arddwysedd sy'n dod allan? Beth yw trwch hanner gwerth y cyhyr?`, R`An X-ray beam passes through $3.0$ cm of muscle ($\mu = 0.18$ cm$^{-1}$). What fraction of the intensity emerges? What is the half-value thickness of muscle?`],
         [[R`$\dfrac{I}{I_0} = e^{-0.18 \times 3.0} = e^{-0.54} = 0.58$`, R`$x_{1/2} = \dfrac{\ln 2}{0.18} = 3.9$ cm`], [R`$\dfrac{I}{I_0} = e^{-0.18 \times 3.0} = e^{-0.54} = 0.58$`, R`$x_{1/2} = \dfrac{\ln 2}{0.18} = 3.9$ cm`]]),
       MC([R`Mae'r foltedd ar draws tiwb pelydr-X yn cynyddu. Beth sy'n digwydd i'r donfedd leiaf?`, R`The voltage across an X-ray tube increases. What happens to the minimum wavelength?`], [["Mae'n lleihau", "It decreases"], ["Mae'n cynyddu", "It increases"], ["Dim newid", "No change"]], [R`$\lambda_{\min} = \dfrac{hc}{eV}$: $V$ mwy → ffotonau ag egni uwch → tonfedd fyrrach.`, R`$\lambda_{\min} = \dfrac{hc}{eV}$: bigger $V$ → higher-energy photons → shorter wavelength.`])
@@ -208,7 +208,7 @@ $$I = \sum mr^2$$
 Mass further from the axis counts much more (because of $r^2$). Formulae: hoop $mr^2$; solid cylinder $\tfrac{1}{2}mr^2$; solid sphere $\tfrac{2}{5}mr^2$; rod about one end $\tfrac{1}{3}mL^2$.`]),
       T(["Hafaliadau cylchdro", "Rotational equations"], [R`Mae pob hafaliad llinol yn cyfateb i un cylchdro:
 
-| Llinol / linear | Cylchdro / rotational |
+| Llinol | Cylchdro |
 |---|---|
 | $F = ma$ | $\tau = I\alpha$ |
 | $p = mv$ | $L = I\omega$ |
@@ -218,7 +218,7 @@ lle $\tau$ yw **torc** (grym × pellter perpendicwlar, N m) ac $\alpha$ yw cyfly
 
 Mae pêl sy'n **rholio** heb lithro'n cael egni cinetig llinol **a** chylchdro: $mgh = \tfrac{1}{2}mv^2 + \tfrac{1}{2}I\omega^2$, felly mae'n arafach na rhywbeth sy'n llithro heb ffrithiant.`, R`Every linear equation has a rotational partner:
 
-| Llinol / linear | Cylchdro / rotational |
+| Linear | Rotational |
 |---|---|
 | $F = ma$ | $\tau = I\alpha$ |
 | $p = mv$ | $L = I\omega$ |
@@ -239,13 +239,13 @@ A skater pulls her arms in: $I$ decreases, so $\omega$ increases. A diver tucks 
     { t: ["Gwrthdrawiadau a hylifau", "Collisions and fluids"], steps: [
       T(["Cyfernod adfer", "Coefficient of restitution"], [R`Mae'r **cyfernod adfer** $e$ yn mesur pa mor "fownslyd" yw gwrthdrawiad:
 
-$$e = \dfrac{\text{buanedd gwahanu / speed of separation}}{\text{buanedd nesáu / speed of approach}}$$
+$$e = \dfrac{\text{buanedd gwahanu}}{\text{buanedd nesáu}}$$
 
 $e = 1$: perffaith elastig; $e = 0$: glynu. Ar gyfer pêl wedi'i gollwng ar lawr: $e = \sqrt{\dfrac{h_2}{h_1}}$.
 
 **Ysgogiad**: $F\Delta t = \Delta p$. Mae "dilyn drwodd" (golff, tennis) yn cynyddu'r amser cyswllt, felly'r ysgogiad a'r buanedd.`, R`The **coefficient of restitution** $e$ measures how "bouncy" a collision is:
 
-$$e = \dfrac{\text{buanedd gwahanu / speed of separation}}{\text{buanedd nesáu / speed of approach}}$$
+$$e = \dfrac{\text{speed of separation}}{\text{speed of approach}}$$
 
 $e = 1$: perfectly elastic; $e = 0$: sticking. For a ball dropped on a floor: $e = \sqrt{\dfrac{h_2}{h_1}}$.
 

@@ -18,7 +18,7 @@
     { m: 4, q: [R`Mae carreg yn cael ei thaflu'n fertigol i fyny ar $15$ m s$^{-1}$ o ymyl clogwyn $20$ m uwchben y môr. Cyfrifwch faint o amser mae'n ei gymryd i daro'r môr a'i buanedd bryd hynny (2 le degol). Anwybyddwch wrthiant aer.`, R`A stone is thrown vertically upwards at $15$ m s$^{-1}$ from the edge of a cliff $20$ m above the sea. Calculate how long it takes to hit the sea and its speed then (2 decimal places). Ignore air resistance.`],
       a: [["$t$ / s", 4.06, 0.006], ["$v$ / m s$^{-1}$", 24.85, 0.006]],
       h: [R`Cymerwch i fyny yn bositif: $x = -20$ m, $u = +15$, $a = -9.81$. Defnyddiwch $v^2 = u^2 + 2ax$ yn gyntaf.`, R`Take up as positive: $x = -20$ m, $u = +15$, $a = -9.81$. Use $v^2 = u^2 + 2ax$ first.`],
-      s: [R`$v^2 = 15^2 + 2(-9.81)(-20) = 617.4 \Rightarrow v = -24.85$ m s$^{-1}$ (24.85 m s$^{-1}$ i lawr / down)`, R`$t = \dfrac{v - u}{a} = \dfrac{-24.85 - 15}{-9.81} = 4.06$ s`] }
+      s: [[R`$v^2 = 15^2 + 2(-9.81)(-20) = 617.4 \Rightarrow v = -24.85$ m s$^{-1}$ (24.85 m s$^{-1}$ i lawr)`, R`$v^2 = 15^2 + 2(-9.81)(-20) = 617.4 \Rightarrow v = -24.85$ m s$^{-1}$ (24.85 m s$^{-1}$ down)`], R`$t = \dfrac{v - u}{a} = \dfrac{-24.85 - 15}{-9.81} = 4.06$ s`] }
   ]);
 
   Q("p-dyn", [
@@ -136,7 +136,7 @@
       s: [R`$v = \dfrac{3.00 \times 10^8}{1.52} = 1.97 \times 10^8$ m s$^{-1}$`, R`$\sin c = \dfrac{1}{1.52} \Rightarrow c = 41.1°$`] },
     { m: 2, q: [R`Mae golau'n mynd o ddŵr ($n = 1.33$) i wydr ($n = 1.52$) gydag ongl drawiad o $40°$. Cyfrifwch yr ongl blygiant.`, R`Light passes from water ($n = 1.33$) into glass ($n = 1.52$) with an angle of incidence of $40°$. Calculate the angle of refraction.`],
       a: [["$\\theta_2$ / °", 34.2, 0.1]], h: [R`$n_1 \sin\theta_1 = n_2 \sin\theta_2$`, R`$n_1 \sin\theta_1 = n_2 \sin\theta_2$`],
-      s: [R`$\sin\theta_2 = \dfrac{1.33 \sin 40°}{1.52} = 0.562 \Rightarrow \theta_2 = 34.2°$ (tuag at y normal / towards the normal)`] }
+      s: [[R`$\sin\theta_2 = \dfrac{1.33 \sin 40°}{1.52} = 0.562 \Rightarrow \theta_2 = 34.2°$ (tuag at y normal)`, R`$\sin\theta_2 = \dfrac{1.33 \sin 40°}{1.52} = 0.562 \Rightarrow \theta_2 = 34.2°$ (towards the normal)`]] }
   ]);
 
   Q("p-photons", [
@@ -248,7 +248,7 @@
     { m: 3, q: [R`Mae lloeren mewn orbit cylchol â radiws $4.22 \times 10^7$ m o gwmpas y Ddaear. Cyfrifwch ei buanedd orbitol a'i chyfnod mewn oriau. ($M = 5.97 \times 10^{24}$ kg)`, R`A satellite is in a circular orbit of radius $4.22 \times 10^7$ m around the Earth. Calculate its orbital speed and its period in hours. ($M = 5.97 \times 10^{24}$ kg)`],
       a: [["$v$ / m s$^{-1}$", 3070, 10], ["$T$ / h", 24.0, 0.1]],
       h: [R`$v = \sqrt{\dfrac{GM}{r}}$ a $T = \dfrac{2\pi r}{v}$.`, R`$v = \sqrt{\dfrac{GM}{r}}$ and $T = \dfrac{2\pi r}{v}$.`],
-      s: [R`$v = \sqrt{\dfrac{6.67 \times 10^{-11} \times 5.97 \times 10^{24}}{4.22 \times 10^7}} = 3070$ m s$^{-1}$`, R`$T = \dfrac{2\pi \times 4.22 \times 10^7}{3070} = 8.63 \times 10^4$ s $= 24.0$ h (geosefydlog / geostationary)`] }
+      s: [R`$v = \sqrt{\dfrac{6.67 \times 10^{-11} \times 5.97 \times 10^{24}}{4.22 \times 10^7}} = 3070$ m s$^{-1}$`, [R`$T = \dfrac{2\pi \times 4.22 \times 10^7}{3070} = 8.63 \times 10^4$ s $= 24.0$ h (geosefydlog)`, R`$T = \dfrac{2\pi \times 4.22 \times 10^7}{3070} = 8.63 \times 10^4$ s $= 24.0$ h (geostationary)`]] }
   ]);
 
   Q("p-mag", [
@@ -276,7 +276,7 @@
       h: [R`$V_0 = \sqrt{2}V_{\text{rms}}$, $P = I_{\text{rms}}V_{\text{rms}}$.`, R`$V_0 = \sqrt{2}V_{\text{rms}}$, $P = I_{\text{rms}}V_{\text{rms}}$.`], s: [R`$V_0 = \sqrt{2} \times 230 = 325$ V`, R`$I_{\text{rms}} = \dfrac{1500}{230} = 6.52$ A`] },
     { m: 2, q: [R`Cyfrifwch adweithedd cynhwysydd $10$ μF ar $50$ Hz ac ar $500$ Hz.`, R`Calculate the reactance of a $10$ μF capacitor at $50$ Hz and at $500$ Hz.`],
       a: [["$X_{50}$ / Ω", 318, 1], ["$X_{500}$ / Ω", 31.8, 0.1]],
-      h: [R`$X_C = \dfrac{1}{2\pi fC}$`, R`$X_C = \dfrac{1}{2\pi fC}$`], s: [R`$X_C = \dfrac{1}{2\pi \times 50 \times 10 \times 10^{-6}} = 318$ Ω`, R`Deg gwaith yr amledd: $\dfrac{318}{10} = 31.8$ Ω / Ten times the frequency: $31.8$ Ω`] },
+      h: [R`$X_C = \dfrac{1}{2\pi fC}$`, R`$X_C = \dfrac{1}{2\pi fC}$`], s: [R`$X_C = \dfrac{1}{2\pi \times 50 \times 10 \times 10^{-6}} = 318$ Ω`, [R`Deg gwaith yr amledd: $\dfrac{318}{10} = 31.8$ Ω`, R`Ten times the frequency: $\dfrac{318}{10} = 31.8$ Ω`]] },
     { m: 3, q: [R`Mae cylched RCL cyfres yn cynnwys $R = 40$ Ω, $L = 0.20$ H a $C = 50$ μF, gyda chyflenwad $12$ V rms. Cyfrifwch yr amledd cyseiniant a'r cerrynt rms ar gyseiniant.`, R`A series RCL circuit has $R = 40$ Ω, $L = 0.20$ H and $C = 50$ μF, with a $12$ V rms supply. Calculate the resonant frequency and the rms current at resonance.`],
       a: [["$f_0$ / Hz", 50.3, 0.1], ["$I$ / A", 0.30, 0.002]],
       h: [R`$f_0 = \dfrac{1}{2\pi\sqrt{LC}}$. Ar gyseiniant, $Z = R$.`, R`$f_0 = \dfrac{1}{2\pi\sqrt{LC}}$. At resonance, $Z = R$.`],

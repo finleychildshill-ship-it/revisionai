@@ -27,7 +27,7 @@
         h: [R`Ffactoriwch: $n^3 - n = (n - 1)n(n + 1)$.`, R`Factorise: $n^3 - n = (n - 1)n(n + 1)$.`], s: [R`$n^3 - n = (n - 1)n(n + 1)$`, [R`Tri chyfanrif olynol: mae un yn eilrif ac mae un yn lluosrif o $3$, felly mae $6$ bob amser yn ffactor.`, R`Three consecutive integers: one is even and one is a multiple of $3$, so $6$ is always a factor.`]] },
       mc(1, 1, [R`Mae'r tabl yn dangos digid olaf $n^2$ ar gyfer pob digid olaf posibl o $n$. Pa ddigid **na all fod** yn ddigid olaf rhif sgwâr?`, R`The table shows the last digit of $n^2$ for every possible last digit of $n$. Which digit **cannot** be the last digit of a square number?`],
         [["7", "7"], ["6", "6"], ["5", "5"], ["1", "1"]], [[R`Y digidau olaf posibl yw $0, 1, 4, 5, 6, 9$. Nid yw $7$ yn eu plith. Prawf drwy ddihysbyddu yw hwn: rydym wedi gwirio pob achos.`, R`The possible last digits are $0, 1, 4, 5, 6, 9$. $7$ is not among them. This is proof by exhaustion: every case has been checked.`]], [R`Edrychwch ar yr ail res.`, R`Look at the second row.`],
-        { tbl: { h: [R`Digid olaf $n$ / last digit of $n$`, "0", "1", "2", "3", "4", "5", "6", "7", "8", "9"], r: [[R`Digid olaf $n^2$ / last digit of $n^2$`, "0", "1", "4", "9", "6", "5", "6", "9", "4", "1"]] } }),
+        { tbl: { h: [[R`Digid olaf $n$`, R`Last digit of $n$`], "0", "1", "2", "3", "4", "5", "6", "7", "8", "9"], r: [[[R`Digid olaf $n^2$`, R`Last digit of $n^2$`], "0", "1", "4", "9", "6", "5", "6", "9", "4", "1"]] } }),
       mc(2, 1, [R`Mae'r graff yn dangos $y = x^2$ ac $y = 2x$. Pa werth sy'n wrthenghraifft i "mae $x^2 > 2x$ ar gyfer pob $x > 0$"?`, R`The graph shows $y = x^2$ and $y = 2x$. Which value is a counter-example to "$x^2 > 2x$ for all $x > 0$"?`],
         [[R`$x = 1$`, R`$x = 1$`], [R`$x = 3$`, R`$x = 3$`], [R`$x = -1$`, R`$x = -1$`], [R`$x = 2.5$`, R`$x = 2.5$`]],
         [[R`Rhwng $x = 0$ ac $x = 2$ mae'r llinell uwchben y gromlin. Ar $x = 1$: $1^2 = 1$ ond $2 \times 1 = 2$, felly mae $x^2 < 2x$. (Nid yw $x = -1$ yn bositif.)`, R`Between $x = 0$ and $x = 2$ the line is above the curve. At $x = 1$: $1^2 = 1$ but $2 \times 1 = 2$, so $x^2 < 2x$. (Note $x = -1$ isn't positive.)`]], [R`Ble mae'r llinell yn uwch na'r gromlin?`, R`Where is the line higher than the curve?`],
@@ -47,7 +47,7 @@
       { m: 2, q: [R`Ysgrifennwch $\sqrt{75}$ yn y ffurf $a\sqrt{3}$.`, R`Write $\sqrt{75}$ in the form $a\sqrt{3}$.`], a: [["$a =$", 5, 0.01]], h: [R`$75 = 25 \times 3$`, R`$75 = 25 \times 3$`], s: [R`$\sqrt{75} = \sqrt{25}\sqrt{3} = 5\sqrt{3}$`] },
       { m: 2, q: [R`Rhesymolwch yr enwadur: $\dfrac{6}{\sqrt{3}} = k\sqrt{3}$. Darganfyddwch $k$.`, R`Rationalise the denominator: $\dfrac{6}{\sqrt{3}} = k\sqrt{3}$. Find $k$.`], a: [["$k =$", 2, 0.01]], h: [R`Lluoswch y top a'r gwaelod â $\sqrt{3}$.`, R`Multiply top and bottom by $\sqrt{3}$.`], s: [R`$\dfrac{6}{\sqrt{3}} \times \dfrac{\sqrt{3}}{\sqrt{3}} = \dfrac{6\sqrt{3}}{3} = 2\sqrt{3}$`] },
       { m: 3, q: [R`Ysgrifennwch $\dfrac{2 + \sqrt{3}}{2 - \sqrt{3}}$ yn y ffurf $a + b\sqrt{3}$.`, R`Write $\dfrac{2 + \sqrt{3}}{2 - \sqrt{3}}$ in the form $a + b\sqrt{3}$.`], a: [["$a =$", 7, 0.01], ["$b =$", 4, 0.01]],
-        h: [R`Lluoswch y top a'r gwaelod â $2 + \sqrt{3}$.`, R`Multiply top and bottom by $2 + \sqrt{3}$.`], s: [R`Enwadur / denominator: $(2 - \sqrt{3})(2 + \sqrt{3}) = 4 - 3 = 1$`, R`Rhifiadur / numerator: $(2 + \sqrt{3})^2 = 4 + 4\sqrt{3} + 3 = 7 + 4\sqrt{3}$`] }
+        h: [R`Lluoswch y top a'r gwaelod â $2 + \sqrt{3}$.`, R`Multiply top and bottom by $2 + \sqrt{3}$.`], s: [[R`Enwadur: $(2 - \sqrt{3})(2 + \sqrt{3}) = 4 - 3 = 1$`, R`Denominator: $(2 - \sqrt{3})(2 + \sqrt{3}) = 4 - 3 = 1$`], [R`Rhifiadur: $(2 + \sqrt{3})^2 = 4 + 4\sqrt{3} + 3 = 7 + 4\sqrt{3}$`, R`Numerator: $(2 + \sqrt{3})^2 = 4 + 4\sqrt{3} + 3 = 7 + 4\sqrt{3}$`]] }
     ],
     d: [
       { d: 1, m: 2, q: [R`Mae gan driongl ongl sgwâr ochrau byr $\sqrt{2}$ cm a $\sqrt{7}$ cm. Darganfyddwch hyd yr hypotenws.`, R`A right-angled triangle has shorter sides $\sqrt{2}$ cm and $\sqrt{7}$ cm. Find the length of the hypotenuse.`],
@@ -76,7 +76,7 @@
     d: [
       { d: 1, m: 2, q: [R`Mae'r graff yn dangos $y = x^2 - 4x + 3$. Darllenwch wreiddiau $x^2 - 4x + 3 = 0$.`, R`The graph shows $y = x^2 - 4x + 3$. Read off the roots of $x^2 - 4x + 3 = 0$.`],
         g: GR({ x: [-1, 5], y: [-2, 8], xt: 1, yt: 2, fns: [{ f: (x) => x * x - 4 * x + 3, from: -0.8, to: 4.8 }], pts: [[1, 0, "", 1], [3, 0, "", 1]] }), a: [["$x =$", 1, 0.01], ["$x =$", 3, 0.01]], u: 1,
-        h: [R`Ble mae'r gromlin yn croesi'r echelin $x$?`, R`Where does the curve cross the $x$-axis?`], s: [R`$x = 1$ ac / and $x = 3$`, R`Gwirio / check: $(x - 1)(x - 3) = x^2 - 4x + 3$`] },
+        h: [R`Ble mae'r gromlin yn croesi'r echelin $x$?`, R`Where does the curve cross the $x$-axis?`], s: [[R`$x = 1$ ac $x = 3$`, R`$x = 1$ and $x = 3$`], [R`Gwirio: $(x - 1)(x - 3) = x^2 - 4x + 3$`, R`Check: $(x - 1)(x - 3) = x^2 - 4x + 3$`]] },
       { d: 2, m: 2, q: [R`Mae'r graff yn dangos cwadratig ag isafbwynt wedi'i farcio. Ysgrifennwch yr hafaliad yn y ffurf $y = (x - p)^2 + q$.`, R`The graph shows a quadratic with its minimum point marked. Write the equation in the form $y = (x - p)^2 + q$.`],
         g: GR({ x: [-1, 5], y: [-2, 8], xt: 1, yt: 2, fns: [{ f: (x) => (x - 2) ** 2 - 1, from: -0.8, to: 4.8 }], pts: [[2, -1, "(2, −1)", 1]] }), a: [["$p =$", 2, 0.01], ["$q =$", -1, 0.01]],
         h: [R`Yr isafbwynt yw $(p, q)$.`, R`The minimum point is $(p, q)$.`], s: [R`$y = (x - 2)^2 - 1$`] },
@@ -86,10 +86,10 @@
         { g: GR({ x: [-4, 2.5], y: [-1, 12], xt: 1, yt: 2, fns: [{ f: (x) => x * x + 2 * x + 5, from: -4, to: 2.3 }], pts: [[-1, 4, "(−1, 4)", 0]] }) }),
       { d: 2, m: 3, q: [R`Mae'r graff yn dangos cwadratig $y = x^2 + bx + c$ sy'n croesi'r echelin $x$ ar $-2$ a $4$. Darganfyddwch $b$ ac $c$.`, R`The graph shows a quadratic $y = x^2 + bx + c$ that crosses the $x$-axis at $-2$ and $4$. Find $b$ and $c$.`],
         g: GR({ x: [-3, 5], y: [-10, 8], xt: 1, yt: 2, fns: [{ f: (x) => x * x - 2 * x - 8, from: -2.9, to: 4.9 }], pts: [[-2, 0, "−2", 1], [4, 0, "4", 1], [0, -8, "(0, −8)", 0]] }), a: [["$b =$", -2, 0.01], ["$c =$", -8, 0.01]],
-        h: [R`$y = (x + 2)(x - 4)$`, R`$y = (x + 2)(x - 4)$`], s: [R`$(x + 2)(x - 4) = x^2 - 2x - 8$`, R`$b = -2$, $c = -8$ (gwirio / check: croestoriad $y$ / $y$-intercept $-8$)`] },
+        h: [R`$y = (x + 2)(x - 4)$`, R`$y = (x + 2)(x - 4)$`], s: [R`$(x + 2)(x - 4) = x^2 - 2x - 8$`, [R`$b = -2$, $c = -8$ (gwirio: croestoriad $y$ $-8$)`, R`$b = -2$, $c = -8$ (check: $y$-intercept $-8$)`]] },
       { d: 2, m: 2, q: [R`Uchder pêl yw $h = 20t - 5t^2$ metr ar ôl $t$ eiliad. Defnyddiwch y graff, neu gwblhau'r sgwâr, i ddarganfod yr uchder mwyaf a phryd mae'n digwydd.`, R`A ball's height is $h = 20t - 5t^2$ metres after $t$ seconds. Use the graph, or complete the square, to find the greatest height and when it happens.`],
         g: GR({ x: [0, 4.4], y: [0, 24], xt: 1, yt: 5, xl: "t / s", yl: "h / m", fns: [{ f: (t) => 20 * t - 5 * t * t, from: 0, to: 4 }], pts: [[2, 20, "", 1]] }), a: [["$h$ / m", 20, 0.05], ["$t$ / s", 2, 0.01]],
-        h: [R`$20t - 5t^2 = -5(t - 2)^2 + 20$`, R`$20t - 5t^2 = -5(t - 2)^2 + 20$`], s: [R`$-5(t^2 - 4t) = -5\left[(t - 2)^2 - 4\right] = -5(t - 2)^2 + 20$`, R`Mwyaf / greatest: $h = 20$ m pan / when $t = 2$ s`] }
+        h: [R`$20t - 5t^2 = -5(t - 2)^2 + 20$`, R`$20t - 5t^2 = -5(t - 2)^2 + 20$`], s: [R`$-5(t^2 - 4t) = -5\left[(t - 2)^2 - 4\right] = -5(t - 2)^2 + 20$`, [R`Mwyaf: $h = 20$ m pan $t = 2$ s`, R`Greatest: $h = 20$ m when $t = 2$ s`]] }
     ]
   });
 
@@ -99,15 +99,15 @@
       { m: 2, q: [R`Datryswch yr anhafaledd $x^2 - 5x + 4 < 0$. Rhowch yr ateb yn y ffurf $a < x < b$.`, R`Solve the inequality $x^2 - 5x + 4 < 0$. Give the answer in the form $a < x < b$.`], a: [["$a =$", 1, 0.01], ["$b =$", 4, 0.01]],
         h: [R`Ffactoriwch, a brasluniwch y gromlin: mae'n negatif rhwng y gwreiddiau.`, R`Factorise, and sketch the curve: it is negative between the roots.`], s: [R`$(x - 1)(x - 4) < 0$`, R`$1 < x < 4$`] },
       { m: 4, q: [R`Datryswch $y = x + 1$ ac $x^2 + y^2 = 13$. Rhowch y ddau werth $x$.`, R`Solve $y = x + 1$ and $x^2 + y^2 = 13$. Give both values of $x$.`], a: [["$x =$", 2, 0.01], ["$x =$", -3, 0.01]], u: 1,
-        h: [R`Amnewidiwch $y = x + 1$ i'r ail hafaliad.`, R`Substitute $y = x + 1$ into the second equation.`], s: [R`$x^2 + (x + 1)^2 = 13 \Rightarrow 2x^2 + 2x - 12 = 0$`, R`$x^2 + x - 6 = 0 \Rightarrow (x + 3)(x - 2) = 0$`, R`$x = 2, y = 3$ neu / or $x = -3, y = -2$`] }
+        h: [R`Amnewidiwch $y = x + 1$ i'r ail hafaliad.`, R`Substitute $y = x + 1$ into the second equation.`], s: [R`$x^2 + (x + 1)^2 = 13 \Rightarrow 2x^2 + 2x - 12 = 0$`, R`$x^2 + x - 6 = 0 \Rightarrow (x + 3)(x - 2) = 0$`, [R`$x = 2, y = 3$ neu $x = -3, y = -2$`, R`$x = 2, y = 3$ or $x = -3, y = -2$`]] }
     ],
     d: [
       { d: 1, m: 1, q: [R`Mae'r graff yn dangos $y = 2x - 1$ ac $y = 5 - x$. Defnyddiwch y graff i ddatrys yr hafaliadau cydamserol.`, R`The graph shows $y = 2x - 1$ and $y = 5 - x$. Use the graph to solve the simultaneous equations.`],
         g: GR({ x: [-1, 5], y: [-3, 7], xt: 1, yt: 1, fns: [{ f: (x) => 2 * x - 1, c: 0 }, { f: (x) => 5 - x, c: 1 }], pts: [[2, 3, "", 9]], txt: [[3.6, 6.6, "y = 2x − 1", 0], [0.2, 5.6, "y = 5 − x", 1, "start"]] }),
-        a: [["$x =$", 2, 0.01], ["$y =$", 3, 0.01]], h: [R`Darllenwch y pwynt croestorri.`, R`Read the intersection point.`], s: [R`$(2, 3)$; gwirio / check: $2(2) - 1 = 3$, $5 - 2 = 3$`] },
+        a: [["$x =$", 2, 0.01], ["$y =$", 3, 0.01]], h: [R`Darllenwch y pwynt croestorri.`, R`Read the intersection point.`], s: [[R`$(2, 3)$; gwirio: $2(2) - 1 = 3$, $5 - 2 = 3$`, R`$(2, 3)$; check: $2(2) - 1 = 3$, $5 - 2 = 3$`]] },
       { d: 2, m: 3, q: [R`Mae'r graff yn dangos $y = x^2$ ac $y = x + 2$. Darganfyddwch werthoedd $x$ y pwyntiau croestorri, a gwiriwch yn algebraidd.`, R`The graph shows $y = x^2$ and $y = x + 2$. Find the $x$-values of the intersection points, and check algebraically.`],
         g: GR({ x: [-2.5, 3], y: [-1, 7], xt: 1, yt: 1, fns: [{ f: (x) => x * x, c: 0 }, { f: (x) => x + 2, c: 1 }], pts: [[-1, 1, "", 9], [2, 4, "", 9]] }), a: [["$x =$", -1, 0.01], ["$x =$", 2, 0.01]], u: 1,
-        h: [R`$x^2 = x + 2$`, R`$x^2 = x + 2$`], s: [R`$x^2 - x - 2 = 0 \Rightarrow (x - 2)(x + 1) = 0$`, R`$x = 2$ neu / or $x = -1$`] },
+        h: [R`$x^2 = x + 2$`, R`$x^2 = x + 2$`], s: [R`$x^2 - x - 2 = 0 \Rightarrow (x - 2)(x + 1) = 0$`, [R`$x = 2$ neu $x = -1$`, R`$x = 2$ or $x = -1$`]] },
       { d: 2, m: 2, q: [R`Mae'r graff yn dangos $y = x^2 - x - 6$, gyda'r rhan o dan yr echelin $x$ wedi'i lliwio. Datryswch $x^2 - x - 6 < 0$ yn y ffurf $a < x < b$.`, R`The graph shows $y = x^2 - x - 6$, with the part below the $x$-axis shaded. Solve $x^2 - x - 6 < 0$ in the form $a < x < b$.`],
         g: GR({ x: [-3.5, 4.5], y: [-7, 7], xt: 1, yt: 2, fns: [{ f: (x) => x * x - x - 6, from: -3.3, to: 4.3 }], shade: [{ f: (x) => x * x - x - 6, g: () => 0, from: -2, to: 3, c: 1 }], pts: [[-2, 0, "", 1], [3, 0, "", 1]] }),
         a: [["$a =$", -2, 0.01], ["$b =$", 3, 0.01]], h: [R`Darllenwch ble mae'r gromlin o dan yr echelin.`, R`Read where the curve is below the axis.`], s: [R`$(x + 2)(x - 3) < 0 \Rightarrow -2 < x < 3$`] },
@@ -117,7 +117,7 @@
         { g: GR({ x: [-1, 5], y: [-1, 5], xt: 1, yt: 1, polys: [[[[0, 0], [4, 4], [0, 4]], 0, 0.25]], fns: [{ f: (x) => x, c: 1, dash: 1 }, { f: () => 4, c: 2, dash: 1 }], txt: [[4.6, 4.4, "y = x", 1, "end"], [4.6, 3.6, "y = 4", 2, "end"]] }) }),
       { d: 3, m: 3, q: [R`Mae'r llinell $y = 2x$ yn cyffwrdd â'r gromlin $y = x^2 + 1$ mewn un pwynt yn unig, fel yn y graff. Dangoswch hyn gyda'r gwahanolyn a darganfyddwch werth $x$ y pwynt cyffwrdd.`, R`The line $y = 2x$ touches the curve $y = x^2 + 1$ at only one point, as in the graph. Show this with the discriminant and find the $x$-value of the point of contact.`],
         g: GR({ x: [-1.5, 3], y: [-1, 7], xt: 1, yt: 1, fns: [{ f: (x) => x * x + 1, c: 0 }, { f: (x) => 2 * x, c: 1 }], pts: [[1, 2, "(1, 2)", 9]] }), a: [["$x =$", 1, 0.01]],
-        h: [R`$x^2 + 1 = 2x \Rightarrow x^2 - 2x + 1 = 0$`, R`$x^2 + 1 = 2x \Rightarrow x^2 - 2x + 1 = 0$`], s: [R`$b^2 - 4ac = 4 - 4 = 0$: un gwreiddyn dwbl / one repeated root`, R`$(x - 1)^2 = 0 \Rightarrow x = 1$`] }
+        h: [R`$x^2 + 1 = 2x \Rightarrow x^2 - 2x + 1 = 0$`, R`$x^2 + 1 = 2x \Rightarrow x^2 - 2x + 1 = 0$`], s: [[R`$b^2 - 4ac = 4 - 4 = 0$: un gwreiddyn dwbl`, R`$b^2 - 4ac = 4 - 4 = 0$: one repeated root`], R`$(x - 1)^2 = 0 \Rightarrow x = 1$`] }
     ]
   });
 
@@ -133,7 +133,7 @@
       { d: 1, m: 2, q: [R`Mae'r graff yn dangos ciwbig. Ysgrifennwch ei dri gwreiddyn.`, R`The graph shows a cubic. Write down its three roots.`], g: GR({ x: [-3, 4], y: [-12, 14], xt: 1, yt: 4, fns: [{ f: cubic(-2, 1, 3), from: -2.6, to: 3.8 }], pts: [[-2, 0, "", 1], [1, 0, "", 1], [3, 0, "", 1]] }),
         a: [["$x =$", -2, 0.01], ["$x =$", 1, 0.01], ["$x =$", 3, 0.01]], u: 1, h: [R`Ble mae'n croesi'r echelin $x$?`, R`Where does it cross the $x$-axis?`], s: [R`$y = (x + 2)(x - 1)(x - 3)$: $x = -2, 1, 3$`] },
       { d: 2, m: 2, q: [R`Mae'r graff yn dangos $y = (x - 2)^2(x + 1)$. Ysgrifennwch y gwreiddyn dwbl a'r croestoriad $y$.`, R`The graph shows $y = (x - 2)^2(x + 1)$. Write down the repeated root and the $y$-intercept.`], g: GR({ x: [-2, 4], y: [-6, 8], xt: 1, yt: 2, fns: [{ f: (x) => (x - 2) ** 2 * (x + 1), from: -1.6, to: 3.6 }], pts: [[2, 0, "", 1], [-1, 0, "", 1], [0, 4, "", 0]] }),
-        a: [["$x =$", 2, 0.01], ["$y$", 4, 0.01]], h: [R`Mae'n cyffwrdd â'r echelin ar y gwreiddyn dwbl. Rhowch $x = 0$ ar gyfer y croestoriad.`, R`It touches the axis at the repeated root. Put $x = 0$ for the intercept.`], s: [R`Gwreiddyn dwbl / repeated root $x = 2$`, R`$y = (0 - 2)^2(0 + 1) = 4$`] },
+        a: [["$x =$", 2, 0.01], ["$y$", 4, 0.01]], h: [R`Mae'n cyffwrdd â'r echelin ar y gwreiddyn dwbl. Rhowch $x = 0$ ar gyfer y croestoriad.`, R`It touches the axis at the repeated root. Put $x = 0$ for the intercept.`], s: [[R`Gwreiddyn dwbl $x = 2$`, R`Repeated root $x = 2$`], R`$y = (0 - 2)^2(0 + 1) = 4$`] },
       mc(2, 1, [R`Pa hafaliad sy'n cyfateb i'r graff?`, R`Which equation matches the graph?`],
         [[R`$y = -(x + 1)(x - 2)(x - 4)$`, R`$y = -(x + 1)(x - 2)(x - 4)$`], [R`$y = (x + 1)(x - 2)(x - 4)$`, R`$y = (x + 1)(x - 2)(x - 4)$`], [R`$y = -(x - 1)(x + 2)(x + 4)$`, R`$y = -(x - 1)(x + 2)(x + 4)$`], [R`$y = (x - 1)(x + 2)(x + 4)$`, R`$y = (x - 1)(x + 2)(x + 4)$`]],
         [[R`Gwreiddiau $-1, 2, 4$, ac mae'n mynd o'r top chwith i'r gwaelod dde, felly mae'r cyfernod $x^3$ yn negatif. Croestoriad $y$: $-(1)(-2)(-4) = -8$.`, R`Roots $-1, 2, 4$, and it goes from top-left to bottom-right, so the $x^3$ coefficient is negative. $y$-intercept: $-(1)(-2)(-4) = -8$.`]], [R`Gwiriwch y gwreiddiau a'r siâp.`, R`Check the roots and the shape.`],
@@ -151,7 +151,7 @@
     q: [
       { m: 1, q: [R`Mae'r graff $y = f(x)$ yn cael ei drawsfudo gan y fector $\begin{pmatrix} 3 \\ 0 \end{pmatrix}$. Beth yw hafaliad y graff newydd?`, R`The graph $y = f(x)$ is translated by the vector $\begin{pmatrix} 3 \\ 0 \end{pmatrix}$. What is the equation of the new graph?`],
         o: [[R`$y = f(x - 3)$`, R`$y = f(x - 3)$`], [R`$y = f(x + 3)$`, R`$y = f(x + 3)$`], [R`$y = f(x) + 3$`, R`$y = f(x) + 3$`], [R`$y = 3f(x)$`, R`$y = 3f(x)$`]], k: 0, h: [R`Symud i'r dde $3$: amnewidiwch $x - 3$ am $x$.`, R`Move right $3$: replace $x$ by $x - 3$.`], s: [[R`$y = f(x - 3)$ (y tu mewn i'r ffwythiant: i'r cyfeiriad dirgroes).`], [R`$y = f(x - 3)$ (inside the function: the opposite way to what you might expect).`]] },
-      { m: 2, q: [R`Ysgrifennwch gyfesurynnau isafbwynt $y = (x - 2)^2 + 5$.`, R`Write down the coordinates of the minimum point of $y = (x - 2)^2 + 5$.`], a: [["$x$", 2, 0.01], ["$y$", 5, 0.01]], h: [R`Mae $y = x^2$ wedi'i drawsfudo.`, R`$y = x^2$ has been translated.`], s: [R`Trawsfudiad / translation $\begin{pmatrix} 2 \\ 5 \end{pmatrix}$: $(0, 0) \to (2, 5)$`] },
+      { m: 2, q: [R`Ysgrifennwch gyfesurynnau isafbwynt $y = (x - 2)^2 + 5$.`, R`Write down the coordinates of the minimum point of $y = (x - 2)^2 + 5$.`], a: [["$x$", 2, 0.01], ["$y$", 5, 0.01]], h: [R`Mae $y = x^2$ wedi'i drawsfudo.`, R`$y = x^2$ has been translated.`], s: [[R`Trawsfudiad $\begin{pmatrix} 2 \\ 5 \end{pmatrix}$: $(0, 0) \to (2, 5)$`, R`Translation $\begin{pmatrix} 2 \\ 5 \end{pmatrix}$: $(0, 0) \to (2, 5)$`]] },
       { m: 2, q: [R`Mae'r pwynt $(4, -2)$ ar $y = f(x)$. Ble mae'n mynd ar $y = 3f(x)$?`, R`The point $(4, -2)$ is on $y = f(x)$. Where does it go on $y = 3f(x)$?`], a: [["$x$", 4, 0.01], ["$y$", -6, 0.01]], h: [R`Estyniad fertigol: lluoswch $y$ â $3$.`, R`Vertical stretch: multiply $y$ by $3$.`], s: [R`$(4, -2) \to (4, -6)$`] }
     ],
     d: [
@@ -163,7 +163,7 @@
         g: GR({ x: [-1, 5], y: [-1, 7], xt: 1, yt: 1, fns: [{ f: (x) => 5 - (x - 2) ** 2, from: -0.3, to: 4.3 }], pts: [[2, 5, "(2, 5)", 1]] }), a: [["$x$", 2, 0.01], ["$y$", 8, 0.01]], h: [R`I fyny $3$.`, R`Up $3$.`], s: [R`$(2, 5) \to (2, 8)$`] },
       { d: 2, m: 1, q: [R`Mae'r graff yn dangos $y = \dfrac{1}{x}$ (glas) ac $y = \dfrac{1}{x - 2}$ (coch). Beth yw hafaliad asymptot fertigol y gromlin goch?`, R`The graph shows $y = \dfrac{1}{x}$ (blue) and $y = \dfrac{1}{x - 2}$ (red). What is the equation of the red curve's vertical asymptote?`],
         g: GR({ x: [-3, 5], y: [-4, 4], xt: 1, yt: 1, fns: [{ f: (x) => (Math.abs(x) < 0.05 ? NaN : 1 / x), c: 0 }, { f: (x) => (Math.abs(x - 2) < 0.05 ? NaN : 1 / (x - 2)), c: 1 }], lines: [[2, -4, 2, 4, 1, "dash"]] }),
-        a: [["$x =$", 2, 0.01]], h: [R`Ble nad yw'r ffwythiant wedi'i ddiffinio?`, R`Where is the function undefined?`], s: [R`Mae'r enwadur yn sero pan / the denominator is zero when $x = 2$`] },
+        a: [["$x =$", 2, 0.01]], h: [R`Ble nad yw'r ffwythiant wedi'i ddiffinio?`, R`Where is the function undefined?`], s: [[R`Mae'r enwadur yn sero pan $x = 2$`, R`the denominator is zero when $x = 2$`]] },
       { d: 2, m: 2, q: [R`Mae'r pwynt $(3, 4)$ ar $y = f(x)$, fel yn y graff. Ble mae'r pwynt hwn yn mynd ar $y = f(2x)$?`, R`The point $(3, 4)$ is on $y = f(x)$, as in the graph. Where does this point go on $y = f(2x)$?`],
         g: GR({ x: [-1, 6], y: [-1, 6], xt: 1, yt: 1, fns: [{ f: (x) => 4 * Math.sin(Math.PI * x / 6), from: 0, to: 6 }], pts: [[3, 4, "(3, 4)", 1]] }), a: [["$x$", 1.5, 0.01], ["$y$", 4, 0.01]], h: [R`Estyniad llorweddol, ffactor $\dfrac{1}{2}$.`, R`Horizontal stretch, scale factor $\dfrac{1}{2}$.`], s: [R`$(3, 4) \to \left(\dfrac{3}{2}, 4\right)$`] },
       { d: 3, m: 2, q: [R`Mae'r graff yn dangos $y = x^3 - 3x$. Mae gan $x^3 - 3x = k$ dri datrysiad real ar gyfer $a < k < b$. Darganfyddwch $a$ a $b$.`, R`The graph shows $y = x^3 - 3x$. $x^3 - 3x = k$ has three real solutions for $a < k < b$. Find $a$ and $b$.`],
@@ -177,8 +177,8 @@
     q: [
       { m: 2, q: [R`Darganfyddwch hafaliad y llinell drwy $(1, 2)$ a $(4, 11)$ yn y ffurf $y = mx + c$.`, R`Find the equation of the line through $(1, 2)$ and $(4, 11)$ in the form $y = mx + c$.`], a: [["$m =$", 3, 0.01], ["$c =$", -1, 0.01]], h: [R`$m = \dfrac{y_2 - y_1}{x_2 - x_1}$`, R`$m = \dfrac{y_2 - y_1}{x_2 - x_1}$`], s: [R`$m = \dfrac{11 - 2}{4 - 1} = 3$`, R`$2 = 3(1) + c \Rightarrow c = -1$`] },
       { m: 1, q: [R`Beth yw graddiant llinell sy'n berpendicwlar i $y = 2x + 1$?`, R`What is the gradient of a line perpendicular to $y = 2x + 1$?`], a: [["$m =$", -0.5, 0.005]], h: [R`$m_1 m_2 = -1$`, R`$m_1 m_2 = -1$`], s: [R`$m = -\dfrac{1}{2}$`] },
-      { m: 3, q: [R`Darganfyddwch ganol a radiws y cylch $x^2 + y^2 - 6x + 4y - 12 = 0$.`, R`Find the centre and radius of the circle $x^2 + y^2 - 6x + 4y - 12 = 0$.`], a: [["$a$ (canol / centre)", 3, 0.01], ["$b$ (canol / centre)", -2, 0.01], ["$r$", 5, 0.01]],
-        h: [R`Cwblhewch y sgwâr ar gyfer $x$ ac $y$.`, R`Complete the square for $x$ and $y$.`], s: [R`$(x - 3)^2 - 9 + (y + 2)^2 - 4 - 12 = 0$`, R`$(x - 3)^2 + (y + 2)^2 = 25$: canol / centre $(3, -2)$, $r = 5$`] }
+      { m: 3, q: [R`Darganfyddwch ganol a radiws y cylch $x^2 + y^2 - 6x + 4y - 12 = 0$.`, R`Find the centre and radius of the circle $x^2 + y^2 - 6x + 4y - 12 = 0$.`], a: [["$a$ (canol)|$a$ (centre)", 3, 0.01], ["$b$ (canol)|$b$ (centre)", -2, 0.01], ["$r$", 5, 0.01]],
+        h: [R`Cwblhewch y sgwâr ar gyfer $x$ ac $y$.`, R`Complete the square for $x$ and $y$.`], s: [R`$(x - 3)^2 - 9 + (y + 2)^2 - 4 - 12 = 0$`, [R`$(x - 3)^2 + (y + 2)^2 = 25$: canol $(3, -2)$, $r = 5$`, R`$(x - 3)^2 + (y + 2)^2 = 25$: centre $(3, -2)$, $r = 5$`]] }
     ],
     d: [
       { d: 1, m: 2, q: [R`Mae'r graff yn dangos llinell syth. Darganfyddwch ei hafaliad yn y ffurf $y = mx + c$.`, R`The graph shows a straight line. Find its equation in the form $y = mx + c$.`], g: GR({ x: [-1, 4], y: [-3, 7], xt: 1, yt: 1, fns: [{ f: (x) => 2 * x - 1 }], pts: [[0, -1, "(0, −1)", 1], [2, 3, "(2, 3)", 1]] }),
@@ -194,9 +194,9 @@
         a: [["$m =$", -0.75, 0.005], ["$c =$", 6.25, 0.005]], h: [R`Graddiant y radiws yw $\dfrac{4}{3}$; mae'r tangiad yn berpendicwlar.`, R`The radius has gradient $\dfrac{4}{3}$; the tangent is perpendicular.`],
         s: [R`$m = -\dfrac{3}{4}$`, R`$y - 4 = -\dfrac{3}{4}(x - 3) \Rightarrow y = -\dfrac{3}{4}x + \dfrac{25}{4}$`] },
       { d: 3, m: 3, q: [R`Mae gan y triongl fertigau $A(1, 2)$, $B(5, 4)$ ac $C(3, 8)$. Dangoswch fod $AB$ yn berpendicwlar i $BC$, a darganfyddwch arwynebedd y triongl.`, R`The triangle has vertices $A(1, 2)$, $B(5, 4)$ and $C(3, 8)$. Show that $AB$ is perpendicular to $BC$, and find the area of the triangle.`],
-        g: GR({ x: [0, 7], y: [0, 9], xt: 1, yt: 1, equal: 1, polys: [[[[1, 2], [5, 4], [3, 8]], 0, 0.15]], pts: [[1, 2, "A", 1], [5, 4, "B", 1], [3, 8, "C", 1]] }), a: [["Arwynebedd / area", 10, 0.01]],
+        g: GR({ x: [0, 7], y: [0, 9], xt: 1, yt: 1, equal: 1, polys: [[[[1, 2], [5, 4], [3, 8]], 0, 0.15]], pts: [[1, 2, "A", 1], [5, 4, "B", 1], [3, 8, "C", 1]] }), a: [["Arwynebedd|Area", 10, 0.01]],
         h: [R`Graddiannau: $AB = \dfrac{1}{2}$, $BC = -2$. Arwynebedd $= \tfrac{1}{2} \times AB \times BC$.`, R`Gradients: $AB = \dfrac{1}{2}$, $BC = -2$. Area $= \tfrac{1}{2} \times AB \times BC$.`],
-        s: [R`$m_{AB} m_{BC} = \dfrac{1}{2} \times (-2) = -1$, felly ongl sgwâr yn / so a right angle at $B$`, R`$AB = \sqrt{20}$, $BC = \sqrt{20}$`, R`Arwynebedd / area $= \tfrac{1}{2} \times 20 = 10$`] }
+        s: [[R`$m_{AB} m_{BC} = \dfrac{1}{2} \times (-2) = -1$, felly ongl sgwâr yn $B$`, R`$m_{AB} m_{BC} = \dfrac{1}{2} \times (-2) = -1$, so a right angle at $B$`], R`$AB = \sqrt{20}$, $BC = \sqrt{20}$`, [R`Arwynebedd $= \tfrac{1}{2} \times 20 = 10$`, R`Area $= \tfrac{1}{2} \times 20 = 10$`]] }
     ]
   });
 
@@ -212,10 +212,10 @@
       { d: 1, m: 1, q: [R`Mae'r tabl yn dangos rhesi $0$ i $5$ triongl Pascal. Beth yw cyfernod $x^3$ yn $(1 + x)^5$?`, R`The table shows rows $0$ to $5$ of Pascal's triangle. What is the coefficient of $x^3$ in $(1 + x)^5$?`], tbl: pascal, a: [["", 10, 0.01]],
         h: [R`Rhes $5$, y pedwerydd rhif (gan ddechrau o $r = 0$).`, R`Row $5$, the fourth number (starting from $r = 0$).`], s: [R`$\binom{5}{3} = 10$`] },
       { d: 1, m: 1, q: [R`Gan ddefnyddio'r tabl, ysgrifennwch res $6$ triongl Pascal. Beth yw $\binom{6}{2}$?`, R`Using the table, write out row $6$ of Pascal's triangle. What is $\binom{6}{2}$?`], tbl: pascal, a: [["", 15, 0.01]],
-        h: [R`Adiwch barau cyfagos yn rhes $5$.`, R`Add adjacent pairs in row $5$.`], s: [R`Rhes / row 6: $1, 6, 15, 20, 15, 6, 1$`, R`$\binom{6}{2} = 5 + 10 = 15$`] },
+        h: [R`Adiwch barau cyfagos yn rhes $5$.`, R`Add adjacent pairs in row $5$.`], s: [[R`Rhes 6: $1, 6, 15, 20, 15, 6, 1$`, R`Row 6: $1, 6, 15, 20, 15, 6, 1$`], R`$\binom{6}{2} = 5 + 10 = 15$`] },
       { d: 1, m: 1, q: [R`Mae'r siart bar yn dangos cyfernodau ehangiad $(1 + x)^6$. Beth yw'r cyfernod mwyaf, ac i ba bŵer o $x$ mae'n perthyn?`, R`The bar chart shows the coefficients in the expansion of $(1 + x)^6$. What is the largest coefficient, and which power of $x$ does it belong to?`],
         g: GR({ yleft: 1, x: [-0.7, 6.7], y: [0, 24], xt: 1, yt: 5, xl: "r", yl: ["cyfernod", "coefficient"], bars: [0, 1, 2, 3, 4, 5, 6].map((r) => [r - 0.35, r + 0.35, C(6, r), 0]) }), a: [["", 20, 0.01], ["$r$", 3, 0.01]],
-        h: [R`Y bar talaf.`, R`The tallest bar.`], s: [R`$\binom{6}{3} = 20$, cyfernod / coefficient of $x^3$`] },
+        h: [R`Y bar talaf.`, R`The tallest bar.`], s: [[R`$\binom{6}{3} = 20$, cyfernod $x^3$`, R`$\binom{6}{3} = 20$, coefficient of $x^3$`]] },
       { d: 2, m: 2, q: [R`Mae'r tabl yn dangos termau $(1 + x)^4$. Defnyddiwch $x = 0.01$ i amcangyfrif $1.01^4$ i 4 lle degol.`, R`The table shows the terms of $(1 + x)^4$. Use $x = 0.01$ to estimate $1.01^4$ to 4 decimal places.`],
         tbl: { h: [["Term", "Term"], "1", "2", "3", "4", "5"], r: [[["Mynegiad", "Expression"], "1", R`$4x$`, R`$6x^2$`, R`$4x^3$`, R`$x^4$`]] }, a: [["", 1.0406, 0.00005]],
         h: [R`Mae'r termau gyda $x^3$ ac $x^4$ yn fach iawn.`, R`The $x^3$ and $x^4$ terms are tiny.`], s: [R`$1 + 4(0.01) + 6(0.0001) + 4(0.000001) = 1.040604$`, R`$\approx 1.0406$`] },
@@ -230,7 +230,7 @@
       { m: 2, q: [R`Mewn triongl, $a = 7$ cm, $b = 8$ cm a'r ongl rhyngddynt yw $C = 60°$. Darganfyddwch $c$ (2 le degol).`, R`In a triangle, $a = 7$ cm, $b = 8$ cm and the angle between them is $C = 60°$. Find $c$ (2 decimal places).`], a: [["$c$ / cm", 7.55, 0.005]],
         h: [R`Rheol cosin.`, R`Cosine rule.`], s: [R`$c^2 = 49 + 64 - 2(7)(8)\cos 60° = 57$`, R`$c = \sqrt{57} = 7.55$ cm`] },
       { m: 3, q: [R`Datryswch $\sin x = 0.5$ ar gyfer $0° \le x \le 360°$.`, R`Solve $\sin x = 0.5$ for $0° \le x \le 360°$.`], a: [["$x$ / °", 30, 0.05], ["$x$ / °", 150, 0.05]], u: 1,
-        h: [R`$\sin^{-1} 0.5 = 30°$; mae'r graff sin yn gymesur o gwmpas $90°$.`, R`$\sin^{-1} 0.5 = 30°$; the sine graph is symmetric about $90°$.`], s: [R`$x = 30°$ neu / or $180° - 30° = 150°$`] }
+        h: [R`$\sin^{-1} 0.5 = 30°$; mae'r graff sin yn gymesur o gwmpas $90°$.`, R`$\sin^{-1} 0.5 = 30°$; the sine graph is symmetric about $90°$.`], s: [[R`$x = 30°$ neu $180° - 30° = 150°$`, R`$x = 30°$ or $180° - 30° = 150°$`]] }
     ],
     d: [
       { d: 1, m: 2, q: [R`Darganfyddwch hyd yr ochr $c$ yn y triongl (2 le degol).`, R`Find the length of side $c$ in the triangle (2 decimal places).`],
@@ -247,14 +247,14 @@
         a: [["cm²", 27, 0.05]], h: [R`$\tfrac{1}{2}ab\sin C$ gyda'r ongl rhwng y ddwy ochr.`, R`$\tfrac{1}{2}ab\sin C$ with the angle between the two sides.`], s: [R`$\tfrac{1}{2} \times 9 \times 12 \times \sin 30° = 27$ cm$^2$`] },
       { d: 2, m: 2, q: [R`Mae'r graff yn dangos $y = \cos x$ ac $y = 0.5$. Datryswch $\cos x = 0.5$ ar gyfer $0° \le x \le 360°$.`, R`The graph shows $y = \cos x$ and $y = 0.5$. Solve $\cos x = 0.5$ for $0° \le x \le 360°$.`],
         g: GR({ x: [0, 370], y: [-1.3, 1.3], xt: 90, yt: 0.5, xl: "x / °", fns: [{ f: (x) => Math.cos(x * deg), to: 360, c: 0 }, { f: () => 0.5, to: 360, c: 1, dash: 1 }], pts: [[60, 0.5, "", 9], [300, 0.5, "", 9]] }),
-        a: [["$x$ / °", 60, 0.05], ["$x$ / °", 300, 0.05]], u: 1, h: [R`$\cos^{-1} 0.5$, yna $360°$ llai hwnnw.`, R`$\cos^{-1} 0.5$, then $360°$ minus that.`], s: [R`$x = 60°$ neu / or $360° - 60° = 300°$`] }
+        a: [["$x$ / °", 60, 0.05], ["$x$ / °", 300, 0.05]], u: 1, h: [R`$\cos^{-1} 0.5$, yna $360°$ llai hwnnw.`, R`$\cos^{-1} 0.5$, then $360°$ minus that.`], s: [[R`$x = 60°$ neu $360° - 60° = 300°$`, R`$x = 60°$ or $360° - 60° = 300°$`]] }
     ]
   });
 
   P("explog", {
     q: [
       { m: 2, q: [R`Datryswch $3^x = 20$, gan roi'r ateb i 3 ffigur ystyrlon.`, R`Solve $3^x = 20$, giving the answer to 3 significant figures.`], a: [["$x =$", 2.73, 0.005]], h: [R`Cymerwch logau'r ddwy ochr.`, R`Take logs of both sides.`], s: [R`$x\log 3 = \log 20 \Rightarrow x = \dfrac{\log 20}{\log 3} = 2.73$`] },
-      { m: 3, q: [R`Datryswch $\log_2 x + \log_2 (x - 2) = 3$.`, R`Solve $\log_2 x + \log_2 (x - 2) = 3$.`], a: [["$x =$", 4, 0.01]], h: [R`Cyfunwch y logau: $\log_2[x(x - 2)] = 3$.`, R`Combine the logs: $\log_2[x(x - 2)] = 3$.`], s: [R`$x(x - 2) = 2^3 = 8 \Rightarrow x^2 - 2x - 8 = 0$`, R`$(x - 4)(x + 2) = 0$; rhaid i / must have $x > 2$, felly / so $x = 4$`] }
+      { m: 3, q: [R`Datryswch $\log_2 x + \log_2 (x - 2) = 3$.`, R`Solve $\log_2 x + \log_2 (x - 2) = 3$.`], a: [["$x =$", 4, 0.01]], h: [R`Cyfunwch y logau: $\log_2[x(x - 2)] = 3$.`, R`Combine the logs: $\log_2[x(x - 2)] = 3$.`], s: [R`$x(x - 2) = 2^3 = 8 \Rightarrow x^2 - 2x - 8 = 0$`, [R`$(x - 4)(x + 2) = 0$; rhaid i $x > 2$, felly $x = 4$`, R`$(x - 4)(x + 2) = 0$; must have $x > 2$, so $x = 4$`]] }
     ],
     d: [
       { d: 1, m: 1, q: [R`Mae'r graff yn dangos $y = 2^x$. Defnyddiwch logarithmau i ddarganfod $x$ pan mae $y = 5$ (2 le degol), a gwiriwch ar y graff.`, R`The graph shows $y = 2^x$. Use logarithms to find $x$ when $y = 5$ (2 decimal places), and check on the graph.`],
@@ -278,7 +278,7 @@
   P("differentiation", {
     q: [
       { m: 4, q: [R`Darganfyddwch gyfesurynnau $x$ pwyntiau arhosol $y = x^3 - 6x^2 + 9x + 1$.`, R`Find the $x$-coordinates of the stationary points of $y = x^3 - 6x^2 + 9x + 1$.`], a: [["$x =$", 1, 0.01], ["$x =$", 3, 0.01]], u: 1,
-        h: [R`Gosodwch $\dfrac{dy}{dx} = 0$.`, R`Set $\dfrac{dy}{dx} = 0$.`], s: [R`$\dfrac{dy}{dx} = 3x^2 - 12x + 9 = 3(x - 1)(x - 3)$`, R`$x = 1$ neu / or $x = 3$`] }
+        h: [R`Gosodwch $\dfrac{dy}{dx} = 0$.`, R`Set $\dfrac{dy}{dx} = 0$.`], s: [R`$\dfrac{dy}{dx} = 3x^2 - 12x + 9 = 3(x - 1)(x - 3)$`, [R`$x = 1$ neu $x = 3$`, R`$x = 1$ or $x = 3$`]] }
     ],
     d: [
       { d: 1, m: 2, q: [R`Mae'r graff yn dangos $y = x^2$ a'i thangiad yn $(3, 9)$. Darganfyddwch hafaliad y tangiad yn y ffurf $y = mx + c$.`, R`The graph shows $y = x^2$ and its tangent at $(3, 9)$. Find the equation of the tangent in the form $y = mx + c$.`],
@@ -286,17 +286,17 @@
         h: [R`$\dfrac{dy}{dx} = 2x$`, R`$\dfrac{dy}{dx} = 2x$`], s: [R`$m = 2(3) = 6$`, R`$y - 9 = 6(x - 3) \Rightarrow y = 6x - 9$`] },
       { d: 2, m: 2, q: [R`Mae'r graff yn dangos $y = x^3 - 3x$. Darganfyddwch gyfesurynnau'r uchafbwynt.`, R`The graph shows $y = x^3 - 3x$. Find the coordinates of the maximum point.`],
         g: GR({ x: [-2.5, 2.5], y: [-4, 4], xt: 1, yt: 1, fns: [{ f: (x) => x ** 3 - 3 * x }], pts: [[-1, 2, "", 1], [1, -2, "", 2]] }), a: [["$x$", -1, 0.01], ["$y$", 2, 0.01]],
-        h: [R`$\dfrac{dy}{dx} = 3x^2 - 3 = 0$`, R`$\dfrac{dy}{dx} = 3x^2 - 3 = 0$`], s: [R`$x = \pm 1$`, R`Uchafbwynt / maximum: $x = -1$, $y = -1 + 3 = 2$`] },
+        h: [R`$\dfrac{dy}{dx} = 3x^2 - 3 = 0$`, R`$\dfrac{dy}{dx} = 3x^2 - 3 = 0$`], s: [R`$x = \pm 1$`, [R`Uchafbwynt: $x = -1$, $y = -1 + 3 = 2$`, R`Maximum: $x = -1$, $y = -1 + 3 = 2$`]] },
       { d: 2, m: 1, q: [R`Mae'r graff yn dangos y ffwythiant graddiant $\dfrac{dy}{dx} = 2x - 4$ ar gyfer cromlin. Ar ba werth $x$ mae gan y gromlin bwynt arhosol, ac a yw'n uchafbwynt neu'n isafbwynt?`, R`The graph shows the gradient function $\dfrac{dy}{dx} = 2x - 4$ for a curve. At what $x$ does the curve have a stationary point, and is it a maximum or minimum?`],
         g: GR({ x: [-1, 5], y: [-6, 6], xt: 1, yt: 2, yl: "dy/dx", fns: [{ f: (x) => 2 * x - 4 }], pts: [[2, 0, "", 1]] }), a: [["$x =$", 2, 0.01]],
         h: [R`Pwynt arhosol: $\dfrac{dy}{dx} = 0$. Mae'r graddiant yn newid o negatif i bositif.`, R`Stationary point: $\dfrac{dy}{dx} = 0$. The gradient changes from negative to positive.`], s: [R`$x = 2$`, [R`Negatif → positif: isafbwynt.`, R`Negative → positive: a minimum.`]] },
       { d: 2, m: 3, q: [R`Mae'r graff yn dangos $y = x^2$ a'r normal iddi yn $(1, 1)$. Darganfyddwch ble mae'r normal yn croesi'r echelin $y$.`, R`The graph shows $y = x^2$ and the normal to it at $(1, 1)$. Find where the normal crosses the $y$-axis.`],
         g: GR({ x: [-2, 3], y: [-1, 5], xt: 1, yt: 1, equal: 1, fns: [{ f: (x) => x * x, c: 0 }, { f: (x) => -0.5 * x + 1.5, c: 1 }], pts: [[1, 1, "(1, 1)", 9], [0, 1.5, "", 1]] }), a: [["$y$", 1.5, 0.005]],
-        h: [R`Graddiant y tangiad $= 2$; graddiant y normal $= -\dfrac{1}{2}$.`, R`Tangent gradient $= 2$; normal gradient $= -\dfrac{1}{2}$.`], s: [R`$y - 1 = -\dfrac{1}{2}(x - 1) \Rightarrow y = -\dfrac{1}{2}x + \dfrac{3}{2}$`, R`Croesi'r echelin $y$ / crosses the $y$-axis at $(0, 1.5)$`] },
+        h: [R`Graddiant y tangiad $= 2$; graddiant y normal $= -\dfrac{1}{2}$.`, R`Tangent gradient $= 2$; normal gradient $= -\dfrac{1}{2}$.`], s: [R`$y - 1 = -\dfrac{1}{2}(x - 1) \Rightarrow y = -\dfrac{1}{2}x + \dfrac{3}{2}$`, [R`Croesi'r echelin $y$ yn $(0, 1.5)$`, R`Crosses the $y$-axis at $(0, 1.5)$`]] },
       { d: 2, m: 2, q: [R`Mae'r graff yn dangos cord ar $y = x^2$ o $x = 1$ i $x = 1.1$. Cyfrifwch raddiant y cord. Beth yw terfan y graddiant hwn wrth i'r ail bwynt agosáu at $x = 1$?`, R`The graph shows a chord on $y = x^2$ from $x = 1$ to $x = 1.1$. Calculate the gradient of the chord. What is the limit of this gradient as the second point approaches $x = 1$?`],
         g: GR({ x: [0.6, 1.4], y: [0.4, 1.9], xt: 0.1, yt: 0.25, fns: [{ f: (x) => x * x, c: 0 }, { f: (x) => 1 + 2.1 * (x - 1), from: 0.75, to: 1.3, c: 1, dash: 1 }], pts: [[1, 1, "(1, 1)", 9], [1.1, 1.21, "(1.1, 1.21)", 9]] }),
-        a: [["Graddiant cord / chord gradient", 2.1, 0.005], ["Terfan / limit", 2, 0.01]], h: [R`Graddiant $= \dfrac{1.21 - 1}{0.1}$. Ar gyfer $x = 1 + h$: $\dfrac{(1 + h)^2 - 1}{h} = 2 + h$.`, R`Gradient $= \dfrac{1.21 - 1}{0.1}$. For $x = 1 + h$: $\dfrac{(1 + h)^2 - 1}{h} = 2 + h$.`],
-        s: [R`$\dfrac{0.21}{0.1} = 2.1$`, R`$2 + h \to 2$ wrth i / as $h \to 0$`] }
+        a: [["Graddiant cord|Chord gradient", 2.1, 0.005], ["Terfan|Limit", 2, 0.01]], h: [R`Graddiant $= \dfrac{1.21 - 1}{0.1}$. Ar gyfer $x = 1 + h$: $\dfrac{(1 + h)^2 - 1}{h} = 2 + h$.`, R`Gradient $= \dfrac{1.21 - 1}{0.1}$. For $x = 1 + h$: $\dfrac{(1 + h)^2 - 1}{h} = 2 + h$.`],
+        s: [R`$\dfrac{0.21}{0.1} = 2.1$`, [R`$2 + h \to 2$ wrth i $h \to 0$`, R`$2 + h \to 2$ as $h \to 0$`]] }
     ]
   });
 
@@ -326,7 +326,7 @@
   const arrow = (x1, y1, x2, y2, c = 0) => [x1, y1, x2, y2, c, "arrow"];
   P("vectors2d", {
     q: [
-      { m: 2, q: [R`Darganfyddwch faint $\mathbf{a} = 3\mathbf{i} + 4\mathbf{j}$ a'r ongl mae'n ei gwneud â $\mathbf{i}$ (1 lle degol).`, R`Find the magnitude of $\mathbf{a} = 3\mathbf{i} + 4\mathbf{j}$ and the angle it makes with $\mathbf{i}$ (1 decimal place).`], a: [["Maint / magnitude", 5, 0.01], ["$\\theta$ / °", 53.1, 0.05]],
+      { m: 2, q: [R`Darganfyddwch faint $\mathbf{a} = 3\mathbf{i} + 4\mathbf{j}$ a'r ongl mae'n ei gwneud â $\mathbf{i}$ (1 lle degol).`, R`Find the magnitude of $\mathbf{a} = 3\mathbf{i} + 4\mathbf{j}$ and the angle it makes with $\mathbf{i}$ (1 decimal place).`], a: [["Maint|Magnitude", 5, 0.01], ["$\\theta$ / °", 53.1, 0.05]],
         h: [R`$|\mathbf{a}| = \sqrt{3^2 + 4^2}$, $\tan\theta = \dfrac{4}{3}$.`, R`$|\mathbf{a}| = \sqrt{3^2 + 4^2}$, $\tan\theta = \dfrac{4}{3}$.`], s: [R`$|\mathbf{a}| = 5$`, R`$\theta = \tan^{-1}\dfrac{4}{3} = 53.1°$`] },
       { m: 1, q: [R`Mae gan $A$ fector safle $\mathbf{i} + 2\mathbf{j}$ ac mae gan $B$ fector safle $4\mathbf{i} + 6\mathbf{j}$. Darganfyddwch $\overrightarrow{AB}$ yn y ffurf $p\mathbf{i} + q\mathbf{j}$.`, R`$A$ has position vector $\mathbf{i} + 2\mathbf{j}$ and $B$ has position vector $4\mathbf{i} + 6\mathbf{j}$. Find $\overrightarrow{AB}$ in the form $p\mathbf{i} + q\mathbf{j}$.`], a: [["$p =$", 3, 0.01], ["$q =$", 4, 0.01]],
         h: [R`$\overrightarrow{AB} = \mathbf{b} - \mathbf{a}$`, R`$\overrightarrow{AB} = \mathbf{b} - \mathbf{a}$`], s: [R`$(4 - 1)\mathbf{i} + (6 - 2)\mathbf{j} = 3\mathbf{i} + 4\mathbf{j}$`] },
@@ -335,7 +335,7 @@
     ],
     d: [
       { d: 1, m: 2, q: [R`Mae'r saeth ar y grid yn dangos fector $\overrightarrow{PQ}$. Ysgrifennwch ef yn y ffurf $p\mathbf{i} + q\mathbf{j}$ a darganfyddwch ei faint.`, R`The arrow on the grid shows vector $\overrightarrow{PQ}$. Write it in the form $p\mathbf{i} + q\mathbf{j}$ and find its magnitude.`],
-        g: GR({ x: [0, 6], y: [0, 5], xt: 1, yt: 1, equal: 1, lines: [arrow(1, 1, 5, 4, 0)], pts: [[1, 1, "P", 1]], txt: [[5.15, 4.2, "Q", 1, "start"]] }), a: [["$p =$", 4, 0.01], ["$q =$", 3, 0.01], ["Maint / magnitude", 5, 0.01]],
+        g: GR({ x: [0, 6], y: [0, 5], xt: 1, yt: 1, equal: 1, lines: [arrow(1, 1, 5, 4, 0)], pts: [[1, 1, "P", 1]], txt: [[5.15, 4.2, "Q", 1, "start"]] }), a: [["$p =$", 4, 0.01], ["$q =$", 3, 0.01], ["Maint|Magnitude", 5, 0.01]],
         h: [R`Cyfrwch y sgwariau ar draws ac i fyny.`, R`Count the squares across and up.`], s: [R`$\overrightarrow{PQ} = 4\mathbf{i} + 3\mathbf{j}$`, R`$|\overrightarrow{PQ}| = \sqrt{16 + 9} = 5$`] },
       mc(1, 1, [R`Yn y diagram, $\overrightarrow{OA} = \mathbf{a}$ ac $\overrightarrow{OB} = \mathbf{b}$. Beth yw $\overrightarrow{AB}$?`, R`In the diagram, $\overrightarrow{OA} = \mathbf{a}$ and $\overrightarrow{OB} = \mathbf{b}$. What is $\overrightarrow{AB}$?`],
         [[R`$\mathbf{b} - \mathbf{a}$`, R`$\mathbf{b} - \mathbf{a}$`], [R`$\mathbf{a} - \mathbf{b}$`, R`$\mathbf{a} - \mathbf{b}$`], [R`$\mathbf{a} + \mathbf{b}$`, R`$\mathbf{a} + \mathbf{b}$`], [R`$-\mathbf{a} - \mathbf{b}$`, R`$-\mathbf{a} - \mathbf{b}$`]],
@@ -343,7 +343,7 @@
         { g: { x: [-0.5, 6.5], y: [-0.5, 4.5], equal: 1, axes: 0, fixed: 1, lines: [arrow(0, 0, 5.5, 1, 0), arrow(0, 0, 2, 4, 2), arrow(5.5, 1, 2.1, 3.9, 1)], pts: [[0, 0, "", 9]], txt: [[-0.2, -0.2, "O", 9, "end"], [5.8, 1, "A", 9, "start"], [2, 4.3, "B", 9], [2.9, 0.15, "a", 0], [0.7, 2.2, "b", 2, "end"], [4.1, 2.8, "?", 1, "start"]] } }),
       { d: 2, m: 2, q: [R`Mae'r diagram yn dangos $\mathbf{a} = 2\mathbf{i} + \mathbf{j}$ a $\mathbf{b} = \mathbf{i} + 3\mathbf{j}$. Darganfyddwch $\mathbf{a} - \mathbf{b}$ a'i faint (2 le degol).`, R`The diagram shows $\mathbf{a} = 2\mathbf{i} + \mathbf{j}$ and $\mathbf{b} = \mathbf{i} + 3\mathbf{j}$. Find $\mathbf{a} - \mathbf{b}$ and its magnitude (2 decimal places).`],
         g: GR({ x: [-0.5, 4], y: [-0.5, 4], xt: 1, yt: 1, equal: 1, lines: [arrow(0, 0, 2, 1, 0), arrow(0, 0, 1, 3, 2)], txt: [[2.2, 0.9, "a", 0, "start"], [1.15, 3.1, "b", 2, "start"]] }),
-        a: [["$p$ ($\\mathbf{i}$)", 1, 0.01], ["$q$ ($\\mathbf{j}$)", -2, 0.01], ["Maint / magnitude", 2.24, 0.005]], h: [R`Tynnwch y cydrannau.`, R`Subtract the components.`], s: [R`$\mathbf{a} - \mathbf{b} = \mathbf{i} - 2\mathbf{j}$`, R`$\sqrt{1 + 4} = \sqrt{5} = 2.24$`] },
+        a: [["$p$ ($\\mathbf{i}$)", 1, 0.01], ["$q$ ($\\mathbf{j}$)", -2, 0.01], ["Maint|Magnitude", 2.24, 0.005]], h: [R`Tynnwch y cydrannau.`, R`Subtract the components.`], s: [R`$\mathbf{a} - \mathbf{b} = \mathbf{i} - 2\mathbf{j}$`, R`$\sqrt{1 + 4} = \sqrt{5} = 2.24$`] },
       mc(2, 2, [R`Mae $OABC$ yn baralelogram gydag $\overrightarrow{OA} = \mathbf{a}$ ac $\overrightarrow{OC} = \mathbf{c}$. $M$ yw canolbwynt $AB$. Beth yw $\overrightarrow{OM}$?`, R`$OABC$ is a parallelogram with $\overrightarrow{OA} = \mathbf{a}$ and $\overrightarrow{OC} = \mathbf{c}$. $M$ is the midpoint of $AB$. What is $\overrightarrow{OM}$?`],
         [[R`$\mathbf{a} + \tfrac{1}{2}\mathbf{c}$`, R`$\mathbf{a} + \tfrac{1}{2}\mathbf{c}$`], [R`$\tfrac{1}{2}(\mathbf{a} + \mathbf{c})$`, R`$\tfrac{1}{2}(\mathbf{a} + \mathbf{c})$`], [R`$\tfrac{1}{2}\mathbf{a} + \mathbf{c}$`, R`$\tfrac{1}{2}\mathbf{a} + \mathbf{c}$`], [R`$\mathbf{a} + \mathbf{c}$`, R`$\mathbf{a} + \mathbf{c}$`]],
         [[R`$\overrightarrow{AB} = \overrightarrow{OC} = \mathbf{c}$ (ochrau cyferbyn paralelogram). Felly $\overrightarrow{OM} = \mathbf{a} + \tfrac{1}{2}\mathbf{c}$.`, R`$\overrightarrow{AB} = \overrightarrow{OC} = \mathbf{c}$ (opposite sides of a parallelogram). So $\overrightarrow{OM} = \mathbf{a} + \tfrac{1}{2}\mathbf{c}$.`]], [R`Ewch o $O$ i $A$, yna hanner ffordd ar hyd $AB$.`, R`Go from $O$ to $A$, then half-way along $AB$.`],

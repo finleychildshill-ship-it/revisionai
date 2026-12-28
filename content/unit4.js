@@ -1,7 +1,7 @@
 // A2 Unit 4: Applied Mathematics B. Section A Statistics, Section B Differential equations and Mechanics. g = 9.8 m s^-2.
 (window.UNITS = window.UNITS || []).push({
   id: "u4", cy: "U2 Uned 4: Mathemateg Gymhwysol B", en: "A2 Unit 4: Applied Mathematics B",
-  sub: "Ystadegaeth / Statistics · Mecaneg / Mechanics", short: { cy: "Uned 4", en: "Unit 4" }, colour: "#0984e3",
+  sub: ["Ystadegaeth · Mecaneg", "Statistics · Mechanics"], short: { cy: "Uned 4", en: "Unit 4" }, colour: "#0984e3",
   topics: [
     // ---------------- Ystadegaeth / Statistics ----------------
     {

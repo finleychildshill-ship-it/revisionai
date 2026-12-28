@@ -155,8 +155,8 @@
   const YEARS = [
     { id: 10, cy: ["Blwyddyn 10", "TGAU", "Blwyddyn gyntaf y cwrs TGAU"], en: ["Year 10", "GCSE", "First year of GCSE"] },
     { id: 11, cy: ["Blwyddyn 11", "TGAU", "Blwyddyn yr arholiadau TGAU"], en: ["Year 11", "GCSE", "GCSE exam year"] },
-    { id: 12, cy: ["Blwyddyn 12", "UG · Uwch Gyfrannol", "Safon UG (AS)"], en: ["Year 12", "AS level", "Advanced Subsidiary (UG)"] },
-    { id: 13, cy: ["Blwyddyn 13", "U2 · Safon Uwch", "Safon Uwch llawn (A level)"], en: ["Year 13", "A level", "Full A level (U2)"] }
+    { id: 12, cy: ["Blwyddyn 12", "UG · Uwch Gyfrannol", "Safon UG"], en: ["Year 12", "AS level", "Advanced Subsidiary"] },
+    { id: 13, cy: ["Blwyddyn 13", "U2 · Safon Uwch", "Safon Uwch llawn"], en: ["Year 13", "A level", "Full A level"] }
   ];
   const SUBJECTS = [
     { id: "maths", cy: ["Mathemateg", "Mathemateg a Rhifedd"], en: ["Mathematics", "Mathematics and Numeracy"], m: "∑", c: "#2c5d8f", live: [10, 11, 12, 13] },
@@ -735,7 +735,7 @@
       <div class="tools"><label class="search-wrap">${I.search}<input id="tsearch" placeholder="${X.searchPh}" autocomplete="off"></label></div>`;
     units().forEach((u) => {
       h += `<section class="unit-block" style="--uc:${u.colour}" data-u="${u.id}">
-        <div class="unit-title"><span class="u-dot"></span><h2>${esc(L([u.cy, u.en]))}</h2>${u.sub ? `<small>(${esc(u.sub)})</small>` : ""}<span class="upct">${Math.round(unitPct(u) * 100)}%</span></div><div class="tlist">`;
+        <div class="unit-title"><span class="u-dot"></span><h2>${esc(L([u.cy, u.en]))}</h2>${u.sub ? `<small>(${esc(L(u.sub))})</small>` : ""}<span class="upct">${Math.round(unitPct(u) * 100)}%</span></div><div class="tlist">`;
       groupBySec(u).forEach((g) => {
         if (g.sec) h += `<div class="sec-label">${esc(X.sec[g.sec])}</div>`;
         g.items.forEach((tp) => {
@@ -826,7 +826,7 @@
     if (st._first && st._pt) h += `<h2 class="ptitle">${md(L(st._pt))}</h2>`;
     if (st.r) h += `<div class="lbody">${md(L(st.r))}</div>`;
     if (st.key) h += `<div class="keybox"><div class="khead">${X.keyTerms}</div>${st.key.map((k) => `<div class="krow"><b>${md(L([k[0], k[1]]))}${S.lang !== "en" ? ` <span class="eneq" lang="en">${md(k[1])}</span>` : ""}</b><span>${md(L([k[2], k[3]]))}</span></div>`).join("")}</div>`;
-    if (st.sym) h += `<div class="symbox"><div class="khead">${X.symbols}</div><table><thead><tr>${X.symH.map((x) => `<th>${x}</th>`).join("")}</tr></thead><tbody>${st.sym.map((r) => `<tr><td>${md(r[0])}</td><td>${md(L([r[1], r[2]]))}</td><td>${md(r[3] || "")}</td></tr>`).join("")}</tbody></table></div>`;
+    if (st.sym) h += `<div class="symbox"><div class="khead">${X.symbols}</div><table><thead><tr>${X.symH.map((x) => `<th>${x}</th>`).join("")}</tr></thead><tbody>${st.sym.map((r) => `<tr><td>${md(r[0])}</td><td>${md(L([r[1], r[2]]))}</td><td>${md(L(r[3]) || "")}</td></tr>`).join("")}</tbody></table></div>`;
     if (st.g) h += figure(st.g, colour);
     if (st.ix) h += `<div class="ix" data-ix="${st.ix}"></div>`;
     return h;

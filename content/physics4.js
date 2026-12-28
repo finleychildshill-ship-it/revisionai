@@ -19,7 +19,7 @@
         { id: "pq-cap-4", m: 2, q: [R`Darganfyddwch gynhwysiant cyfunol cynwysyddion $2.0$ μF a $3.0$ μF mewn cyfres.`, R`Find the combined capacitance of $2.0$ μF and $3.0$ μF capacitors in series.`], a: [["μF", 1.2, 0.001]], h: R`$\dfrac{1}{C} = \dfrac{1}{2} + \dfrac{1}{3}$`, s: [R`$\dfrac{1}{C} = \dfrac{5}{6} \Rightarrow C = 1.2$ μF`] },
         { id: "pq-cap-5", m: 2, q: [R`Mae gan gynhwysydd platiau paralel blatiau $0.010$ m$^2$ gyda bwlch aer $1.0$ mm. Darganfyddwch ei gynhwysiant.`, R`A parallel-plate capacitor has plates of $0.010$ m$^2$ with a $1.0$ mm air gap. Find its capacitance.`], a: [["F", 8.85e-11, 0.01e-11]], h: R`$C = \dfrac{\varepsilon_0 A}{d}$`, s: [R`$\dfrac{8.85 \times 10^{-12} \times 0.010}{1.0 \times 10^{-3}} = 8.85 \times 10^{-11}$ F`] }
       ],
-      c: [["Cynhwysiant", "Capacitance", R`$C = \dfrac{Q}{V}$`, R`$C = \dfrac{Q}{V}$`], ["Egni mewn cynhwysydd", "Energy in a capacitor", R`$\tfrac{1}{2}QV = \tfrac{1}{2}CV^2$`, R`$\tfrac{1}{2}QV = \tfrac{1}{2}CV^2$`], ["Cysonyn amser", "Time constant", R`$RC$ (37% ar ôl / left)`, R`$RC$ (37% left)`]]
+      c: [["Cynhwysiant", "Capacitance", R`$C = \dfrac{Q}{V}$`, R`$C = \dfrac{Q}{V}$`], ["Egni mewn cynhwysydd", "Energy in a capacitor", R`$\tfrac{1}{2}QV = \tfrac{1}{2}CV^2$`, R`$\tfrac{1}{2}QV = \tfrac{1}{2}CV^2$`], ["Cysonyn amser", "Time constant", [R`$RC$ (37% ar ôl)`, R`$RC$ (37% left)`], R`$RC$ (37% left)`]]
     },
     {
       id: "p-fields", cy: "Meysydd electrostatig a disgyrchiant", en: "Electrostatic and gravitational fields",
@@ -48,9 +48,9 @@
       ],
       q: [
         { id: "pq-orb-1", m: 3, q: [R`Mae lloeren mewn orbit cylchol o radiws $4.22 \times 10^7$ m o amgylch y Ddaear ($M = 5.97 \times 10^{24}$ kg). Darganfyddwch ei chyfnod mewn oriau (1 lle degol).`, R`A satellite orbits the Earth ($M = 5.97 \times 10^{24}$ kg) in a circle of radius $4.22 \times 10^7$ m. Find its period in hours (1 decimal place).`], a: [["h", 24.0, 0.05]],
-          h: R`$T = 2\pi\sqrt{\dfrac{r^3}{GM}}$`, s: [R`$T = 2\pi\sqrt{\dfrac{(4.22 \times 10^7)^3}{6.67 \times 10^{-11} \times 5.97 \times 10^{24}}} = 86\,300$ s`, R`$\approx 24.0$ awr / hours (geosefydlog / geostationary)`] },
+          h: R`$T = 2\pi\sqrt{\dfrac{r^3}{GM}}$`, s: [R`$T = 2\pi\sqrt{\dfrac{(4.22 \times 10^7)^3}{6.67 \times 10^{-11} \times 5.97 \times 10^{24}}} = 86\,300$ s`, [R`$\approx 24.0$ awr (geosefydlog)`, R`$\approx 24.0$ hours (geostationary)`]] },
         { id: "pq-orb-2", m: 1, q: [R`Gyda $H_0 = 2.2 \times 10^{-18}$ s$^{-1}$, darganfyddwch gyflymder galaeth $1.0 \times 10^{24}$ m i ffwrdd.`, R`With $H_0 = 2.2 \times 10^{-18}$ s$^{-1}$, find the speed of a galaxy $1.0 \times 10^{24}$ m away.`], a: [["m s$^{-1}$", 2.2e6, 0.01e6]], h: R`$v = H_0D$`, s: [R`$2.2 \times 10^{-18} \times 1.0 \times 10^{24} = 2.2 \times 10^6$ m s$^{-1}$`] },
-        { id: "pq-orb-3", m: 2, q: [R`Mae llinell hydrogen $656.0$ nm yn cael ei gweld ar $662.6$ nm. Darganfyddwch gyflymder y seren (e.e. 3.02e6).`, R`A $656.0$ nm hydrogen line is observed at $662.6$ nm. Find the star's speed (e.g. 3.02e6).`], a: [["m s$^{-1}$", 3.02e6, 0.01e6]], h: R`$v = \dfrac{\Delta\lambda}{\lambda}c$`, s: [R`$\dfrac{6.6}{656.0} \times 3.00 \times 10^8 = 3.02 \times 10^6$ m s$^{-1}$, i ffwrdd / away`] },
+        { id: "pq-orb-3", m: 2, q: [R`Mae llinell hydrogen $656.0$ nm yn cael ei gweld ar $662.6$ nm. Darganfyddwch gyflymder y seren (e.e. 3.02e6).`, R`A $656.0$ nm hydrogen line is observed at $662.6$ nm. Find the star's speed (e.g. 3.02e6).`], a: [["m s$^{-1}$", 3.02e6, 0.01e6]], h: R`$v = \dfrac{\Delta\lambda}{\lambda}c$`, s: [[R`$\dfrac{6.6}{656.0} \times 3.00 \times 10^8 = 3.02 \times 10^6$ m s$^{-1}$, i ffwrdd`, R`$\dfrac{6.6}{656.0} \times 3.00 \times 10^8 = 3.02 \times 10^6$ m s$^{-1}$, away`]] },
         { id: "pq-orb-4", m: 1, q: [R`Pa dystiolaeth sy'n awgrymu bod mater tywyll yn bodoli?`, R`What evidence suggests dark matter exists?`],
           g: { x: [0, 30], y: [0, 300], xt: 10, yt: 100, fns: [{ f: (r) => 230 * (1 - Math.exp(-r / 2.5)), c: 0 }, { f: (r) => r < 5 ? 46 * r : 230 * Math.sqrt(5 / r), c: 1, dash: 1 }], txt: [[25, 250, ["arsylwyd", "observed"], 0], [24, 120, ["disgwyliedig", "expected"], 1], [28, 15, "r / kpc", 3], [4, 290, "v / km s⁻¹", 3]] },
           o: [["Mae cromliniau cylchdroi galaethau'n wastad ymhell o'r canol", "Galaxy rotation curves are flat far from the centre"], ["Mae galaethau'n symud i ffwrdd oddi wrthym", "Galaxies are moving away from us"], ["Mae'r awyr yn dywyll yn y nos", "The sky is dark at night"]], k: 0,
@@ -154,7 +154,7 @@
 
 (window.UNITS = window.UNITS || []).push({
   id: "p5", subj: "physics", cy: "U2 Uned 5: Arholiad ymarferol", en: "A2 Unit 5: Practical examination", short: { cy: "Uned 5", en: "Unit 5" }, colour: "#475569",
-  sub: "Tasg arbrofol + tasg dadansoddi / Experimental task + analysis task",
+  sub: ["Tasg arbrofol + tasg dadansoddi", "Experimental task + analysis task"],
   topics: [
     {
       id: "p-practical", cy: "Ansicrwydd a sgiliau ymarferol", en: "Uncertainties and practical skills",

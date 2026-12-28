@@ -13,7 +13,7 @@
       ],
       q: [
         { id: "q-fun-1", m: 3, q: [R`Mae $f(x) = 2x + 3$ a $g(x) = x^2$. Darganfyddwch $fg(2)$, $gf(2)$ a $f^{-1}(11)$.`, R`$f(x) = 2x + 3$ and $g(x) = x^2$. Find $fg(2)$, $gf(2)$ and $f^{-1}(11)$.`], a: [["$fg(2) =$", 11], ["$gf(2) =$", 49], ["$f^{-1}(11) =$", 4]],
-          h: [R`Ar gyfer $fg(2)$: $g(2)$ yn gyntaf.`, R`For $fg(2)$: $g(2)$ first.`], s: [R`$fg(2) = f(4) = 11$`, R`$gf(2) = g(7) = 49$`, R`$f^{-1}(x) = \dfrac{x - 3}{2}$, so/felly $f^{-1}(11) = 4$`] },
+          h: [R`Ar gyfer $fg(2)$: $g(2)$ yn gyntaf.`, R`For $fg(2)$: $g(2)$ first.`], s: [R`$fg(2) = f(4) = 11$`, R`$gf(2) = g(7) = 49$`, [R`$f^{-1}(x) = \dfrac{x - 3}{2}$, felly $f^{-1}(11) = 4$`, R`$f^{-1}(x) = \dfrac{x - 3}{2}$, so $f^{-1}(11) = 4$`]] },
         { id: "q-fun-2", m: 3, q: [R`Datryswch $|2x - 1| = 5$.`, R`Solve $|2x - 1| = 5$.`], a: [["$x =$", 3], ["$x =$", -2]], u: 1,
           h: [R`$2x - 1 = 5$ neu $2x - 1 = -5$`, R`$2x - 1 = 5$ or $2x - 1 = -5$`], s: [R`$2x - 1 = 5 \Rightarrow x = 3$`, R`$2x - 1 = -5 \Rightarrow x = -2$`] },
         { id: "q-fun-3", m: 3, q: [R`Ysgrifennwch $\dfrac{5x + 1}{(x - 1)(x + 1)}$ yn y ffurf $\dfrac{A}{x - 1} + \dfrac{B}{x + 1}$.`, R`Write $\dfrac{5x + 1}{(x - 1)(x + 1)}$ in the form $\dfrac{A}{x - 1} + \dfrac{B}{x + 1}$.`], a: [["$A =$", 3], ["$B =$", 2]],
