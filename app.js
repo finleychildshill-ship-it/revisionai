@@ -28,15 +28,15 @@
       how: [["Dysgu", "Gwersi byr, un syniad ar y tro, gydag enghreifftiau wedi'u datrys, graffiau a gwiriadau cyflym wrth fynd."], ["Ymarfer", "Cwestiynau arddull arholiad o'r hawdd i'r anodd, wedi'u marcio'n syth, gyda datrysiad llawn bob tro."], ["Gweld dy gynnydd", "Gweld pa bynciau sy'n gryf a pha rai sydd angen gwaith, o bob ateb rwyt ti'n ei roi."]],
       privacy: "Preifatrwydd", leftOff: "Parhau o'r lle gadewaist ti", 
       privTitle: "Preifatrwydd", privBody: [["Dim cyfrif", "Does dim angen cyfrif, e-bost na chyfrinair i ddefnyddio BRIG."], ["Ar dy ddyfais di", "Mae dy gynnydd a dy gyrsiau yn cael eu cadw yn dy borwr ar y ddyfais hon yn unig. Dydyn ni byth yn eu derbyn nac yn eu gweld."], ["Dim cwcis", "Does dim cwcis, dim hysbysebion a dim proffiliau. Dydyn ni ddim yn dy ddilyn di i wefannau eraill."], ["Cyfrif ymwelwyr", "Rydyn ni'n defnyddio GoatCounter i gyfrif faint o ymweliadau sydd â phob tudalen. Dydy e ddim yn defnyddio cwcis nac yn cadw dim sy'n dy adnabod di. Dim ond cyfansymiau rydyn ni'n eu gweld, fel nifer yr ymweliadau, y math o borwr a'r wlad."], ["Gwasanaethau eraill", "Mae'r wefan yn cael ei chynnal ar GitHub Pages, ac mae'r fformiwlâu mathemateg yn cael eu dangos gan lyfrgell o cdnjs (Cloudflare), ac mae'r cyfrif ymwelwyr yn dod o GoatCounter. Fel unrhyw wefan, mae'r gwasanaethau hyn yn gweld cyfeiriad IP dy ddyfais er mwyn anfon y dudalen atat ti."], ["Dileu popeth", "I ddileu dy gynnydd, defnyddia \"Ailosod fy nghynnydd\" ar y dudalen Cynnydd, neu clira ddata'r porwr ar gyfer y wefan hon."]],
-      subjTitle: "Beth gelli di ei adolygu nawr", subjSub: "Mae Ffiseg, Cemeg, Bioleg, Mathemateg a Mathemateg Bellach Safon Uwch, a Mathemateg a Rhifedd, Mathemateg Ychwanegol, Ffiseg, Cemeg, Bioleg a'r Gwyddorau TGAU, yn barod. Mae mwy o bynciau ar y ffordd.", hhNote: "Am ddim, heb gyfrif: mae dy gynnydd yn aros ar y ddyfais hon.", builtBy: "Wedi'i greu gan ddisgybl Safon Uwch CBAC Cymraeg ei iaith",
-      landTitle2: "Cyrraedd y brig.", landSub2: "Gwersi, cwestiynau a marcio ar unwaith ar gyfer Ffiseg, Cemeg, Bioleg, Mathemateg a Mathemateg Bellach Safon Uwch a Mathemateg a Rhifedd, Mathemateg Ychwanegol, Ffiseg, Cemeg, Bioleg a'r Gwyddorau TGAU CBAC, i gyd yn Gymraeg.",
+      subjTitle: "Beth gelli di ei adolygu nawr", subjSub: "Pynciau TGAU a Safon Uwch CBAC. Mae mwy ar y ffordd.", hhNote: "Am ddim, heb gyfrif: mae dy gynnydd yn aros ar y ddyfais hon.", builtBy: "Wedi'i greu gan ddisgybl Safon Uwch CBAC Cymraeg ei iaith",
+      landTitle2: "Cyrraedd y brig.", landSub2: "Gwersi, cwestiynau a ffug-arholiadau ar gyfer TGAU a Safon Uwch CBAC, i gyd yn Gymraeg.",
       mk: { phys: "Ffiseg · Gwers", physT: "Graffiau mudiant", maths: "Mathemateg · Ymarfer", fb: "Cywir. Graddiant y graff $v$–$t$ yw'r cyflymiad.", prog: "Cryf", progT: "Cinemateg", weak: "I weithio arno", weakT: "Moment" },
       tabsHome: ["Ffiseg", "Mathemateg", "Mwy i ddod"],
       mockTag: "Gwers · Hafaliadau cwadratig", mockQ: "Mae gan x² − 5x + 6 = 0 ddau wreiddyn. Beth ydyn nhw?", mockOpts: ["x = 2 a x = 3", "x = −2 a x = −3", "x = 1 a x = 6"], mockQTag: "Ymarfer · 2 farc",
       back: "Yn ôl", step: (i) => `Cam ${i} o 2`, whichYear: "Ym mha flwyddyn wyt ti?", whichSubject: "Pa bwnc wyt ti eisiau ei adolygu?", changeYear: "Newid blwyddyn",
-      soon: "Yn fuan", noneYet: "Does dim pynciau ar gael ar gyfer y flwyddyn hon eto. Mae Mathemateg a Rhifedd, Mathemateg Ychwanegol, Ffiseg, Cemeg, Bioleg a'r Gwyddorau TGAU ar gael ym mlynyddoedd 10 ac 11, a Mathemateg, Mathemateg Bellach, Ffiseg, Cemeg a Bioleg Safon Uwch ym mlynyddoedd 12 a 13.",
+      soon: "Yn fuan", noneYet: "Does dim pynciau ar gael ar gyfer y flwyddyn hon eto.",
       sfNote: "Ffurf safonol: teipiwch 3.2e-4 neu 3.2×10^-4.",
-      banner: "Fersiwn prawf: Ffiseg, Cemeg, Bioleg, Mathemateg a Mathemateg Bellach Safon Uwch, a Mathemateg a Rhifedd, Mathemateg Ychwanegol, Ffiseg, Cemeg, Bioleg a'r Gwyddorau TGAU CBAC.",
+      banner: "Fersiwn prawf: TGAU a Safon Uwch CBAC.",
       learnSub: "Pob pwnc yn y cwrs, uned wrth uned. Dewiswch bwnc i ddysgu ac yna ymarfer.", pathLearn: "Dysgu", pathLearnSub: "Deall cysyniadau, hafaliadau ac egwyddorion ffisegol.", pathLearnSubM: "Deall dulliau, profion ac enghreifftiau wedi'u datrys gam wrth gam.", pathLearnSubS: "Deall syniadau, prosesau ac arbrofion gam wrth gam.", pathPrac: "Banc cwestiynau", pathPracSub: "Cwestiynau arddull arholiad ar bob pwnc, gan gynnwys data a diagramau.", pathProg: "Fy nghynnydd", pathProgSub: "Gweld eich dealltwriaeth, perfformiad fesul pwnc a meysydd i'w gwella.", pathExp: "Ffiseg ymarferol", pathExpSub: "Senarios arbrofol: cyfarpar, data, ansicrwydd a gwerthuso.", pathNext: (t) => `Nesaf: ${t}`, pathBank: (n) => `${n} cwestiwn yn y banc`, pathDone: (p) => `${p}% o'r cwrs wedi'i gwblhau`,
       pracTitle: "Ffiseg ymarferol", pracSub: "Senarios arbrofol yn arddull ymarferion penodol CBAC: darllenwch y dull a'r data, yna atebwch gwestiynau ar ddadansoddi, ansicrwydd a gwerthuso.", pracAim: "Nod", pracApp: "Cyfarpar", pracMethod: "Dull", pracData: "Canlyniadau", pracStart: "Dadansoddi'r canlyniadau", pracQs: (n) => `${n} cwestiwn`, pracDone: "Wedi'i gwblhau", pracBack: "Pob arbrawf", pracNote: "Dyma senarios gwreiddiol, nid papurau CBAC. Nid yw'r rhestr yn cwmpasu pob ymarferiad penodol eto.",
       bankKind: "Math o gwestiwn", wPh: "Ysgrifennwch eich ateb mewn brawddegau llawn…", wNote: "Ateb ysgrifenedig: byddwch chi'n ei farcio eich hun yn erbyn y cynllun marcio.", msH: "Cynllun marcio", msSub: (n) => `Ticiwch bob pwynt sydd yn eich ateb chi. Mae angen ${n} i gael marciau llawn.`, msDone: "Marcio fy ateb", msScore: (n, t) => `Rydych chi wedi cynnwys ${n} o ${t} pwynt.`, msMark: (a, b) => `Eich marc: ${a}/${b}.`, model: "Ateb enghreifftiol",
@@ -54,7 +54,7 @@
       fcSt: { new: "Newydd", no: "Ddim yn gwybod", close: "Bron", know: "Gwybod" }, fcStatus: "Statws", fcTotal: "cerdyn", fcDueN: "i'w hadolygu heddiw", fcKnownN: "yn gwybod",
       fcCount: (n) => `${n} cerdyn yn cyfateb`, fcStart: (n) => `Dechrau (${n})`, fcAllBtn: "Pob un", fcNone: "Dim cardiau'n cyfateb i'r hidlwyr hyn.", fcHint: "Mae pob statws ymlaen: cliciwch un i'w dynnu allan.",
       fcFlip: "Tapiwch i droi'r cerdyn", fcQ: "Sut aeth hi?", fcNo: "Ddim yn gwybod", fcClose: "Bron", fcKnow: "Gwybod", fcOf: (i, n) => `Cerdyn ${i} o ${n}`, fcDone: "Sesiwn wedi'i gorffen", fcBack: "Yn ôl i'r cardiau", fcAgain: "Sesiwn arall",
-      fcRes: (a, b, c) => `${a} yn gwybod · ${b} bron · ${c} ddim eto`, fcNoNote: "Bydd y cardiau na wyddoch yn dod yn ôl ar ddiwedd y sesiwn.", fcUnitAll: "Adolygu'r uned i gyd", prReset: "Ailosod fy nghynnydd", prResetSure: "Cliciwch eto i ddileu popeth", prResetSub: "Mae hyn yn dileu pob ateb, gwers a cherdyn fflach sydd wedi'u cadw ar y ddyfais hon. Ni ellir ei ddadwneud.",
+      fcRes: (a, b, c) => `${a} yn gwybod · ${b} bron · ${c} ddim eto`, fcNoNote: "Bydd y cardiau na wyddoch yn dod yn ôl ar ddiwedd y sesiwn.", fcUnitAll: "Adolygu'r uned i gyd", prReset: "Ailosod fy nghynnydd", prResetSure: "Cliciwch eto i ddileu popeth", prResetDone: "Mae dy gynnydd wedi'i ddileu", yLegend: "Y rhifau yw'r flwyddyn ysgol: 10 ac 11 ar gyfer TGAU, 12 a 13 ar gyfer Safon Uwch.", prResetSub: "Mae hyn yn dileu pob ateb, gwers, cerdyn fflach a ffug-arholiad sydd wedi'u cadw ar y ddyfais hon. Ni ellir ei ddadwneud.",
       stepDesc: { dysgu: (n) => n > 1 ? `${n} nodyn` : "Un nodyn", ymarfer: (a, b) => `${a}/${b} wedi'u meistroli`, cardiau: (a, b) => `${a}/${b} cerdyn yn hyderus`, crynodeb: () => "Y pethau i'w cofio" },
       inTopic: "Yn y pwnc hwn", prevT: "Blaenorol", nextT: "Nesaf",
       sec: { stats: "Ystadegaeth", mech: "Mecaneg", de: "Hafaliadau differol", opt: "Opsiynau: dewis un", gnum: "Rhif", gfin: "Cyllid personol", ginfo: "Gwybodaeth a graffiau", galg: "Algebra", ggeo: "Geometreg", gprob: "Tebygolrwydd", gmeas: "Mesurau", gstat: "Ystadegaeth" },
@@ -96,15 +96,15 @@
       how: [["Learn", "Short lessons, one idea at a time, with worked examples, graphs and quick checks as you go."], ["Practise", "Exam-style questions from easy to hard, marked instantly, with a full worked solution every time."], ["Track progress", "See which topics are strong and which need work, worked out from every answer you give."]],
       privacy: "Privacy", leftOff: "Continue where you left off", 
       privTitle: "Privacy", privBody: [["No account", "You don't need an account, email or password to use BRIG."], ["On your device", "Your progress and courses are saved in your browser on this device only. We never receive or see them."], ["No cookies", "There are no cookies, no adverts and no profiles. We don't follow you to other websites."], ["Visitor counts", "We use GoatCounter to count how many visits each page gets. It uses no cookies and stores nothing that identifies you. We only see totals, such as the number of visits, the type of browser and the country."], ["Other services", "The site is hosted on GitHub Pages, and maths formulas are displayed by a library from cdnjs (Cloudflare), and visitor counts come from GoatCounter. Like any website, these services see your device's IP address in order to send you the page."], ["Delete everything", "To delete your progress, use \"Reset my progress\" on the Progress page, or clear your browser's data for this site."]],
-      subjTitle: "What you can revise now", subjSub: "A level Physics, Chemistry, Biology, Maths and Further Maths, and GCSE Maths and Numeracy, Additional Maths, Physics, Chemistry, Biology and The Sciences, are ready. More subjects are on the way.", hhNote: "Free, with no account: your progress stays on this device.", builtBy: "Built by a Welsh-speaking WJEC A level student",
-      landTitle2: "Reach the top.", landSub2: "Lessons, questions and instant marking for WJEC A level Physics, Chemistry, Biology, Maths and Further Maths, and GCSE Maths and Numeracy, Additional Maths, Physics, Chemistry, Biology and The Sciences, all in Welsh and English.",
+      subjTitle: "What you can revise now", subjSub: "WJEC GCSE and A level subjects. More are on the way.", hhNote: "Free, with no account: your progress stays on this device.", builtBy: "Built by a Welsh-speaking WJEC A level student",
+      landTitle2: "Reach the top.", landSub2: "Lessons, questions and mock papers for WJEC GCSE and A level, in Welsh and English.",
       mk: { phys: "Physics · Lesson", physT: "Motion graphs", maths: "Maths · Practise", fb: "Correct. The gradient of the $v$–$t$ graph is the acceleration.", prog: "Strong", progT: "Kinematics", weak: "Work on", weakT: "Moments" },
       tabsHome: ["Physics", "Maths", "More coming"],
       mockTag: "Lesson · Quadratic equations", mockQ: "x² − 5x + 6 = 0 has two roots. What are they?", mockOpts: ["x = 2 and x = 3", "x = −2 and x = −3", "x = 1 and x = 6"], mockQTag: "Practise · 2 marks",
       back: "Back", step: (i) => `Step ${i} of 2`, whichYear: "What year are you in?", whichSubject: "Which subject do you want to revise?", changeYear: "Change year",
-      soon: "Coming soon", noneYet: "There are no subjects for this year yet. GCSE Maths and Numeracy, Additional Maths, Physics, Chemistry, Biology and The Sciences are available in Years 10 and 11, and A level Maths, Further Maths, Physics, Chemistry and Biology in Years 12 and 13.",
+      soon: "Coming soon", noneYet: "There are no subjects for this year yet.",
       sfNote: "Standard form: type 3.2e-4 or 3.2×10^-4.",
-      banner: "Test version: WJEC A level Physics, Chemistry, Biology, Maths and Further Maths, and GCSE Maths and Numeracy, Additional Maths, Physics, Chemistry, Biology and The Sciences.",
+      banner: "Test version: WJEC GCSE and A level.",
       learnSub: "Every topic in the course, unit by unit. Pick a topic to learn it, then practise it.", pathLearn: "Learn", pathLearnSub: "Understand concepts, equations and physical principles.", pathLearnSubM: "Understand methods, proofs and worked examples step by step.", pathLearnSubS: "Understand ideas, processes and experiments step by step.", pathPrac: "Question bank", pathPracSub: "Exam-style questions on every topic, including data and diagrams.", pathProg: "My progress", pathProgSub: "See your understanding, topic performance and areas to improve.", pathExp: "Practical physics", pathExpSub: "Experimental scenarios: apparatus, data, uncertainties and evaluation.", pathNext: (t) => `Next: ${t}`, pathBank: (n) => `${n} questions in the bank`, pathDone: (p) => `${p}% of the course complete`,
       pracTitle: "Practical physics", pracSub: "Experimental scenarios in the style of WJEC specified practicals: read the method and the data, then answer questions on analysis, uncertainties and evaluation.", pracAim: "Aim", pracApp: "Apparatus", pracMethod: "Method", pracData: "Results", pracStart: "Analyse the results", pracQs: (n) => `${n} questions`, pracDone: "Completed", pracBack: "All experiments", pracNote: "These are original scenarios, not WJEC papers. The list does not yet cover every specified practical.",
       bankKind: "Question type", wPh: "Write your answer in full sentences…", wNote: "Written answer: you will mark it yourself against the mark scheme.", msH: "Mark scheme", msSub: (n) => `Tick each point that is in your answer. You need ${n} for full marks.`, msDone: "Mark my answer", msScore: (n, t) => `You included ${n} of ${t} points.`, msMark: (a, b) => `Your mark: ${a}/${b}.`, model: "Model answer",
@@ -122,7 +122,7 @@
       fcSt: { new: "New", no: "Don't know", close: "Nearly", know: "Know" }, fcStatus: "Status", fcTotal: "cards", fcDueN: "due today", fcKnownN: "known",
       fcCount: (n) => `${n} matching cards`, fcStart: (n) => `Start (${n})`, fcAllBtn: "All of them", fcNone: "No cards match these filters.", fcHint: "Every status is on: click one to take it out.",
       fcFlip: "Tap to flip the card", fcQ: "How did it go?", fcNo: "Don't know", fcClose: "Nearly", fcKnow: "Know", fcOf: (i, n) => `Card ${i} of ${n}`, fcDone: "Session finished", fcBack: "Back to the cards", fcAgain: "Another session",
-      fcRes: (a, b, c) => `${a} known · ${b} nearly · ${c} not yet`, fcNoNote: "Cards you don't know come back at the end of the session.", fcUnitAll: "Review the whole unit", prReset: "Reset my progress", prResetSure: "Click again to delete everything", prResetSub: "This deletes every answer, lesson and flashcard saved on this device. It can't be undone.",
+      fcRes: (a, b, c) => `${a} known · ${b} nearly · ${c} not yet`, fcNoNote: "Cards you don't know come back at the end of the session.", fcUnitAll: "Review the whole unit", prReset: "Reset my progress", prResetSure: "Click again to delete everything", prResetDone: "Your progress has been deleted", yLegend: "The numbers are school years: 10 and 11 for GCSE, 12 and 13 for A level.", prResetSub: "This deletes every answer, lesson, flashcard and mock saved on this device. It can't be undone.",
       stepDesc: { dysgu: (n) => n > 1 ? `${n} notes` : "One note", ymarfer: (a, b) => `${a}/${b} mastered`, cardiau: (a, b) => `${a}/${b} cards confident`, crynodeb: () => "The things to remember" },
       inTopic: "In this topic", prevT: "Previous", nextT: "Next",
       sec: { stats: "Statistics", mech: "Mechanics", de: "Differential equations", opt: "Options: choose one", gnum: "Number", gfin: "Personal finance", ginfo: "Information and graphs", galg: "Algebra", ggeo: "Geometry", gprob: "Probability", gmeas: "Measures", gstat: "Statistics" },
@@ -165,9 +165,9 @@
     { id: "physics", cy: ["Ffiseg", "Ffiseg"], en: ["Physics", "Physics"], m: "Ff", c: "#18737a", live: [10, 11, 12, 13] },
     { id: "biology", cy: ["Bioleg", "Bioleg"], en: ["Biology", "Biology"], m: "Bi", c: "#2f7d5b", live: [10, 11, 12, 13] },
     { id: "chemistry", cy: ["Cemeg", "Cemeg"], en: ["Chemistry", "Chemistry"], m: "Ce", c: "#8a3b6e", live: [10, 11, 12, 13] },
-    { id: "sciphys", cy: ["Y Gwyddorau: Ffiseg", "Y Gwyddorau: Ffiseg"], en: ["The Sciences: Physics", "The Sciences: Physics"], m: "Gw", c: "#3d7a3a", live: [10, 11] },
-    { id: "scibio", cy: ["Y Gwyddorau: Bioleg", "Y Gwyddorau: Bioleg"], en: ["The Sciences: Biology", "The Sciences: Biology"], m: "Gw", c: "#4d7c2a", live: [10, 11] },
-    { id: "scichem", cy: ["Y Gwyddorau: Cemeg", "Y Gwyddorau: Cemeg"], en: ["The Sciences: Chemistry", "The Sciences: Chemistry"], m: "Gw", c: "#8a6212", live: [10, 11] },
+    { id: "sciphys", cy: ["Y Gwyddorau (Dwyradd): Ffiseg", "Y Gwyddorau (Dwyradd): Ffiseg"], en: ["The Sciences (Double Award): Physics", "The Sciences (Double Award): Physics"], m: "Gw", c: "#3d7a3a", live: [10, 11] },
+    { id: "scibio", cy: ["Y Gwyddorau (Dwyradd): Bioleg", "Y Gwyddorau (Dwyradd): Bioleg"], en: ["The Sciences (Double Award): Biology", "The Sciences (Double Award): Biology"], m: "Gw", c: "#4d7c2a", live: [10, 11] },
+    { id: "scichem", cy: ["Y Gwyddorau (Dwyradd): Cemeg", "Y Gwyddorau (Dwyradd): Cemeg"], en: ["The Sciences (Double Award): Chemistry", "The Sciences (Double Award): Chemistry"], m: "Gw", c: "#8a6212", live: [10, 11] },
     { id: "dt", cy: ["Dylunio a Thechnoleg", "Dylunio a Thechnoleg"], en: ["Design and Technology", "Design and Technology"], m: "DT", c: "#a8552a" },
     { id: "cs", cy: ["Cyfrifiadureg", "Cyfrifiadureg"], en: ["Computer Science", "Computer Science"], m: "</>", c: "#3c4a55" },
     { id: "cym", cy: ["Cymraeg", "Cymraeg Iaith"], en: ["Welsh", "Welsh Language"], m: "Cy", c: "#a3302f" },
@@ -608,7 +608,7 @@
         <span class="hc-go">${X.open} ${I.arrow}</span></a>`; };
     // Before you have a course: one card per subject, with a button for each year.
     const subj = (so) => `<div class="hsubj" style="--sc:${so.c}"><span class="cicon">${esc(so.m)}</span><b>${esc(subjName(so, 12))}</b>
-        <div class="hs-years">${so.live.map((y) => `<a class="hs-y" href="#cwrs" data-hs="${so.id}" data-hy="${y}"><span>${esc(yl(y))}</span><small>${esc(yk(y))}</small></a>`).join("")}</div></div>`;
+        <div class="hs-years">${so.live.map((y) => `<a class="hs-y" href="#cwrs" data-hs="${so.id}" data-hy="${y}" aria-label="${esc(yl(y))}, ${esc(yk(y))}"><span class="yl">${esc(yl(y))}</span><span class="ys">${y}</span><small>${esc(yk(y))}</small></a>`).join("")}</div></div>`;
     // The topic you were last on, as a square at the start of your courses.
     const lt = mine.length && S.lastTopic && findTopic(...S.lastTopic.split("/")), lso = lt && SUBJECTS.find((x) => x.id === lt.unit.subj);
     const cont = lt && lso ? (() => { const ly = (S.courses.find((c) => c.s === lt.unit.subj) || {}).y || S.year, pct = lt.q.length ? Math.round(lt.q.filter(qDone).length / lt.q.length * 100) : 0;
@@ -616,7 +616,7 @@
         <small>${X.leftOff}</small><b>${esc(L([lt.cy, lt.en]))}</b><em>${esc(subjName(lso, ly))}, ${esc(yl(ly))}</em><span class="bar"><i style="width:${pct}%"></i></span></a>`; })() : "";
     return `<section class="hcourses">
       <div class="hc-head"><div><span class="hc-step">${mine.length ? X.hcMineTag : X.hcPickTag}</span><h2>${mine.length ? X.myCourses : X.hcPick}</h2>
-        <p class="muted">${mine.length ? X.hcMineSub : X.hcPickSub}</p></div>
+        <p class="muted">${mine.length ? X.hcMineSub : X.hcPickSub}</p>${mine.length ? "" : `<p class="hc-ylegend">${X.yLegend}</p>`}</div>
         ${mine.length ? `<a class="btn plain" href="#blwyddyn">+ ${X.addCourse}</a>` : ""}</div>
       <div class="hc-grid${mine.length ? "" : " subjects3"}">${mine.length ? cont + mine.map(card).join("") : SUBJECTS.filter((s) => s.live).map(subj).join("")}</div></section>`;
   }
@@ -1182,9 +1182,13 @@
       <div class="resetwrap"><p>${X.prResetSub}</p><button type="button" class="btn danger" id="prReset">${X.prReset}</button></div>`;
     const rb = $("#prReset");
     rb.onclick = () => {
-      if (!rb.classList.contains("sure")) { rb.classList.add("sure"); rb.textContent = X.prResetSure; return; }
-      ["q", "les", "bank", "fc", "cards", "sum"].forEach((k) => S[k] = {}); delete S.lastTopic; delete S.bf; delete S.ff; save();
-      progressView();
+      if (!rb.classList.contains("sure")) { rb.classList.add("sure"); rb.textContent = X.prResetSure; setTimeout(() => { if (rb.isConnected) { rb.classList.remove("sure"); rb.textContent = X.prReset; } }, 5000); return; }
+      // Everything you've done goes: answers, lessons and where you were in them, flashcards, bank runs, mocks and filters.
+      // Your courses, year, subject and language stay.
+      ["q", "les", "lp", "bank", "fc", "cards", "sum", "mocks"].forEach((k) => S[k] = {}); ["lastTopic", "bf", "ff", "bankRuns"].forEach((k) => delete S[k]);
+      bankSeen = false; save();
+      progressView(); window.scrollTo(0, 0);
+      const d = $("#prReset"); if (d) { d.disabled = true; d.textContent = X.prResetDone; }
     };
   }
 

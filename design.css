@@ -339,3 +339,35 @@ main { max-width: 1160px; }
 .home-hero .hh-built { display: inline-flex; align-items: center; gap: 8px; margin: 0 auto 18px; padding: 6px 14px; border-radius: 999px; background: var(--brand-soft, #e2f0e8); color: var(--brand, #13694d); font-size: .88rem; font-weight: 650; align-self: center; }
 .home-hero .hh-built .hb-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--brand, #13694d); }
 @media (max-width: 640px) { .home-hero .hh-built { align-self: flex-start; margin-left: 0; } }
+
+/* ---------- Phone: compact course picker, photos as a fixed background ---------- */
+.hs-y .ys, .hc-ylegend { display: none; }
+@media (max-width: 640px) {
+  .hcourses { padding: 14px; }
+  .hc-grid.subjects3 { grid-template-columns: minmax(0, 1fr); gap: 6px; }
+  .hc-ylegend { display: block; margin: 8px 0 0; font-size: .85rem; color: var(--muted); }
+  .hsubj { flex-direction: row; align-items: center; gap: 8px; padding: 7px 7px 7px 8px; border-radius: 12px; }
+  .hsubj .cicon { flex: none; width: 32px; height: 32px; border-radius: 9px; font-size: .82rem; }
+  .hsubj > b { flex: 1; min-width: 0; font-size: .93rem; line-height: 1.2; overflow-wrap: break-word; hyphens: auto; }
+  .hs-years { display: flex; flex: none; gap: 3px; margin: 0; }
+  .hs-y { min-width: 33px; padding: 7px 4px; border-radius: 9px; align-items: center; }
+  .hsubj:has(.hs-y:nth-child(4)) > b { font-size: .86rem; overflow-wrap: normal; hyphens: none; }
+  .hs-y .yl, .hs-y small { display: none; }
+  .hs-y .ys { display: inline; font-weight: 650; font-size: .85rem; white-space: nowrap; }
+  .subj-strip { gap: 6px; }
+  .subjects .sbadge { padding: 5px 10px 5px 5px; font-size: .85rem; }
+  .subjects .sbadge i { width: 22px; height: 22px; font-size: .7rem; }
+  .subj-grid { gap: 6px; }
+  .subj-grid .choice { padding: 10px 12px; }
+  .subj-grid .choice .big { width: 36px; height: 36px; font-size: .9rem; }
+  .subj-grid .choice em { display: none; }
+}
+@media (max-width: 1080px) {
+  .hero-strip { display: none; }
+  .home-hero .floaters { display: block; position: fixed; inset: 0; z-index: 0; overflow: hidden; opacity: .42; }
+  .floater.f1 { --w: 46vw; --rot: -6deg; left: -14vw; top: 16vh; }
+  .floater.f2 { --w: 48vw; --rot: 5deg; right: -16vw; top: 10vh; }
+  .floater.f3 { --w: 44vw; --rot: 4deg; left: -10vw; bottom: 6vh; top: auto; }
+  .floater.f4 { --w: 46vw; --rot: -4deg; right: -12vw; bottom: 2vh; top: auto; }
+  .hcourses, .how, .subjects { position: relative; z-index: 1; }
+}
