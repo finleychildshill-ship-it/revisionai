@@ -1092,7 +1092,7 @@
   // strict: the answer must be given to the accuracy asked (rounding questions), so a rougher answer doesn't count.
   // Text answers (binary, hex, a keyword): case and spaces don't matter, and binary or hex may drop leading zeros.
   const isTxt = (a) => { const v = a[1] && a[1].any ? a[1].any[0] : a[1]; return typeof v === "string"; };
-  const normTxt = (x) => { let t = String(x).toUpperCase().replace(/\s+/g, "").replace(/^0[BX](?=[0-9A-F])/, ""); if (/^[0-9A-F]+$/.test(t)) t = t.replace(/^0+(?=.)/, ""); return t; };
+  const normTxt = (x) => { let t = String(x).toUpperCase().replace(/[\s,]+/g, "").replace(/^0[BX](?=[0-9A-F])/, ""); if (/^[0-9A-F]+$/.test(t)) t = t.replace(/^0+(?=.)/, ""); return t; };
   const matches = (inp, a, strict) => {
     const r = typeof inp === "object" ? inp : { v: inp, sf: 0 };
     const opts = a[1] && a[1].any ? a[1].any : [a[1]];
