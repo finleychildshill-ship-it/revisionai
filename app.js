@@ -162,6 +162,7 @@
     { id: "maths", cy: ["Mathemateg", "Mathemateg a Rhifedd"], en: ["Mathematics", "Mathematics and Numeracy"], m: "∑", c: "#2c5d8f", live: [10, 11, 12, 13] },
     { id: "fmaths", cy: ["Mathemateg Bellach", "Mathemateg – Rhifedd"], en: ["Further Mathematics", "Mathematics – Numeracy"], m: "∫", c: "#6a4c93", live: [12, 13] },
     { id: "physics", cy: ["Ffiseg", "Ffiseg"], en: ["Physics", "Physics"], m: "Ff", c: "#18737a", live: [10, 11, 12, 13] },
+    { id: "sciphys", cy: ["Y Gwyddorau: Ffiseg", "Y Gwyddorau: Ffiseg"], en: ["The Sciences: Physics", "The Sciences: Physics"], m: "Gw", c: "#3d7a3a", live: [10, 11] },
     { id: "chem", cy: ["Cemeg", "Gwyddoniaeth: Cemeg"], en: ["Chemistry", "Science: Chemistry"], m: "Ce", c: "#8a6212" },
     { id: "bio", cy: ["Bioleg", "Gwyddoniaeth: Bioleg"], en: ["Biology", "Science: Biology"], m: "Bi", c: "#4d7c2a" },
     { id: "dt", cy: ["Dylunio a Thechnoleg", "Dylunio a Thechnoleg"], en: ["Design and Technology", "Design and Technology"], m: "DT", c: "#a8552a" },
@@ -686,7 +687,7 @@
     const X = TX(), nBank = units().reduce((n, u) => n + u.topics.reduce((m, tp) => m + bankItems(tp.id).length, 0), 0);
     const fcAll = allCards(), nCards = fcAll.length, nDue = fcAll.filter((e) => fcDue(e.key)).length;
     const row = (href, ic, t, sub, meta) => `<a href="${href}"><span class="ci">${ic}</span><span><b>${t}</b><small>${sub}</small>${meta ? `<span class="meta">${meta}</span>` : ""}</span><span class="go">${I.right}</span></a>`;
-    return `<div class="cpath">${row("#cwrs/gwersi", I.book, X.pathLearn, S.subject === "physics" ? X.pathLearnSub : X.pathLearnSubM, X.pathNext(esc(L([nt.cy, nt.en]))))}${row("#cwrs/banc", I.pen, X.pathPrac, X.pathPracSub, X.pathBank(nBank))}${nCards ? row("#cwrs/cardiau", I.cards, X.tabs.cardiau, X.fcPathSub, X.fcPathMeta(nCards, nDue)) : ""}${mocksFor(S.subject).length ? row("#cwrs/ffug", I.list, MX().title, MX().row, (() => { const ms = mocksFor(S.subject), done = ms.filter((p) => ((S.mocks || {})[p.id] || {}).res && S.mocks[p.id].res.length).length; return MX().papers(ms.length, done); })()) : ""}${mocksFor(S.subject, "six").length ? row("#cwrs/6marc", I.pen, MX().sixTitle, MX().sixRow, MX().qs(mocksFor(S.subject, "six").length)) : ""}${row("#cynnydd", I.chart, X.pathProg, X.pathProgSub, X.pathDone(pct))}</div>`;
+    return `<div class="cpath">${row("#cwrs/gwersi", I.book, X.pathLearn, (S.subject === "physics" || S.subject === "sciphys") ? X.pathLearnSub : X.pathLearnSubM, X.pathNext(esc(L([nt.cy, nt.en]))))}${row("#cwrs/banc", I.pen, X.pathPrac, X.pathPracSub, X.pathBank(nBank))}${nCards ? row("#cwrs/cardiau", I.cards, X.tabs.cardiau, X.fcPathSub, X.fcPathMeta(nCards, nDue)) : ""}${mocksFor(S.subject).length ? row("#cwrs/ffug", I.list, MX().title, MX().row, (() => { const ms = mocksFor(S.subject), done = ms.filter((p) => ((S.mocks || {})[p.id] || {}).res && S.mocks[p.id].res.length).length; return MX().papers(ms.length, done); })()) : ""}${mocksFor(S.subject, "six").length ? row("#cwrs/6marc", I.pen, MX().sixTitle, MX().sixRow, MX().qs(mocksFor(S.subject, "six").length)) : ""}${row("#cynnydd", I.chart, X.pathProg, X.pathProgSub, X.pathDone(pct))}</div>`;
   }
   function subHead(title, sub, back = "#cwrs", backLabel) {
     return `<div class="shead"><a class="back" href="${back}">${I.left} ${esc(backLabel || subjName(subjObj(), S.year))}</a><h1>${title}</h1>${sub ? `<p>${sub}</p>` : ""}</div>`;
@@ -1143,7 +1144,7 @@
     const scored = r.shuffle(others).map((u) => [u, unitTokens(u).filter((t) => ct.includes(t)).length]).sort((a, b) => b[1] - a[1]);
     return r.shuffle([correct, ...scored.slice(0, 3).map((x) => x[0])]);
   }
-  const usesUnitPicker = (q) => (q._subj || (S.subject === "physics" ? "physics" : "")) === "physics" && !q.a.every((a) => /\/\s*%\s*$/.test(String(a[0]).split("|").pop()));
+  const usesUnitPicker = (q) => (q._subj || (S.subject === "physics" || S.subject === "sciphys" ? "physics" : "")) === "physics" && !q.a.every((a) => /\/\s*%\s*$/.test(String(a[0]).split("|").pop()));
 
   // ---------- Progress ----------
   function topicStats(tp) {
@@ -1448,7 +1449,7 @@
 
   // ---------- Glossary ----------
   function glossary() {
-    const X = TX(), G = (S.subject === "physics" ? window.GLOSSARY_P : window.GLOSSARY) || [];
+    const X = TX(), G = (S.subject === "physics" || S.subject === "sciphys" ? window.GLOSSARY_P : window.GLOSSARY) || [];
     app.innerHTML = `<div class="shead"><h1>${X.gloss}</h1></div><p class="muted">${X.glossSub}</p>
       <input class="search" id="q" placeholder="${X.searchWord}" autocomplete="off"><div class="gloss" id="g"></div>`;
     const draw = (f = "") => { f = f.toLowerCase(); $("#g").innerHTML = G.filter((r) => !f || r[0].toLowerCase().includes(f) || r[1].toLowerCase().includes(f)).map((r) => `<div class="term"><b>${esc(S.lang === "cy" ? r[0] : r[1])}</b><span>${esc(S.lang === "cy" ? r[1] : r[0])}</span></div>`).join(""); };
