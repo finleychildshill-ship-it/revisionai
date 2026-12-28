@@ -1,7 +1,7 @@
 // Two recall questions per topic, built from each topic's flashcards (chemistry, biology and GCSE science).
 // They draw a card at random, so they give new practice each time. Explicit ids so they never clash.
 (() => {
-  const want = { chemistry: 1, biology: 1, sciphys: 1 };
+  const want = { chemistry: 1, biology: 1, sciphys: 1, scibio: 1, scichem: 1 };
   const done = new Set();
   (window.UNITS || []).forEach((u) => {
     if (!(want[u.subj] || (u.gcse && u.subj === "physics"))) return;
