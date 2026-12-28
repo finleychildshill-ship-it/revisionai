@@ -161,7 +161,7 @@
   const SUBJECTS = [
     { id: "maths", cy: ["Mathemateg", "Mathemateg a Rhifedd"], en: ["Mathematics", "Mathematics and Numeracy"], m: "∑", c: "#2c5d8f", live: [10, 11, 12, 13] },
     { id: "fmaths", cy: ["Mathemateg Bellach", "Mathemateg – Rhifedd"], en: ["Further Mathematics", "Mathematics – Numeracy"], m: "∫", c: "#6a4c93", live: [12, 13] },
-    { id: "physics", cy: ["Ffiseg", "Gwyddoniaeth: Ffiseg"], en: ["Physics", "Science: Physics"], m: "Ff", c: "#18737a", live: [12, 13] },
+    { id: "physics", cy: ["Ffiseg", "Ffiseg"], en: ["Physics", "Physics"], m: "Ff", c: "#18737a", live: [10, 11, 12, 13] },
     { id: "chem", cy: ["Cemeg", "Gwyddoniaeth: Cemeg"], en: ["Chemistry", "Science: Chemistry"], m: "Ce", c: "#8a6212" },
     { id: "bio", cy: ["Bioleg", "Gwyddoniaeth: Bioleg"], en: ["Biology", "Science: Biology"], m: "Bi", c: "#4d7c2a" },
     { id: "dt", cy: ["Dylunio a Thechnoleg", "Dylunio a Thechnoleg"], en: ["Design and Technology", "Design and Technology"], m: "DT", c: "#a8552a" },
@@ -1666,7 +1666,7 @@
   function needSubject() {
     const got = window.__SUBJ_LOADED;
     // Maths content is split by level: "gcse" for Years 10-11, "maths" (A level) for Years 12-13.
-    const need = S.subject === "maths" && S.year && S.year < 12 ? "gcse" : S.subject;
+    const need = S.year && S.year < 12 && S.subject === "maths" ? "gcse" : S.year && S.year < 12 && S.subject === "physics" ? "gcsep" : S.subject;
     if (!got || !S.subject || got.includes(need)) return false;
     save(); location.reload(); return true;
   }
