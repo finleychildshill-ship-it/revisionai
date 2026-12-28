@@ -1,0 +1,11 @@
+// Welsh–English biology terms. Welsh is a first draft: check against Termiadur Addysg.
+window.GLOSSARY_B = [
+  ["bond glycosidig", "glycosidic bond"], ["bond peptid", "peptide bond"], ["bond ester", "ester bond"], ["adwaith cyddwyso", "condensation reaction"], ["hydrolysis", "hydrolysis"],
+  ["cnewyllyn", "nucleus"], ["cnewyllan", "nucleolus"], ["mitocondrion", "mitochondrion"], ["cyfarpar Golgi", "Golgi apparatus"], ["reticwlwm endoplasmig", "endoplasmic reticulum"], ["cloroplast", "chloroplast"], ["procaryot", "prokaryote"], ["ewcaryot", "eukaryote"],
+  ["chwyddhad", "magnification"], ["cydraniad", "resolution"], ["haen ddwbl ffosffolipid", "phospholipid bilayer"], ["trylediad cynorthwyedig", "facilitated diffusion"], ["cludiant actif", "active transport"], ["potensial dŵr", "water potential"], ["chwydd-dynn", "turgid"], ["plasmolysis", "plasmolysis"],
+  ["safle actif", "active site"], ["ffit anwythol", "induced fit"], ["dadnatureiddio", "denature"], ["atalydd cystadleuol", "competitive inhibitor"], ["ensym ansymudol", "immobilised enzyme"],
+  ["niwcleotid", "nucleotide"], ["dyblygu lled-gadwrol", "semi-conservative replication"], ["trawsgrifio", "transcription"], ["trosi", "translation"], ["codon", "codon"], ["mitosis", "mitosis"], ["meiosis", "meiosis"], ["trawsgroesiad", "crossing over"], ["cromosomau homologaidd", "homologous chromosomes"],
+  ["dosbarthu", "classification"], ["bioamrywiaeth", "biodiversity"], ["cyfnewid nwyon", "gas exchange"], ["tracea", "trachea"], ["alfeolws", "alveolus"], ["sylem", "xylem"], ["ffloem", "phloem"], ["trydarthiad", "transpiration"], ["haemoglobin", "haemoglobin"], ["cylchred gardiaidd", "cardiac cycle"],
+  ["ffotosynthesis", "photosynthesis"], ["resbiradaeth", "respiration"], ["cemiosmosis", "chemiosmosis"], ["cylchred Krebs", "Krebs cycle"], ["glycolysis", "glycolysis"], ["olyniaeth", "succession"], ["homeostasis", "homeostasis"], ["adborth negatif", "negative feedback"], ["neffron", "nephron"], ["synaps", "synapse"], ["potensial gweithredu", "action potential"],
+  ["alel", "allele"], ["genoteip", "genotype"], ["ffenoteip", "phenotype"], ["trechol", "dominant"], ["enciliol", "recessive"], ["cysylltiad rhyw", "sex linkage"], ["mwtaniad", "mutation"], ["detholiad naturiol", "natural selection"], ["rhywogaethiad", "speciation"], ["cronfa genynnau", "gene pool"]
+];
