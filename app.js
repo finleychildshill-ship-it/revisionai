@@ -162,6 +162,7 @@
     { id: "maths", cy: ["Mathemateg", "Mathemateg a Rhifedd"], en: ["Mathematics", "Mathematics and Numeracy"], m: "∑", c: "#2c5d8f", live: [10, 11, 12, 13] },
     { id: "fmaths", cy: ["Mathemateg Bellach", "Mathemateg – Rhifedd"], en: ["Further Mathematics", "Mathematics – Numeracy"], m: "∫", c: "#6a4c93", live: [12, 13] },
     { id: "physics", cy: ["Ffiseg", "Ffiseg"], en: ["Physics", "Physics"], m: "Ff", c: "#18737a", live: [10, 11, 12, 13] },
+    { id: "chemistry", cy: ["Cemeg", "Cemeg"], en: ["Chemistry", "Chemistry"], m: "Ce", c: "#8a3b6e", live: [12, 13] },
     { id: "sciphys", cy: ["Y Gwyddorau: Ffiseg", "Y Gwyddorau: Ffiseg"], en: ["The Sciences: Physics", "The Sciences: Physics"], m: "Gw", c: "#3d7a3a", live: [10, 11] },
     { id: "chem", cy: ["Cemeg", "Gwyddoniaeth: Cemeg"], en: ["Chemistry", "Science: Chemistry"], m: "Ce", c: "#8a6212" },
     { id: "bio", cy: ["Bioleg", "Gwyddoniaeth: Bioleg"], en: ["Biology", "Science: Biology"], m: "Bi", c: "#4d7c2a" },
@@ -1449,7 +1450,7 @@
 
   // ---------- Glossary ----------
   function glossary() {
-    const X = TX(), G = (S.subject === "physics" || S.subject === "sciphys" ? window.GLOSSARY_P : window.GLOSSARY) || [];
+    const X = TX(), G = (S.subject === "physics" || S.subject === "sciphys" ? window.GLOSSARY_P : S.subject === "chemistry" ? window.GLOSSARY_C : window.GLOSSARY) || [];
     app.innerHTML = `<div class="shead"><h1>${X.gloss}</h1></div><p class="muted">${X.glossSub}</p>
       <input class="search" id="q" placeholder="${X.searchWord}" autocomplete="off"><div class="gloss" id="g"></div>`;
     const draw = (f = "") => { f = f.toLowerCase(); $("#g").innerHTML = G.filter((r) => !f || r[0].toLowerCase().includes(f) || r[1].toLowerCase().includes(f)).map((r) => `<div class="term"><b>${esc(S.lang === "cy" ? r[0] : r[1])}</b><span>${esc(S.lang === "cy" ? r[1] : r[0])}</span></div>`).join(""); };
