@@ -365,20 +365,16 @@ main { max-width: 1160px; }
   .subj-grid .choice .big { width: 36px; height: 36px; font-size: .9rem; }
   .subj-grid .choice em { display: none; }
 }
+#bgPics { display: none; }
 @media (max-width: 1080px) {
   .hero-strip { display: none; }
-  .home-hero .floaters { display: block; position: fixed; inset: 0; z-index: 0; overflow: hidden; opacity: .42; }
-  /* Two pictures down the middle, faded further so text on top stays easy to read; six round the edges. */
-  .floater.f1 { --w: 44vw; --rot: -6deg; left: -12vw; top: 9vh; }
-  .floater.f2 { --w: 46vw; --rot: 5deg; right: -14vw; top: 5vh; }
-  .floater.f6 { --w: 42vw; --rot: 4deg; left: -16vw; top: 43vh; }
-  .floater.f8 { --w: 44vw; --rot: -5deg; right: -18vw; top: 47vh; }
-  .floater.f3 { --w: 44vw; --rot: 4deg; left: -10vw; bottom: 4vh; top: auto; }
-  .floater.f4 { --w: 46vw; --rot: -4deg; right: -12vw; bottom: 1vh; top: auto; }
-  .floater.f5 { --w: 62vw; --rot: -2deg; left: 19vw; top: 24vh; opacity: .6; }
-  .floater.f7 { --w: 58vw; --rot: 2deg; left: 21vw; top: 62vh; opacity: .6; }
-  .hcourses, .how, .subjects { position: relative; z-index: 1; }
-  .floater.f7, .floater.f8 { display: block; }
+  #bgPics { display: block; position: fixed; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; opacity: .38; }
+  .bgpic { position: absolute; border-radius: 14px; background: var(--card); border: 1px solid var(--line); box-shadow: var(--lift); overflow: hidden; }
+  .bgpic img { display: block; width: 100%; height: auto; }
+  .bgpic.b1 { width: 54vw; right: -14vw; top: 13vh; transform: rotate(5deg); }
+  .bgpic.b2 { width: 58vw; left: -12vw; top: 44vh; transform: rotate(-4deg); }
+  .bgpic.b3 { width: 54vw; right: -10vw; bottom: 4vh; transform: rotate(3deg); }
+  body.has-bg main, body.has-bg footer { position: relative; z-index: 1; }
 }
 
 /* ---------- Code (Computer Science) ---------- */

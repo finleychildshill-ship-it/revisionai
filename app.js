@@ -591,9 +591,13 @@
       </section>
       <section class="subjects">
         <h2>${X.subjTitle}</h2><p>${X.subjSub}</p>
-        <div class="subj-strip">${SUBJECTS.map((s) => `<span class="sbadge${s.live ? " live" : ""}" style="--sc:${s.c}"><i>${esc(s.m)}</i>${esc((S.lang === "cy" ? s.cy : s.en)[0])}${s.live ? "" : ` <small>${X.soon}</small>`}</span>`).join("")}</div>
+        <div class="subj-strip">${SUBJECTS.map((s) => { const on = s.live && s.live.length; return `<span class="sbadge${on ? " live" : ""}" style="--sc:${s.c}"><i>${esc(s.m)}</i>${esc((S.lang === "cy" ? s.cy : s.en)[0])}${on ? "" : ` <small>${X.soon}</small>`}</span>`; }).join("")}</div>
       </section>`;
     math(app);
+    // Phones and tablets: three pictures in a fixed layer behind the whole page, so they stay put as you scroll down.
+    const bg = document.createElement("div"); bg.id = "bgPics"; bg.setAttribute("aria-hidden", "true");
+    bg.innerHTML = [["b1", "hero-graph"], ["b2", "hero-chem"], ["b3", "hero-mock"]].map(([c, n]) => `<div class="bgpic ${c}">${img(n, "")}</div>`).join("");
+    document.body.prepend(bg); document.body.classList.add("has-bg");
   }
 
   function privacyView() {
@@ -1702,7 +1706,8 @@
   }
   function route() {
     const h = decodeURIComponent(location.hash.slice(1));
-    document.body.classList.remove("nav-open"); $("#burger").setAttribute("aria-expanded", "false");
+    document.body.classList.remove("nav-open", "has-bg"); $("#burger").setAttribute("aria-expanded", "false");
+    const oldBg = $("#bgPics"); if (oldBg) oldBg.remove();
     window.scrollTo({ top: 0, behavior: "instant" });
     const [a, b, c, d] = h.split("/");
     if (h === "" || h === "croeso") { renderTop("home"); return landing(); }
