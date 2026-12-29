@@ -107,3 +107,9 @@ html { overflow-x: clip; } body { overflow-x: clip; }
 @media (min-width: 701px) { .hubmt { min-height: 360px; padding: 32px 34px 28px; } }
 @media (prefers-reduced-motion: reduce) { .cl-card, .cl-climber.walk .cl-man, .cl-opts button.no { animation: none; } .cl-cv, .cl-flag i { transition: none; } }
 .more-soon { margin: 20px 0 0; text-align: center; font-weight: 600; }
+
+/* Lesson parts menu: opens straight down, the full width of the lesson, so nothing runs off a phone screen */
+.nhead { position: relative; }
+.nhead .pmenu { position: static; }
+.nhead .pmenu .pm { left: 0; right: 0; width: auto; top: calc(100% + 4px); max-height: min(66vh, 480px); overflow-y: auto; overscroll-behavior: contain; }
+.nhead .pmenu .pm button { min-height: 46px; line-height: 1.3; }

@@ -936,6 +936,7 @@
           else { b.disabled = true; b.classList.add("shake"); }
         });
       });
+      const pm = host.querySelector(".pmenu"); if (pm) { const off = (e) => { if (!pm.isConnected) return document.removeEventListener("click", off); if (!pm.contains(e.target)) pm.open = false; }; document.addEventListener("click", off); }
       upd();
       nb.onclick = () => { if (last) finish(); else { pi++; draw(); top(); } };
       if (pb) pb.onclick = () => { pi--; draw(); top(); };
