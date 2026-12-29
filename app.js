@@ -599,6 +599,12 @@
     const bg = document.createElement("div"); bg.id = "bgPics"; bg.setAttribute("aria-hidden", "true");
     bg.innerHTML = [["b1", "hero-graph"], ["b2", "hero-chem"], ["b3", "hero-mock"]].map(([c, n]) => `<div class="bgpic ${c}">${img(n, "")}</div>`).join("");
     document.body.prepend(bg); document.body.classList.add("has-bg");
+    // The pictures stop under the hero: they fade to the plain background halfway between the hero's last line and the next card.
+    const fit = () => { const hero = app.querySelector(".home-hero"); if (!hero || !bg.isConnected) return window.removeEventListener("resize", fit);
+      const last = hero.querySelector(".hh-note") || hero, next = hero.nextElementSibling;
+      const a = last.getBoundingClientRect().bottom, b2 = next ? next.getBoundingClientRect().top : a + 60;
+      bg.style.height = Math.round(a + (b2 - a) / 2 + window.scrollY) + "px"; };
+    fit(); window.addEventListener("resize", fit); setTimeout(fit, 400);
   }
 
   function privacyView() {
