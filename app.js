@@ -34,7 +34,7 @@
       tabsHome: ["Ffiseg", "Mathemateg", "Mwy i ddod"],
       mockTag: "Gwers · Hafaliadau cwadratig", mockQ: "Mae gan x² − 5x + 6 = 0 ddau wreiddyn. Beth ydyn nhw?", mockOpts: ["x = 2 a x = 3", "x = −2 a x = −3", "x = 1 a x = 6"], mockQTag: "Ymarfer · 2 farc",
       back: "Yn ôl", step: (i) => `Cam ${i} o 2`, whichYear: "Ym mha flwyddyn wyt ti?", whichSubject: "Pa bwnc wyt ti eisiau ei adolygu?", changeYear: "Newid blwyddyn",
-      soon: "Yn fuan", noneYet: "Does dim pynciau ar gael ar gyfer y flwyddyn hon eto.",
+      soon: "Mae mwy o bynciau ar y ffordd.", noneYet: "Does dim pynciau ar gael ar gyfer y flwyddyn hon eto.",
       sfNote: "Ffurf safonol: teipiwch 3.2e-4 neu 3.2×10^-4.",
       banner: "Fersiwn prawf: TGAU a Safon Uwch CBAC.",
       learnSub: "Pob pwnc yn y cwrs, uned wrth uned. Dewiswch bwnc i ddysgu ac yna ymarfer.", pathLearn: "Dysgu", pathLearnSub: "Deall cysyniadau, hafaliadau ac egwyddorion ffisegol.", pathLearnSubM: "Deall dulliau, profion ac enghreifftiau wedi'u datrys gam wrth gam.", pathLearnSubS: "Deall syniadau, prosesau ac arbrofion gam wrth gam.", pathLearnSubC: "Deall syniadau, algorithmau a chod gam wrth gam.", pathLearnSubY: "Deall dulliau, astudiaethau a damcaniaethau, a sut i'w gwerthuso.", pathLearnSubE: "Deall modelau, diagramau a pholisïau, a sut i ddadansoddi a gwerthuso.", pathPrac: "Banc cwestiynau", pathPracSub: "Cwestiynau arddull arholiad ar bob pwnc, gan gynnwys data a diagramau.", pathProg: "Fy nghynnydd", pathProgSub: "Gweld eich dealltwriaeth, perfformiad fesul pwnc a meysydd i'w gwella.", pathExp: "Ffiseg ymarferol", pathExpSub: "Senarios arbrofol: cyfarpar, data, ansicrwydd a gwerthuso.", pathNext: (t) => `Nesaf: ${t}`, pathBank: (n) => `${n} cwestiwn yn y banc`, pathDone: (p) => `${p}% o'r cwrs wedi'i gwblhau`,
@@ -102,7 +102,7 @@
       tabsHome: ["Physics", "Maths", "More coming"],
       mockTag: "Lesson · Quadratic equations", mockQ: "x² − 5x + 6 = 0 has two roots. What are they?", mockOpts: ["x = 2 and x = 3", "x = −2 and x = −3", "x = 1 and x = 6"], mockQTag: "Practise · 2 marks",
       back: "Back", step: (i) => `Step ${i} of 2`, whichYear: "What year are you in?", whichSubject: "Which subject do you want to revise?", changeYear: "Change year",
-      soon: "Coming soon", noneYet: "There are no subjects for this year yet.",
+      soon: "More subjects are on the way.", noneYet: "There are no subjects for this year yet.",
       sfNote: "Standard form: type 3.2e-4 or 3.2×10^-4.",
       banner: "Test version: WJEC GCSE and A level.",
       learnSub: "Every topic in the course, unit by unit. Pick a topic to learn it, then practise it.", pathLearn: "Learn", pathLearnSub: "Understand concepts, equations and physical principles.", pathLearnSubM: "Understand methods, proofs and worked examples step by step.", pathLearnSubS: "Understand ideas, processes and experiments step by step.", pathLearnSubC: "Understand ideas, algorithms and code step by step.", pathLearnSubY: "Understand approaches, studies and theories, and how to evaluate them.", pathLearnSubE: "Understand models, diagrams and policies, and how to analyse and evaluate.", pathPrac: "Question bank", pathPracSub: "Exam-style questions on every topic, including data and diagrams.", pathProg: "My progress", pathProgSub: "See your understanding, topic performance and areas to improve.", pathExp: "Practical physics", pathExpSub: "Experimental scenarios: apparatus, data, uncertainties and evaluation.", pathNext: (t) => `Next: ${t}`, pathBank: (n) => `${n} questions in the bank`, pathDone: (p) => `${p}% of the course complete`,
@@ -631,7 +631,7 @@
     const ask = () => { const q = set[n]; show(`${x}<p class="cl-k">${esc(subjName(subjObj(), S.year))}, ${h.of(n + 1).toLowerCase()}</p><h2>${md(L(q.q))}</h2><div class="cl-opts">${q.o.map((o, i) => `<button type="button" data-ans="${i}">${md(L(o.o))}</button>`).join("")}</div><div class="cl-why" aria-live="polite"></div>`); math(card); };
     const begin = () => { set = climbSet(); n = 0; mt.go(0); flag(0); sec.classList.remove("top"); if (set.length < 3) { location.hash = "#cwrs"; return; } ask(); };
     const years = () => show(`${x}<h2>${h.yr}</h2>${[[X.lvG, [10, 11]], [X.lvA, [12, 13]]].map(([t, ys]) => `<p class="cl-lv">${t}</p><div class="cl-opts two">${ys.map((v) => { const o = YEARS.find((k) => k.id === v); return `<button type="button" data-yr="${v}">${esc(L([o.cy[0], o.en[0]]))}</button>`; }).join("")}</div>`).join("")}`);
-    const subs = () => show(`${x}<h2>${X.whichSubject}</h2><div class="cl-opts subj2">${SUBJECTS.filter((so) => so.live && so.live.includes(y)).map((so) => `<button type="button" data-sub="${so.id}">${esc(subjName(so, y).replace(/^(Y Gwyddorau|The Sciences) \((Dwyradd|Double Award)\): /, "$1: "))}</button>`).join("")}</div>`);
+    const subs = () => show(`${x}<h2>${X.whichSubject}</h2><div class="cl-opts subj2">${SUBJECTS.filter((so) => so.live && so.live.includes(y)).map((so) => `<button type="button" data-sub="${so.id}">${esc(subjName(so, y).replace(/^(Y Gwyddorau|The Sciences) \((Dwyradd|Double Award)\): /, "$1: "))}</button>`).join("")}</div><p class="cl-p">${X.soon}</p>`);
     sec.addEventListener("click", (e) => { const b = e.target.closest("button"); if (!b) return;
       const c = b.dataset.cl;
       if (c === "start") { then = "climb"; if (known) begin(); else years(); }
@@ -716,11 +716,7 @@
       <span class="ypill">${esc(L([y.cy[0], y.en[0]]))} · ${esc(L([y.cy[1], y.en[1]]))}</span>
       <h1>${X.whichSubject}</h1>
       ${any ? "" : `<p class="onb-note">${X.noneYet}</p>`}
-      <div class="subj-grid">${SUBJECTS.map((s) => {
-        const live = s.live && s.live.includes(PY);
-        return live ? `<a class="choice" href="#cwrs" data-s="${s.id}"><span class="big" style="background:${s.c};color:#fff">${esc(s.m)}</span><span><b>${esc(subjName(s, PY))}</b><em>${X.wjec}</em></span><span class="arrow">${I.right}</span></a>`
-          : `<div class="choice off" aria-disabled="true"><span class="big">${esc(s.m)}</span><span><b>${esc(subjName(s, PY))}</b></span><span class="soon">${X.soon}</span></div>`;
-      }).join("")}</div></section>`;
+      <div class="subj-grid">${SUBJECTS.filter((s) => s.live && s.live.includes(PY)).map((s) => `<a class="choice" href="#cwrs" data-s="${s.id}"><span class="big" style="background:${s.c};color:#fff">${esc(s.m)}</span><span><b>${esc(subjName(s, PY))}</b><em>${X.wjec}</em></span><span class="arrow">${I.right}</span></a>`).join("")}</div><p class="muted more-soon">${X.soon}</p></section>`;
     app.querySelectorAll("a.choice[data-s]").forEach((c) => c.addEventListener("click", () => {
       S.subject = c.dataset.s; S.year = PY; delete S.pickY;
       const ex = S.courses.find((x) => x.s === S.subject);

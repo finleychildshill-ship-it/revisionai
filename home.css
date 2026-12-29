@@ -106,3 +106,4 @@ html { overflow-x: clip; } body { overflow-x: clip; }
 .hubmt .cl-climber svg { width: 32px; height: 42px; left: -16px; }
 @media (min-width: 701px) { .hubmt { min-height: 360px; padding: 32px 34px 28px; } }
 @media (prefers-reduced-motion: reduce) { .cl-card, .cl-climber.walk .cl-man, .cl-opts button.no { animation: none; } .cl-cv, .cl-flag i { transition: none; } }
+.more-soon { margin: 20px 0 0; text-align: center; font-weight: 600; }
