@@ -658,7 +658,7 @@
     const js = (f) => { const u = "content/" + f + ".js"; if (got[f]) return got[f]; if (document.querySelector(`script[src^="${u}"]`)) return Promise.resolve(); return got[f] = new Promise((ok, no) => { const s = document.createElement("script"); s.src = u; s.async = false; s.onload = ok; s.onerror = () => { delete got[f]; s.remove(); no(); }; document.head.append(s); }); };
     let cur = null;
     const open = async (k) => { cur = k; tabs.forEach((b) => b.setAttribute("aria-selected", b.dataset.playTab === k)); const [fs, ix, id] = D[k], sub = h.tabs.find((x) => x[0] === k)[2];
-      try { await js("ix-kit"); for (const f of fs) await js(f); } catch (e) { return box.closest(".play").remove(); }
+      try { await js("ix-kit"); for (const f of fs) await js(f); await js("ix-real"); if (window.IXREAL) window.IXREAL(); } catch (e) { return box.closest(".play").remove(); }
       if (cur !== k || !box.isConnected) return; box.innerHTML = `<p class="play-sub">${esc(sub)}</p><div class="ix" data-ix="${ix}" data-ixd="${id}"></div>`; interactive(box); };
     tabs.forEach((b) => { b.onclick = () => open(b.dataset.playTab); });
     const io = new IntersectionObserver((e) => { if (e[0].isIntersecting) { io.disconnect(); if (!cur) open("seren"); } }, { rootMargin: "500px" }); io.observe(box);
