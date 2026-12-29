@@ -348,4 +348,90 @@
   };
   const leafStep = { r: [R`**Labelwch doriad ardraws deilen.** Meddyliwch sut mae pob haen wedi'i haddasu ar gyfer ffotosynthesis neu gyfnewid nwyon.`, R`**Label a leaf cross-section.** Think about how each layer is adapted for photosynthesis or gas exchange.`], ix: "label", ixd: "leaf" };
   after("gb-photo", 1, 1, leafStep); after("gs1-photo", 1, 1, leafStep); after("b-planttrans", 0, 1, leafStep);
+
+  // ---------- Cell membrane: fluid mosaic model ----------
+  let mem = "";
+  const skip = (x) => (x >= 150 && x <= 230) || (x >= 390 && x <= 470) || (x >= 520 && x <= 580);
+  for (let x = 30; x <= 610; x += 20) {
+    if (skip(x)) continue;
+    mem += `<path d="M${x - 3},118 L${x - 4},166 M${x + 3},118 L${x + 4},164" stroke="#a16207" stroke-width="2.2" fill="none"/><circle cx="${x}" cy="112" r="8.5" fill="#60a5fa" stroke="#1d4ed8" stroke-width="1.8"/>`;
+    mem += `<path d="M${x - 3},226 L${x - 4},178 M${x + 3},226 L${x + 4},180" stroke="#a16207" stroke-width="2.2" fill="none"/><circle cx="${x}" cy="232" r="8.5" fill="#60a5fa" stroke="#1d4ed8" stroke-width="1.8"/>`;
+  }
+  // cholesterol between the tails
+  [[110, 145], [350, 152], [290, 198]].forEach(([x, y]) => { mem += `<path d="M${x - 5},${y - 16} L${x + 5},${y - 16} L${x + 4},${y + 16} L${x - 4},${y + 16} Z" fill="#fde047" stroke="#a16207" stroke-width="1.6"/>`; });
+  // channel protein (with a pore), carrier protein, glycoprotein and an extrinsic protein
+  mem += `<path d="M150,92 C146,140 146,210 150,252 L180,252 L180,92 Z M200,92 L200,252 L228,252 C232,210 232,140 228,92 Z" fill="#c4b5fd" stroke="#5b21b6" stroke-width="2.5"/>`;
+  mem += `<path d="M392,98 C384,150 386,206 396,246 C420,258 448,258 466,244 C474,200 474,150 466,100 C446,86 412,86 392,98 Z" fill="#a7f3d0" stroke="#047857" stroke-width="2.5"/>`;
+  mem += `<path d="M522,100 C516,150 516,200 524,244 C540,254 562,254 576,242 C582,200 582,150 576,102 C560,92 536,92 522,100 Z" fill="#fbcfe8" stroke="#9d174d" stroke-width="2.5"/>`;
+  const chain = (x, y) => `<g fill="#fdba74" stroke="#9a3412" stroke-width="1.5">${[[0, 0], [0, -16], [-10, -30], [10, -30], [-18, -44], [16, -44]].map(([dx, dy]) => `<polygon points="${x + dx - 6},${y + dy} ${x + dx},${y + dy - 7} ${x + dx + 6},${y + dy} ${x + dx},${y + dy + 7}"/>`).join("")}</g>`;
+  mem += chain(549, 88) + chain(270, 96) + `<circle cx="270" cy="112" r="8.5" fill="#60a5fa" stroke="#1d4ed8" stroke-width="1.8"/>`;
+  mem += `<ellipse cx="320" cy="262" rx="34" ry="20" fill="#fed7aa" stroke="#c2410c" stroke-width="2.5"/>`;
+  IXD.membrane = {
+    w: 640, h: 330, svg: mem,
+    intro: [R`Model mosaig hylifol cellbilen. Mae tu allan y gell ar y top.`, R`The fluid mosaic model of a cell membrane. The outside of the cell is at the top.`],
+    pins: [
+      [40, 40, ["Pen hydroffilig", "Hydrophilic head"], 70, 104],
+      [20, 172, ["Cynffonnau hydroffobig", "Hydrophobic tails"], 66, 160],
+      [190, 300, ["Protein sianel", "Channel protein"], 190, 230],
+      [430, 300, ["Protein cludo", "Carrier protein"], 430, 230],
+      [600, 24, ["Glycoprotein", "Glycoprotein"], 556, 44],
+      [270, 22, ["Glycolipid", "Glycolipid"], 268, 50],
+      [370, 22, ["Colesterol", "Cholesterol"], 352, 138],
+      [320, 312, ["Protein anghynhenid", "Extrinsic protein"], 320, 278],
+      [620, 172, ["Haen ddwbl ffosffolipid", "Phospholipid bilayer"], 606, 172]
+    ],
+    extra: [["Cellfur", "Cell wall"], ["Bond peptid", "Peptide bond"]]
+  };
+  after("b-membranes", 0, 1, { r: [R`**Labelwch y gellbilen.** Mae'r ffosffolipidau a'r proteinau'n gallu symud: dyna pam mae'n "hylifol". Mae'r proteinau wedi'u gwasgaru fel "mosaig".`, R`**Label the cell membrane.** The phospholipids and proteins can move: that's why it's "fluid". The proteins are scattered like a "mosaic".`], ix: "label", ixd: "membrane" });
+
+  // ---------- Nephron ----------
+  const neph =
+    `<line x1="20" y1="230" x2="600" y2="230" stroke="var(--muted)" stroke-width="1.5" stroke-dasharray="6 5"/>` +
+    // afferent arteriole in, efferent out, glomerulus knot
+    tube("M30,96 L96,96", 12, RED, RED_E) + tube("M100,122 C70,130 50,150 30,150", 9, RED, RED_E) +
+    `<circle cx="120" cy="110" r="44" fill="#fef3c7" stroke="#a16207" stroke-width="3"/><circle cx="120" cy="110" r="36" fill="#fffbeb" stroke="#a16207" stroke-width="1.5"/>` +
+    `<path d="M96,96 C130,70 150,100 124,112 C100,124 140,140 146,118 C150,96 110,92 104,112 C100,128 122,138 100,122" fill="none" stroke="${RED_E}" stroke-width="6" stroke-linecap="round"/>` +
+    // proximal convoluted tubule, loop of Henle, distal convoluted tubule, collecting duct
+    gut("M160,96 C200,60 230,140 262,96 C290,60 316,140 330,110 L330,440 C330,480 390,480 390,440 L390,180 C400,140 440,190 460,150 C478,118 500,140 520,120 L560,120 L560,496", 16, "#e0f2fe", "#0369a1") + arrowHead(560, 516, "d", "#0369a1");
+  IXD.nephron = {
+    w: 620, h: 520, svg: neph,
+    intro: [R`Neffron (wedi'i symleiddio). Mae'r llinell doredig yn dangos y ffin rhwng y cortecs a'r medwla.`, R`A nephron (simplified). The dashed line shows the boundary between the cortex and the medulla.`],
+    pins: [
+      [40, 50, ["Rhydweliyn afferol", "Afferent arteriole"], 60, 96],
+      [40, 196, ["Rhydweliyn efferol", "Efferent arteriole"], 50, 150],
+      [190, 200, ["Glomerwlws", "Glomerulus"], 128, 114],
+      [120, 30, ["Capsiwl Bowman", "Bowman's capsule"], 120, 68],
+      [250, 30, ["Tiwbyn troellog procsimol", "Proximal convoluted tubule"], 262, 96],
+      [260, 400, ["Dolen Henle", "Loop of Henle"], 330, 400],
+      [460, 70, ["Tiwbyn troellog distal", "Distal convoluted tubule"], 460, 150],
+      [500, 400, ["Dwythell gasglu", "Collecting duct"], 560, 380]
+    ],
+    extra: [["Wreter", "Ureter"], ["Pledren", "Bladder"]]
+  };
+  const nephStep = { r: [R`**Labelwch y neffron.** Dilynwch lwybr yr hidlif o'r capsiwl Bowman i'r ddwythell gasglu.`, R`**Label the nephron.** Follow the path of the filtrate from Bowman's capsule to the collecting duct.`], ix: "label", ixd: "nephron" };
+  after("b-kidney", 0, 1, nephStep); after("gb-kidney", 0, 1, nephStep);
+
+  // ---------- Motor neurone ----------
+  let neu = `<circle cx="110" cy="150" r="44" fill="#ede9fe" stroke="#5b21b6" stroke-width="3"/><circle cx="104" cy="146" r="15" fill="#c4b5fd" stroke="#5b21b6" stroke-width="2"/>`;
+  [[-150, 46], [-110, 56], [-40, 58], [-200, 50], [150, 56], [110, 50], [40, 56], [200, 46]].forEach(([a, l]) => { const r = a * Math.PI / 180, x1 = 110 + 40 * Math.cos(r), y1 = 150 + 40 * Math.sin(r), x2 = 110 + (40 + l) * Math.cos(r), y2 = 150 + (40 + l) * Math.sin(r); neu += `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#5b21b6" stroke-width="5" stroke-linecap="round"/><line x1="${x2}" y1="${y2}" x2="${x2 + 14 * Math.cos(r - 0.6)}" y2="${y2 + 14 * Math.sin(r - 0.6)}" stroke="#5b21b6" stroke-width="3" stroke-linecap="round"/><line x1="${x2}" y1="${y2}" x2="${x2 + 14 * Math.cos(r + 0.6)}" y2="${y2 + 14 * Math.sin(r + 0.6)}" stroke="#5b21b6" stroke-width="3" stroke-linecap="round"/>`; });
+  neu += `<line x1="154" y1="150" x2="590" y2="150" stroke="#5b21b6" stroke-width="5"/>`;
+  for (let x = 180; x < 520; x += 74) neu += `<rect x="${x}" y="136" width="62" height="28" rx="13" fill="#fde68a" stroke="#a16207" stroke-width="2"/><circle cx="${x + 31}" cy="140" r="4" fill="#a16207"/>`;
+  [[-40], [-14], [14], [40]].forEach(([dy]) => { neu += `<path d="M590,150 C606,150 612,${150 + dy * 0.5} 626,${150 + dy}" fill="none" stroke="#5b21b6" stroke-width="3.5"/><circle cx="632" cy="${150 + dy}" r="7" fill="#c4b5fd" stroke="#5b21b6" stroke-width="2"/>`; });
+  neu += `<line x1="250" y1="230" x2="420" y2="230" stroke="#0f766e" stroke-width="2.5"/><polygon points="430,230 418,224 418,236" fill="#0f766e"/>`;
+  IXD.neurone = {
+    w: 680, h: 280, svg: neu,
+    intro: [R`Niwron echddygol. Mae'r saeth werdd yn dangos cyfeiriad yr ysgogiad nerfol.`, R`A motor neurone. The green arrow shows the direction of the nerve impulse.`],
+    pins: [
+      [110, 260, ["Corff y gell", "Cell body"], 110, 194],
+      [60, 24, ["Dendrit", "Dendrite"], 60, 104],
+      [180, 24, ["Cnewyllyn", "Nucleus"], 108, 142],
+      [300, 240, ["Acson", "Axon"], 166, 150],
+      [400, 60, ["Gwain fyelin (cell Schwann)", "Myelin sheath (Schwann cell)"], 430, 138],
+      [520, 240, ["Nod Ranvier", "Node of Ranvier"], 470, 150],
+      [650, 260, ["Bwlyn synaptig", "Synaptic knob"], 632, 190]
+    ],
+    extra: [["Synaps", "Synapse"], ["Derbynnydd", "Receptor"]]
+  };
+  const neuStep = { r: [R`**Labelwch niwron echddygol.** Mae'r wain fyelin yn ynysu'r acson, felly mae'r ysgogiad yn "neidio" o nod i nod (dargludiad neidiol).`, R`**Label a motor neurone.** The myelin sheath insulates the axon, so the impulse "jumps" from node to node (saltatory conduction).`], ix: "label", ixd: "neurone" };
+  after("b-nerve", 0, 1, neuStep); after("gb-nerve", 0, 2, neuStep); after("gs4-control", 0, 2, neuStep);
 })();
