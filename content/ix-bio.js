@@ -169,4 +169,40 @@
   };
   const cellStep = { r: [R`**Labelwch gell anifail.** Mae tri label yn y rhestr sydd **ddim** mewn celloedd anifail: gwyliwch amdanynt.`, R`**Label an animal cell.** Three labels in the list are **not** found in animal cells: watch out for them.`], ix: "label", ixd: "animal-cell" };
   after("b-cells", 0, 2, cellStep); after("gb-cells", 0, 2, cellStep); after("gs1-cells", 0, 2, cellStep);
+
+  // ---------- Human gas exchange system ----------
+  const lungL = "M286,196 C250,170 196,168 168,214 C138,262 128,330 136,392 C168,404 226,396 272,378 C286,320 292,250 286,196 Z";
+  const lungR = "M334,196 C370,170 424,168 452,214 C482,262 492,330 484,392 C452,404 394,396 348,378 C334,320 328,250 334,196 Z";
+  let ribs = ""; for (let i = 0; i < 6; i++) { const y = 190 + i * 40; ribs += `<path d="M150,${y} C108,${y + 14} 98,${y + 44} 112,${y + 60}" fill="none" stroke="#a8a29e" stroke-width="9" stroke-linecap="round"/><path d="M470,${y} C512,${y + 14} 522,${y + 44} 508,${y + 60}" fill="none" stroke="#a8a29e" stroke-width="9" stroke-linecap="round"/>`; if (i < 5) ribs += `<path d="M138,${y + 20} C112,${y + 34} 106,${y + 54} 114,${y + 72}" fill="none" stroke="#e11d48" stroke-width="5" stroke-dasharray="3 3" opacity=".75"/><path d="M482,${y + 20} C508,${y + 34} 514,${y + 54} 506,${y + 72}" fill="none" stroke="#e11d48" stroke-width="5" stroke-dasharray="3 3" opacity=".75"/>`; }
+  let rings = ""; for (let y = 52; y <= 162; y += 14) rings += `<path d="M291,${y} q19,7 38,0" fill="none" stroke="#f8fafc" stroke-width="5"/>`;
+  const branch = (x, y, a, len, w, d) => { if (d === 0) return ""; const x2 = x + len * Math.sin(a), y2 = y + len * Math.cos(a); return `<line x1="${x}" y1="${y}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="#64748b" stroke-width="${w}" stroke-linecap="round"/>` + branch(x2, y2, a - 0.45, len * 0.72, w * 0.62, d - 1) + branch(x2, y2, a + 0.45, len * 0.72, w * 0.62, d - 1); };
+  let alv = ""; [[0, 0], [-22, 10], [22, 10], [-12, 32], [12, 32], [-30, 34], [30, 34], [0, 52], [-20, 56], [20, 56]].forEach(([dx, dy]) => { alv += `<circle cx="${540 + dx}" cy="${396 + dy}" r="13" fill="#fecdd3" stroke="#be123c" stroke-width="2"/>`; });
+  const gas =
+    ribs +
+    `<path d="${lungL}" fill="#fde2e4" stroke="#9f1239" stroke-width="3"/><path d="${lungR}" fill="#fde2e4" stroke="#9f1239" stroke-width="3"/>` +
+    `<path d="${lungL}" fill="none" stroke="#9f1239" stroke-width="1.2" stroke-dasharray="2 3" transform="translate(-7 2)"/><path d="${lungR}" fill="none" stroke="#9f1239" stroke-width="1.2" stroke-dasharray="2 3" transform="translate(7 2)"/>` +
+    `<path d="M104,452 C190,392 430,392 516,452" fill="none" stroke="#b45309" stroke-width="11" stroke-linecap="round"/>` + `<rect x="291" y="40" width="38" height="140" rx="6" fill="#94a3b8" stroke="#475569" stroke-width="2.5"/>` + rings +
+    `<path d="M300,176 L238,236 M320,176 L382,236" stroke="#64748b" stroke-width="16" stroke-linecap="round"/>` +
+    branch(238, 236, -0.45, 44, 9, 4) + branch(238, 236, 0.12, 40, 9, 3) + branch(382, 236, 0.45, 44, 9, 4) + branch(382, 236, -0.12, 40, 9, 3) +
+    `<circle cx="540" cy="420" r="62" fill="#fff" stroke="var(--muted)" stroke-width="2" stroke-dasharray="5 4"/>` + `<line x1="540" y1="358" x2="540" y2="372" stroke="#64748b" stroke-width="6"/>` + alv +
+    `<line x1="412" y1="318" x2="486" y2="378" stroke="var(--muted)" stroke-width="1.5" stroke-dasharray="4 4"/>`;
+  IXD["gas-exchange"] = {
+    w: 620, h: 490, svg: gas,
+    intro: [R`System cyfnewid nwyon dynol. Mae'r cylch ar y dde yn dangos alfeoli wedi'u chwyddo.`, R`The human gas exchange system. The circle on the right shows magnified alveoli.`],
+    pins: [
+      [230, 70, ["Trachea", "Trachea"], 291, 90],
+      [384, 70, ["Cylch o gartilag", "Ring of cartilage"], 324, 108],
+      [200, 150, ["Broncws", "Bronchus"], 262, 212],
+      [440, 150, ["Bronciolyn", "Bronchiole"], 412, 270],
+      [585, 310, ["Alfeoli", "Alveoli"], 553, 390],
+      [196, 420, ["Ysgyfant", "Lung"], 206, 360],
+      [40, 230, ["Asen", "Rib"], 112, 214],
+      [40, 300, ["Cyhyrau rhyngasennol", "Intercostal muscles"], 112, 282],
+      [310, 466, ["Llengig", "Diaphragm"], 360, 410],
+      [580, 200, ["Pilenni pliwrol", "Pleural membranes"], 486, 236]
+    ],
+    extra: [["Tracheolau", "Tracheoles"], ["Ffilamentau tagell", "Gill filaments"]]
+  };
+  const gasStep = { r: [R`**Labelwch y system cyfnewid nwyon.**`, R`**Label the gas exchange system.**`], ix: "label", ixd: "gas-exchange" };
+  after("b-gasex", 1, 99, gasStep); after("gb-resp", 1, 99, gasStep); after("gs1-resp", 1, 99, gasStep);
 })();
