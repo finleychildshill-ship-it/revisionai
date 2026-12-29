@@ -121,4 +121,52 @@
   after("b-enzymes", 0, 2, enzStep); after("gb-cells", 1, 99, enzStep); after("gs1-cells", 1, 99, enzStep);
   after("b-enzymes", 1, 2, { r: [R`**Archwiliwch atalyddion:** newidiwch grynodiad yr atalydd a'r swbstrad. Cymharwch y ddwy gromlin â'r gromlin heb atalydd.`, R`**Explore inhibitors:** change the inhibitor and substrate concentrations. Compare both curves with the no-inhibitor curve.`], ix: "curve", ixd: "enz-inhib" });
   after("b-circ", 1, 2, { r: [R`**Archwiliwch y gromlin daduniad ocsihaemoglobin.** Newidiwch y CO₂ i weld effaith Bohr.`, R`**Explore the oxyhaemoglobin dissociation curve.** Change the CO₂ to see the Bohr effect.`], ix: "curve", ixd: "bohr" });
+
+  // ---------- Animal cell ultrastructure (as seen with an electron microscope) ----------
+  const er = (x, y, n, w, gap, rib) => { let o = ""; for (let i = 0; i < n; i++) { const yy = y + i * gap; o += `<path d="M${x},${yy} q${w / 4},-9 ${w / 2},0 t${w / 2},0" fill="none" stroke="#7c6fb0" stroke-width="7" stroke-linecap="round"/><path d="M${x},${yy} q${w / 4},-9 ${w / 2},0 t${w / 2},0" fill="none" stroke="#e4dff7" stroke-width="3" stroke-linecap="round"/>`; if (rib) for (let k = 0; k <= 8; k++) { const xx = x + w * k / 8, yo = Math.sin(Math.PI * 2 * k / 8) * -4.5; o += `<circle cx="${xx}" cy="${yy + yo - 6}" r="2.6" fill="#3f3f46"/><circle cx="${xx}" cy="${yy + yo + 6}" r="2.6" fill="#3f3f46"/>`; } } return o; };
+  const mito = (cx, cy, rx, ry, rot) => { let cr = ""; for (let i = -3; i <= 3; i++) { const x = cx + i * rx / 4.2; cr += `<path d="M${x},${cy + ry - 5} L${x},${cy - ry * 0.25}" stroke="#a16207" stroke-width="2.5" stroke-linecap="round"/>`; } return `<g transform="rotate(${rot} ${cx} ${cy})"><ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" fill="#fde68a" stroke="#a16207" stroke-width="3"/><ellipse cx="${cx}" cy="${cy}" rx="${rx - 6}" ry="${ry - 6}" fill="#fef3c7" stroke="#a16207" stroke-width="1.5"/>${cr}</g>`; };
+  let ribo = ""; [[110, 230], [125, 245], [500, 250], [515, 238], [250, 380], [262, 392], [360, 395], [430, 220], [180, 120], [470, 140]].forEach(([x, y]) => { ribo += `<circle cx="${x}" cy="${y}" r="3" fill="#3f3f46"/>`; });
+  const cell =
+    `<path d="M70,210 C60,110 170,40 300,42 C440,44 548,96 552,200 C556,310 500,410 330,420 C170,428 80,330 70,210 Z" fill="#f8fafc" stroke="#475569" stroke-width="4"/>` +
+    `<path d="M70,210 C60,110 170,40 300,42 C440,44 548,96 552,200 C556,310 500,410 330,420 C170,428 80,330 70,210 Z" fill="none" stroke="#cbd5e1" stroke-width="1.2" transform="translate(300 231) scale(.975) translate(-300 -231)"/>` +
+    // nucleus: double envelope with pores, nucleolus, chromatin
+    `<circle cx="300" cy="225" r="84" fill="#dbeafe" stroke="#1e40af" stroke-width="3"/><circle cx="300" cy="225" r="76" fill="#e0ecff" stroke="#1e40af" stroke-width="1.6"/>` +
+    [20, 75, 140, 200, 255, 320].map((a) => { const r = Math.PI * a / 180; return `<line x1="${300 + 75 * Math.cos(r)}" y1="${225 + 75 * Math.sin(r)}" x2="${300 + 85 * Math.cos(r)}" y2="${225 + 85 * Math.sin(r)}" stroke="#e0ecff" stroke-width="7"/>`; }).join("") +
+    `<circle cx="282" cy="210" r="25" fill="#1e3a8a"/>` + [[330, 190], [325, 255], [260, 260], [300, 270], [340, 232], [262, 182]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="5" fill="#93b4e8"/>`).join("") +
+    // rough ER (right of the nucleus) and smooth ER (lower left)
+    er(398, 168, 4, 92, 24, true) + er(150, 318, 3, 80, 22, false) +
+    // Golgi apparatus with vesicles
+    [0, 1, 2, 3, 4].map((i) => `<path d="M${130 + i * 3},${112 + i * 13} q38,${-18 + i * 2} 80,0" fill="none" stroke="#be185d" stroke-width="6" stroke-linecap="round"/>`).join("") +
+    `<circle cx="226" cy="104" r="6" fill="#fbcfe8" stroke="#be185d" stroke-width="2"/><circle cx="234" cy="126" r="5" fill="#fbcfe8" stroke="#be185d" stroke-width="2"/>` +
+    // secretory vesicle near the membrane
+    `<circle cx="516" cy="150" r="12" fill="#fbcfe8" stroke="#be185d" stroke-width="2.5"/>` +
+    // mitochondria
+    mito(458, 330, 46, 22, -18) + mito(148, 200, 36, 18, 70) +
+    // lysosome
+    `<circle cx="232" cy="362" r="17" fill="#d9f99d" stroke="#4d7c0f" stroke-width="3"/><circle cx="227" cy="358" r="3" fill="#4d7c0f"/><circle cx="238" cy="366" r="3" fill="#4d7c0f"/>` +
+    // centrioles (two cylinders at right angles)
+    `<g fill="#e7e5e4" stroke="#57534e" stroke-width="2.5"><rect x="380" y="90" width="38" height="16" rx="3"/><rect x="424" y="74" width="16" height="38" rx="3"/></g>` +
+    ribo;
+  IXD["animal-cell"] = {
+    w: 630, h: 450, svg: cell,
+    intro: [R`Cell anifail fel y mae'n edrych o dan **ficrosgop electron** (nid wrth raddfa).`, R`An animal cell as seen with an **electron microscope** (not to scale).`],
+    pins: [
+      [338, 282, ["Cnewyllyn", "Nucleus"]],
+      [282, 210, ["Cnewyllan", "Nucleolus"]],
+      [398, 280, ["Amlen y cnewyllyn", "Nuclear envelope"], 381, 244],
+      [532, 270, ["Reticwlwm endoplasmig garw", "Rough endoplasmic reticulum"], 486, 238],
+      [104, 378, ["Reticwlwm endoplasmig llyfn", "Smooth endoplasmic reticulum"], 152, 342],
+      [150, 22, ["Cyfarpar Golgi", "Golgi apparatus"], 168, 116],
+      [522, 392, ["Mitocondrion", "Mitochondrion"], 468, 334],
+      [192, 412, ["Lysosom", "Lysosome"], 226, 372],
+      [404, 22, ["Centriolau", "Centrioles"], 404, 88],
+      [86, 286, ["Ribosom rhydd", "Free ribosome"], 123, 246],
+      [598, 206, ["Cellbilen", "Cell surface membrane"], 553, 206],
+      [374, 378, ["Cytoplasm", "Cytoplasm"]],
+      [596, 118, ["Fesigl", "Vesicle"], 528, 148]
+    ],
+    extra: [["Cellfur", "Cell wall"], ["Cloroplast", "Chloroplast"], ["Gwagolyn parhaol", "Permanent vacuole"]]
+  };
+  const cellStep = { r: [R`**Labelwch gell anifail.** Mae tri label yn y rhestr sydd **ddim** mewn celloedd anifail: gwyliwch amdanynt.`, R`**Label an animal cell.** Three labels in the list are **not** found in animal cells: watch out for them.`], ix: "label", ixd: "animal-cell" };
+  after("b-cells", 0, 2, cellStep); after("gb-cells", 0, 2, cellStep); after("gs1-cells", 0, 2, cellStep);
 })();

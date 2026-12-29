@@ -1074,7 +1074,7 @@
   }
 
   // ---------- Label the diagram (data in window.IXD, e.g. content/ix-bio.js) ----------
-  // Data: { w, h, svg, pins: [[x, y, [cy, en]], ...], extra: [[cy, en], ...] (distractor labels), intro: [cy, en] }.
+  // Data: { w, h, svg, pins: [[x, y, [cy, en], tx?, ty?], ...] (tx, ty: optional leader-line target), extra: [[cy, en], ...] (distractor labels), intro: [cy, en] }.
   // Tap a numbered point, then tap a label (or the other way round). Check marks every point.
   const LBT = {
     cy: { intro: "Tapiwch rif ar y diagram, yna tapiwch y label cywir.", learn: "Dysgu'r labeli", quiz: "Profi fy hun", check: "Gwirio", reveal: "Dangos yr atebion", reset: "Dechrau eto", score: (a, b) => `${a} allan o ${b} yn gywir.`, all: "Pob un yn gywir!", pick: "Dewiswch label ar gyfer rhif", none: "heb ei labelu" },
@@ -1090,7 +1090,7 @@
     const $$ = (q) => box.querySelector(q);
     const draw = () => {
       const learn = mode === "learn";
-      let pins = "";
+      let pins = D.pins.filter((p) => p.length > 3).map((p) => `<line x1="${p[0]}" y1="${p[1]}" x2="${p[3]}" y2="${p[4]}" stroke="var(--ink)" stroke-width="1.6" opacity=".75"/><circle cx="${p[3]}" cy="${p[4]}" r="3.2" fill="var(--ink)"/>`).join("");
       D.pins.forEach((p, i) => {
         const st = learn ? "" : checked ? (got[i] === i ? " ok" : " bad") : got[i] !== null ? " done" : "";
         pins += `<g class="lbpin${st}${sel === i ? " sel" : ""}" data-p="${i}" tabindex="0" role="button" aria-label="${i + 1}"><circle cx="${p[0]}" cy="${p[1]}" r="16"/><text x="${p[0]}" y="${p[1] + 5.5}" text-anchor="middle">${i + 1}</text></g>`;
