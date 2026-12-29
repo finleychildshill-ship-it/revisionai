@@ -6,7 +6,7 @@
   const P = (cy, en, ...steps) => ({ t: [cy, en], steps });
   const T = (cy, en) => ({ r: [cy, en] });
   const EX = (qcy, qen, scy, sen) => ({ ex: [qcy, qen], s: [scy, sen] });
-  const X = (id, tcy, ten, qcy, qen, scy, sen) => { const l = L[id]; if (l && l.parts.length < 3) l.parts.push(P("Cwestiwn arholiad a chamgymeriadau cyffredin", "Exam question and common mistakes", T(tcy, ten), EX(qcy, qen, scy, sen))); };
+  const X = (id, tcy, ten, qcy, qen, scy, sen) => { const l = L[id]; if (l && l.parts && l.parts.length < 3) l.parts.push(P("Cwestiwn arholiad a chamgymeriadau cyffredin", "Exam question and common mistakes", T(tcy, ten), EX(qcy, qen, scy, sen))); };
 
   X("yp-bio", R`**Camgymeriadau cyffredin:** disgrifio tybiaeth heb ei **chymhwyso** at ymddygiad; dweud bod SSRIs yn "ychwanegu serotonin" (maen nhw'n atal aildderbyn); gwerthuso drwy restru "lleihaol" heb esbonio pam mae hynny'n broblem yn y cyd-destun.`, R`**Common mistakes:** describing an assumption without **applying** it to behaviour; saying SSRIs "add serotonin" (they block reuptake); evaluating by listing "reductionist" without explaining why that's a problem in context.`,
     R`Mae Gwion yn ymosodol iawn. Esboniwch ei ymddygiad gan ddefnyddio **un** o dybiaethau'r ymagwedd fiolegol. [$3$ marc]`, R`Gwion is very aggressive. Explain his behaviour using **one** assumption of the biological approach. [$3$ marks]`,

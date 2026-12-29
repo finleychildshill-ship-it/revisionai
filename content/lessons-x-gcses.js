@@ -6,7 +6,7 @@
   const P = (cy, en, ...steps) => ({ t: [cy, en], steps });
   const T = (cy, en) => ({ r: [cy, en] });
   const EX = (qcy, qen, scy, sen) => ({ ex: [qcy, qen], s: [scy, sen] });
-  const X = (id, tcy, ten, qcy, qen, scy, sen) => { const l = L[id]; if (l && l.parts.length < 3) l.parts.push(P("Cwestiwn arholiad a chamgymeriadau cyffredin", "Exam question and common mistakes", T(tcy, ten), EX(qcy, qen, scy, sen))); };
+  const X = (id, tcy, ten, qcy, qen, scy, sen) => { const l = L[id]; if (l && l.parts && l.parts.length < 3) l.parts.push(P("Cwestiwn arholiad a chamgymeriadau cyffredin", "Exam question and common mistakes", T(tcy, ten), EX(qcy, qen, scy, sen))); };
 
   X("gs3-motion", R`**Camgymeriadau cyffredin:** darllen graddiant graff pellter–amser fel cyflymiad (buanedd yw e); anghofio trosi km/awr yn m/s ($\div 3.6$); dweud bod blinder yn effeithio ar bellter brecio (mae'n effeithio ar bellter **meddwl**).`, R`**Common mistakes:** reading the gradient of a distance–time graph as acceleration (it's speed); forgetting to convert km/h to m/s ($\div 3.6$); saying tiredness affects braking distance (it affects **thinking** distance).`,
     R`Mae gyrrwr yn teithio ar $72$ km/awr. Ei amser ymateb yw $0.7$ s. Cyfrifwch ei bellter meddwl. [$3$ marc]`, R`A driver travels at $72$ km/h. Their reaction time is $0.7$ s. Calculate their thinking distance. [$3$ marks]`,

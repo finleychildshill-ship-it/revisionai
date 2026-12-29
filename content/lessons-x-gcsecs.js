@@ -7,7 +7,7 @@
   const T = (cy, en) => ({ r: [cy, en] });
   const EX = (qcy, qen, scy, sen) => ({ ex: [qcy, qen], s: [scy, sen] });
   const C = (c) => "\n~~~\n" + c + "\n~~~\n";
-  const X = (id, tcy, ten, qcy, qen, scy, sen) => { const l = L[id]; if (l && l.parts.length < 3) l.parts.push(P("Cwestiwn arholiad a chamgymeriadau cyffredin", "Exam question and common mistakes", T(tcy, ten), EX(qcy, qen, scy, sen))); };
+  const X = (id, tcy, ten, qcy, qen, scy, sen) => { const l = L[id]; if (l && l.parts && l.parts.length < 3) l.parts.push(P("Cwestiwn arholiad a chamgymeriadau cyffredin", "Exam question and common mistakes", T(tcy, ten), EX(qcy, qen, scy, sen))); };
 
   X("gk-arch", R`**Camgymeriadau cyffredin:** dweud bod y CPU yn "storio" rhaglenni (mae'r RAM yn eu storio; mae'r CPU yn eu gweithredu); cymysgu'r PC (cyfeiriad y cyfarwyddyd **nesaf**) a'r MAR (y cyfeiriad sy'n cael ei gyrchu nawr); dweud bod mwy o greiddiau bob amser yn dyblu'r cyflymder.`, R`**Common mistakes:** saying the CPU "stores" programs (RAM stores them; the CPU executes them); mixing up the PC (address of the **next** instruction) and the MAR (the address being accessed now); saying more cores always doubles the speed.`,
     R`Esboniwch **dri** ffactor sy'n effeithio ar berfformiad CPU. [$3$ marc]`, R`Explain **three** factors that affect CPU performance. [$3$ marks]`,

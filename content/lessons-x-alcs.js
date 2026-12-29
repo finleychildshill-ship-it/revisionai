@@ -7,7 +7,7 @@
   const T = (cy, en) => ({ r: [cy, en] });
   const EX = (qcy, qen, scy, sen) => ({ ex: [qcy, qen], s: [scy, sen] });
   const C = (c) => "\n~~~\n" + c + "\n~~~\n";
-  const X = (id, tcy, ten, qcy, qen, scy, sen) => { const l = L[id]; if (l && l.parts.length < 3) l.parts.push(P("Cwestiwn arholiad a chamgymeriadau cyffredin", "Exam question and common mistakes", T(tcy, ten), EX(qcy, qen, scy, sen))); };
+  const X = (id, tcy, ten, qcy, qen, scy, sen) => { const l = L[id]; if (l && l.parts && l.parts.length < 3) l.parts.push(P("Cwestiwn arholiad a chamgymeriadau cyffredin", "Exam question and common mistakes", T(tcy, ten), EX(qcy, qen, scy, sen))); };
 
   X("ak-hw", R`**Camgymeriadau cyffredin:** cymysgu pensaernïaeth Von Neumann (un cof a bws ar gyfer cyfarwyddiadau a data) a Harvard (cofion a bysiau ar wahân); dweud bod y bws data'n un ffordd (mae'n ddwyffordd; mae'r bws cyfeiriadau'n un ffordd); anghofio tagfa Von Neumann.`, R`**Common mistakes:** mixing up Von Neumann architecture (one memory and bus for instructions and data) and Harvard (separate memories and buses); saying the data bus is one-way (it's two-way; the address bus is one-way); forgetting the Von Neumann bottleneck.`,
     R`Esboniwch pam mae pensaernïaeth Harvard yn cael ei defnyddio'n aml mewn systemau mewnosodedig fel peiriannau golchi. [$3$ marc]`, R`Explain why Harvard architecture is often used in embedded systems such as washing machines. [$3$ marks]`,

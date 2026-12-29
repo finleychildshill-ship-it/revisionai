@@ -6,7 +6,7 @@
   const P = (cy, en, ...steps) => ({ t: [cy, en], steps });
   const T = (cy, en) => ({ r: [cy, en] });
   const EX = (qcy, qen, scy, sen) => ({ ex: [qcy, qen], s: [scy, sen] });
-  const X = (id, tcy, ten, qcy, qen, scy, sen) => { const l = L[id]; if (l && l.parts.length < 3) l.parts.push(P("Cwestiwn arholiad a chamgymeriadau cyffredin", "Exam question and common mistakes", T(tcy, ten), EX(qcy, qen, scy, sen))); };
+  const X = (id, tcy, ten, qcy, qen, scy, sen) => { const l = L[id]; if (l && l.parts && l.parts.length < 3) l.parts.push(P("Cwestiwn arholiad a chamgymeriadau cyffredin", "Exam question and common mistakes", T(tcy, ten), EX(qcy, qen, scy, sen))); };
 
   X("gb-cells", R`**Camgymeriadau cyffredin:** dweud bod ensymau'n "marw" ar dymheredd uchel (maen nhw'n **dadnatureiddio**: mae siâp y safle actif yn newid); dweud bod gan gelloedd anifail gellfur; cymysgu tryledu (dim egni) a chludiant actif (angen egni).`, R`**Common mistakes:** saying enzymes "die" at high temperatures (they **denature**: the active site changes shape); saying animal cells have a cell wall; mixing up diffusion (no energy) and active transport (needs energy).`,
     R`Esboniwch pam mae cyfradd adwaith ensym yn gostwng yn gyflym uwchlaw $40$ °C. [$3$ marc]`, R`Explain why the rate of an enzyme reaction falls quickly above $40$ °C. [$3$ marks]`,

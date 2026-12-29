@@ -6,7 +6,7 @@
   const P = (cy, en, ...steps) => ({ t: [cy, en], steps });
   const T = (cy, en) => ({ r: [cy, en] });
   const EX = (qcy, qen, scy, sen) => ({ ex: [qcy, qen], s: [scy, sen] });
-  const X = (id, tcy, ten, qcy, qen, scy, sen) => { const l = L[id]; if (l && l.parts.length < 3) l.parts.push(P("Cwestiwn arholiad a chamgymeriadau cyffredin", "Exam question and common mistakes", T(tcy, ten), EX(qcy, qen, scy, sen))); };
+  const X = (id, tcy, ten, qcy, qen, scy, sen) => { const l = L[id]; if (l && l.parts && l.parts.length < 3) l.parts.push(P("Cwestiwn arholiad a chamgymeriadau cyffredin", "Exam question and common mistakes", T(tcy, ten), EX(qcy, qen, scy, sen))); };
 
   X("gs1-cells", R`**Camgymeriadau cyffredin:** dweud bod dŵr yn symud o grynodiad dŵr **isel** i uchel mewn osmosis (mae'n symud o uchel i isel ar draws pilen athraidd ddetholus); anghofio bod angen ATP/egni ar gludiant actif; dweud bod cloroplastau mewn celloedd gwreiddiau.`, R`**Common mistakes:** saying water moves from **low** to high water concentration in osmosis (it moves from high to low across a partially permeable membrane); forgetting active transport needs ATP/energy; saying root cells contain chloroplasts.`,
     R`Mae darn o datws yn cael ei roi mewn hydoddiant siwgr crynodedig am awr. Mae ei fàs yn gostwng. Esboniwch pam. [$3$ marc]`, R`A piece of potato is put in a concentrated sugar solution for an hour. Its mass falls. Explain why. [$3$ marks]`,

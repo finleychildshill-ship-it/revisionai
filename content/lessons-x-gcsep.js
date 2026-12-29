@@ -6,7 +6,7 @@
   const P = (cy, en, ...steps) => ({ t: [cy, en], steps });
   const T = (cy, en) => ({ r: [cy, en] });
   const EX = (qcy, qen, scy, sen) => ({ ex: [qcy, qen], s: [scy, sen] });
-  const X = (id, tcy, ten, qcy, qen, scy, sen) => { const l = L[id]; if (l && l.parts.length < 3) l.parts.push(P("Cwestiwn arholiad a chamgymeriadau cyffredin", "Exam question and common mistakes", T(tcy, ten), EX(qcy, qen, scy, sen))); };
+  const X = (id, tcy, ten, qcy, qen, scy, sen) => { const l = L[id]; if (l && l.parts && l.parts.length < 3) l.parts.push(P("Cwestiwn arholiad a chamgymeriadau cyffredin", "Exam question and common mistakes", T(tcy, ten), EX(qcy, qen, scy, sen))); };
 
   X("gp-circuits", R`**Camgymeriadau cyffredin:** meddwl bod cerrynt yn cael ei "ddefnyddio" mewn cylched gyfres (mae'r un peth ym mhob man); adio gwrthiannau paralel fel rhai cyfres; anghofio trosi mA yn A cyn defnyddio $V = IR$.`, R`**Common mistakes:** thinking current is "used up" in a series circuit (it's the same everywhere); adding parallel resistances like series ones; forgetting to convert mA to A before using $V = IR$.`,
     R`Mae gwrthydd $4\ \Omega$ a gwrthydd $8\ \Omega$ mewn cyfres gyda chyflenwad $6$ V. Cyfrifwch y cerrynt a'r foltedd ar draws y gwrthydd $8\ \Omega$. [$4$ marc]`, R`A $4\ \Omega$ and an $8\ \Omega$ resistor are in series with a $6$ V supply. Calculate the current and the voltage across the $8\ \Omega$ resistor. [$4$ marks]`,

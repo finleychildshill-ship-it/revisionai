@@ -6,7 +6,7 @@
   const P = (cy, en, ...steps) => ({ t: [cy, en], steps });
   const T = (cy, en) => ({ r: [cy, en] });
   const EX = (qcy, qen, scy, sen) => ({ ex: [qcy, qen], s: [scy, sen] });
-  const X = (id, tcy, ten, qcy, qen, scy, sen) => { const l = L[id]; if (l && l.parts.length < 3) l.parts.push(P("Cwestiwn arholiad a chamgymeriadau cyffredin", "Exam question and common mistakes", T(tcy, ten), EX(qcy, qen, scy, sen))); };
+  const X = (id, tcy, ten, qcy, qen, scy, sen) => { const l = L[id]; if (l && l.parts && l.parts.length < 3) l.parts.push(P("Cwestiwn arholiad a chamgymeriadau cyffredin", "Exam question and common mistakes", T(tcy, ten), EX(qcy, qen, scy, sen))); };
 
   X("b-molecules", R`**Camgymeriadau cyffredin:** dweud bod bondiau hydrogen **o fewn** moleciwl dŵr (maen nhw **rhwng** moleciwlau); cymysgu bondiau glycosidig (carbohydradau), ester (lipidau) a pheptid (proteinau); dweud bod adeiledd trydyddol yn cael ei ddal gan fondiau peptid yn unig.`, R`**Common mistakes:** saying hydrogen bonds are **within** a water molecule (they're **between** molecules); mixing up glycosidic (carbohydrates), ester (lipids) and peptide (proteins) bonds; saying tertiary structure is held only by peptide bonds.`,
     R`Cymharwch adeiledd startsh a chellwlos, ac esboniwch sut mae'r gwahaniaethau'n eu gwneud yn addas i'w swyddogaethau. [$4$ marc]`, R`Compare the structures of starch and cellulose, and explain how the differences suit their functions. [$4$ marks]`,

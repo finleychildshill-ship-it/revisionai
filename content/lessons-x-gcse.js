@@ -6,7 +6,7 @@
   const P = (cy, en, ...steps) => ({ t: [cy, en], steps });
   const T = (cy, en) => ({ r: [cy, en] });
   const EX = (qcy, qen, scy, sen) => ({ ex: [qcy, qen], s: [scy, sen] });
-  const X = (id, tcy, ten, qcy, qen, scy, sen) => { const l = L[id]; if (l && l.parts.length < 3) l.parts.push(P("Cwestiwn arholiad a chamgymeriadau cyffredin", "Exam question and common mistakes", T(tcy, ten), EX(qcy, qen, scy, sen))); };
+  const X = (id, tcy, ten, qcy, qen, scy, sen) => { const l = L[id]; if (l && l.parts && l.parts.length < 3) l.parts.push(P("Cwestiwn arholiad a chamgymeriadau cyffredin", "Exam question and common mistakes", T(tcy, ten), EX(qcy, qen, scy, sen))); };
 
   X("g-round", R`**Camgymeriadau cyffredin:** cyfrif seroau ar y dechrau fel ffigurau ystyrlon ($0.00482$ i $2$ ff.y. yw $0.0048$, nid $0.00$); anghofio seroau dal lle ($4\,736$ i $2$ ff.y. yw $4\,700$, nid $47$); talgrynnu canlyniadau hanner ffordd drwy gyfrifiad.`, R`**Common mistakes:** counting leading zeros as significant ($0.00482$ to $2$ s.f. is $0.0048$, not $0.00$); forgetting placeholder zeros ($4\,736$ to $2$ s.f. is $4\,700$, not $47$); rounding part way through a calculation.`,
     R`Amcangyfrifwch werth $\dfrac{38.7 \times 5.12}{0.198}$. Dangoswch eich gwaith. [$3$ marc]`, R`Estimate the value of $\dfrac{38.7 \times 5.12}{0.198}$. Show your working. [$3$ marks]`,

@@ -6,7 +6,7 @@
   const P = (cy, en, ...steps) => ({ t: [cy, en], steps });
   const T = (cy, en) => ({ r: [cy, en] });
   const EX = (qcy, qen, scy, sen) => ({ ex: [qcy, qen], s: [scy, sen] });
-  const X = (id, tcy, ten, qcy, qen, scy, sen) => { const l = L[id]; if (l && l.parts.length < 3) l.parts.push(P("Cwestiwn arholiad a chamgymeriadau cyffredin", "Exam question and common mistakes", T(tcy, ten), EX(qcy, qen, scy, sen))); };
+  const X = (id, tcy, ten, qcy, qen, scy, sen) => { const l = L[id]; if (l && l.parts && l.parts.length < 3) l.parts.push(P("Cwestiwn arholiad a chamgymeriadau cyffredin", "Exam question and common mistakes", T(tcy, ten), EX(qcy, qen, scy, sen))); };
 
   X("gc-subst", R`**Camgymeriadau cyffredin:** newid y rhifau bach mewn fformiwla i gydbwyso hafaliad (dim ond y rhifau mawr o'r blaen); anghofio bod ocsigen a hydrogen yn ddeuatomig ($\text{O}_2$, $\text{H}_2$); cyfrifo $M_r$ heb luosi â'r rhif bach.`, R`**Common mistakes:** changing the small numbers in a formula to balance an equation (only the big numbers in front); forgetting oxygen and hydrogen are diatomic ($\text{O}_2$, $\text{H}_2$); working out $M_r$ without multiplying by the subscript.`,
     R`Cyfrifwch fàs y carbon deuocsid sy'n cael ei wneud pan fydd $50$ g o galsiwm carbonad yn dadelfennu'n llwyr. $\text{CaCO}_3 \to \text{CaO} + \text{CO}_2$ ($A_r$: Ca $= 40$, C $= 12$, O $= 16$) [$3$ marc]`, R`Calculate the mass of carbon dioxide made when $50$ g of calcium carbonate decomposes completely. $\text{CaCO}_3 \to \text{CaO} + \text{CO}_2$ ($A_r$: Ca $= 40$, C $= 12$, O $= 16$) [$3$ marks]`,

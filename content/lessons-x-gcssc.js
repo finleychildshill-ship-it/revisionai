@@ -6,7 +6,7 @@
   const P = (cy, en, ...steps) => ({ t: [cy, en], steps });
   const T = (cy, en) => ({ r: [cy, en] });
   const EX = (qcy, qen, scy, sen) => ({ ex: [qcy, qen], s: [scy, sen] });
-  const X = (id, tcy, ten, qcy, qen, scy, sen) => { const l = L[id]; if (l && l.parts.length < 3) l.parts.push(P("Cwestiwn arholiad a chamgymeriadau cyffredin", "Exam question and common mistakes", T(tcy, ten), EX(qcy, qen, scy, sen))); };
+  const X = (id, tcy, ten, qcy, qen, scy, sen) => { const l = L[id]; if (l && l.parts && l.parts.length < 3) l.parts.push(P("Cwestiwn arholiad a chamgymeriadau cyffredin", "Exam question and common mistakes", T(tcy, ten), EX(qcy, qen, scy, sen))); };
 
   X("gs2-matter", R`**Camgymeriadau cyffredin:** dweud bod cymysgedd yn gyfansoddyn (mae cyfansoddyn wedi'i fondio'n gemegol); cydbwyso drwy newid fformiwlâu; anghofio dosbarthu'r rhifau o flaen fformiwla i bob atom ynddi.`, R`**Common mistakes:** saying a mixture is a compound (a compound is chemically bonded); balancing by changing formulae; forgetting the number in front of a formula applies to every atom in it.`,
     R`Cydbwyswch yr hafaliad: $\_\ \text{Al} + \_\ \text{O}_2 \to \_\ \text{Al}_2\text{O}_3$ [$2$ marc]`, R`Balance the equation: $\_\ \text{Al} + \_\ \text{O}_2 \to \_\ \text{Al}_2\text{O}_3$ [$2$ marks]`,

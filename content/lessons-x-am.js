@@ -6,7 +6,7 @@
   const P = (cy, en, ...steps) => ({ t: [cy, en], steps });
   const T = (cy, en) => ({ r: [cy, en] });
   const EX = (qcy, qen, scy, sen) => ({ ex: [qcy, qen], s: [scy, sen] });
-  const X = (id, tcy, ten, qcy, qen, scy, sen) => { const l = L[id]; if (l && l.parts.length < 3) l.parts.push(P("Cwestiwn arholiad a chamgymeriadau cyffredin", "Exam question and common mistakes", T(tcy, ten), EX(qcy, qen, scy, sen))); };
+  const X = (id, tcy, ten, qcy, qen, scy, sen) => { const l = L[id]; if (l && l.parts && l.parts.length < 3) l.parts.push(P("Cwestiwn arholiad a chamgymeriadau cyffredin", "Exam question and common mistakes", T(tcy, ten), EX(qcy, qen, scy, sen))); };
 
   X("am-surds", R`**Camgymeriadau cyffredin:** lluosi â'r un enwadur yn lle'r **cyfiau** wrth resymoli $\dfrac{1}{a + \sqrt{b}}$; ysgrifennu $(\sqrt{3} + 1)^2 = 3 + 1$; peidio â symleiddio'r ateb terfynol.`, R`**Common mistakes:** multiplying by the same denominator instead of the **conjugate** when rationalising $\dfrac{1}{a + \sqrt{b}}$; writing $(\sqrt{3} + 1)^2 = 3 + 1$; not simplifying the final answer.`,
     R`Mynegwch $\dfrac{5}{3 - \sqrt{2}}$ ar y ffurf $a + b\sqrt{2}$. [$3$ marc]`, R`Express $\dfrac{5}{3 - \sqrt{2}}$ in the form $a + b\sqrt{2}$. [$3$ marks]`,
