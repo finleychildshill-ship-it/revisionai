@@ -281,4 +281,71 @@
   };
   const dnaStep = { r: [R`**Labelwch DNA.** Sylwch: mae A yn paru â T gyda **dau** fond hydrogen, ac mae C yn paru â G gyda **thri**. Mae'r ddau edefyn yn **wrthbaralel** (5′ i 3′ a 3′ i 5′).`, R`**Label DNA.** Notice: A pairs with T with **two** hydrogen bonds, and C pairs with G with **three**. The two strands are **antiparallel** (5′ to 3′ and 3′ to 5′).`], ix: "label", ixd: "dna" };
   after("b-nucleic", 0, 1, dnaStep); after("gb-dna", 0, 1, dnaStep); after("gs4-dna", 0, 1, dnaStep);
+
+  // ---------- Plant cell ----------
+  const chl = (cx, cy, rot) => `<g transform="rotate(${rot} ${cx} ${cy})"><ellipse cx="${cx}" cy="${cy}" rx="26" ry="13" fill="#86efac" stroke="#166534" stroke-width="2.5"/>${[-14, -5, 4, 13].map((dx) => `<rect x="${cx + dx - 3}" y="${cy - 6}" width="6" height="12" rx="1.5" fill="#15803d"/>`).join("")}</g>`;
+  const pcell =
+    `<rect x="60" y="40" width="500" height="380" rx="26" fill="#bbf7d0" stroke="#166534" stroke-width="10"/>` +
+    // plasmodesmata: gaps through the wall
+    `<g stroke="#bbf7d0" stroke-width="10"><line x1="60" y1="150" x2="60" y2="166"/><line x1="560" y1="300" x2="560" y2="316"/></g><g stroke="#166534" stroke-width="2"><line x1="52" y1="158" x2="68" y2="158"/><line x1="552" y1="308" x2="568" y2="308"/></g>` +
+    `<rect x="70" y="50" width="480" height="360" rx="20" fill="#f7fee7" stroke="#475569" stroke-width="2"/>` +
+    // large permanent vacuole with tonoplast
+    `<path d="M160,110 C230,86 430,88 488,130 C520,190 518,300 470,350 C400,384 230,382 176,346 C130,300 124,160 160,110 Z" fill="#e0f2fe" stroke="#0369a1" stroke-width="3"/>` +
+    // nucleus pressed to the side, with nucleolus
+    `<ellipse cx="112" cy="270" rx="34" ry="44" fill="#dbeafe" stroke="#1e40af" stroke-width="3"/><circle cx="106" cy="262" r="11" fill="#1e3a8a"/>` +
+    chl(118, 120, -30) + chl(300, 72, 0) + chl(510, 110, 60) + chl(522, 240, 90) + chl(300, 392, 0) + chl(450, 380, -15) +
+    mito(220, 393, 22, 11, 0) +
+    // starch grain in the cytoplasm
+    `<ellipse cx="96" cy="364" rx="14" ry="10" fill="#fff7ed" stroke="#9a3412" stroke-width="2"/><ellipse cx="96" cy="364" rx="7" ry="5" fill="none" stroke="#9a3412" stroke-width="1.2"/>`;
+  IXD["plant-cell"] = {
+    w: 640, h: 460, svg: pcell,
+    intro: [R`Cell planhigyn (palis) wedi'i symleiddio.`, R`A simplified plant (palisade) cell.`],
+    pins: [
+      [30, 70, ["Cellfur", "Cell wall"], 62, 90],
+      [610, 70, ["Cellbilen", "Cell surface membrane"], 549, 80],
+      [320, 230, ["Gwagolyn parhaol", "Permanent vacuole"]],
+      [610, 400, ["Tonoplast", "Tonoplast"], 478, 340],
+      [30, 260, ["Cnewyllyn", "Nucleus"], 92, 290],
+      [210, 22, ["Cloroplast", "Chloroplast"], 290, 66],
+      [180, 444, ["Mitocondrion", "Mitochondrion"], 214, 400],
+      [610, 230, ["Cytoplasm", "Cytoplasm"], 538, 300],
+      [30, 158, ["Plasmodesma", "Plasmodesma"], 56, 158],
+      [30, 380, ["Gronyn starts", "Starch grain"], 84, 366]
+    ],
+    extra: [["Centriolau", "Centrioles"], ["Gronyn glycogen", "Glycogen granule"]]
+  };
+  const pcellStep = { r: [R`**Labelwch gell planhigyn.** Cymharwch hi â'r gell anifail: pa dri adeiledd sydd mewn celloedd planhigion yn unig?`, R`**Label a plant cell.** Compare it with the animal cell: which three structures are only in plant cells?`], ix: "label", ixd: "plant-cell" };
+  after("b-cells", 0, 99, pcellStep); after("gb-cells", 0, 99, pcellStep); after("gs1-cells", 0, 99, pcellStep);
+
+  // ---------- Leaf cross-section ----------
+  let leaf = `<rect x="40" y="30" width="560" height="6" fill="#fde68a" stroke="#ca8a04" stroke-width="1.2"/><rect x="40" y="364" width="560" height="5" fill="#fde68a" stroke="#ca8a04" stroke-width="1.2"/>`;
+  for (let x = 40; x < 600; x += 40) leaf += `<rect x="${x}" y="36" width="40" height="28" fill="#f0fdf4" stroke="#166534" stroke-width="1.8"/>`;
+  for (let x = 44; x < 596; x += 34) { leaf += `<rect x="${x}" y="68" width="30" height="100" rx="10" fill="#bbf7d0" stroke="#166534" stroke-width="1.8"/>`; for (let k = 0; k < 6; k++) leaf += `<circle cx="${x + (k % 2 ? 21 : 9)}" cy="${80 + k * 15}" r="4" fill="#16a34a"/>`; }
+  [[70, 200], [120, 228], [72, 270], [160, 190], [200, 250], [130, 300], [190, 312], [236, 190], [420, 200], [470, 236], [520, 196], [560, 250], [400, 280], [450, 310], [520, 300], [568, 318], [250, 316], [340, 318], [92, 330]].forEach(([x, y]) => { leaf += `<ellipse cx="${x}" cy="${y}" rx="22" ry="17" fill="#dcfce7" stroke="#166534" stroke-width="1.8"/><circle cx="${x - 7}" cy="${y - 3}" r="3.5" fill="#16a34a"/><circle cx="${x + 7}" cy="${y + 4}" r="3.5" fill="#16a34a"/>`; });
+  leaf += `<circle cx="320" cy="244" r="58" fill="#fef9c3" stroke="#a16207" stroke-width="2.5"/>`;
+  [[300, 220], [324, 214], [348, 222], [310, 244], [336, 244]].forEach(([x, y]) => { leaf += `<circle cx="${x}" cy="${y}" r="11" fill="#fff" stroke="#7c2d12" stroke-width="4"/>`; });
+  [[296, 272], [314, 278], [332, 276], [348, 268], [322, 262]].forEach(([x, y]) => { leaf += `<circle cx="${x}" cy="${y}" r="6" fill="#fde68a" stroke="#a16207" stroke-width="1.6"/>`; });
+  for (let x = 40; x < 600; x += 40) if (x !== 440) leaf += `<rect x="${x}" y="336" width="40" height="28" fill="#f0fdf4" stroke="#166534" stroke-width="1.8"/>`;
+  leaf += `<path d="M440,350 C440,330 456,328 458,350 C456,372 440,370 440,350 Z" fill="#bbf7d0" stroke="#166534" stroke-width="2"/><path d="M480,350 C480,330 464,328 462,350 C464,372 480,370 480,350 Z" fill="#bbf7d0" stroke="#166534" stroke-width="2"/><circle cx="447" cy="343" r="2.6" fill="#16a34a"/><circle cx="473" cy="357" r="2.6" fill="#16a34a"/>`;
+  leaf += `<path d="M460,372 L460,404" stroke="#0284c7" stroke-width="2" marker-end="none"/><polygon points="460,410 454,398 466,398" fill="#0284c7"/>`;
+  IXD.leaf = {
+    w: 640, h: 430, svg: leaf,
+    intro: [R`Toriad ardraws drwy ddeilen. Mae'r saeth las yn dangos anwedd dŵr yn gadael.`, R`A cross-section through a leaf. The blue arrow shows water vapour leaving.`],
+    pins: [
+      [620, 24, ["Cwtigl cwyraidd", "Waxy cuticle"], 590, 33],
+      [20, 50, ["Epidermis uchaf", "Upper epidermis"], 50, 50],
+      [20, 118, ["Mesoffyl palis", "Palisade mesophyll"], 52, 118],
+      [20, 220, ["Mesoffyl sbyngaidd", "Spongy mesophyll"], 60, 210],
+      [170, 404, ["Gofod aer", "Air space"], 160, 230],
+      [400, 158, ["Sylem", "Xylem"], 336, 218],
+      [250, 404, ["Ffloem", "Phloem"], 304, 274],
+      [20, 350, ["Epidermis isaf", "Lower epidermis"], 50, 350],
+      [530, 404, ["Cell warchod", "Guard cell"], 474, 362],
+      [380, 404, ["Stoma", "Stoma"], 456, 356],
+      [620, 124, ["Cloroplast", "Chloroplast"], 573, 110]
+    ],
+    extra: [["Blewyn gwreiddyn", "Root hair"], ["Lentisel", "Lenticel"]]
+  };
+  const leafStep = { r: [R`**Labelwch doriad ardraws deilen.** Meddyliwch sut mae pob haen wedi'i haddasu ar gyfer ffotosynthesis neu gyfnewid nwyon.`, R`**Label a leaf cross-section.** Think about how each layer is adapted for photosynthesis or gas exchange.`], ix: "label", ixd: "leaf" };
+  after("gb-photo", 1, 1, leafStep); after("gs1-photo", 1, 1, leafStep); after("b-planttrans", 0, 1, leafStep);
 })();
