@@ -1096,7 +1096,7 @@
         const st = learn ? "" : checked ? (got[i] === i ? " ok" : " bad") : got[i] !== null ? " done" : "";
         pins += `<g class="lbpin${st}${sel === i ? " sel" : ""}" data-p="${i}" tabindex="0" role="button" aria-label="${i + 1}"><circle cx="${p[0]}" cy="${p[1]}" r="${pr.toFixed(1)}"/><text x="${p[0]}" y="${(p[1] + pr * 0.34).toFixed(1)}" text-anchor="middle" style="font-size:${(pr * 0.95).toFixed(1)}px">${i + 1}</text></g>`;
       });
-      $$(".lbplot").innerHTML = `<svg viewBox="${-mg} ${-mg} ${D.w + 2 * mg} ${D.h + 2 * mg}" class="ixsvg" font-family="Figtree, sans-serif">${D.svg}${pins}</svg>`;
+      $$(".lbplot").innerHTML = `<svg viewBox="${-mg} ${-mg} ${D.w + 2 * mg} ${D.h + 2 * mg}" class="ixsvg" font-family="Figtree, sans-serif">${(window.IXK || {}).defs || ""}${typeof D.svg === "function" ? D.svg((cy, en) => (S.lang === "en" ? en : cy)) : D.svg}${pins}</svg>`;
       $$(".lbintro").innerHTML = md(L(D.intro || [T.intro, T.intro])) + (learn ? "" : ` ${T.intro}`);
       $$(".lbrows").innerHTML = D.pins.map((p, i) => {
         const lab = learn ? md(L(p[2])) : got[i] === null ? `<span class="muted">${T.none}</span>` : md(L(labels[got[i]]));
@@ -1128,7 +1128,7 @@
     if (!D) return;
     const W = 560, H = 360, gx = 62, gy = 300, gw = 470, gh = 260;
     const X = (v) => gx + gw * (v - D.x[0]) / (D.x[1] - D.x[0]), Y = (v) => gy - gh * (Math.max(D.y[0], Math.min(D.y[1] * 1.04, v)) - D.y[0]) / (D.y[1] - D.y[0]);
-    box.innerHTML = `<div class="ixgrid"><div class="ixplot"></div><div class="ixside">${D.sl.map((s) => slider(s.id, L(s.l), s.min, s.max, s.step, s.v, s.u || "")).join("")}${D.play ? `<button class="btn" type="button" data-play></button>` : ""}${D.read ? `<div class="ixcard"></div>` : ""}${D.key ? `<div class="ixnote">${D.curves.map((c) => `<span class="ixkey"><i style="background:${c.c || "var(--brand)"}"></i>${md(L(c.l))}</span>`).join(" ")}</div>` : ""}</div></div>${D.tasks ? `<div class="ixtask"></div>` : ""}`;
+    box.innerHTML = `<div class="ixgrid${D.wide ? " lbgrid" : ""}"><div class="ixplot${D.wide ? " lbplot" : ""}"></div><div class="ixside">${D.sl.map((s) => slider(s.id, L(s.l), s.min, s.max, s.step, s.v, s.u || "")).join("")}${D.play ? `<button class="btn" type="button" data-play></button>` : ""}${D.read ? `<div class="ixcard"></div>` : ""}${D.key ? `<div class="ixnote">${D.curves.map((c) => `<span class="ixkey"><i style="background:${c.c || "var(--brand)"}"></i>${md(L(c.l))}</span>`).join(" ")}</div>` : ""}</div></div>${D.tasks ? `<div class="ixtask"></div>` : ""}`;
     const $$ = (q) => box.querySelector(q);
     const ticks = (lo, hi, given) => given || (() => { const r = hi - lo, st = [1, 2, 2.5, 5, 10].map((m) => m * 10 ** Math.floor(Math.log10(r / 5))).find((s) => r / s <= 6); const t = []; for (let v = Math.ceil(lo / st) * st; v <= hi + 1e-9; v += st) t.push(+v.toFixed(6)); return t; })();
     const path = (f, p) => { let d = "", on = false; for (let i = 0; i <= 320; i++) { const x = D.x[0] + (D.x[1] - D.x[0]) * i / 320, y = f(x, p); if (y === null || !isFinite(y)) { on = false; continue; } d += `${on ? "L" : "M"}${X(x).toFixed(1)},${Y(y).toFixed(1)}`; on = true; } return d; };
@@ -1136,7 +1136,7 @@
     const draw = () => {
       const p = state();
       D.sl.forEach((s) => { $$(`#${s.id}o`).textContent = s.fmt ? s.fmt(p[s.id]) : p[s.id]; });
-      if (D.draw) { $$(".ixplot").innerHTML = svgEl(D.w, D.h, D.draw(p)); if (D.read) { $$(".ixcard").innerHTML = md(L(D.read(p))); math($$(".ixcard")); } return p; }
+      if (D.draw) { $$(".ixplot").innerHTML = svgEl(D.w, D.h, (D.kit === false ? "" : (window.IXK || {}).defs || "") + D.draw(p, (cy, en) => (S.lang === "en" ? en : cy))); if (D.read) { $$(".ixcard").innerHTML = md(L(D.read(p))); math($$(".ixcard")); } return p; }
       let g = "";
       ticks(D.x[0], D.x[1], D.xt).forEach((v) => { g += `<line x1="${X(v)}" y1="${gy}" x2="${X(v)}" y2="${gy - gh}" stroke="var(--line)" stroke-width="1"/><text x="${X(v)}" y="${gy + 17}" text-anchor="middle" font-size="11" fill="var(--muted)">${v}</text>`; });
       ticks(D.y[0], D.y[1], D.yt).forEach((v) => { g += `<line x1="${gx}" y1="${Y(v)}" x2="${gx + gw}" y2="${Y(v)}" stroke="var(--line)" stroke-width="1"/><text x="${gx - 7}" y="${Y(v) + 4}" text-anchor="end" font-size="11" fill="var(--muted)">${v}</text>`; });
