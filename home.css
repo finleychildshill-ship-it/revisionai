@@ -1,0 +1,104 @@
+/* Home page and course header: the mountain. Loaded after design.css.
+   Dusk navy and gorse yellow come from the scene itself; everything below it returns to the paper ground. */
+:root { --dusk: #121c38; }
+html { overflow-x: clip; } body { overflow-x: clip; }
+
+/* Top bar sits over the sky on the home page */
+.annc { display: none; }
+.is-home .topbar { position: sticky; background: transparent; backdrop-filter: none; border-color: transparent; }
+.is-home .topbar:not(.scrolled) .brandname, .is-home .topbar:not(.scrolled) .tb-nav a { color: #fff; }
+.is-home .topbar.scrolled { background: color-mix(in srgb, var(--paper) 90%, transparent); backdrop-filter: saturate(1.3) blur(14px); }
+@media (min-width: 861px) { .is-home .topbar:not(.scrolled) .tb-nav a.on { background: rgba(255, 255, 255, .18); } .is-home .topbar:not(.scrolled) .tb-nav a:hover { background: rgba(255, 255, 255, .12); } }
+
+/* The scene */
+.cl, .hubmt { position: relative; isolation: isolate; color: #fff; }
+.cl { width: 100vw; margin: 0 0 clamp(28px, 5vw, 56px) calc(50% - 50vw); height: calc(100svh + 10px); min-height: 640px; max-height: 1000px; margin-top: -96px; background: var(--dusk); }
+.cl-scene, .cl-shade, .cl-still, .cl-still img, .cl-cv { position: absolute; inset: 0; width: 100%; height: 100%; }
+.cl-scene { overflow: hidden; z-index: -2; }
+.cl-still img { object-fit: cover; object-position: 50% 60%; }
+.cl-cv { opacity: 0; transition: opacity .8s; }
+.cl-on .cl-cv { opacity: 1; }
+.cl-shade { z-index: -1; pointer-events: none; background: linear-gradient(180deg, rgba(14, 23, 50, .42), transparent 26%), linear-gradient(0deg, var(--paper), color-mix(in srgb, var(--paper) 45%, transparent) 5%, transparent 15%); }
+@media (min-width: 901px) { .cl-shade { background: linear-gradient(90deg, rgba(14, 23, 50, .62), rgba(14, 23, 50, .22) 42%, transparent 62%), linear-gradient(180deg, rgba(14, 23, 50, .34), transparent 22%), linear-gradient(0deg, var(--paper), color-mix(in srgb, var(--paper) 45%, transparent) 5%, transparent 15%); } }
+
+.cl-climber, .cl-flag { position: absolute; left: 0; top: 0; width: 0; height: 0; opacity: 0; transition: opacity .5s; }
+.cl-on .cl-climber, .cl-on .cl-flag { opacity: 1; }
+.cl-climber svg { position: absolute; left: -20px; bottom: -4px; filter: drop-shadow(0 0 10px rgba(255, 214, 120, .55)); overflow: visible; }
+.cl-man { transform-origin: 20px 48px; }
+.cl-climber.walk .cl-man { animation: clwalk .42s ease-in-out infinite alternate; }
+@keyframes clwalk { from { transform: rotate(-5deg) translateY(0); } to { transform: rotate(5deg) translateY(-2.5px); } }
+.cl-arm { transform-origin: 23px 18px; transition: transform .5s .2s; }
+.top .cl-arm { transform: rotate(-105deg); }
+.cl-flag::before { content: ""; position: absolute; left: -1px; bottom: 0; width: 2.5px; height: 24px; border-radius: 2px; background: rgba(255, 255, 255, .85); box-shadow: 0 0 3px rgba(0, 0, 0, .35); }
+.cl-flag i { position: absolute; left: 1px; bottom: 11px; width: 19px; height: 13px; background: rgba(255, 255, 255, .55); clip-path: polygon(0 0, 100% 50%, 0 100%); transform-origin: 0 50%; transition: background .3s, transform .5s cubic-bezier(.3, 1.8, .5, 1); transform: scale(.8); }
+.cl-flag.on i { background: #ff4b3a; transform: scale(1.15); }
+.cl-flag.f3::before { height: 34px; width: 3px; } .cl-flag.f3 i { bottom: 17px; width: 27px; height: 18px; }
+
+/* Words over the scene */
+.cl-in { max-width: 1240px; height: 100%; margin: 0 auto; padding: 118px 24px 0; display: flex; flex-direction: column; }
+.cl-copy h1 { margin: 0; color: #fff; font-size: clamp(3.1rem, 14.500vw, 4.400rem); line-height: .92; max-width: 9ch; font-weight: 780; font-stretch: 84%; letter-spacing: -.045em; text-wrap: balance; }
+.cl-sub { margin: 16px 0 0; max-width: 32rem; font-size: 1.08rem; line-height: 1.5; color: #eef2fb; text-shadow: 0 1px 14px rgba(14, 23, 50, .5); }
+.cl-cta { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
+.cl-note { margin: 14px 0 0; font-size: .92rem; color: #dfe6f6; max-width: 26rem; text-shadow: 0 1px 12px rgba(14, 23, 50, .6); }
+.btn.gorse { background: var(--gorse); border-color: var(--gorse); color: #1a2333; box-shadow: 0 3px 0 #b98709; }
+.btn.gorse:hover { background: #ffd05a; border-color: #ffd05a; }
+.btn.gorse:active { transform: translateY(2px); box-shadow: 0 1px 0 #b98709; }
+.btn.glass { background: rgba(16, 26, 54, .42); border-color: rgba(255, 255, 255, .55); color: #fff; box-shadow: none; backdrop-filter: blur(6px); }
+.btn.glass:hover { background: rgba(16, 26, 54, .62); border-color: #fff; }
+.cl :focus-visible { outline-color: var(--gorse); }
+
+/* The climb: question card */
+.cl-card { position: relative; margin-top: auto; margin-bottom: 26px; background: #fff; color: var(--ink); border-radius: 24px; padding: 20px 20px 22px; box-shadow: 0 30px 70px -26px rgba(10, 18, 42, .75); animation: clup .38s cubic-bezier(.2, .9, .3, 1); }
+@keyframes clup { from { transform: translateY(18px); opacity: 0; } }
+.cl-card h2 { margin: 0; padding-right: 34px; font-size: 1.28rem; line-height: 1.24; letter-spacing: -.015em; text-wrap: pretty; }
+.cl-k { margin: 0 0 6px; font-size: .88rem; font-weight: 650; color: var(--brand); }
+.cl-p { margin: 8px 0 0; color: var(--ink2); }
+.cl-x { position: absolute; right: 10px; top: 10px; width: 40px; height: 40px; display: grid; place-items: center; border: 0; border-radius: 50%; background: transparent; color: var(--muted); cursor: pointer; }
+.cl-x:hover { background: var(--bg2); color: var(--ink); }
+.cl-opts { display: grid; gap: 8px; margin-top: 14px; }
+.cl-opts.two { grid-template-columns: 1fr 1fr; }
+.cl-opts button { min-height: 50px; padding: 10px 16px; text-align: left; font: 600 1.02rem/1.3 var(--sans); color: var(--ink); background: var(--paper); border: 2px solid var(--line); border-radius: 14px; cursor: pointer; transition: border-color .15s, background .15s, transform .1s; }
+.cl-opts.two button { text-align: center; font-size: 1.14rem; min-height: 62px; }
+.cl-opts button:hover:not(:disabled) { border-color: var(--brand); background: var(--brand-tint); }
+.cl-opts button:active:not(:disabled) { transform: scale(.985); }
+.cl-opts button:disabled { opacity: .55; cursor: default; }
+.cl-opts button.yes { opacity: 1; background: var(--good-bg); border-color: var(--good); color: #0c5a3a; }
+.cl-opts button.no { opacity: 1; background: var(--bad-bg); border-color: var(--bad); color: #8d2430; animation: clno .3s; }
+@keyframes clno { 25% { transform: translateX(-5px); } 75% { transform: translateX(5px); } }
+.cl-why p { margin: 12px 0 0; font-size: .98rem; line-height: 1.5; }
+.cl-why .btn { margin-top: 12px; }
+.cl-card .btn.glass { background: var(--card); color: var(--ink); border-color: var(--line2); backdrop-filter: none; }
+.cl-card .btn.glass:hover { border-color: var(--brand); }
+
+@media (min-width: 901px) {
+  .cl-in { justify-content: center; padding: 60px 24px 40px; }
+  .cl-copy h1 { font-size: clamp(5rem, 8.600vw, 8.200rem); line-height: .88; }
+  .cl-sub { font-size: 1.24rem; margin-top: 24px; } .cl-cta { margin-top: 30px; }
+  .cl-card { width: 440px; margin: 0; padding: 28px 28px 30px; } .cl-card h2 { font-size: 1.5rem; }
+  .cl-climber svg { width: 50px; height: 65px; left: -25px; }
+}
+
+/* Try a live diagram */
+.play { margin-top: clamp(64px, 9vw, 110px); }
+.play > h2 { font-size: clamp(2rem, 5vw, 3.400rem); line-height: 1; max-width: 15ch; }
+.play > p { max-width: 34rem; color: var(--ink2); margin: 14px 0 0; font-size: 1.08rem; }
+.play-tabs { display: flex; gap: 8px; margin: 22px -20px 14px; padding: 2px 20px; overflow-x: auto; scrollbar-width: none; }
+.play-tabs::-webkit-scrollbar { display: none; }
+.play-tabs button { flex: none; min-height: 46px; padding: 0 20px; font: 650 1.02rem var(--sans); color: var(--ink2); background: var(--card); border: 2px solid var(--line); border-radius: 999px; cursor: pointer; }
+.play-tabs button[aria-selected="true"] { background: var(--dusk); border-color: var(--dusk); color: #fff; }
+.play-box { min-height: 520px; } .play-box .ix { margin: 0; }
+.play-sub { margin: 0 0 10px; font-weight: 600; } .play-load { color: var(--muted); }
+
+.subjects .facts { margin: 0 0 clamp(34px, 6vw, 64px); max-width: none; color: #fff; font: 720 clamp(1.7rem, 5.200vw, 3.500rem)/1.06 var(--serif); font-stretch: 88%; letter-spacing: -.03em; }
+.subjects .facts span:nth-child(n+4) { color: var(--gorse); }
+
+/* Course page header */
+.hubmt { border-radius: 26px; padding: 22px 22px 20px; min-height: 300px; display: flex; flex-direction: column; align-items: flex-start; background: var(--dusk); }
+.hubmt .cl-scene, .hubmt .cl-shade { border-radius: 26px; }
+.hubmt .cl-shade { background: linear-gradient(90deg, rgba(14, 23, 50, .62), rgba(14, 23, 50, .10) 70%), linear-gradient(0deg, rgba(14, 23, 50, .66), transparent 46%); }
+.hubmt h1 { color: #fff !important; margin: 12px 0 auto !important; text-shadow: 0 2px 20px rgba(14, 23, 50, .45); max-width: 11ch; }
+.hubmt .hubtag, .hubmt .hubtag:first-child { background: rgba(16, 26, 54, .45); border-color: rgba(255, 255, 255, .35); color: #fff !important; }
+.hubmt .hubbar { width: 100%; } .hubmt .hubbar small { color: #fff !important; } .hubmt .bar { background: rgba(255, 255, 255, .28) !important; } .hubmt .hubbar .bar i { background: var(--gorse) !important; }
+.hubmt .cl-climber svg { width: 32px; height: 42px; left: -16px; }
+@media (min-width: 701px) { .hubmt { min-height: 360px; padding: 32px 34px 28px; } }
+@media (prefers-reduced-motion: reduce) { .cl-card, .cl-climber.walk .cl-man, .cl-opts button.no { animation: none; } .cl-cv, .cl-flag i { transition: none; } }

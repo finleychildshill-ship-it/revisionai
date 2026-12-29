@@ -566,46 +566,102 @@
     document.documentElement.lang = S.lang;
   }
 
-  // ---------- Hafan (landing) ----------
+  // ---------- Hafan (landing): the mountain ----------
+  // Three quick questions; every right answer moves the climber up. All questions here are original.
+  const CLIMBQ = {
+    g: [
+      { t: ["Ffiseg", "Physics"], q: ["Mae gofodwr ar y Lleuad yn gollwng morthwyl a phluen gyda'i gilydd. Pa un sy'n glanio gyntaf?", "An astronaut on the Moon drops a hammer and a feather together. Which lands first?"], o: [["Y morthwyl", "The hammer"], ["Y ddau gyda'i gilydd", "Both together"], ["Y bluen", "The feather"]], k: 1, w: ["Does dim aer ar y Lleuad i arafu'r bluen, felly mae'r ddau'n cyflymu yr un fath.", "There's no air on the Moon to slow the feather, so both speed up at the same rate."] },
+      { t: ["Bioleg", "Biology"], q: ["Pam mae wal ochr chwith y galon yn fwy trwchus na'r ochr dde?", "Why is the wall on the left side of the heart thicker than the right?"], o: [["Mae'n dal mwy o waed", "It holds more blood"], ["Mae'n agosach at yr asennau", "It's closer to the ribs"], ["Mae'n pwmpio i'r corff cyfan", "It pumps to the whole body"]], k: 2, w: ["Dim ond i'r ysgyfaint, sydd drws nesaf, mae'r ochr dde'n pwmpio.", "The right side only pumps to the lungs, which are next door."] },
+      { t: ["Mathemateg", "Maths"], q: ["Mae siaced yn costio £60. Mae'n cael 20% i ffwrdd, yna 10% arall i ffwrdd. Beth yw'r pris nawr?", "A jacket costs £60. It gets 20% off, then another 10% off. What's the price now?"], o: [["£42.00", "£42.00"], ["£43.20", "£43.20"], ["£40.00", "£40.00"]], k: 1, w: ["60 × 0.8 × 0.9 = 43.20. Mae'r ail ostyngiad ar y pris is, felly nid 30% yw'r cyfanswm.", "60 × 0.8 × 0.9 = 43.20. The second cut is on the lower price, so it isn't 30% in total."] }],
+    a: [
+      { t: ["Ffiseg", "Physics"], q: ["Rwyt ti'n taflu pêl yn syth i fyny. Beth yw ei chyflymiad ar yr eiliad mae'n cyrraedd y top?", "You throw a ball straight up. What is its acceleration at the instant it reaches the top?"], o: [["Sero", "Zero"], ["9.81 m/s² i lawr", "9.81 m/s² down"], ["9.81 m/s² i fyny", "9.81 m/s² up"]], k: 1, w: ["Y cyflymder sy'n sero, nid y cyflymiad. Dydy disgyrchiant ddim yn diffodd ar y top.", "It's the velocity that's zero, not the acceleration. Gravity doesn't switch off at the top."] },
+      { t: ["Seicoleg", "Psychology"], q: ["Yn astudiaeth Milgram, faint o'r cyfranogwyr aeth yr holl ffordd i 450 V?", "In Milgram's study, how many participants went all the way to 450 V?"], o: [["1%", "1%"], ["26%", "26%"], ["65%", "65%"]], k: 2, w: ["26 o'r 40. Doedd bron neb wedi rhagweld hynny ymlaen llaw.", "26 out of 40. Almost nobody predicted that beforehand."] },
+      { t: ["Mathemateg", "Maths"], q: ["Mae 23 o bobl mewn ystafell. Tua faint yw'r siawns bod dau yn rhannu pen-blwydd?", "There are 23 people in a room. Roughly what's the chance that two share a birthday?"], o: [["6%", "6%"], ["23%", "23%"], ["50%", "50%"]], k: 2, w: ["Mae 253 o barau posibl mewn grŵp o 23, felly mae'r siawns yn tyfu'n gyflym.", "There are 253 possible pairs in a group of 23, so the chance grows fast."] }]
+  };
+  const HX = () => (S.lang === "en" ? {
+    go: "Start climbing", pick: "Choose a course", note: "Free. No account, no card.", ask: "Three questions to the top. Which are you taking?", right: "Correct.", wrong: "Not quite. Have another go.", next: "Next question", last: "Go to the top", topT: "You've reached the top.", topP: "Three questions done. There are over 15,000 more on BRIG.", again: "Climb again", close: "Back", of: (n) => `Question ${n} of 3`,
+    back: "Welcome back.", cont: "Carry on", prog: (c, p) => `${c}: ${p}% of the way up`, playT: "Don't just read it. Move it.", playP: "There are over 200 diagrams like these, in every subject. Drag, label and break them.", facts: "469 topics. Over 15,000 questions. 125 mock papers. No account, no card, no cost.",
+    tabs: [["seren", "Physics", "Change the star's mass, then follow its life."], ["calon", "Biology", "Tap a number, then choose its label."], ["atom", "Chemistry", "Build the first 20 elements."], ["ymennydd", "Psychology", "Can you name each part?"]], load: "Loading the diagram" } : {
+    go: "Dechrau dringo", pick: "Dewis cwrs", note: "Am ddim. Dim cyfrif, dim cerdyn.", ask: "Tri chwestiwn i'r copa. Pa un wyt ti'n ei astudio?", right: "Cywir.", wrong: "Dim cweit. Rho gynnig arall arni.", next: "Cwestiwn nesaf", last: "I'r copa", topT: "Rwyt ti ar y brig.", topP: "Tri chwestiwn wedi'u gwneud. Mae dros 15,000 yn rhagor ar BRIG.", again: "Dringo eto", close: "Yn ôl", of: (n) => `Cwestiwn ${n} o 3`,
+    back: "Croeso 'nôl.", cont: "Bwrw ymlaen", prog: (c, p) => `${c}: ${p}% o'r ffordd i fyny`, playT: "Paid â darllen yn unig. Symuda fe.", playP: "Mae dros 200 o ddiagramau fel y rhain, ym mhob pwnc. Llusga nhw, labela nhw, torra nhw.", facts: "469 o bynciau. Dros 15,000 o gwestiynau. 125 o bapurau ffug. Dim cyfrif, dim cerdyn, dim cost.",
+    tabs: [["seren", "Ffiseg", "Newidia fàs y seren, yna dilyna ei bywyd."], ["calon", "Bioleg", "Tapia rif, yna dewis ei label."], ["atom", "Cemeg", "Adeilada'r 20 elfen gyntaf."], ["ymennydd", "Seicoleg", "Alli di enwi pob rhan?"]], load: "Llwytho'r diagram" });
+  const CLIMBER = `<svg viewBox="0 0 40 52" width="40" height="52" aria-hidden="true"><ellipse cx="20" cy="49" rx="11" ry="2.4" fill="#0b1626" opacity=".35"/><g class="cl-man"><path d="M29 20 L34 48" stroke="#e8edf2" stroke-width="1.8" stroke-linecap="round"/><path d="M18 32 L14 47 M21 32 L25 47" stroke="#1b2b3f" stroke-width="4.6" stroke-linecap="round"/><path d="M12.4 47.5 h4.4 M23.4 47.5 h4.4" stroke="#0e1722" stroke-width="3.2" stroke-linecap="round"/><rect x="9" y="15" width="9" height="15" rx="4" fill="#f2bf3b"/><path d="M14 16 Q20 11.5 25 16 L25 33 Q19.500 35.500 14 33 Z" fill="#d8392f"/><path class="cl-arm" d="M23 18 L30 24" stroke="#b92c24" stroke-width="4.4" stroke-linecap="round"/><circle cx="20" cy="8.600" r="4.700" fill="#e9ae90"/><path d="M15 8 a5 5 0 0 1 10 0 q-5 -1.800 -10 0 Z" fill="#13694d"/><circle cx="20" cy="2.800" r="1.700" fill="#f4f6f3"/></g></svg>`;
+  let climbLive = null; const climbStop = () => { if (climbLive) { climbLive.destroy(); climbLive = null; } };
+  // Puts the live mountain in `scene`. The still picture stays behind it until it is ready, or for good if WebGL is missing.
+  function mountain(scene, at, view) {
+    const man = scene.querySelector(".cl-climber"), flags = [...scene.querySelectorAll(".cl-flag")];
+    const load = window.CLIMB ? Promise.resolve() : new Promise((ok, no) => { const s = document.createElement("script"); s.src = "climb/climb.js"; s.onload = ok; s.onerror = no; document.head.append(s); });
+    let want = at; const api = { go: (v) => { want = v; if (climbLive && climbLive.host === scene) climbLive.go(v); } };
+    load.then(() => { if (!scene.isConnected) return; climbStop(); const c = window.CLIMB.mount(scene, { climb: at, view, frame: (f) => {
+      man.style.transform = `translate(${f.climber.x.toFixed(1)}px,${f.climber.y.toFixed(1)}px)`; man.classList.toggle("walk", f.moving);
+      flags.forEach((e, i) => { e.style.transform = `translate(${f.camps[i].x.toFixed(1)}px,${f.camps[i].y.toFixed(1)}px)`; }); } });
+      if (c) { c.host = scene; climbLive = c; if (want !== at) c.go(want); } }).catch(() => {});
+    return api;
+  }
+  const sceneHtml = (flags = 3) => `<div class="cl-scene" aria-hidden="true"><picture class="cl-still"><source media="(max-aspect-ratio: 1/1)" srcset="climb/tall.webp"><img src="climb/wide.webp" alt=""></picture>${Array.from({ length: flags }, (_, i) => `<span class="cl-flag f${i + 1}"><i></i></span>`).join("")}<span class="cl-climber">${CLIMBER}</span></div>`;
+
   function landing() {
-    const X = TX(), y = yearOf();
-    const vt = { x: [0, 10], y: [0, 14], xt: 2, yt: 4, fns: [{ f: (t) => t < 4 ? 3 * t : t < 7 ? 12 : 12 - 4 * (t - 7), to: 10 }], txt: [[9.5, 1, "t", 3], [0.6, 13.2, "v", 3]], fixed: 1 };
-    const lg = S.lang === "cy" ? "cy" : "en", img = (n, alt) => `<img src="img/${lg}/${n}.webp" alt="${alt}" loading="lazy" width="800" onerror="this.closest('.floater, .hr-shot').remove()">`;
-    const floats = [["f1", "hero-graph"], ["f2", "hero-question"], ["f3", "hero-feedback"], ["f4", "hero-keywords"], ["f5", "hero-chem"], ["f6", "hero-bio"], ["f7", "hero-mock"], ["f8", "hero-addmaths"]].map(([c, n]) => `<div class="floater ${c}">${img(n, "")}</div>`).join("");
+    const X = TX(), h = HX(), lg = S.lang === "cy" ? "cy" : "en", img = (n, alt) => `<img src="img/${lg}/${n}.webp" alt="${alt}" loading="lazy" width="800" onerror="this.closest('.hr-shot').remove()">`;
+    const known = onboarded(), pct = known ? coursePct() : 0;
     app.innerHTML = `
-      <section class="home-hero">
-        <div class="floaters" aria-hidden="true">${floats}</div>
-        <p class="hh-built"><span class="hb-dot" aria-hidden="true"></span>${X.builtBy}</p>
-        <h1>${X.landTitle2}</h1>
-        <p class="hh-sub">${X.landSub2}</p>
-        <div class="cta-row">
-          ${onboarded()
-            ? `<a class="btn primary lg" href="#cwrs">${esc(t("cont", `${subjName(subjObj(), S.year)}`))}</a>`
-            : `<button class="btn primary lg" type="button" onclick="document.querySelector('.hcourses').scrollIntoView({behavior:'smooth',block:'start'})">${X.start}</button>`}
-        </div>
-        <p class="hh-note">${X.hhNote}</p>
-        <div class="hero-strip" aria-hidden="true">${floats}</div>
+      <section class="cl${known ? " known" : ""}">
+        ${sceneHtml()}<div class="cl-shade" aria-hidden="true"></div>
+        <div class="cl-in"><div class="cl-copy">
+          <h1>${known ? h.back : X.landTitle2}</h1>
+          <p class="cl-sub">${known ? esc(h.prog(subjName(subjObj(), S.year), Math.round(pct * 100))) : X.landSub2}</p>
+          <div class="cl-cta">${known ? `<a class="btn gorse lg" href="#cwrs">${h.cont}</a><button class="btn glass lg" type="button" data-cl="start">${h.go}</button>` : `<button class="btn gorse lg" type="button" data-cl="start">${h.go}</button><button class="btn glass lg" type="button" data-cl="pick">${h.pick}</button>`}</div>
+          <p class="cl-note">${h.note} ${X.builtBy}.</p>
+        </div><div class="cl-card" hidden></div></div>
       </section>
       ${homeCourses()}
+      <section class="play"><h2>${h.playT}</h2><p>${h.playP}</p>
+        <div class="play-tabs" role="tablist">${h.tabs.map(([k, n], i) => `<button type="button" role="tab" data-play-tab="${k}" aria-selected="${i === 0}">${n}</button>`).join("")}</div>
+        <div class="play-box" aria-live="polite"><p class="play-load">${h.load}</p></div></section>
       <section class="how">
         <h2>${X.howTitle}</h2><p>${X.howSub}</p>
-        ${X.how.map(([h, p], i) => `<div class="howrow"><div class="hr-text"><span class="hr-n">${i + 1}</span><h3>${h}</h3><p>${p}</p></div><div class="hr-shot">${img(["how-learn", "how-practise", "how-progress"][i], h)}</div></div>`).join("")}
+        ${X.how.map(([a, b], i) => `<div class="howrow"><div class="hr-text"><span class="hr-n">${i + 1}</span><h3>${a}</h3><p>${b}</p></div><div class="hr-shot">${img(["how-learn", "how-practise", "how-progress"][i], a)}</div></div>`).join("")}
       </section>
-      <section class="subjects">
+      <section class="subjects"><p class="facts">${h.facts.split(". ").map((x, i, a) => `<span>${x}${i < a.length - 1 ? "." : ""}</span>`).join(" ")}</p>
         <h2>${X.subjTitle}</h2><p>${X.subjSub}</p>
         <div class="subj-strip">${SUBJECTS.map((s) => { const on = s.live && s.live.length; return `<span class="sbadge${on ? " live" : ""}" style="--sc:${s.c}"><i>${esc(s.m)}</i>${esc((S.lang === "cy" ? s.cy : s.en)[0])}${on ? "" : ` <small>${X.soon}</small>`}</span>`; }).join("")}</div>
       </section>`;
-    math(app);
-    // Phones and tablets: three pictures in a fixed layer behind the whole page, so they stay put as you scroll down.
-    const bg = document.createElement("div"); bg.id = "bgPics"; bg.setAttribute("aria-hidden", "true");
-    bg.innerHTML = [["b1", "hero-graph"], ["b2", "hero-chem"], ["b3", "hero-mock"]].map(([c, n]) => `<div class="bgpic ${c}">${img(n, "")}</div>`).join("");
-    document.body.prepend(bg); document.body.classList.add("has-bg");
-    // The pictures stop under the hero: they fade to the plain background halfway between the hero's last line and the next card.
-    const fit = () => { const hero = app.querySelector(".home-hero"); if (!hero || !bg.isConnected) return window.removeEventListener("resize", fit);
-      const last = hero.querySelector(".hh-note") || hero, next = hero.nextElementSibling;
-      const a = last.getBoundingClientRect().bottom, b2 = next ? next.getBoundingClientRect().top : a + 60;
-      bg.style.height = Math.round(a + (b2 - a) / 2 + window.scrollY) + "px"; };
-    fit(); window.addEventListener("resize", fit); setTimeout(fit, 400);
+    math(app); document.body.classList.add("is-home");
+    const sec = app.querySelector(".cl"), copy = sec.querySelector(".cl-copy"), card = sec.querySelector(".cl-card");
+    const mt = mountain(sec.querySelector(".cl-scene"), known ? pct : 0, (w) => (w > 900 ? [.36, 0, .40, 0] : sec.classList.contains("asking") ? [0, .50, .46, 1] : [-.02, -.42, .70, 0]));
+    const flag = (n) => sec.querySelectorAll(".cl-flag").forEach((e, i) => e.classList.toggle("on", i < n));
+    flag(Math.floor(pct * 3 + 1e-6));
+    const show = (html) => { copy.hidden = true; card.hidden = false; card.innerHTML = html; sec.classList.add("asking"); if (climbLive) climbLive.refresh(); const f = card.querySelector("button"); if (f) f.focus({ preventScroll: true }); };
+    const shut = () => { copy.hidden = false; card.hidden = true; sec.classList.remove("asking", "top"); mt.go(known ? pct : 0); flag(Math.floor(pct * 3 + 1e-6)); };
+    const x = `<button type="button" class="cl-x" data-cl="close" aria-label="${h.close}"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>`;
+    let lv = null, n = 0;
+    const ask = () => { const q = CLIMBQ[lv][n]; show(`${x}<p class="cl-k">${esc(L(q.t))}, ${h.of(n + 1).toLowerCase()}</p><h2>${esc(L(q.q))}</h2><div class="cl-opts">${q.o.map((o, i) => `<button type="button" data-ans="${i}">${esc(L(o))}</button>`).join("")}</div><div class="cl-why" aria-live="polite"></div>`); };
+    const toCourses = () => sec.parentElement.querySelector(".hcourses").scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
+    sec.addEventListener("click", (e) => { const b = e.target.closest("button"); if (!b) return;
+      const c = b.dataset.cl;
+      if (c === "start") { n = 0; mt.go(0); flag(0); sec.classList.remove("top"); show(`${x}<h2>${h.ask}</h2><div class="cl-opts two"><button type="button" data-lv="g">${X.lvG}</button><button type="button" data-lv="a">${X.lvA}</button></div>`); }
+      else if (c === "pick") toCourses();
+      else if (c === "close") { shut(); sec.querySelector("[data-cl=start]").focus({ preventScroll: true }); }
+      else if (b.dataset.lv) { lv = b.dataset.lv; n = 0; ask(); }
+      else if (b.dataset.ans) { const q = CLIMBQ[lv][n], ok = +b.dataset.ans === q.k, why = card.querySelector(".cl-why");
+        if (!ok) { b.classList.add("no"); b.disabled = true; why.innerHTML = `<p><b>${h.wrong}</b></p>`; return; }
+        b.classList.add("yes"); card.querySelectorAll("[data-ans]").forEach((o) => { o.disabled = true; }); n++; mt.go(n / 3); flag(n);
+        why.innerHTML = `<p><b>${h.right}</b> ${esc(L(q.w))}</p><button type="button" class="btn gorse" data-cl="next">${n < 3 ? h.next : h.last} ${I.arrow}</button>`; why.lastChild.focus({ preventScroll: true }); }
+      else if (c === "next") { if (n < 3) return ask(); sec.classList.add("top"); if (!known) hcPick.lv = lv; const old = app.querySelector(".hcourses"); if (old && !known) old.outerHTML = homeCourses();
+        show(`${x}<h2>${h.topT}</h2><p class="cl-p">${h.topP}</p><div class="cl-cta"><button type="button" class="btn gorse lg" data-cl="pick">${known ? X.myCourses : h.pick}</button><button type="button" class="btn glass lg" data-cl="start">${h.again}</button></div>`); } });
+    playBox(h);
+  }
+  // Live diagrams on the home page. Their files load only when you scroll near them.
+  function playBox(h) {
+    const box = app.querySelector(".play-box"), tabs = [...app.querySelectorAll("[data-play-tab]")];
+    const D = { seren: [["ix-phys"], "curve", "starlife"], calon: [["ix-bio", "ix-bio-organs"], "label", "heart"], atom: [["ix-chem"], "curve", "atom"], ymennydd: [["ix-psych"], "label", "brain"] };
+    const got = (playBox.got = playBox.got || {});
+    const js = (f) => { const u = "content/" + f + ".js"; if (got[f]) return got[f]; if (document.querySelector(`script[src^="${u}"]`)) return Promise.resolve(); return got[f] = new Promise((ok, no) => { const s = document.createElement("script"); s.src = u; s.async = false; s.onload = ok; s.onerror = () => { delete got[f]; s.remove(); no(); }; document.head.append(s); }); };
+    let cur = null;
+    const open = async (k) => { cur = k; tabs.forEach((b) => b.setAttribute("aria-selected", b.dataset.playTab === k)); const [fs, ix, id] = D[k], sub = h.tabs.find((x) => x[0] === k)[2];
+      try { await js("ix-kit"); for (const f of fs) await js(f); } catch (e) { return box.closest(".play").remove(); }
+      if (cur !== k || !box.isConnected) return; box.innerHTML = `<p class="play-sub">${esc(sub)}</p><div class="ix" data-ix="${ix}" data-ixd="${id}"></div>`; interactive(box); };
+    tabs.forEach((b) => { b.onclick = () => open(b.dataset.playTab); });
+    const io = new IntersectionObserver((e) => { if (e[0].isIntersecting) { io.disconnect(); if (!cur) open("seren"); } }, { rootMargin: "500px" }); io.observe(box);
   }
 
   function privacyView() {
@@ -729,9 +785,10 @@
     if (!tab) {
       // Subject hub: nothing but the four ways in.
       app.innerHTML = `<div class="hub">
-        <div class="hubhead" style="--sc:${subjObj().c}"><span class="hubtags"><span class="hubtag">${esc(L([y.cy[0], y.en[0]]))}</span><span class="hubtag">${esc(L([y.cy[1], y.en[1]]).replace(" · ", ", "))}</span><span class="hubtag">${X.wjec}</span></span><h1>${esc(subjName(subjObj(), S.year))}</h1>
+        <div class="hubhead hubmt" style="--sc:${subjObj().c}">${sceneHtml()}<div class="cl-shade" aria-hidden="true"></div><span class="hubtags"><span class="hubtag">${esc(L([y.cy[0], y.en[0]]))}</span><span class="hubtag">${esc(L([y.cy[1], y.en[1]]).replace(" · ", ", "))}</span><span class="hubtag">${X.wjec}</span></span><h1>${esc(subjName(subjObj(), S.year))}</h1>
           <div class="hubbar"><span class="bar"><i style="width:${pct}%"></i></span><small>${X.pathDone(pct)}</small></div></div>
         ${pathCard(nt, ns, pct)}</div>`;
+      { const hh = app.querySelector(".hubmt"), cp = coursePct(); hh.querySelectorAll(".cl-flag").forEach((e, i) => e.classList.toggle("on", cp >= (i + 1) / 3 - 1e-6)); mountain(hh.querySelector(".cl-scene"), cp, (w) => (w > 700 ? [.46, .02, .42, 0] : [.42, .02, .50, 0])); }
       return;
     }
     const heads = { gwersi: [X.pathLearn, X.learnSub], banc: [X.pathPrac, X.pathPracSub], cardiau: [X.tabs.cardiau, X.fcSub] };
@@ -1801,7 +1858,7 @@
   }
   function route() {
     const h = decodeURIComponent(location.hash.slice(1));
-    document.body.classList.remove("nav-open", "has-bg"); $("#burger").setAttribute("aria-expanded", "false");
+    document.body.classList.remove("nav-open", "has-bg", "is-home"); climbStop(); $("#burger").setAttribute("aria-expanded", "false");
     const oldBg = $("#bgPics"); if (oldBg) oldBg.remove();
     window.scrollTo({ top: 0, behavior: "instant" });
     const [a, b, c, d] = h.split("/");
