@@ -153,7 +153,7 @@
     pins: [
       [270, 70, ["Trachea", "Trachea"], 408, 104], [590, 70, ["Cylch o gartilag", "Ring of cartilage"], 452, 134], [560, 170, ["Broncws", "Bronchus"], 494, 312], [40, 780, ["Bronciolyn", "Bronchiole"], 196, 556],
       [440, 1020, ["Alfeoli", "Alveoli"], 640, 966], [300, 800, ["Ysgyfant", "Lung"], 350, 620], [60, 200, ["Asen", "Rib"], 168, 270], [800, 240, ["Cyhyrau rhyngasennol", "Intercostal muscles"], 706, 322],
-      [180, 860, ["Llengig", "Diaphragm"], 220, 712], [815, 800, ["Pilenni pliwrol", "Pleural membranes"], 738, 660], [815, 880, ["Capilari", "Capillary"], 738, 890]
+      [180, 860, ["Llengig", "Diaphragm"], 220, 712], [815, 800, ["Pilenni pliwrol", "Pleural membranes"], 738, 660], [815, 880, ["Capilari", "Capillary"], 743, 899]
     ]
   });
 
