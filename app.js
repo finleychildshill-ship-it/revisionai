@@ -1118,7 +1118,42 @@
     sel = 0; draw();
   }
 
-  window.INTERACTIVE = (root) => root.querySelectorAll(".ix[data-ix]:not(.ready)").forEach((box) => { box.classList.add("ready"); const d = box.dataset.ixd ? (window.IXD || {})[box.dataset.ixd] : null; ({ shm: ixSHM, cap: ixCap, field: ixField, material: ixMaterial, label: (b) => ixLabel(b, d) })[box.dataset.ix]?.(box); math(box); });
+  // ---------- Slider graph (data in window.IXD) ----------
+  // Data: { x: [min, max], y: [min, max], xl, yl: [cy, en] axis labels, xt, yt: tick values (optional),
+  //   sl: [{ id, l: [cy, en], min, max, step, v, u }], curves: [{ f: (x, p) => y, c, l: [cy, en], dash }],
+  //   ghost: (same as curves, drawn faint: e.g. the starting curve), pt: (p) => [x, y] marker, read: (p) => [cy, en] text,
+  //   vline: (p) => x, tasks: [{ q, ok: (p) => bool, why }] }. Every slider value is in p by its id.
+  function ixCurve(box, D) {
+    if (!D) return;
+    const W = 560, H = 360, gx = 62, gy = 300, gw = 470, gh = 260;
+    const X = (v) => gx + gw * (v - D.x[0]) / (D.x[1] - D.x[0]), Y = (v) => gy - gh * (Math.max(D.y[0], Math.min(D.y[1] * 1.04, v)) - D.y[0]) / (D.y[1] - D.y[0]);
+    box.innerHTML = `<div class="ixgrid"><div class="ixplot"></div><div class="ixside">${D.sl.map((s) => slider(s.id, L(s.l), s.min, s.max, s.step, s.v, s.u || "")).join("")}${D.read ? `<div class="ixcard"></div>` : ""}${D.key ? `<div class="ixnote">${D.curves.map((c) => `<span class="ixkey"><i style="background:${c.c || "var(--brand)"}"></i>${md(L(c.l))}</span>`).join(" ")}</div>` : ""}</div></div>${D.tasks ? `<div class="ixtask"></div>` : ""}`;
+    const $$ = (q) => box.querySelector(q);
+    const ticks = (lo, hi, given) => given || (() => { const r = hi - lo, st = [1, 2, 2.5, 5, 10].map((m) => m * 10 ** Math.floor(Math.log10(r / 5))).find((s) => r / s <= 6); const t = []; for (let v = Math.ceil(lo / st) * st; v <= hi + 1e-9; v += st) t.push(+v.toFixed(6)); return t; })();
+    const path = (f, p) => { let d = "", on = false; for (let i = 0; i <= 320; i++) { const x = D.x[0] + (D.x[1] - D.x[0]) * i / 320, y = f(x, p); if (y === null || !isFinite(y)) { on = false; continue; } d += `${on ? "L" : "M"}${X(x).toFixed(1)},${Y(y).toFixed(1)}`; on = true; } return d; };
+    const state = () => { const p = {}; D.sl.forEach((s) => { p[s.id] = +$$("#" + s.id).value; }); return p; };
+    const draw = () => {
+      const p = state();
+      D.sl.forEach((s) => { $$(`#${s.id}o`).textContent = s.fmt ? s.fmt(p[s.id]) : p[s.id]; });
+      let g = "";
+      ticks(D.x[0], D.x[1], D.xt).forEach((v) => { g += `<line x1="${X(v)}" y1="${gy}" x2="${X(v)}" y2="${gy - gh}" stroke="var(--line)" stroke-width="1"/><text x="${X(v)}" y="${gy + 17}" text-anchor="middle" font-size="11" fill="var(--muted)">${v}</text>`; });
+      ticks(D.y[0], D.y[1], D.yt).forEach((v) => { g += `<line x1="${gx}" y1="${Y(v)}" x2="${gx + gw}" y2="${Y(v)}" stroke="var(--line)" stroke-width="1"/><text x="${gx - 7}" y="${Y(v) + 4}" text-anchor="end" font-size="11" fill="var(--muted)">${v}</text>`; });
+      g += `<line x1="${gx}" y1="${gy}" x2="${gx + gw}" y2="${gy}" stroke="var(--ink)" stroke-width="1.5"/><line x1="${gx}" y1="${gy}" x2="${gx}" y2="${gy - gh}" stroke="var(--ink)" stroke-width="1.5"/>`;
+      g += `<text x="${gx + gw}" y="${gy + 36}" text-anchor="end" font-size="12.5" font-weight="600" fill="var(--ink)">${esc(L(D.xl))}</text><text transform="translate(16 ${gy - gh / 2}) rotate(-90)" text-anchor="middle" font-size="12.5" font-weight="600" fill="var(--ink)">${esc(L(D.yl))}</text>`;
+      (D.ghost || []).forEach((c) => { g += `<path d="${path(c.f, p)}" fill="none" stroke="${c.c || "var(--muted)"}" stroke-width="2" stroke-dasharray="6 5" opacity=".7"/>`; });
+      if (D.vline) { const v = D.vline(p); g += `<line x1="${X(v)}" y1="${gy}" x2="${X(v)}" y2="${gy - gh}" stroke="#f59e0b" stroke-width="2" stroke-dasharray="4 4"/>`; }
+      D.curves.forEach((c) => { g += `<path d="${path(c.f, p)}" fill="none" stroke="${c.c || "var(--brand)"}" stroke-width="3"${c.dash ? ' stroke-dasharray="7 5"' : ""}/>`; });
+      if (D.pt) { const [a, b] = D.pt(p); g += `<circle cx="${X(a)}" cy="${Y(b)}" r="7" fill="#f59e0b" stroke="#fff" stroke-width="2.5"/>`; }
+      $$(".ixplot").innerHTML = svgEl(W, H, g);
+      if (D.read) { $$(".ixcard").innerHTML = md(L(D.read(p))); math($$(".ixcard")); }
+      return p;
+    };
+    let st = draw();
+    D.sl.forEach((s) => { $$("#" + s.id).oninput = () => { st = draw(); }; });
+    if (D.tasks) ixTasks(box, D.tasks, () => st);
+  }
+
+  window.INTERACTIVE = (root) => root.querySelectorAll(".ix[data-ix]:not(.ready)").forEach((box) => { box.classList.add("ready"); const d = box.dataset.ixd ? (window.IXD || {})[box.dataset.ixd] : null; ({ shm: ixSHM, cap: ixCap, field: ixField, material: ixMaterial, label: (b) => ixLabel(b, d), curve: (b) => ixCurve(b, d) })[box.dataset.ix]?.(box); math(box); });
   function interactive(root) { if (window.INTERACTIVE) window.INTERACTIVE(root); }
   // ---------- Answer checking ----------
   const SUP = { "⁰": "0", "¹": "1", "²": "2", "³": "3", "⁴": "4", "⁵": "5", "⁶": "6", "⁷": "7", "⁸": "8", "⁹": "9", "⁻": "-" };

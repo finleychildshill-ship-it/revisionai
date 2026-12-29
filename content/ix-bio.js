@@ -67,4 +67,58 @@
   const add = (tid, step) => { const Ls = (window.LESSONS || {})[tid]; if (Ls && Ls.parts && !Ls.parts[0].steps.some((s) => s.ixd === step.ixd)) Ls.parts[0].steps.splice(1, 0, step); };
   const heartStep = { r: [R`**Labelwch y galon.** Defnyddiwch *Dysgu'r labeli* yn gyntaf, yna *Profi fy hun*. Sylwch fod wal y fentrigl chwith yn llawer mwy trwchus na'r dde: mae'n pwmpio gwaed o amgylch y corff cyfan.`, R`**Label the heart.** Use *Learn the labels* first, then *Test myself*. Notice the left ventricle wall is much thicker than the right: it pumps blood round the whole body.`], ix: "label", ixd: "heart" };
   ["b-circ", "gb-circ", "gs1-circ"].forEach((t) => add(t, heartStep));
+
+  // ---------- Slider graphs ----------
+  // Enzyme activity and temperature: rate rises with kinetic energy (Q10 about 2) until the enzyme denatures.
+  const enzT = (T) => Math.exp(0.0693 * (T - 37)) / (1 + Math.exp((T - 44) / 2.6));
+  const enzMax = Math.max(...Array.from({ length: 801 }, (_, i) => enzT(i / 10)));
+  const rateT = (T) => 100 * enzT(T) / enzMax;
+  IXD["enz-temp"] = {
+    x: [0, 70], y: [0, 100], xt: [0, 10, 20, 30, 40, 50, 60, 70], yt: [0, 20, 40, 60, 80, 100],
+    xl: ["Tymheredd / °C", "Temperature / °C"], yl: ["Cyfradd adwaith (% o'r uchaf)", "Rate of reaction (% of maximum)"],
+    sl: [{ id: "T", l: ["Tymheredd", "Temperature"], min: 0, max: 70, step: 1, v: 20, u: "°C" }],
+    curves: [{ f: (x) => rateT(x) }], pt: (p) => [p.T, rateT(p.T)],
+    read: (p) => { const r = rateT(p.T).toFixed(0); return p.T < 36 ? [`**Cyfradd: ${r}%.** Mwy o egni cinetig: mwy o wrthdrawiadau llwyddiannus rhwng ensymau a swbstradau, felly mwy o gymhlygion ensym-swbstrad.`, `**Rate: ${r}%.** More kinetic energy: more successful collisions between enzymes and substrates, so more enzyme–substrate complexes.`] : p.T <= 41 ? [`**Cyfradd: ${r}%.** Yn agos at y tymheredd optimwm: y gyfradd uchaf.`, `**Rate: ${r}%.** Near the optimum temperature: the highest rate.`] : [`**Cyfradd: ${r}%.** Mae dirgryniadau'n torri bondiau hydrogen ac ïonig yn y strwythur trydyddol. Mae siâp y safle actif yn newid: nid yw'r swbstrad yn ffitio mwyach (dadnatureiddio).`, `**Rate: ${r}%.** Vibrations break hydrogen and ionic bonds in the tertiary structure. The active site changes shape: the substrate no longer fits (denaturation).`]; },
+    tasks: [
+      { q: ["Symudwch i'r **tymheredd optimwm**.", "Move to the **optimum temperature**."], ok: (p) => rateT(p.T) >= 97, why: ["Dyma lle mae'r gyfradd yn uchaf, tua $39$ °C ar gyfer yr ensym hwn.", "This is where the rate is highest, about $39$ °C for this enzyme."] },
+      { q: [R`Dewch o hyd i dymheredd lle mae'r ensym wedi'i **ddadnatureiddio'n bron yn llwyr** (cyfradd o dan $10\%$).`, R`Find a temperature where the enzyme is **almost completely denatured** (rate under $10\%$).`], ok: (p) => p.T > 40 && rateT(p.T) < 10, why: ["Mae'r safle actif wedi colli ei siâp yn barhaol: nid yw oeri'n ei adfer.", "The active site has permanently lost its shape: cooling won't restore it."] },
+      { q: [R`Gosodwch y tymheredd ar $15$ °C, ac yna ar $25$ °C. Rhowch y llithrydd ar $25$ °C. (Mae'r gyfradd tua dwbl: $Q_{10} \approx 2$.)`, R`Set the temperature to $15$ °C, then to $25$ °C. Leave the slider on $25$ °C. (The rate roughly doubles: $Q_{10} \approx 2$.)`], ok: (p) => p.T === 25, why: [R`$Q_{10} = \dfrac{\text{cyfradd ar } (T + 10)}{\text{cyfradd ar } T} \approx 2$ o dan yr optimwm.`, R`$Q_{10} = \dfrac{\text{rate at } (T + 10)}{\text{rate at } T} \approx 2$ below the optimum.`] }
+    ]
+  };
+
+  // Substrate concentration and inhibitors (Michaelis–Menten shape, Vmax = 100, Km = 2).
+  const vNone = (S) => 100 * S / (2 + S), vComp = (S, I) => 100 * S / (2 * (1 + I) + S), vNon = (S, I) => (100 / (1 + I)) * S / (2 + S);
+  IXD["enz-inhib"] = {
+    x: [0, 30], y: [0, 100], xt: [0, 5, 10, 15, 20, 25, 30], yt: [0, 20, 40, 60, 80, 100],
+    xl: ["Crynodiad swbstrad (unedau mympwyol)", "Substrate concentration (arbitrary units)"], yl: ["Cyfradd adwaith", "Rate of reaction"],
+    sl: [{ id: "I", l: ["Crynodiad atalydd", "Inhibitor concentration"], min: 0, max: 4, step: 0.5, v: 0 }, { id: "S", l: ["Crynodiad swbstrad", "Substrate concentration"], min: 0, max: 30, step: 1, v: 5 }],
+    ghost: [{ f: (x) => vNone(x) }], key: 1,
+    curves: [{ f: (x, p) => vComp(x, p.I), c: "var(--brand)", l: ["Atalydd cystadleuol", "Competitive inhibitor"] }, { f: (x, p) => vNon(x, p.I), c: "#c2410c", l: ["Atalydd anghystadleuol", "Non-competitive inhibitor"], dash: 1 }],
+    vline: (p) => p.S,
+    read: (p) => [`Heb atalydd: **${vNone(p.S).toFixed(0)}**. Cystadleuol: **${vComp(p.S, p.I).toFixed(0)}**. Anghystadleuol: **${vNon(p.S, p.I).toFixed(0)}**. (Llinell doredig lwyd = dim atalydd.)`, `No inhibitor: **${vNone(p.S).toFixed(0)}**. Competitive: **${vComp(p.S, p.I).toFixed(0)}**. Non-competitive: **${vNon(p.S, p.I).toFixed(0)}**. (Grey dashed line = no inhibitor.)`],
+    tasks: [
+      { q: ["Gosodwch yr atalydd ar $2$ o leiaf. Yna codwch grynodiad y swbstrad nes bod y gyfradd gyda'r atalydd **cystadleuol** yn $80$ neu fwy.", "Set the inhibitor to at least $2$. Then raise the substrate concentration until the rate with the **competitive** inhibitor is $80$ or more."], ok: (p) => p.I >= 2 && vComp(p.S, p.I) >= 80, why: ["Mae'r atalydd cystadleuol yn cystadlu am y safle actif. Mae llawer o swbstrad yn trechu'r atalydd, felly mae'r gyfradd yn dod yn agos at yr uchaf.", "A competitive inhibitor competes for the active site. Lots of substrate outcompetes the inhibitor, so the rate gets close to the maximum."] },
+      { q: ["Gyda'r atalydd ar $2$ o leiaf a'r swbstrad ar ei uchaf ($30$), edrychwch ar y gromlin **anghystadleuol**. Gadewch y llithryddion yno.", "With the inhibitor at $2$ or more and substrate at its maximum ($30$), look at the **non-competitive** curve. Leave the sliders there."], ok: (p) => p.I >= 2 && p.S >= 30, why: ["Mae'r atalydd anghystadleuol yn rhwymo i safle arall (alosterig) ac yn newid siâp y safle actif. Nid yw mwy o swbstrad yn helpu: mae'r gyfradd uchaf yn is.", "A non-competitive inhibitor binds elsewhere (an allosteric site) and changes the active site's shape. More substrate doesn't help: the maximum rate is lower."] }
+    ]
+  };
+
+  // Oxyhaemoglobin dissociation curve and the Bohr effect (Hill equation, n = 2.7).
+  const satHb = (pO2, pCO2) => { const p50 = 3.5 + 0.45 * (pCO2 - 5.3), n = 2.7; return 100 * pO2 ** n / (p50 ** n + pO2 ** n); };
+  IXD["bohr"] = {
+    x: [0, 14], y: [0, 100], xt: [0, 2, 4, 6, 8, 10, 12, 14], yt: [0, 20, 40, 60, 80, 100],
+    xl: ["Gwasgedd rhannol ocsigen / kPa", "Partial pressure of oxygen / kPa"], yl: ["Dirlawnder haemoglobin / %", "Haemoglobin saturation / %"],
+    sl: [{ id: "c", l: ["Gwasgedd rhannol CO₂", "Partial pressure of CO₂"], min: 4, max: 8, step: 0.1, v: 5.3, u: "kPa", fmt: (v) => v.toFixed(1) }, { id: "o", l: ["Gwasgedd rhannol O₂", "Partial pressure of O₂"], min: 0, max: 14, step: 0.5, v: 4, u: "kPa", fmt: (v) => v.toFixed(1) }],
+    ghost: [{ f: (x) => satHb(x, 5.3) }], curves: [{ f: (x, p) => satHb(x, p.c), c: "#b3261e" }], pt: (p) => [p.o, satHb(p.o, p.c)],
+    read: (p) => [`Dirlawnder: **${satHb(p.o, p.c).toFixed(0)}%**. ${p.c > 5.6 ? "Mwy o CO₂: mae'r gromlin wedi symud i'r **dde** (effaith Bohr), felly mae haemoglobin yn rhyddhau ocsigen yn haws." : p.c < 5.0 ? "Llai o CO₂: mae'r gromlin wedi symud i'r chwith, felly mae haemoglobin yn dal ocsigen yn dynnach." : "CO₂ arferol (llinell doredig)."}`, `Saturation: **${satHb(p.o, p.c).toFixed(0)}%**. ${p.c > 5.6 ? "More CO₂: the curve has shifted **right** (the Bohr effect), so haemoglobin unloads oxygen more easily." : p.c < 5.0 ? "Less CO₂: the curve has shifted left, so haemoglobin holds oxygen more tightly." : "Normal CO₂ (dashed line)."}`],
+    tasks: [
+      { q: [R`Gosodwch $p\text{O}_2$ fel yn yr **alfeoli** (tua $13$ kPa). Beth yw'r dirlawnder?`, R`Set $p\text{O}_2$ as in the **alveoli** (about $13$ kPa). What is the saturation?`], ok: (p) => p.o >= 12 && satHb(p.o, p.c) >= 95, why: [R`Bron yn llawn: mae'r gromlin yn wastad ar $p\text{O}_2$ uchel, felly mae haemoglobin yn llwytho ocsigen yn llwyr yn yr ysgyfaint.`, R`Almost full: the curve is flat at high $p\text{O}_2$, so haemoglobin loads fully in the lungs.`] },
+      { q: [R`Nawr modelwch **gyhyr sy'n ymarfer**: $p\text{O}_2$ isel (dim mwy na $4$ kPa) a CO₂ uchel ($7$ kPa neu fwy).`, R`Now model **exercising muscle**: low $p\text{O}_2$ (no more than $4$ kPa) and high CO₂ ($7$ kPa or more).`], ok: (p) => p.o <= 4 && p.c >= 7, why: ["Mae CO₂ yn gostwng y pH, sy'n newid siâp haemoglobin. Mae'r affinedd yn is, felly mae mwy o ocsigen yn cael ei ryddhau i'r cyhyr lle mae ei angen.", "CO₂ lowers the pH, which changes haemoglobin's shape. Affinity is lower, so more oxygen is released to the muscle where it's needed."] }
+    ]
+  };
+
+  const after = (tid, part, idx, step) => { const Ls = (window.LESSONS || {})[tid]; if (!Ls || !Ls.parts || !Ls.parts[part]) return; const st = Ls.parts[part].steps; if (!st.some((s) => s.ixd === step.ixd)) st.splice(Math.min(idx, st.length), 0, step); };
+  const enzStep = { r: [R`**Archwiliwch:** symudwch y llithrydd tymheredd a gwyliwch y gyfradd.`, R`**Explore:** move the temperature slider and watch the rate.`], ix: "curve", ixd: "enz-temp" };
+  after("b-enzymes", 0, 2, enzStep); after("gb-cells", 1, 99, enzStep); after("gs1-cells", 1, 99, enzStep);
+  after("b-enzymes", 1, 2, { r: [R`**Archwiliwch atalyddion:** newidiwch grynodiad yr atalydd a'r swbstrad. Cymharwch y ddwy gromlin â'r gromlin heb atalydd.`, R`**Explore inhibitors:** change the inhibitor and substrate concentrations. Compare both curves with the no-inhibitor curve.`], ix: "curve", ixd: "enz-inhib" });
+  after("b-circ", 1, 2, { r: [R`**Archwiliwch y gromlin daduniad ocsihaemoglobin.** Newidiwch y CO₂ i weld effaith Bohr.`, R`**Explore the oxyhaemoglobin dissociation curve.** Change the CO₂ to see the Bohr effect.`], ix: "curve", ixd: "bohr" });
 })();

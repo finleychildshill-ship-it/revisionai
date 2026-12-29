@@ -626,6 +626,9 @@ main { max-width: 1120px; margin: 0 auto; padding: 28px clamp(16px, 4vw, 32px) 8
 .ixfb { font-size: .92rem; display: inline-flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 .ixfb.good { color: #15803d; } .ixfb.bad { color: #b91c1c; }
 .ixfb .btn { padding: 4px 10px; }
+.ixcard { padding: 10px 12px; background: var(--bg); border-radius: 10px; line-height: 1.55; font-size: .9rem; }
+.ixkey { display: inline-flex; align-items: center; gap: 5px; margin-right: 10px; }
+.ixkey i { width: 16px; height: 3px; border-radius: 2px; display: inline-block; }
 .lbgrid { grid-template-columns: 1fr; }
 .lbgrid .lbplot { border-right: 0; border-bottom: 1px solid var(--line); }
 .lbplot svg { max-height: 620px; margin: 0 auto; }
@@ -649,7 +652,9 @@ main { max-width: 1120px; margin: 0 auto; padding: 28px clamp(16px, 4vw, 32px) 8
 .lbchip.on { background: var(--brand); color: #fff; border-color: var(--brand); opacity: 1; }
 .lbbtns { display: flex; flex-wrap: wrap; gap: 8px; }
 .lbbtns .btn { padding: 7px 12px; }
-@media (max-width: 720px) { .ixgrid, .lbgrid { grid-template-columns: 1fr; } .ixplot { border-right: 0; border-bottom: 1px solid var(--line); } }
+@media (max-width: 720px) { .ixgrid, .ixkey { display: inline-flex; align-items: center; gap: 5px; margin-right: 10px; }
+.ixkey i { width: 16px; height: 3px; border-radius: 2px; display: inline-block; }
+.lbgrid { grid-template-columns: 1fr; } .ixplot { border-right: 0; border-bottom: 1px solid var(--line); } }
 
 .ot { flex: 1; min-width: 0; }
 .li { display: block; position: relative; padding-left: 1.4em; margin: 4px 0; }
