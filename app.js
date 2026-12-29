@@ -1090,12 +1090,13 @@
     const $$ = (q) => box.querySelector(q);
     const draw = () => {
       const learn = mode === "learn";
+      const pr = Math.max(D.pinr || 16, D.w * 12 / Math.max(280, $$(".lbplot").clientWidth || 600)), mg = Math.max(0, pr - (D.pinr || 16));
       let pins = D.pins.filter((p) => p.length > 3).map((p) => `<line x1="${p[0]}" y1="${p[1]}" x2="${p[3]}" y2="${p[4]}" stroke="var(--ink)" stroke-width="1.6" opacity=".75"/><circle cx="${p[3]}" cy="${p[4]}" r="3.2" fill="var(--ink)"/>`).join("");
       D.pins.forEach((p, i) => {
         const st = learn ? "" : checked ? (got[i] === i ? " ok" : " bad") : got[i] !== null ? " done" : "";
-        pins += `<g class="lbpin${st}${sel === i ? " sel" : ""}" data-p="${i}" tabindex="0" role="button" aria-label="${i + 1}"><circle cx="${p[0]}" cy="${p[1]}" r="${D.pinr || 16}"/><text x="${p[0]}" y="${p[1] + (D.pinr || 16) * 0.34}" text-anchor="middle"${D.pinr ? ` style="font-size:${Math.round(D.pinr * 0.95)}px"` : ""}>${i + 1}</text></g>`;
+        pins += `<g class="lbpin${st}${sel === i ? " sel" : ""}" data-p="${i}" tabindex="0" role="button" aria-label="${i + 1}"><circle cx="${p[0]}" cy="${p[1]}" r="${pr.toFixed(1)}"/><text x="${p[0]}" y="${(p[1] + pr * 0.34).toFixed(1)}" text-anchor="middle" style="font-size:${(pr * 0.95).toFixed(1)}px">${i + 1}</text></g>`;
       });
-      $$(".lbplot").innerHTML = `<svg viewBox="0 0 ${D.w} ${D.h}" class="ixsvg" font-family="Figtree, sans-serif">${D.svg}${pins}</svg>`;
+      $$(".lbplot").innerHTML = `<svg viewBox="${-mg} ${-mg} ${D.w + 2 * mg} ${D.h + 2 * mg}" class="ixsvg" font-family="Figtree, sans-serif">${D.svg}${pins}</svg>`;
       $$(".lbintro").innerHTML = md(L(D.intro || [T.intro, T.intro])) + (learn ? "" : ` ${T.intro}`);
       $$(".lbrows").innerHTML = D.pins.map((p, i) => {
         const lab = learn ? md(L(p[2])) : got[i] === null ? `<span class="muted">${T.none}</span>` : md(L(labels[got[i]]));
