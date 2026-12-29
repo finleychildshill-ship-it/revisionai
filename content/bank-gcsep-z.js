@@ -46,7 +46,7 @@
   ]);
 
   A("gp-domestic", [
-    G(1, 1, (r) => { const P = r.pick([0.5, 1, 1.5, 2, 2.5, 3]), t = r.int(1, 8), c = r.int(20, 35); return [R`Mae dyfais $${P}$ kW yn rhedeg am $${t}$ awr. Mae trydan yn costio $${c}$c yr uned. Beth yw'r gost (c)?`, R`A $${P}$ kW appliance runs for $${t}$ hours. Electricity costs $${c}$p per unit. What is the cost (p)?`, f2(P * t * c), R`$${P * t}$ kWh $\times ${c}$c`, "c|p", 0.01]; }),
+    G(1, 1, (r) => { const P = r.pick([0.5, 1, 1.5, 2, 2.5, 3]), t = r.int(1, 8), c = r.int(20, 35); return [R`Mae dyfais $${P}$ kW yn rhedeg am $${t}$ awr. Mae trydan yn costio $${c}$c yr uned. Beth yw'r gost (c)?`, R`A $${P}$ kW appliance runs for $${t}$ hours. Electricity costs $${c}$p per unit. What is the cost (p)?`, f2(P * t * c), R`$${P * t} \times ${c}$`, "c|p", 0.01]; }),
     G(2, 1, (r) => { const V = 230, I = r.pick([2, 3, 5, 8, 10, 13]); return [R`Mae tegell yn tynnu $${I}$ A o'r prif gyflenwad $230$ V. Beth yw ei bŵer?`, R`A kettle draws $${I}$ A from the $230$ V mains. What is its power?`, V * I, R`$P = VI$`, "$P$ / W"]; }),
     G(2, 2, (r) => { const P = r.pick([1000, 2000, 2500, 3000]); const I = P / 230; return [R`Mae gan ddyfais $${P}$ W ar $230$ V ffiws. Beth yw'r cerrynt? ($2$ l.d.)`, R`A $${P}$ W appliance on $230$ V has a fuse. What is the current? ($2$ d.p.)`, f2(I), R`$I = \dfrac{${P}}{230}$`, "$I$ / A", 0.006]; }),
     G(2, 2, (r) => { const a = r.int(10000, 15000), b = a + r.int(50, 800); return [R`Mae darlleniad mesurydd trydan yn newid o $${a}$ i $${b}$ kWh. Faint o unedau a ddefnyddiwyd?`, R`An electricity meter reading changes from $${a}$ to $${b}$ kWh. How many units were used?`, b - a, R`$${b} - ${a}$`, "kWh"]; }),

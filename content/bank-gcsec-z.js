@@ -99,7 +99,7 @@
   ]);
 
   A("gc-acids", [
-    G(1, 1, (r) => { const p = r.int(1, 14); return [R`Mae gan hydoddiant pH $${p}$. Rhowch $1$ os yw'n asid, $0$ os yw'n niwtral, a $-1$ os yw'n alcali.`, R`A solution has pH $${p}$. Give $1$ if it is an acid, $0$ if neutral, and $-1$ if it is an alkali.`, p < 7 ? 1 : p === 7 ? 0 : -1, R`pH $< 7$ asid, $7$ niwtral, $> 7$ alcali|pH $< 7$ acid, $7$ neutral, $> 7$ alkali`]; }),
+    G(1, 1, (r) => { const p = r.int(1, 14); return [R`Mae gan hydoddiant pH $${p}$. Rhowch $1$ os yw'n asid, $0$ os yw'n niwtral, a $-1$ os yw'n alcali.`, R`A solution has pH $${p}$. Give $1$ if it is an acid, $0$ if neutral, and $-1$ if it is an alkali.`, p < 7 ? 1 : p === 7 ? 0 : -1, R`$\text{pH} = ${p}$`]; }),
     G(3, 2, (r) => { const c = r.pick([0.1, 0.2, 0.5, 1]), v = r.int(10, 50); return [R`Faint o folau o $\text{HCl}$ sydd mewn $${v}$ cm$^3$ o hydoddiant $${c}$ mol/dm$^3$? ($4$ l.d.)`, R`How many moles of $\text{HCl}$ are in $${v}$ cm$^3$ of a $${c}$ mol/dm$^3$ solution? ($4$ d.p.)`, +(c * v / 1000).toFixed(4), R`$n = c \times \dfrac{V}{1000}$`, "mol", 0.00006]; }),
     M(1, R`Beth sy'n cael ei ffurfio pan fo asid yn adweithio ag alcali?|What forms when an acid reacts with an alkali?`, R`Halwyn a dŵr|A salt and water`, R`Nwy hydrogen|Hydrogen gas`, R`Carbon deuocsid|Carbon dioxide`, R`Ocsigen|Oxygen`, R`Niwtraliad.|Neutralisation.`),
     M(2, R`Pa halwyn sy'n cael ei ffurfio o asid sylffwrig a sodiwm hydrocsid?|Which salt forms from sulfuric acid and sodium hydroxide?`, R`Sodiwm sylffad|Sodium sulfate`, R`Sodiwm clorid|Sodium chloride`, R`Sodiwm nitrad|Sodium nitrate`, R`Sodiwm carbonad|Sodium carbonate`, R`Sylffwrig $\rightarrow$ sylffad.|Sulfuric $\rightarrow$ sulfate.`),
