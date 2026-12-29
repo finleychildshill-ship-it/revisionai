@@ -836,7 +836,7 @@
     if (st.key) h += `<div class="keybox"><div class="khead">${X.keyTerms}</div>${st.key.map((k) => `<div class="krow"><b>${md(L([k[0], k[1]]))}${S.lang !== "en" ? ` <span class="eneq" lang="en">${md(k[1])}</span>` : ""}</b><span>${md(L([k[2], k[3]]))}</span></div>`).join("")}</div>`;
     if (st.sym) h += `<div class="symbox"><div class="khead">${X.symbols}</div><table><thead><tr>${X.symH.map((x) => `<th>${x}</th>`).join("")}</tr></thead><tbody>${st.sym.map((r) => `<tr><td>${md(r[0])}</td><td>${md(L([r[1], r[2]]))}</td><td>${md(L(r[3]) || "")}</td></tr>`).join("")}</tbody></table></div>`;
     if (st.g) h += figure(st.g, colour);
-    if (st.ix) h += `<div class="ix" data-ix="${st.ix}"></div>`;
+    if (st.ix) h += `<div class="ix" data-ix="${st.ix}"${st.ixd ? ` data-ixd="${st.ixd}"` : ""}></div>`;
     return h;
   }
   function lessonParts(tp) {
@@ -1073,7 +1073,52 @@
     ], () => st);
   }
 
-  window.INTERACTIVE = (root) => root.querySelectorAll(".ix[data-ix]:not(.ready)").forEach((box) => { box.classList.add("ready"); ({ shm: ixSHM, cap: ixCap, field: ixField, material: ixMaterial })[box.dataset.ix]?.(box); math(box); });
+  // ---------- Label the diagram (data in window.IXD, e.g. content/ix-bio.js) ----------
+  // Data: { w, h, svg, pins: [[x, y, [cy, en]], ...], extra: [[cy, en], ...] (distractor labels), intro: [cy, en] }.
+  // Tap a numbered point, then tap a label (or the other way round). Check marks every point.
+  const LBT = {
+    cy: { intro: "Tapiwch rif ar y diagram, yna tapiwch y label cywir.", learn: "Dysgu'r labeli", quiz: "Profi fy hun", check: "Gwirio", reveal: "Dangos yr atebion", reset: "Dechrau eto", score: (a, b) => `${a} allan o ${b} yn gywir.`, all: "Pob un yn gywir!", pick: "Dewiswch label ar gyfer rhif", none: "heb ei labelu" },
+    en: { intro: "Tap a number on the diagram, then tap the right label.", learn: "Learn the labels", quiz: "Test myself", check: "Check", reveal: "Show answers", reset: "Start again", score: (a, b) => `${a} out of ${b} correct.`, all: "All correct!", pick: "Choose a label for number", none: "not labelled" }
+  };
+  function ixLabel(box, D) {
+    if (!D) return;
+    const T = LBT[S.lang === "en" ? "en" : "cy"], n = D.pins.length;
+    const labels = D.pins.map((p) => p[2]).concat(D.extra || []);
+    const order = labels.map((_, i) => i).sort((a, b) => (L(labels[a]) > L(labels[b]) ? 1 : -1));
+    let mode = "quiz", sel = null, chipSel = null, checked = false; const got = Array(n).fill(null);
+    box.innerHTML = `<div class="ixgrid lbgrid"><div class="ixplot lbplot"></div><div class="ixside"><div class="ixseg"><button type="button" data-m="quiz" class="on">${T.quiz}</button><button type="button" data-m="learn">${T.learn}</button></div><p class="ixnote muted lbintro"></p><ol class="lbrows"></ol><div class="lbchips"></div><div class="lbbtns"><button type="button" class="btn primary" data-a="check">${T.check}</button><button type="button" class="btn plain" data-a="reveal">${T.reveal}</button><button type="button" class="btn plain" data-a="reset">${T.reset}</button></div><div class="ixfb lbfb"></div></div></div>`;
+    const $$ = (q) => box.querySelector(q);
+    const draw = () => {
+      const learn = mode === "learn";
+      let pins = "";
+      D.pins.forEach((p, i) => {
+        const st = learn ? "" : checked ? (got[i] === i ? " ok" : " bad") : got[i] !== null ? " done" : "";
+        pins += `<g class="lbpin${st}${sel === i ? " sel" : ""}" data-p="${i}" tabindex="0" role="button" aria-label="${i + 1}"><circle cx="${p[0]}" cy="${p[1]}" r="16"/><text x="${p[0]}" y="${p[1] + 5.5}" text-anchor="middle">${i + 1}</text></g>`;
+      });
+      $$(".lbplot").innerHTML = `<svg viewBox="0 0 ${D.w} ${D.h}" class="ixsvg" font-family="Figtree, sans-serif">${D.svg}${pins}</svg>`;
+      $$(".lbintro").innerHTML = md(L(D.intro || [T.intro, T.intro])) + (learn ? "" : ` ${T.intro}`);
+      $$(".lbrows").innerHTML = D.pins.map((p, i) => {
+        const lab = learn ? md(L(p[2])) : got[i] === null ? `<span class="muted">${T.none}</span>` : md(L(labels[got[i]]));
+        const mark = !learn && checked ? (got[i] === i ? ` <span class="lbok">${I.check}</span>` : ` <span class="lbx">✗</span>`) : "";
+        return `<li class="${sel === i && !learn ? "sel" : ""}" data-p="${i}"><span class="lbn">${i + 1}</span><span>${lab}${mark}</span></li>`;
+      }).join("");
+      $$(".lbchips").innerHTML = learn ? "" : order.map((k) => `<button type="button" class="lbchip${chipSel === k ? " on" : ""}${got.includes(k) ? " used" : ""}" data-k="${k}">${md(L(labels[k]))}</button>`).join("");
+      $$(".lbbtns").style.display = learn ? "none" : "";
+      if (learn) $$(".lbfb").innerHTML = "";
+      box.querySelectorAll("[data-p]").forEach((el) => { el.onclick = () => { if (mode === "learn") return; const i = +el.dataset.p; if (chipSel !== null) { put(i, chipSel); chipSel = null; } else sel = i; draw(); }; el.onkeydown = (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); el.onclick(); } }; });
+      box.querySelectorAll("[data-k]").forEach((el) => el.onclick = () => { const k = +el.dataset.k; if (sel !== null) { put(sel, k); sel = nextEmpty(sel); } else chipSel = chipSel === k ? null : k; draw(); });
+      math(box);
+    };
+    const put = (i, k) => { const j = got.indexOf(k); if (j > -1) got[j] = null; got[i] = k; checked = false; $$(".lbfb").innerHTML = ""; };
+    const nextEmpty = (from) => { for (let d = 1; d <= n; d++) { const j = (from + d) % n; if (got[j] === null) return j; } return null; };
+    box.querySelectorAll("[data-m]").forEach((b) => b.onclick = () => { mode = b.dataset.m; box.querySelectorAll("[data-m]").forEach((x) => x.classList.toggle("on", x === b)); sel = null; chipSel = null; draw(); });
+    box.querySelector('[data-a="check"]').onclick = () => { checked = true; sel = null; const c = got.filter((g, i) => g === i).length; const fb = $$(".lbfb"); fb.className = "ixfb lbfb " + (c === n ? "good" : "bad"); fb.innerHTML = c === n ? `${I.check} ${T.all}` : T.score(c, n); draw(); };
+    box.querySelector('[data-a="reveal"]').onclick = () => { for (let i = 0; i < n; i++) got[i] = i; checked = true; sel = null; $$(".lbfb").innerHTML = ""; draw(); };
+    box.querySelector('[data-a="reset"]').onclick = () => { got.fill(null); checked = false; sel = 0; chipSel = null; $$(".lbfb").innerHTML = ""; draw(); };
+    sel = 0; draw();
+  }
+
+  window.INTERACTIVE = (root) => root.querySelectorAll(".ix[data-ix]:not(.ready)").forEach((box) => { box.classList.add("ready"); const d = box.dataset.ixd ? (window.IXD || {})[box.dataset.ixd] : null; ({ shm: ixSHM, cap: ixCap, field: ixField, material: ixMaterial, label: (b) => ixLabel(b, d) })[box.dataset.ix]?.(box); math(box); });
   function interactive(root) { if (window.INTERACTIVE) window.INTERACTIVE(root); }
   // ---------- Answer checking ----------
   const SUP = { "⁰": "0", "¹": "1", "²": "2", "³": "3", "⁴": "4", "⁵": "5", "⁶": "6", "⁷": "7", "⁸": "8", "⁹": "9", "⁻": "-" };

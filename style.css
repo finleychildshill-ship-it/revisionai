@@ -626,7 +626,30 @@ main { max-width: 1120px; margin: 0 auto; padding: 28px clamp(16px, 4vw, 32px) 8
 .ixfb { font-size: .92rem; display: inline-flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 .ixfb.good { color: #15803d; } .ixfb.bad { color: #b91c1c; }
 .ixfb .btn { padding: 4px 10px; }
-@media (max-width: 720px) { .ixgrid { grid-template-columns: 1fr; } .ixplot { border-right: 0; border-bottom: 1px solid var(--line); } }
+.lbgrid { grid-template-columns: 1fr; }
+.lbgrid .lbplot { border-right: 0; border-bottom: 1px solid var(--line); }
+.lbplot svg { max-height: 620px; margin: 0 auto; }
+.lbgrid .ixside { padding: 16px 18px; }
+.lbpin { cursor: pointer; outline: none; }
+.lbpin circle { fill: var(--card); stroke: var(--brand); stroke-width: 2.5; transition: fill .15s; }
+.lbpin text { font: 700 15px "Figtree", sans-serif; fill: var(--brand); pointer-events: none; }
+.lbpin.done circle { fill: color-mix(in srgb, var(--brand) 18%, var(--card)); }
+.lbpin.sel circle, .lbpin:focus-visible circle { fill: var(--brand); stroke: #f59e0b; stroke-width: 3.5; }
+.lbpin.sel text, .lbpin:focus-visible text { fill: #fff; }
+.lbpin.ok circle { fill: #dcfce7; stroke: #15803d; } .lbpin.ok text { fill: #15803d; }
+.lbpin.bad circle { fill: #fee2e2; stroke: #b91c1c; } .lbpin.bad text { fill: #b91c1c; }
+.lbrows { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 2px 14px; font-size: .9rem; }
+.lbrows li { display: flex; gap: 8px; align-items: baseline; padding: 4px 6px; border-radius: 8px; cursor: pointer; }
+.lbrows li.sel { background: color-mix(in srgb, var(--brand) 12%, transparent); }
+.lbn { flex: none; width: 1.7em; text-align: right; font-weight: 700; color: var(--brand); font-variant-numeric: tabular-nums; }
+.lbok { color: #15803d; } .lbok svg { width: 14px; height: 14px; vertical-align: -2px; } .lbx { color: #b91c1c; font-weight: 700; }
+.lbchips { display: flex; flex-wrap: wrap; gap: 6px; }
+.lbchip { border: 1px solid var(--line); background: var(--card); color: var(--ink); border-radius: 999px; padding: 6px 11px; font: 600 .82rem "Figtree", sans-serif; cursor: pointer; }
+.lbchip.used { opacity: .45; }
+.lbchip.on { background: var(--brand); color: #fff; border-color: var(--brand); opacity: 1; }
+.lbbtns { display: flex; flex-wrap: wrap; gap: 8px; }
+.lbbtns .btn { padding: 7px 12px; }
+@media (max-width: 720px) { .ixgrid, .lbgrid { grid-template-columns: 1fr; } .ixplot { border-right: 0; border-bottom: 1px solid var(--line); } }
 
 .ot { flex: 1; min-width: 0; }
 .li { display: block; position: relative; padding-left: 1.4em; margin: 4px 0; }
