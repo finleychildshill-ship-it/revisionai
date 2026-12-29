@@ -205,4 +205,80 @@
   };
   const gasStep = { r: [R`**Labelwch y system cyfnewid nwyon.**`, R`**Label the gas exchange system.**`], ix: "label", ixd: "gas-exchange" };
   after("b-gasex", 1, 99, gasStep); after("gb-resp", 1, 99, gasStep); after("gs1-resp", 1, 99, gasStep);
+
+  // ---------- Human digestive system ----------
+  const gut = (d, w, fill, edge) => `<path d="${d}" fill="none" stroke="${edge}" stroke-width="${w + 5}" stroke-linecap="round" stroke-linejoin="round"/><path d="${d}" fill="none" stroke="${fill}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`;
+  const dig =
+    // large intestine (ascending, transverse, descending), rectum and appendix
+    gut("M168,470 L168,318 L418,318 L418,476 C418,500 352,500 318,500 L318,536", 30, "#f5d0a9", "#9a3412") +
+    gut("M156,484 C146,500 140,512 134,526", 12, "#f5d0a9", "#9a3412") + gut("M168,470 L168,318 L418,318 L418,476 C418,500 352,500 318,500 L318,536", 30, "#f5d0a9", "#9a3412") +
+    // liver and gall bladder
+    `<path d="M118,176 C150,138 300,140 336,170 C318,214 254,238 190,240 C150,240 118,214 118,176 Z" fill="#b45309" stroke="#78350f" stroke-width="3"/><ellipse cx="236" cy="246" rx="16" ry="11" fill="#65a30d" stroke="#365314" stroke-width="2.5"/>` +
+    // oesophagus and stomach
+    gut("M300,20 L300,150 C300,166 306,176 316,184", 18, "#fbcfe8", "#9d174d") +
+    `<path d="M312,168 C336,150 404,150 420,186 C436,226 410,272 362,282 C330,288 300,278 292,262 C304,254 338,250 350,236 C330,220 306,200 312,168 Z" fill="#fbcfe8" stroke="#9d174d" stroke-width="3"/>` +
+    // pancreas (behind the stomach)
+    `<path d="M300,296 C330,284 400,284 446,292 C448,302 440,306 430,304 C390,300 336,304 304,308 Z" fill="#fde68a" stroke="#a16207" stroke-width="2.5"/>` +
+    // duodenum and coiled small intestine (ileum)
+    gut("M294,266 C276,276 268,292 272,312 C276,334 296,340 292,358", 16, "#fecaca", "#b91c1c") +
+    gut("M292,358 C250,352 214,360 214,380 C214,402 386,392 386,414 C386,436 214,426 214,446 C214,460 196,466 182,464", 16, "#fecaca", "#b91c1c") +
+    // anus
+    `<line x1="300" y1="540" x2="336" y2="540" stroke="#9a3412" stroke-width="4"/>`;
+  IXD.digestive = {
+    w: 560, h: 560, svg: dig,
+    intro: [R`System treulio dynol, o'r blaen (wedi'i symleiddio).`, R`The human digestive system, seen from the front (simplified).`],
+    pins: [
+      [230, 60, ["Oesoffagws", "Oesophagus"], 300, 90],
+      [490, 210, ["Stumog", "Stomach"], 410, 214],
+      [70, 150, ["Iau", "Liver"], 150, 182],
+      [150, 284, ["Coden y bustl", "Gall bladder"], 228, 250],
+      [500, 290, ["Pancreas", "Pancreas"], 440, 296],
+      [210, 300, ["Dwodenwm", "Duodenum"], 272, 306],
+      [500, 400, ["Ilewm (coluddyn bach)", "Ileum (small intestine)"], 386, 414],
+      [90, 380, ["Coluddyn mawr (colon)", "Large intestine (colon)"], 168, 392],
+      [410, 530, ["Rectwm", "Rectum"], 330, 510],
+      [250, 530, ["Anws", "Anus"], 310, 540],
+      [70, 520, ["Pendics", "Appendix"], 138, 520]
+    ],
+    extra: [["Chwarren boer", "Salivary gland"], ["Aren", "Kidney"]]
+  };
+  const digStep = { r: [R`**Labelwch y system dreulio.**`, R`**Label the digestive system.**`], ix: "label", ixd: "digestive" };
+  after("b-nutrition", 0, 1, digStep); after("gb-digest", 0, 1, digStep); after("gs1-digest", 0, 1, digStep);
+
+  // ---------- DNA structure (a short section, untwisted) ----------
+  const pairs = [["A", "T"], ["G", "C"], ["T", "A"], ["C", "G"], ["A", "T"]];
+  const bcol = { A: "#16a34a", T: "#dc2626", G: "#2563eb", C: "#d97706" }, pur = (b) => b === "A" || b === "G";
+  const pent = (cx, cy) => { let pts = ""; for (let i = 0; i < 5; i++) { const a = -Math.PI / 2 + i * 2 * Math.PI / 5; pts += `${(cx + 19 * Math.cos(a)).toFixed(1)},${(cy + 19 * Math.sin(a)).toFixed(1)} `; } return `<polygon points="${pts}" fill="#e0e7ff" stroke="#3730a3" stroke-width="2.5"/>`; };
+  let dna = "";
+  pairs.forEach(([l, r], i) => {
+    const y = 70 + i * 84, wl = pur(l) ? 120 : 82, wr = pur(r) ? 120 : 82, xl = 172 + wl, xr = 428 - wr, hb = l === "A" || l === "T" ? 2 : 3;
+    dna += `<line x1="112" y1="${y - 42}" x2="150" y2="${y}" stroke="#334155" stroke-width="4"/><line x1="150" y1="${y}" x2="112" y2="${y + 42}" stroke="#334155" stroke-width="4"/>`;
+    dna += `<line x1="488" y1="${y + 42}" x2="450" y2="${y}" stroke="#334155" stroke-width="4"/><line x1="450" y1="${y}" x2="488" y2="${y - 42}" stroke="#334155" stroke-width="4"/>`;
+    dna += `<line x1="150" y1="${y}" x2="172" y2="${y}" stroke="#334155" stroke-width="3"/><line x1="428" y1="${y}" x2="450" y2="${y}" stroke="#334155" stroke-width="3"/>`;
+    dna += `<rect x="172" y="${y - 14}" width="${wl}" height="28" rx="5" fill="${bcol[l]}" opacity=".85"/><text x="${172 + wl / 2}" y="${y + 6}" text-anchor="middle" font-size="16" font-weight="700" fill="#fff">${l}</text>`;
+    dna += `<rect x="${xr}" y="${y - 14}" width="${wr}" height="28" rx="5" fill="${bcol[r]}" opacity=".85"/><text x="${xr + wr / 2}" y="${y + 6}" text-anchor="middle" font-size="16" font-weight="700" fill="#fff">${r}</text>`;
+    for (let k = 0; k < hb; k++) { const yy = y - 8 + k * (hb === 2 ? 16 : 8); dna += `<line x1="${xl + 4}" y1="${yy}" x2="${xr - 4}" y2="${yy}" stroke="#334155" stroke-width="2" stroke-dasharray="3 4"/>`; }
+    dna += pent(150, y) + pent(450, y);
+    dna += `<circle cx="112" cy="${y - 42}" r="13" fill="#fde047" stroke="#a16207" stroke-width="2.5"/><text x="112" y="${y - 37}" text-anchor="middle" font-size="13" font-weight="700" fill="#713f12">P</text>`;
+    dna += `<circle cx="488" cy="${y + 42}" r="13" fill="#fde047" stroke="#a16207" stroke-width="2.5"/><text x="488" y="${y + 47}" text-anchor="middle" font-size="13" font-weight="700" fill="#713f12">P</text>`;
+  });
+  dna += `<rect x="92" y="${70 + 2 * 84 - 60}" width="${172 + 82 - 92 + 8}" height="80" rx="10" fill="none" stroke="#7c3aed" stroke-width="2.5" stroke-dasharray="7 5"/>`;
+  dna += `<text x="112" y="20" text-anchor="middle" font-size="14" font-weight="700" fill="var(--ink)">5′</text><text x="112" y="${70 + 4 * 84 + 70}" text-anchor="middle" font-size="14" font-weight="700" fill="var(--ink)">3′</text><text x="488" y="20" text-anchor="middle" font-size="14" font-weight="700" fill="var(--ink)">3′</text><text x="488" y="${70 + 4 * 84 + 70}" text-anchor="middle" font-size="14" font-weight="700" fill="var(--ink)">5′</text>`;
+  IXD.dna = {
+    w: 600, h: 500, svg: dna,
+    intro: [R`Rhan fer o DNA, heb ei throelli. Mae'r llythrennau'n dangos y basau: A, T, C a G. Mae'r blwch porffor yn dangos un uned.`, R`A short section of DNA, untwisted. The letters show the bases: A, T, C and G. The purple box shows one unit.`],
+    pins: [
+      [36, 112, ["Grŵp ffosffad", "Phosphate group"], 99, 112],
+      [36, 186, ["Siwgr deocsiribos", "Deoxyribose sugar"], 136, 160],
+      [36, 280, ["Niwcleotid", "Nucleotide"], 92, 252],
+      [230, 470, ["Bondiau hydrogen", "Hydrogen bonds"], 318, 410],
+      [568, 160, ["Asgwrn cefn siwgr-ffosffad", "Sugar–phosphate backbone"], 469, 133],
+      [300, 22, ["Pâr o fasau cyflenwol", "Complementary base pair"], 318, 62],
+      [568, 340, [R`Bas purin (dwy fodrwy)`, R`Purine base (two rings)`], 390, 322],
+      [36, 370, [R`Bas pyrimidin (un fodrwy)`, R`Pyrimidine base (one ring)`], 190, 330]
+    ],
+    extra: [["Ribos", "Ribose"], ["Wracil", "Uracil"], ["Bond peptid", "Peptide bond"]]
+  };
+  const dnaStep = { r: [R`**Labelwch DNA.** Sylwch: mae A yn paru â T gyda **dau** fond hydrogen, ac mae C yn paru â G gyda **thri**. Mae'r ddau edefyn yn **wrthbaralel** (5′ i 3′ a 3′ i 5′).`, R`**Label DNA.** Notice: A pairs with T with **two** hydrogen bonds, and C pairs with G with **three**. The two strands are **antiparallel** (5′ to 3′ and 3′ to 5′).`], ix: "label", ixd: "dna" };
+  after("b-nucleic", 0, 1, dnaStep); after("gb-dna", 0, 1, dnaStep); after("gs4-dna", 0, 1, dnaStep);
 })();
